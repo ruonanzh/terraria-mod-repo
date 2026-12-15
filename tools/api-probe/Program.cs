@@ -13,9 +13,9 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 static class ApiProbe
 {
-    // `--dll *` = `--managed` 下**非框架**的 DLL：排除引擎/.NET 框架（它们占 Managed 的大多数），
-    // 而不是把几百个 DLL 全扫一遍。这里**不得**写任何具体游戏的程序集名：
-    // 本工具会被复制到别的游戏仓，游戏名只允许出现在调用方（扩展 / 手跑命令）里。
+    // With --dll *, scan the non-framework DLLs under --managed.
+    // Skip engine and .NET libraries to avoid scanning hundreds of dependencies.
+    // Keep game-specific assembly names in callers so other games can reuse the probe.
     static readonly string[] FrameworkDllPrefixes =
     {
         "UnityEngine", "Unity.", "UnityEditor", "System", "mscorlib", "netstandard",
@@ -27,11 +27,11 @@ static class ApiProbe
 
     static int Main(string[] args)
     {
-        // Windows：.NET 默认按控制台代码页（GBK/CP437）写 stdout，而调用方按 UTF-8 解码 → 非 ASCII 会乱码。
+        // Windows console code pages vary. The caller decodes stdout as UTF-8.
         try { Console.OutputEncoding = System.Text.Encoding.UTF8; } catch { }
         var opt = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var missing = new List<string>();
-        // 有值的 flag（其余视为开关：目前没有）；与 S6 一致：末尾缺值不再默默当 "true"。
+        // Require a value for each listed option, including the final argument.
         for (int i = 0; i < args.Length; i++)
         {
             if (!args[i].StartsWith("--")) continue;
@@ -86,7 +86,7 @@ static class ApiProbe
             Console.Error.WriteLine($"api-probe: --out is only used by action 'dump' (action is '{action}')");
             return 2;
         }
-        // A2：需要类型名的 action 没给 --target → 这是调用方式错，不是「没找到」。
+        // A missing required target is a usage error.
         if (action is "members" or "decompile" or "il" && string.IsNullOrWhiteSpace(target))
         {
             Console.Error.WriteLine($"api-probe: action '{action}' needs --target <TypeName>");
@@ -102,9 +102,9 @@ static class ApiProbe
         if (dlls.Count == 0) { Console.Error.WriteLine($"api-probe: no DLL matched '{dllArg}' under {managed}"); return 1; }
         if (dllArg != "*" && !dllArg.Contains('*'))
         {
-            // 只有**精确名**才做「有没有匹配到」的告警：通配（`MyGame.*`）本来就可能匹配到好几个，
-            // 用字面量去比会误报「matched nothing」。
-            // 注意：DLL 名里带点（`MyGame.Data`），不能直接用 GetFileNameWithoutExtension
+            // Warn about missing exact names only. A wildcard can match multiple files,
+            // so a literal comparison would issue a false warning.
+            // Preserve dots in names such as MyGame.Data.
             var got = new HashSet<string>(dlls.Select(DllStem), StringComparer.OrdinalIgnoreCase);
             var absent = dllArg.Split(',').Select(x => x.Trim()).Where(x => x.Length > 0)
                 .Where(w => !got.Contains(DllStem(w))).ToList();
@@ -113,7 +113,7 @@ static class ApiProbe
         }
 
         var outLines = new List<string>();
-        int failedDlls = 0;                                  // A4：单个 DLL 解析异常不能当成正常内容
+        int failedDlls = 0;                                  // Count parse failures separately from valid output.
         if (action == "dump")
             return DumpAll(dlls, managed, outDir!, budget);
         foreach (var dll in dlls)
@@ -137,7 +137,7 @@ static class ApiProbe
         }
         if (outLines.Count == 0)
         {
-            // A1/A3：不再只是一句 "no result" —— 告诉它搜过哪些 DLL、类型可能在哪、能不能换个 --dll。
+            // Include the searched DLLs and possible type matches when a lookup fails.
             outLines.Add($"# ERROR: no result for target='{target}' member='{member}' in {dlls.Count} DLL(s)");
             outLines.Add($"#   searched: {string.Join(", ", dlls.Select(Path.GetFileName))}");
             var all = ResolveDlls(managed, "*");
@@ -156,13 +156,13 @@ static class ApiProbe
         if (lines2.Length > limit) text = string.Join("\n", lines2.Take(limit)) + $"\n... ({lines2.Length - limit} more lines truncated)";
         Console.Write(text);
         if (!text.EndsWith("\n")) Console.WriteLine();
-        // exit 1 = 参数合法但目标不存在 / 有 DLL 解析失败；0 = 成功（含「合法空结果」，那也有 # WARNING）
+        // Exit 1 for missing targets or parse failures. Valid empty results carry a warning and exit 0.
         if (failedDlls > 0) return 1;
         if (legalEmpty) return 0;
         return outLines.Count > 0 && outLines[0].StartsWith("# ERROR:") ? 1 : 0;
     }
 
-    /// 只在「什么都没找到」时算一次：给出拼写最接近的类型名（避免 agent 以为游戏里没有）
+    /// Suggest similar type names only when the search returns no matches.
     static List<string> SuggestTypes(List<string> dlls, string managed, string target, int max = 3)
     {
         var w = (target ?? "").Trim();
@@ -208,7 +208,7 @@ static class ApiProbe
 
     static string Get(Dictionary<string, string> o, string k) => o.TryGetValue(k, out var v) ? v : null;
 
-    /// 去掉末尾的 `.dll`（**不要**用 GetFileNameWithoutExtension：它会吃掉 `MyGame.Data` 里的 `.Data`）
+    /// Strip only a trailing .dll so that MyGame.Data keeps its .Data suffix.
     static string DllStem(string x)
     {
         var n = Path.GetFileName(x);
@@ -244,8 +244,8 @@ static class ApiProbe
             if (n.Length == 0) continue;
             if (n.Contains('*'))
             {
-                // 通配（例如 `MyGame.*`、`Unity*.dll`）：按 managed 下的文件名匹配。
-                // 这条路让「游戏自有 DLL 有哪些」由调用方/仓库配置决定，探针里不再写死游戏名。
+                // Match patterns such as MyGame.* and Unity*.dll against file names.
+                // The caller selects the game assemblies.
                 var rx = "^" + System.Text.RegularExpressions.Regex.Escape(
                     n.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ? n : n + ".dll")
                     .Replace(@"\*", ".*") + "$";
@@ -260,9 +260,9 @@ static class ApiProbe
         return list.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
-    /// `dump`：每个 DLL 一份可 grep 的树，一个顶层类型一个文件。
-    /// 与 sts2 那份独立转储脚本相同的两条取舍：跳过嵌套类型（单独反编译会输出父类型整份副本）
-    /// 与名字含 `<>` 的编译器生成类型（lambda 已内联在父类型里）。
+    /// Write a searchable tree per DLL with one file per top-level type.
+    /// Nested types already appear in their parents. Separate dumps would duplicate the parent.
+    /// Skip compiler-generated names containing angle brackets because the parent includes the lambdas.
     static int DumpAll(List<string> dlls, string managed, string outRoot, long budget)
     {
         long totalBytes = 0;
@@ -385,8 +385,8 @@ static class ApiProbe
         return $"{KindName(m.SymbolKind)} {m.ReturnType.FullName} {m.Name}";
     }
 
-    // 成员解析：先按名字直接找；找不到时把 get_X/set_X（属性）与 add_X/remove_X（事件）映射回去
-    // （IProperty/IEvent 是成员，但访问器方法不在 ITypeDefinition.Methods 里，模型常直接写 get_X）。
+    // Look up members by name first. Map accessor names back to properties and events
+    // because ITypeDefinition.Methods omits their accessors.
     static List<IMember> ResolveMembers(ITypeDefinition type, string name)
     {
         var direct = type.Members.Where(m => m.Name == name).Cast<IMember>().ToList();
@@ -406,7 +406,7 @@ static class ApiProbe
         return new List<IMember>();
     }
 
-    // IL 需要方法句柄：属性/事件的访问器从 getter/setter 拿。
+    // IL lookup requires the method handle of the corresponding accessor.
     static List<IMethod> ResolveMethods(ITypeDefinition type, string name)
     {
         var direct = type.Methods.Where(m => m.Name == name).ToList();
@@ -510,12 +510,12 @@ static class ApiProbe
         }
         flush();
 
-        // 第二遍：UTF-16LE。
-        // 第一遍只认 ASCII，于是**用户字符串堆（#US）里的字面量一个也搜不到** ——
-        // C# 的字符串字面量以 UTF-16 存，ASCII 扫描会把它们看成「字符 + 0x00」交替，长度不足被丢掉。
-        // 症状是 `--action strings --target DUPLICATE_ID` 返回空，而这个名字明明在 dll 里。
-        // 元数据名字（get_PortraitPath、has_pck）是 UTF-8，第一遍能搜到 —— 所以那个空结果
-        // 看起来像「这个字面量不存在」，实际是编码没覆盖。
+        // Scan UTF-16LE in a second pass to find string literals in the #US heap.
+        // The ASCII scan stops at each zero byte between letters in UTF-16LE.
+        // It can find UTF-8 metadata names such as get_PortraitPath and has_pck
+        // while missing a literal such as DUPLICATE_ID in the same assembly.
+        // Keep both passes so string searches cover metadata and user strings.
+        // Check both byte alignments when scanning the raw binary.
         cur.Clear();
         var seen = new HashSet<string>(hits, StringComparer.Ordinal);
         for (var i = 0; i + 1 < bytes.Length; i += 2)
@@ -532,7 +532,7 @@ static class ApiProbe
                         hits.Add(s);
                 }
                 cur.Clear();
-                i--; // 这一步没对上，从下一个字节重新找对齐
+                i--; // Retry from the next byte to recover alignment.
             }
         }
         if (cur.Length >= 4)

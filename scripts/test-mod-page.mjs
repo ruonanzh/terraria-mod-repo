@@ -19,7 +19,9 @@ assert.deepEqual(manifest.match, ["your_mods/*/**.modpage.html"]);
 const editor = read("editors/terraria_mod_page/editor.js");
 assert.ok(editor.includes('pagePath = typeof data.file?.path === "string"'));
 assert.ok(editor.includes("`/page-annotated ${JSON.stringify(pagePath)}`"));
-assert.ok(editor.includes("已发送给 agent。它会读取反馈，再决定修改什么。"));
+assert.ok(
+  editor.includes("Feedback sent. The agent will review your changes."),
+);
 
 const prompt = read(".pi/prompts/page-annotated.md");
 assert.ok(prompt.includes("Terraria mod page"));
@@ -47,22 +49,28 @@ assert.ok(
     "Terraria mod-page editor",
   ),
 );
-for (const text of ["刷新", "发送给 Agent", "批注", "替换"]) {
+for (const text of [
+  '<html lang="en">',
+  ">Reload<",
+  ">Send to agent<",
+  ">Comment<",
+  ">Replace<",
+]) {
   assert.ok(
     index.includes(text),
-    `editor index contains Chinese control: ${text}`,
+    `editor index contains English control: ${text}`,
   );
 }
 for (const text of [
-  "条批注",
-  "正在发送…",
-  "已重新载入",
-  "选中文字后可以标批注",
+  'comments.length === 1 ? "comment" : "comments"',
+  "Sending…",
+  "Page reloaded",
+  "Select text to add a comment",
 ]) {
-  assert.ok(editor.includes(text), `editor contains Chinese status: ${text}`);
+  assert.ok(editor.includes(text), `editor contains English status: ${text}`);
 }
 console.log(
-  "PASS: mod-page editor, path-specific feedback, inline art, and Chinese UI contract",
+  "PASS: mod-page editor, path-specific feedback, inline art, and English UI contract",
 );
 
 // The editor's normal serializer must keep player text inside its JSON block.

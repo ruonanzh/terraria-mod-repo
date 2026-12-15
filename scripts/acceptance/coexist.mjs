@@ -27,7 +27,7 @@ assert.ok(
   loader && exe && output,
   "Expected tML directory, Terraria.exe and scratch directory",
 );
-const root = mkdtempSync(join(resolve(output), "共存 test "));
+const root = mkdtempSync(join(resolve(output), "Coexistence – test "));
 console.log(root);
 const save = join(root, "save");
 const packRoot = join(save, "ResourcePacks");

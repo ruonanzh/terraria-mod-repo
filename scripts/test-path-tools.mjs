@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 test("register and execute path and runtime tools in an isolated workspace", (t) => {
-  const cwd = mkdtempSync(join(tmpdir(), "工具 tests "));
+  const cwd = mkdtempSync(join(tmpdir(), "Tools – tests "));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const env = {
     ...process.env,

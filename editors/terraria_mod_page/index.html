@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,30 +8,30 @@
   </head>
   <body data-theme="dark">
     <header id="bar">
-      <span id="state" role="status">正在加载页面…</span>
+      <span id="state" role="status">Loading page…</span>
       <span class="spacer"></span>
       <span id="count"></span>
-      <button id="reload" type="button">刷新</button>
-      <button id="remove" type="button" hidden>移除这条批注</button>
-      <button id="save" type="button" disabled>发送给 Agent</button>
+      <button id="reload" type="button">Reload</button>
+      <button id="remove" type="button" hidden>Remove comment</button>
+      <button id="save" type="button" disabled>Send to agent</button>
     </header>
 
     <main id="scroll">
       <article id="page" class="page"></article>
 
       <div id="toolbar" hidden>
-        <button type="button" data-kind="comment">批注</button>
-        <button type="button" data-kind="delete">删除</button>
-        <button type="button" data-kind="replace">替换</button>
+        <button type="button" data-kind="comment">Comment</button>
+        <button type="button" data-kind="delete">Delete</button>
+        <button type="button" data-kind="replace">Replace</button>
       </div>
     </main>
 
     <div id="prompt" hidden>
-      <label id="promptLabel" for="promptText">批注内容</label>
+      <label id="promptLabel" for="promptText">Comment text</label>
       <input id="promptText" type="text" autocomplete="off" />
       <div id="promptButtons">
-        <button type="button" id="promptAdd">添加批注</button>
-        <button type="button" id="promptCancel">取消</button>
+        <button type="button" id="promptAdd">Add comment</button>
+        <button type="button" id="promptCancel">Cancel</button>
       </div>
     </div>
 

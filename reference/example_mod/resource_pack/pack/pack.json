@@ -1,7 +1,7 @@
 {
-  "Name": "我的资源包",
+  "Name": "My Resource Packs",
   "Author": "Terraria Workshop Lab",
-  "Description": "只修改简中资源包菜单标题。",
+  "Description": "Changes only the English Resource Packs menu label.",
   "Version": {
     "major": 1,
     "minor": 0

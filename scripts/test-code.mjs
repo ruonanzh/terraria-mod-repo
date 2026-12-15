@@ -31,7 +31,7 @@ import {
 } from "node:fs/promises";
 import { join } from "node:path";
 test("UTF-8 truncation", () =>
-  assert.ok(Buffer.byteLength(truncate("测".repeat(50000))) < 50000));
+  assert.ok(Buffer.byteLength(truncate("€".repeat(50000))) < 50000));
 test("upgrades and invalid assemblies preserve the other source", async (t) => {
   const sandbox = await mkdtemp(join(tmpdir(), "terra-code-"));
   t.after(() => rm(sandbox, { recursive: true, force: true }));

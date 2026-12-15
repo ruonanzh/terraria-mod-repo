@@ -13,11 +13,11 @@ import { join } from "node:path";
 import { paths, readPaths } from "../.pi/lib/game-paths.ts";
 for (const mode of ["same", "split", "vanilla"])
   test("Steam " + mode, (t) => {
-    const cwd = mkdtempSync(join(tmpdir(), "游戏 path "));
+    const cwd = mkdtempSync(join(tmpdir(), "Game – path "));
     t.after(() => rmSync(cwd, { recursive: true, force: true }));
     const a = join(cwd, "a"),
       b = mode === "same" ? a : join(cwd, "b");
-    const opts = { steamRoots: [a], save: join(cwd, "隔离") };
+    const opts = { steamRoots: [a], save: join(cwd, "Isolated") };
     function app(root, id, name, file) {
       const dir = join(root, "steamapps/common", name);
       mkdirSync(join(dir, "Content"), { recursive: true });
@@ -64,7 +64,7 @@ for (const mode of ["same", "split", "vanilla"])
     assert.equal(paths(cwd, "check", {}, opts).ok, true);
     assert.equal(paths(cwd, "check", { gameDir: cwd }, opts).ok, false);
     assert.deepEqual(readFileSync(state), before);
-    const manual = app(join(cwd, "c"), 105600, "手动 游戏", "Terraria.exe");
+    const manual = app(join(cwd, "c"), 105600, "Manual game", "Terraria.exe");
     assert.equal(paths(cwd, "set", { gameDir: manual }, opts).ok, true);
     assert.equal(readPaths(cwd).gameDir, manual);
     assert.equal(readPaths(cwd).tmlDir, tml);

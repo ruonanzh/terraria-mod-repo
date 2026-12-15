@@ -5,21 +5,21 @@ using Terraria.Net.Sockets;
 
 namespace TmlKit.Bridge
 {
-	// 无头的关键。IL 证据（本机 tModLoader 1.4.4.9）：
+	// Dedicated server update gate in tModLoader 1.4.4.9:
 	//   Main.DedServ_PostModLoad: IL_0dbe ldsfld Netplay::HasClients
-	//                             IL_0dc3 brfalse.s -> 跳过 Game.Update
-	// 即：**没有客户端的专用服务器根本不跑世界**（tick 恒 0，每帧钩子永不进入）。
-	// 而 Netplay.UpdateConnectedClients 里 HasClients = 已连接 RemoteClient 数，
-	// RemoteClient.IsConnected() = Socket != null && Socket.IsConnected()。
-	// 所以给一个槽位塞进假的 ISocket（IsConnected 恒真），服务器就会正常跑 Main.Update ——
-	// 没有窗口、没有 GPU、没有第二个进程。
+	//                             IL_0dc3 brfalse.s skips Game.Update
+	// With no clients, the server skips world ticks and per-frame hooks.
+	// Netplay.UpdateConnectedClients counts connected RemoteClient entries.
+	// RemoteClient.IsConnected() checks Socket != null && Socket.IsConnected().
+	// A simulated socket in one slot lets Main.Update run without a window,
+	// GPU or separate client process.
 	public static class HeadlessLink
 	{
 		const int Slot = 254;
 		static FakeSocket _sock;
 
 		public static bool Installed { get; private set; }
-		/// <summary>被 link off 关掉后保持关闭：Pump 每圈都会尝试安装，不记住状态就会又装回来。</summary>
+		/// <summary>Keep the link disabled across repeated installation attempts by Pump.</summary>
 		public static bool Disabled;
 		public static string LastError { get; private set; }
 
@@ -54,10 +54,10 @@ namespace TmlKit.Bridge
 			}
 		}
 
-		/// <summary>撤掉假连接：L2 有真客户端时必须撤，否则真连接会被服务器判为失效并踢掉。</summary>
+		/// <summary>Remove the simulated connection before a real client joins to avoid disconnecting it.</summary>
 		public static void Uninstall()
 		{
-			Disabled = true;   // 先记住，再做清理：Pump 每圈都会重试安装
+			Disabled = true;   // Disable retries before cleanup.
 			if (!Installed || Netplay.Clients == null) { Installed = false; return; }
 			try {
 				RemoteClient rc = Netplay.Clients[Slot];
@@ -98,13 +98,13 @@ namespace TmlKit.Bridge
 
 		public void AsyncSend(byte[] data, int offset, int size, SocketSendCallback callback, object state)
 		{
-			// 立刻回执：服务器写出去的每个包都算已发完，不会卡住发送窗口。
+			// Acknowledge each send immediately to keep the send window open.
 			if (callback != null) { try { callback(state); } catch { } }
 		}
 
 		public void AsyncReceive(byte[] data, int offset, int size, SocketReceiveCallback callback, object state)
 		{
-			// 永不投递：假客户端不发包，所以永远不会有人真正加入世界。
+			// Never deliver packets. The simulated client never joins the world.
 		}
 	}
 

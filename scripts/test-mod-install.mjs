@@ -26,7 +26,7 @@ test("system faults retain the underlying error code", () => {
     );
 });
 test("pack validation and transaction boundaries", async (t) => {
-  const cwd = mkdtempSync(join(tmpdir(), "包 test "));
+  const cwd = mkdtempSync(join(tmpdir(), "Pack – test "));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const mod = join(cwd, "your_mods", "my_pack"),
     save = join(cwd, "save"),

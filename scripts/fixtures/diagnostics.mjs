@@ -69,8 +69,8 @@ public sealed class Sample : ModItem {
       locale("Clay sample", "A small piece of clay"),
     );
     const zh = locale(
-      name === "placeholder" ? "黏土样品 {0}" : "黏土样品",
-      name === "noTooltip" ? undefined : "一小块黏土",
+      name === "placeholder" ? "Sample clay {0}" : "Sample clay",
+      name === "noTooltip" ? undefined : "Small clay piece",
     );
     put(
       "Localization/zh-Hans.hjson",

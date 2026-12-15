@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
+  existsSync,
   cpSync,
   mkdirSync,
   mkdtempSync,
@@ -38,6 +39,25 @@ const options = {
 const sha = (path) =>
   createHash("sha256").update(readFileSync(path)).digest("hex");
 const before = sha(source);
+const sample = process.argv[3]
+  ? resolve(process.argv[3])
+  : resolve(
+      import.meta.dirname,
+      "../../reference/example_mod/resource_pack/pack",
+    );
+const json = (path) => JSON.parse(readFileSync(join(sample, path), "utf8"));
+const targetLocale =
+  process.argv[3] &&
+  !existsSync(join(sample, "Content/Localization/en-US.json"))
+    ? "zh-Hans"
+    : "en-US";
+const expectedName = process.argv[3]
+  ? json("pack.json").Name
+  : "My Resource Packs";
+const expectedTitle = process.argv[3]
+  ? json(`Content/Localization/${targetLocale}.json`).UI.ResourcePacks
+  : "My Resource Packs";
+assert(expectedName && expectedTitle);
 const exe = join(sandbox, "probe.exe");
 const all = [];
 function run(phase) {
@@ -49,7 +69,7 @@ function run(phase) {
   assert.deepEqual(
     list,
     phase === "installed"
-      ? ["list", phase, "1", "我的资源包"]
+      ? ["list", phase, "1", expectedName]
       : ["list", phase, "0", ""],
   );
   for (const flag of phase === "installed"
@@ -69,10 +89,14 @@ function run(phase) {
         assert.equal(row.workshop, base.workshop);
         assert.equal(
           row.title,
-          flag === "on" && culture === "zh-Hans" ? "我的资源包" : base.title,
+          flag === "on" && culture === targetLocale
+            ? expectedTitle
+            : base.title,
         );
       } else {
-        assert(title && title !== "UI.ResourcePacks" && title !== "我的资源包");
+        assert(
+          title && title !== "UI.ResourcePacks" && title !== expectedTitle,
+        );
         assert(workshop && workshop !== "UI.Workshop");
       }
       all.push(row);
@@ -96,12 +120,7 @@ try {
     options,
   );
   const baseline = run("baseline");
-  const sample = process.argv[3]
-    ? resolve(process.argv[3])
-    : resolve(
-        import.meta.dirname,
-        "../../reference/example_mod/resource_pack/pack",
-      );
+
   const target = join(packs, "example");
   cpSync(sample, target, { recursive: true });
   const installed = run("installed");

@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { decodePng } from "../.pi/lib/art-png.ts";
-import { readDimensions } from "../.pi/lib/asset-table.ts";
+import { readPaths } from "../.pi/lib/game-paths.ts";
+import { catalog } from "../.pi/lib/asset-table.ts";
 test(
   "Windows assets on build 27049944",
   { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
@@ -32,10 +33,19 @@ test(
       if (action === "preview") assert.equal(content[1].type, "image");
       return details;
     }
-    assert.equal((await readDimensions(cwd)).size, 15145);
+    const { aliases, dimensions } = await catalog(
+      cwd,
+      readPaths(cwd).gameAssembly,
+    );
+    assert.equal(dimensions.size, 15145);
     const search = async (query) =>
       (await call("search", { query, pageSize: 4 })).items;
-    for (const q of ["土块", "Dirt Block", "2"])
+
+    const localized = aliases["Images/Item_2"].find((name) =>
+      /\p{Script=Han}/u.test(name),
+    );
+    assert(localized, "Dirt Block must have a Chinese alias in this build");
+    for (const q of [localized, "Dirt Block", "2"])
       assert((await search(q)).some((r) => r.key === "Images/Item_2"));
     assert((await search("Images/Acc_neck_6"))[0].caseMismatch);
     assert.equal((await search("Images/Item_1543 (1)")).length, 0);

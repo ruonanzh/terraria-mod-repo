@@ -237,24 +237,24 @@ function paintComments() {
 }
 
 function updateBar() {
-  count.textContent = comments.length === 0 ? "" : `${comments.length} 条批注`;
+  count.textContent = comments.length === 0 ? "" : `${comments.length} ${comments.length === 1 ? "comment" : "comments"}`;
   // Keep the button enabled for empty feedback unless the file is read-only.
   saveButton.disabled = !writable;
   removeButton.hidden = selectedId === null;
 }
 
 const SEND_ERROR_TEXT = {
-  AGENT_BUSY: "已写入页面。agent 正在运行，稍等一下再点『发送给 Agent』。",
-  NO_SESSION: "已写入页面。这个面板没挂到会话上：到对话里发送 /page-annotated。",
-  NOT_ALLOWED: "已写入页面。这个面板不能通知 agent：到对话里发送 /page-annotated。",
-  SEND_FAILED: "已写入页面。消息没发出去：到对话里发送 /page-annotated。",
+  AGENT_BUSY: "Page saved. Wait for the agent to finish, then click Send to agent again.",
+  NO_SESSION: "Page saved. No session is connected. Send /page-annotated in chat.",
+  NOT_ALLOWED: "Page saved. This panel cannot notify the agent. Send /page-annotated in chat.",
+  SEND_FAILED: "Page saved. The message failed. Send /page-annotated in chat.",
 };
 
 const SAVE_ERROR_TEXT = {
-  READ_ONLY: "这个文件在 mod 之外，不能写入。",
-  WRITE_DENIED: "只能写 your_mods/ 里的文件。",
-  CONFLICT: "页面已被改动。关掉再打开这一页，重新标。",
-  TOO_LARGE: "页面文件太大，写不下。",
+  READ_ONLY: "Files outside the mod are read-only.",
+  WRITE_DENIED: "You can only edit files under your_mods/.",
+  CONFLICT: "The page changed. Reopen it and add your comments again.",
+  TOO_LARGE: "The page is too large to save.",
 };
 
 /** Identify which occurrence of a repeated quote was selected. */
@@ -282,7 +282,7 @@ function addComment(kind, quote, text, occurrence) {
     ...(occurrence ? { occurrence } : {}),
   });
   paintComments();
-  say("已添加。最后点『发送给 Agent』。");
+  say("Comment added. Click Send to agent when you finish.");
 }
 
 function closePrompt() {
@@ -363,7 +363,7 @@ function askForText(kind) {
   if (!lastRange) return;
   pending = { kind, quote: lastRange.toString(), occurrence: occurrenceFor(lastRange) };
   if (!pending.quote) return;
-  promptLabel.textContent = kind === "replace" ? "替换为" : "批注内容";
+  promptLabel.textContent = kind === "replace" ? "Replace with" : "Comment text";
   promptText.value = "";
   promptForm.hidden = false;
   promptText.focus();
@@ -398,7 +398,7 @@ document.addEventListener("selectionchange", () => {
 
 page.addEventListener("change", () => {
   updateBar();
-  if (comments.length === 0) say("选项已改。点『发送给 Agent』就行。");
+  if (comments.length === 0) say("Options changed. Click Send to agent to share them.");
 });
 
 page.addEventListener("click", (event) => {
@@ -406,7 +406,7 @@ page.addEventListener("click", (event) => {
   selectedId = mark ? mark.dataset.comment : null;
   if (selectedId) {
     const found = comments.find((item) => item.id === selectedId);
-    say(found ? `${{ comment: "批注", delete: "删除", replace: "替换" }[found.kind] ?? found.kind}：${found.text || found.quote}` : "");
+    say(found ? `${{ comment: "Comment", delete: "Delete", replace: "Replace" }[found.kind] ?? found.kind}: ${found.text || found.quote}` : "");
   }
   updateBar();
 });
@@ -415,23 +415,23 @@ removeButton.addEventListener("click", () => {
   comments = comments.filter((item) => item.id !== selectedId);
   selectedId = null;
   paintComments();
-  say("已移除。");
+  say("Comment removed.");
 });
 
 /* ---------- Save ---------- */
 
 saveButton.addEventListener("click", async () => {
   if (!writable) {
-    say("这个文件在 mod 之外，不能写入。");
+    say("Files outside the mod are read-only.");
     return;
   }
   const controls = readControls();
   if (comments.length === 0 && sameControls(controls, baseline)) {
-    say("没有可发送的内容：先加批注，或改一下页面上的选项。");
+    say("Add a comment or change an option before sending.");
     return;
   }
   saveButton.disabled = true;
-  say("正在发送…");
+  say("Sending…");
   const next = withBlock(source, comments, controls);
   const result = await request("editor:save", { data: next, baseRevision: revision });
   if (result?.type === "editor:saved") {
@@ -439,18 +439,18 @@ saveButton.addEventListener("click", async () => {
     source = next;
     baseline = readControls();
     savedSinceLoad = true;
-    say("已写入页面。正在通知 agent…");
+    say("Page saved. Notifying the agent…");
     const text = pagePath ? `/page-annotated ${JSON.stringify(pagePath)}` : "/page-annotated";
     const sent = await request("editor:sendPrompt", { text });
     if (sent?.type === "editor:sent") {
-      say("已发送给 agent。它会读取反馈，再决定修改什么。");
+      say("Feedback sent. The agent will review your changes.");
     } else {
       const code = sent?.code ?? "NO_REPLY";
-      say(SEND_ERROR_TEXT[code] ?? `已写入页面。发送失败（${code}）：到对话里发送 /page-annotated。`);
+      say(SEND_ERROR_TEXT[code] ?? `Page saved. Delivery failed (${code}). Send /page-annotated in chat.`);
     }
   } else {
     const code = result?.code ?? "SAVE_FAILED";
-    say(SAVE_ERROR_TEXT[code] ?? `发送失败：${code}`);
+    say(SAVE_ERROR_TEXT[code] ?? `Could not save the page (${code}).`);
   }
   saveButton.disabled = !writable;
 });
@@ -471,7 +471,7 @@ window.addEventListener("message", (event) => {
     writable = data.writable === true;
     pagePath = typeof data.file?.path === "string" ? data.file.path : "";
     setTheme(data);
-    if (!writable) saveButton.title = "这个文件在 mod 之外，不能写入。";
+    if (!writable) saveButton.title = "Files outside the mod are read-only.";
     post({ type: "editor:readFile", requestId: `r${++seq}` });
     return;
   }
@@ -496,10 +496,10 @@ window.addEventListener("message", (event) => {
     savedSinceLoad = false;
     paintComments();
     if (reload) {
-      const head = reload === "changed" ? "页面已被重写" : "已重新载入";
-      say(dropped ? `${head}：未发出的批注已作废。` : `${head}：已是最新版。`);
+      const head = reload === "changed" ? "Page updated" : "Page reloaded";
+      say(dropped ? `${head}. Unsent comments were discarded.` : `${head}. You have the latest version.`);
     } else {
-      say(comments.length ? "上一轮的批注已显示。" : "选中文字后可以标批注。");
+      say(comments.length ? "Showing previous comments." : "Select text to add a comment.");
     }
     return;
   }

@@ -1,32 +1,32 @@
-# tModLoader 无窗口自测
+# Test tModLoader mods without a window
 
-在开发仓根目录运行。需要 Node.js 24、.NET 8 运行时、与校验时一致的 tModLoader 和本次通过 `validate_mod` 的工程。只运行信任的代码。存档和加载器副本用于分离测试数据，无法限制模组访问本机文件。
+Run these commands from the repository root with Node.js 24 and the .NET 8 runtime. First run `validate_mod` on the project. Use the same tModLoader installation for both steps. Run only trusted code. Separate save and loader directories isolate test data, but a mod can still access local files.
 
 ```sh
 node tools/headless-test/run.ts your_mods/clay_recipe recipe 7
 node tools/headless-test/run.ts your_mods/clay_recipe world
 ```
 
-第一条命令先加载空白对照，再加载工程和 LabObserver。它核对配方归属、唯一性、材料、数量、配方组、工作台和条件。参数 7 表示 7 个泥土块合成 1 个黏土块。改用 8 个后重新校验，并把命令末尾的 7 换成 8。当前示例仅覆盖无外部依赖的工程。
+The first command loads a baseline, then loads the project with LabObserver. It checks the recipe owner, uniqueness, ingredients, quantities, recipe groups, crafting stations and conditions. The example requires seven Dirt Blocks for one Clay Block. If you change the cost to eight, validate again and replace `7` with `8`. The example assumes no external dependencies.
 
-第二条命令使用 LabTick。它新建小世界，在零玩家时观察更新计数，接通模拟连接后观察计数变化，断开后复查。保存并退出后，脚本把世界和模组数据一起复制到新目录，用新进程重读探针的检查点。模拟连接不包含玩家角色。检查点只证明探针的数据得到保存。
+The second command creates a small world with LabTick. It checks the update counter before, during and after a simulated connection. No player character joins. After saving and exiting, the runner copies the world and mod data into a new directory. A fresh process reads the checkpoint to verify that the probe saved its own data.
 
-脚本输出本轮临时目录。每次启动的参数、进程号、退出状态在 `status.json`，加载集合与摘要在 `packages.json`，回执在 `save/observed.json` 或 `save/result*.json`。出错时保留现场。确认进程退出后可移除本轮临时目录。源码变化、版本或摘要不符时重新校验。脚本不会安装被测包或探针。
+The runner prints the temporary directory for each run. Check `status.json` for launch arguments, process IDs and exit status. Check `packages.json` for loaded packages and hashes. Read the observations in `save/observed.json` or `save/result*.json`. The runner preserves failed runs. Remove the directory only after the process exits. Validate again if the source, version or hash changes. The runner leaves the mod and probes out of the player installation.
 
-## 其他配方
+## Check other recipes
 
-在绑定工程的 `.preview/recipes.json` 里写出预期的全部配方，按注册顺序排列。用当前 tML 的物品编号和工程内部名。下例对应示例工程。
+List every expected recipe in registration order in `.preview/recipes.json` inside the bound project. Use the internal mod name and item IDs from the current tModLoader build. This example matches the sample project.
 
 ```json
 [{"owner":"EarthToClay","active":true,"product":133,"quantity":1,"ingredients":[{"type":2,"count":7}],"tiles":[],"conditions":0,"groups":[]}]
 ```
 
-运行 `node tools/headless-test/run.ts your_mods/clay_recipe recipes`。独立探针比对模组归属、产物、材料、工作台、条件数和配方组。空清单不能通过。配方表不能证明实际扣料。
+Run `node tools/headless-test/run.ts your_mods/clay_recipe recipes`. The probe compares the owner, output, ingredients, crafting stations, condition count and recipe groups. An empty list fails. Registration alone cannot verify ingredient consumption.
 
-## 开发仓回归
+## Run regression tests
 
-`node scripts/acceptance/tml.mjs <tML目录> <已建测试目录>` 复制示例，依次检查正常注册、去掉注册、恢复注册和世界冷读。用 `node --test scripts/headless-runner.test.mjs` 跑离线检查。
+Run `node scripts/acceptance/tml.mjs <loader-directory> <existing-test-directory>` to copy the example, check registration, remove and restore it, then reopen the world in a fresh process. Run `node --test scripts/headless-runner.test.mjs` for offline checks.
 
-## 来源
+## Credits
 
-LabTick 中的 [HeadlessLink.cs](https://github.com/csyyywy/terraria-dev-skills/blob/59c857c24845d6f3f01a265df5d230a0d7a5bd00/terraria-headless-test/resources/bridge/HeadlessLink.cs) 按 MIT 许可复用，许可全文在 [HeadlessLink.LICENSE](LabTick/HeadlessLink.LICENSE)。其余探针与运行脚本来自本项目的独立测试原型。
+LabTick uses [HeadlessLink.cs](https://github.com/csyyywy/terraria-dev-skills/blob/59c857c24845d6f3f01a265df5d230a0d7a5bd00/terraria-headless-test/resources/bridge/HeadlessLink.cs) under the [MIT license](LabTick/HeadlessLink.LICENSE). This project developed the other probes and runners independently.
