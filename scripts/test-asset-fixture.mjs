@@ -7,6 +7,8 @@ import {
   readFileSync,
   cpSync,
   readdirSync,
+  symlinkSync,
+  unlinkSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
@@ -147,6 +149,29 @@ test(
     const updated = digest();
     assert.notEqual((await extract("1")).png, first.png);
     assert.equal((await extract("vanilla")).png, vanilla.png);
+    const preview = () => call({ action: "preview", ids: [vanilla.id] });
+    const root = join(cwd, ".preview");
+    const cache = join(root, "terraria-assets-v1");
+    const outside = mkdtempSync(join(tmpdir(), "outside-preview-"));
+    for (const link of [root, cache]) {
+      symlinkSync(
+        outside,
+        link,
+        process.platform === "win32" ? "junction" : "dir",
+      );
+      try {
+        await assert.rejects(preview(), /LINK:/);
+        assert.deepEqual(readdirSync(outside), []);
+      } finally {
+        unlinkSync(link);
+      }
+      mkdirSync(link);
+    }
+    const { preview: sheet } = await preview();
+    assert.equal(sheet, join(cache, basename(sheet)));
+    assert.equal((await preview()).preview, sheet);
+    assert.deepEqual(readdirSync(cache), [basename(sheet)]);
+    assert(!existsSync(join(cwd, "your_mods")));
     assert.equal(digest(), updated);
     console.log({ initial, updated, cwd });
   },

@@ -1,12 +1,18 @@
 import { resolve } from "node:path";
 import { Worker } from "node:worker_threads";
-import { pathToFileURL } from "node:url";
 
-// Adapted from STS2 6a9e411 character-atlas/chat.ts for absolute cache paths.
+// From STS2 6a9e411 character-atlas/chat.ts.
+function markdownPath(path: string): string {
+  return path
+    .split("/")
+    .map((part) =>
+      encodeURIComponent(part).replaceAll("(", "%28").replaceAll(")", "%29"),
+    )
+    .join("/");
+}
+
 export function previewMarkdown(path: string) {
-  const target = pathToFileURL(path)
-    .href.replaceAll("(", "%28")
-    .replaceAll(")", "%29");
+  const target = markdownPath(path);
   return `![Texture comparison](${target})\n\n[Open texture comparison](${target})`;
 }
 

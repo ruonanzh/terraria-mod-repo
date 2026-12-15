@@ -5,6 +5,10 @@ import { tmpdir } from "node:os";
 import {
   readFileSync,
   writeFileSync,
+  openSync,
+  closeSync,
+  renameSync,
+  rmSync,
   mkdirSync,
   readdirSync,
   lstatSync,
@@ -260,8 +264,27 @@ async function run() {
   }
   if (preview && success) {
     const { scales, bytes } = sheet(items.filter((x) => x.png));
-    const path = join(cache, "preview-" + hash(bytes) + ".png");
-    writeFileSync(path, bytes);
+    // Only the comparison sheet needs to be readable from the chat workspace.
+    let output = cwd;
+    for (const part of [".preview", "terraria-assets-v1"]) {
+      output = join(output, part);
+      mkdirSync(output, { recursive: true });
+      if (!dir(output)) throw Error("LINK: " + output);
+    }
+    const path = join(output, "preview-" + hash(bytes) + ".png");
+    const staging = join(output, randomUUID() + ".tmp");
+    const fd = openSync(staging, "wx");
+    try {
+      try {
+        writeFileSync(fd, bytes);
+      } finally {
+        closeSync(fd);
+      }
+      renameSync(staging, path);
+    } catch (error) {
+      rmSync(staging, { force: true });
+      throw error;
+    }
     return {
       ...result,
       items,

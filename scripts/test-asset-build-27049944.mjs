@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { decodePng } from "../.pi/lib/art-png.ts";
 import { readPaths } from "../.pi/lib/game-paths.ts";
@@ -33,15 +35,22 @@ test(
       if (action === "preview") {
         assert.equal(content[1].type, "image");
         const match = content[0].text.match(
-          /!\[Texture comparison\]\((file:\/\/[^)]+)\)/,
+          /!\[Texture comparison\]\((\.preview\/terraria-assets-v1\/[^/\\\s()]+\.png)\)/,
         );
         assert(match, "Provide the preview as a ready-to-use chat image");
         assert(
-          content[0].text.includes(`\n\n[Open texture comparison](${match[1]})`),
+          content[0].text.includes(
+            `\n\n[Open texture comparison](${match[1]})`,
+          ),
           "Provide a separate file link when the inline image is unavailable",
         );
+        assert.equal(details.preview, join(cwd, decodeURIComponent(match[1])));
         assert.equal(
-          fs.readFileSync(new URL(match[1])).toString("base64"),
+          dirname(details.preview),
+          join(cwd, ".preview", "terraria-assets-v1"),
+        );
+        assert.equal(
+          fs.readFileSync(details.preview).toString("base64"),
           content[1].data,
         );
       }
@@ -81,6 +90,7 @@ test(
       const item = (await call("info", { id: r.id })).items[0];
       assert.equal(item.path, r.path);
       const out = (await call("extract", { id: r.id })).items[0];
+      assert.equal(dirname(out.png), join(tmpdir(), "terraria-assets-v1"));
       assert(out.cacheHit);
       assert.equal(out.sha256, hash(out.png));
       assert.deepEqual(out.size, { width: 52, height: 52 });

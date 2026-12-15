@@ -14,9 +14,15 @@ test("Glow_1, zero alpha and unrecoverable channels", () => {
 // Adapted from STS2 6a9e411 scripts/test-generate-2d-asset.mjs.
 test("chat preview targets preserve spaces, parentheses, hashes and percent signs", async () => {
   const { previewMarkdown } = await import("../.pi/lib/asset-worker.ts");
-  const path = "Character (Test) #1%/preview.png";
-  assert.match(
+  const path = ".preview/terraria-assets-v1/Character (Test) #1%/preview.png";
+  const target =
+    ".preview/terraria-assets-v1/Character%20%28Test%29%20%231%25/preview.png";
+  assert.equal(
     previewMarkdown(path),
-    /Character%20%28Test%29%20%231%25\/preview.png\)$/,
+    "![Texture comparison](" +
+      target +
+      ")\n\n[Open texture comparison](" +
+      target +
+      ")",
   );
 });

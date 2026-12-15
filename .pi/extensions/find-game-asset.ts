@@ -1,6 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { readFileSync } from "node:fs";
+import { relative, sep } from "node:path";
 import { previewMarkdown, runAssetWorker } from "../lib/asset-worker.ts";
 import { truncate } from "../lib/tool-output.ts";
 
@@ -63,7 +64,9 @@ export default function register(pi: ExtensionAPI) {
         truncate(body) +
         (details.preview
           ? "\nChat Markdown. Include both the preview and the separate file link. Use the player's language in the labels. Keep the link targets.\n" +
-            previewMarkdown(details.preview)
+            previewMarkdown(
+              relative(ctx.cwd, details.preview).split(sep).join("/"),
+            )
           : "") +
         (details.next ? "\nNEXT: " + details.next : "");
       const content = [
