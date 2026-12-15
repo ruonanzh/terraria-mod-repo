@@ -1,0 +1,85 @@
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
+import { readPaths } from "../lib/game-paths.ts";
+import { inspect, truncate } from "../lib/decompile.ts";
+
+export default function register(pi: ExtensionAPI) {
+  pi.registerTool({
+    name: "inspect_game_code",
+    label: "Inspect game code",
+    description:
+      "Check coverage with status, rebuild with dump, search literal text across types, or read a type or method body. Queries rebuild missing or stale local caches.",
+    promptGuidelines: [
+      "Use inspect_game_code search to find callers and body to verify them. Check status for coverage before interpreting empty results.",
+    ],
+    parameters: Type.Object({
+      source: Type.Union([Type.Literal("vanilla"), Type.Literal("tml")]),
+      action: Type.Union([
+        Type.Literal("status"),
+        Type.Literal("dump"),
+        Type.Literal("search"),
+        Type.Literal("type"),
+        Type.Literal("body"),
+      ]),
+      target: Type.Optional(
+        Type.String({
+          description: "Search text or fully qualified type name",
+        }),
+      ),
+      member: Type.Optional(
+        Type.String({ description: "Member name, required for body" }),
+      ),
+      limit: Type.Optional(
+        Type.Integer({
+          minimum: 1,
+          maximum: 500,
+          description: "Result limit, default 50",
+        }),
+      ),
+      offset: Type.Optional(
+        Type.Integer({
+          minimum: 0,
+          description: "Lines to skip for type or body",
+        }),
+      ),
+    }),
+    async execute(_id, q, signal, _update, ctx) {
+      const p = readPaths(ctx.cwd);
+      const [file, build] =
+        q.source === "tml"
+          ? [p.tmlAssembly, p.tmlBuild]
+          : [
+              p.gameAssembly,
+              [p.gameBuild, p.gameVersion].filter(Boolean).join(" ") ||
+                undefined,
+            ];
+      if (!file)
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text:
+                "FAIL: Missing " +
+                q.source +
+                " assembly.\nNEXT: Run setup-workspace to locate the installation.",
+            },
+          ],
+          details: {},
+        };
+      try {
+        const result = await inspect(ctx.cwd, file, build, q, true, signal);
+        return {
+          content: [
+            { type: "text" as const, text: truncate("PASS: " + result) },
+          ],
+          details: { source: q.source, build },
+        };
+      } catch (e) {
+        throw Error(
+          "CODE_QUERY: Check the target, assembly and .NET SDK. " +
+            truncate(String(e), 12),
+        );
+      }
+    },
+  });
+}

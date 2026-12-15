@@ -1,0 +1,65 @@
+import test from "node:test";
+import {
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  rmSync,
+  readFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
+test("register and execute path and runtime tools in an isolated workspace", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "工具 tests "));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const env = {
+    ...process.env,
+    TERRARIA_TEST_SAVE: join(cwd, "save"),
+    TERRARIA_TEST_STEAM: cwd,
+  };
+  const dir = join(cwd, "steamapps/common/Terraria");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "Terraria.exe"), "");
+  writeFileSync(
+    join(cwd, "steamapps/appmanifest_105600.acf"),
+    '"appid" "105600" "installdir" "Terraria"',
+  );
+  const bun = (process.env.PATH || "")
+    .split(process.platform === "win32" ? ";" : ":")
+    .flatMap((p) => [
+      join(p, "bun.exe"),
+      join(p, "node_modules/bun/bin/bun.exe"),
+      join(p, "bun"),
+    ])
+    .find(existsSync);
+  const tool = (ext, name, args = {}) =>
+    execFileSync(
+      bun,
+      [
+        resolve("scripts/dev-harness.mjs"),
+        resolve(".pi/extensions/" + ext + ".ts"),
+        name,
+        JSON.stringify(args),
+      ],
+      { cwd, env, encoding: "utf8", windowsHide: true },
+    );
+  assert.match(tool("try-set-game-dir", "try_set_game_dir"), /recorded/);
+  const file = join(cwd, ".gamer-agent.local.json"),
+    before = readFileSync(file);
+  assert.match(tool("check-game-paths", "check_game_paths"), /PASS/);
+  assert.deepEqual(readFileSync(file), before);
+  assert.match(
+    tool("set-game-dir", "set_game_dir", { gameDir: dir }),
+    /already correct/,
+  );
+  assert.match(
+    tool("runtime-check", "check_runtime", { target: "pack" }),
+    /PASS/,
+  );
+  assert.match(
+    tool("runtime-install", "install_runtime", { target: "tml" }),
+    /1281930/,
+  );
+});

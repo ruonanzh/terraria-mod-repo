@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0",
+  "modType": "terraria",
+  "game": {
+    "name": "Terraria",
+    "steamAppId": "105600",
+    "platforms": [
+      "windows",
+      "mac"
+    ]
+  },
+  "tml": {
+    "steamAppId": "1281930"
+  },
+  "workshop": {
+    "supported": true
+  },
+  "artifacts": {
+    "pack": "pack/pack.json",
+    "tml": "src/<name>/build.txt"
+  },
+  "additionalTools": [
+    "inspect_game_api",
+    "inspect_game_code",
+    "find_game_asset"
+  ]
+}

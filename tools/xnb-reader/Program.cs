@@ -1,0 +1,89 @@
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+using System.Text.Json;
+using MonoGame.Framework.Utilities;
+using System.Text;
+class Reader
+{
+    static (int w, int h, byte[] data) Read(byte[] bytes)
+    {
+        using var src = new MemoryStream(bytes, false);
+        using var header = new BinaryReader(src);
+        if (src.Length < 10 || header.ReadUInt32() != 0x77424e58 || header.ReadByte() != 5) throw new InvalidDataException("header");
+        byte flags = header.ReadByte();
+        if (flags != 0 && flags != 128) throw new InvalidDataException("flags");
+        if (header.ReadInt32() != bytes.Length) throw new InvalidDataException("truncated");
+        int expected = flags == 0 ? bytes.Length - 10 : header.ReadInt32();
+        if (expected < 1 || expected > 67108864) throw new InvalidDataException("payload_size");
+        using var r = new BinaryReader(flags == 0 ? src : new LzxDecoderStream(src, expected, bytes.Length - 14));
+        if (r.Read7BitEncodedInt() != 1 || r.ReadString().Split(',')[0] != "Microsoft.Xna.Framework.Content.Texture2DReader") throw new InvalidDataException("reader");
+        if (r.ReadInt32() != 0 || r.Read7BitEncodedInt() != 0 || r.Read7BitEncodedInt() != 1 || r.ReadInt32() != 0) throw new InvalidDataException("unsupported");
+        int w = r.ReadInt32(), h = r.ReadInt32();
+        if (w < 1 || h < 1 || (long)w * h > 16777216 || r.ReadInt32() != 1 || r.ReadInt32() != checked(w * h * 4)) throw new InvalidDataException("geometry");
+        byte[] rgba = r.ReadBytes(w * h * 4); if (rgba.Length != w * h * 4 || r.BaseStream.ReadByte() != -1) throw new InvalidDataException("body_size");
+        return (w, h, rgba);
+    }
+    static void Catalog(string assembly)
+    {
+        using var pe = new PEReader(File.OpenRead(assembly));
+        var md = pe.GetMetadataReader();
+        var data = pe.GetSectionData(pe.PEHeaders.CorHeader.ResourcesDirectory.RelativeVirtualAddress);
+        var names = new Dictionary<string, List<string>>();
+        string table = null;
+        foreach (var handle in md.ManifestResources)
+        {
+            var res = md.GetManifestResource(handle);
+            var key = md.GetString(res.Name);
+            bool sizes = key == "Terraria.IO.Data.ResourcePacksDefaultInfo.tsv";
+            if (!sizes && !System.Text.RegularExpressions.Regex.IsMatch(key, @"^Terraria\.Localization\.Content\.(en-US|zh-Hans)\.(Items|NPCs|Projectiles)\.json$")) continue;
+            var r = data.GetReader((int)res.Offset, data.Length - (int)res.Offset);
+            var text = r.ReadUTF8(r.ReadInt32()).TrimStart('\ufeff');
+            if (sizes) { table = text; continue; }
+            using var lang = JsonDocument.Parse(text, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+            foreach (var section in lang.RootElement.EnumerateObject())
+            {
+                if (section.Name is not ("ItemName" or "NPCName" or "ProjectileName")) continue;
+                foreach (var pair in section.Value.EnumerateObject())
+                {
+                    var id = section.Name[..^4] + ":" + pair.Name;
+                    if (!names.ContainsKey(id)) names[id] = new() { pair.Name };
+                    names[id].Add(pair.Value.GetString());
+                }
+            }
+        }
+        var aliases = new Dictionary<string, List<string>>();
+        foreach (var handle in md.TypeDefinitions)
+        {
+            var type = md.GetTypeDefinition(handle);
+            if (md.GetString(type.Namespace) != "Terraria.ID") continue;
+            var n = md.GetString(type.Name);
+            if (n is not ("ItemID" or "NPCID" or "ProjectileID")) continue;
+            foreach (var fieldHandle in type.GetFields())
+            {
+                var f = md.GetFieldDefinition(fieldHandle);
+                var value = f.GetDefaultValue();
+                if (value.IsNil || !names.TryGetValue(n[..^2] + ":" + md.GetString(f.Name), out var labels)) continue;
+                var c = md.GetConstant(value);
+                var id = md.GetBlobReader(c.Value).ReadConstant(c.TypeCode);
+                aliases["Images/" + n[..^2] + "_" + id] = labels;
+            }
+        }
+        Console.WriteLine(JsonSerializer.Serialize(new { table, aliases }));
+    }
+    static void Main(string[] args)
+    {
+        Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
+        if (args.Length > 0) { Catalog(args[0]); return; }
+        while (Console.ReadLine() is string path)
+        {
+            try
+            {
+                var bytes = File.ReadAllBytes(path);
+                var (width, height, rgba) = Read(bytes);
+                Console.WriteLine(JsonSerializer.Serialize(new { width, height, rgba, sha256 = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant() }));
+            }
+            catch (Exception e) { Console.WriteLine(JsonSerializer.Serialize(new { error = e is InvalidDataException ? e.Message : "texture_read_failed" })); }
+        }
+    }
+}
+namespace Microsoft.Xna.Framework.Content { class ContentLoadException(string message) : Exception(message) { } }

@@ -1,0 +1,127 @@
+import test from "node:test";
+import {
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  readFileSync,
+  cpSync,
+  readdirSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readPaths } from "../.pi/lib/game-paths.ts";
+import { encodePng } from "../.pi/lib/art-png.ts";
+test(
+  "Windows assets on build 27049944",
+  { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
+  async () => {
+    const { default: register } =
+      await import("../.pi/extensions/find-game-asset.ts");
+    const cwd = mkdtempSync(join(tmpdir(), "asset-fixture-"));
+    const gameDir = join(cwd, "game"),
+      workshopDir = join(cwd, "105600");
+    const paths = readPaths(process.cwd());
+    assert(paths.gameAssembly);
+    for (const dir of ["tools", ".pi/lib"])
+      cpSync(resolve(dir), join(cwd, dir), {
+        recursive: true,
+        filter: (path) => !/[\\/](obj|bin)$/.test(path),
+      });
+    writeFileSync(
+      join(cwd, ".gamer-agent.local.json"),
+      JSON.stringify({
+        gameDir,
+        workshopDir,
+        gameAssembly: paths.gameAssembly,
+        gameBuild: paths.gameBuild,
+      }),
+    );
+    const images = "Content/Images";
+    mkdirSync(join(gameDir, images), { recursive: true });
+    const key = "Images/Inventory_Back";
+    const data = readFileSync(
+      join(paths.gameDir, images, "Inventory_Back.xnb"),
+    );
+    for (const [file, bytes] of Object.entries({
+      Bad: data.subarray(0, -3),
+      Header: Buffer.alloc(11),
+      Inventory_Back: data,
+    }))
+      writeFileSync(join(gameDir, images, file + ".xnb"), bytes);
+    for (const [id, ContentType] of [
+      ["1", "ResourcePack"],
+      ["2", "World"],
+    ]) {
+      const dir = join(workshopDir, id);
+      mkdirSync(join(dir, images), { recursive: true });
+      writeFileSync(
+        join(dir, "workshop.json"),
+        JSON.stringify({ ContentType }),
+      );
+      writeFileSync(
+        join(dir, "pack.json"),
+        JSON.stringify({ Version: { major: 1, minor: 0 } }),
+      );
+    }
+    const file = join(workshopDir, "1", images, "Inventory_Back.png");
+    const paint = (value) =>
+      writeFileSync(
+        file,
+        encodePng({
+          width: 1,
+          height: 1,
+          rgba: Buffer.from([value, 1, 1, 255]),
+        }),
+      );
+    paint(100);
+    cpSync(file, join(workshopDir, "2", images, "Inventory_Back.png"));
+    function digest() {
+      const hash = createHash("sha256");
+      for (const root of [gameDir, workshopDir])
+        for (const entry of readdirSync(root, {
+          recursive: true,
+          withFileTypes: true,
+        }))
+          if (entry.isFile())
+            hash
+              .update(entry.name)
+              .update(readFileSync(join(entry.parentPath, entry.name)));
+      return hash.digest("hex");
+    }
+    let tool;
+    register({
+      registerTool(t) {
+        tool = t;
+      },
+    });
+    const call = async (p) =>
+      (await tool.execute("", p, undefined, undefined, { cwd })).details;
+    const initial = digest();
+    assert.equal((await call({ action: "search", query: key })).total, 2);
+    const batch = await call({
+      action: "batch",
+      source: "vanilla",
+      keys: ["Images/Bad", "Images/Missing", "Images/Header", key],
+    });
+    console.log(batch);
+    assert.deepEqual([batch.success, batch.failed, batch.missing], [1, 2, 1]);
+    assert.equal(
+      JSON.parse(readFileSync(batch.manifest)).items.at(-1).key,
+      key,
+    );
+    const extract = async (source) =>
+      (await call({ action: "extract", source, key })).items[0];
+    const vanilla = await extract("vanilla"),
+      first = await extract("1");
+    assert((await extract("1")).cacheHit);
+    assert.equal(digest(), initial);
+    paint(200);
+    const updated = digest();
+    assert.notEqual((await extract("1")).png, first.png);
+    assert.equal((await extract("vanilla")).png, vanilla.png);
+    assert.equal(digest(), updated);
+    console.log({ initial, updated, cwd });
+  },
+);
