@@ -1,3 +1,4 @@
+import { dotnetPath } from "./runtime.ts";
 import assert from "node:assert/strict";
 import {
   spawn,
@@ -158,7 +159,7 @@ export function prepare(tmlDir: string, root: string, signal?: AbortSignal) {
     let processHandle: ChildProcess | undefined;
     try {
       await managed(
-        "dotnet",
+        await dotnetPath(),
         args,
         { cwd, env },
         180000,

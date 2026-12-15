@@ -65,3 +65,36 @@ test("timeout stops only owned child and waits for close", async () => {
   );
   assert.ok(child.exitCode !== null || child.signalCode !== null);
 });
+
+import {
+  cpSync,
+  mkdtempSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { validate, verified } from "../.pi/lib/mod-artifacts.ts";
+
+test("the host and the headless runner can use aliases of the same workspace", async (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "runner alias "));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const dir = join(cwd, "your_mods", "probe");
+  const exe = join(cwd, "Terraria.exe");
+  writeFileSync(exe, "fixture");
+  writeFileSync(
+    join(cwd, ".gamer-agent.local.json"),
+    JSON.stringify({ gameAssembly: exe }),
+  );
+  cpSync("reference/example_mod/resource_pack", dir, { recursive: true });
+  let alias = realpathSync.native(dir);
+  if (alias === dir && process.platform === "win32")
+    alias = join(cwd, "your_mods", "PROBE");
+  assert.equal((await validate(dir)).ok, true);
+  assert.equal((await verified(alias)).name, "probe");
+  assert.equal((await validate(alias)).ok, true);
+  assert.equal((await verified(dir)).name, "probe");
+  writeFileSync(join(dir, "pack", "pack.json"), "{}");
+  await assert.rejects(verified(alias), /changed input/);
+});

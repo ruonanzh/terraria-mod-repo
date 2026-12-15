@@ -7,6 +7,11 @@ export default function register(pi: ExtensionAPI) {
     label: "check game paths",
     description:
       "Verify recorded or supplied game paths without scanning Steam or writing state.",
+    promptSnippet: "Check game and mod paths without scanning or writing",
+    promptGuidelines: [
+      "Use check_game_paths when the player gives you a path, or to check a remembered path. It verifies a path without scanning Steam and without writing state.",
+      "check_game_paths never writes .gamer-agent.local.json. Checking and recording are separate tools.",
+    ],
     parameters: Type.Object({
       gameDir: Type.Optional(Type.String()),
       tmlDir: Type.Optional(Type.String()),

@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { basename, dirname, join, resolve } from "node:path";
 import {
   readFileSync,
+  realpathSync,
   lstatSync,
   readdirSync,
   mkdirSync,
@@ -33,6 +34,8 @@ export function requirePlain(path: string) {
   return s;
 }
 export function project(cwd: string, modDir: string) {
+  if (typeof modDir !== "string" || !modDir.trim())
+    throw Error("PROJECT: Expected your_mods/<project>");
   const parent = join(resolve(cwd), "your_mods"),
     root = resolve(cwd, modDir);
   if (
@@ -41,7 +44,8 @@ export function project(cwd: string, modDir: string) {
     !requirePlain(root)?.isDirectory()
   )
     throw Error("PROJECT: Expected your_mods/<project>");
-  return root;
+  // Canonicalize only after rejecting linked projects and linked parents.
+  return realpathSync.native(root);
 }
 export function files(root: string, source = false) {
   const list: string[] = [];
@@ -89,12 +93,13 @@ function input(mod: string) {
     inputHash: treeHash(root, list),
   };
 }
-function state(mod: string) {
+function state(path: string) {
+  const requested = resolve(path);
+  const mod = project(dirname(dirname(requested)), requested);
   const cwd = dirname(dirname(mod));
-  project(cwd, mod);
   for (const p of ["obj", "obj/validation", "obj/validation/current.json"])
     requirePlain(join(mod, p));
-  return { cwd, record: join(mod, "obj/validation/current.json") };
+  return { mod, cwd, record: join(mod, "obj/validation/current.json") };
 }
 function json(path: string) {
   try {
@@ -108,9 +113,8 @@ function write(record: string, data: unknown) {
   writeFileSync(tmp, JSON.stringify(data, null, 2), { flag: "wx" });
   renameSync(tmp, record);
 }
-export async function validate(mod: string, signal?: AbortSignal) {
-  mod = resolve(mod);
-  const { cwd, record } = state(mod);
+export async function validate(path: string, signal?: AbortSignal) {
+  const { mod, cwd, record } = state(path);
   const id = randomUUID(),
     warnings: string[] = [];
   mkdirSync(dirname(record), { recursive: true });
@@ -248,9 +252,8 @@ export async function validate(mod: string, signal?: AbortSignal) {
     };
   }
 }
-export async function verified(mod: string) {
-  mod = resolve(mod);
-  const { record, cwd } = state(mod),
+export async function verified(path: string) {
+  const { mod, record, cwd } = state(path),
     paths = readPaths(cwd);
   const r = json(record),
     source = input(mod);

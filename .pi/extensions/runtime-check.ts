@@ -7,6 +7,10 @@ export default function register(pi: ExtensionAPI) {
     label: "check runtime",
     description:
       "Check and record prerequisites for packs, tModLoader builds or code inspection. A successful build still requires validate_mod.",
+    promptSnippet: "Check prerequisites after recording the game directory",
+    promptGuidelines: [
+      "Use check_runtime with target pack for vanilla, tml for gameplay builds or code for inspection. Check again after setup.",
+    ],
     parameters: Type.Object({
       target: Type.Optional(
         Type.Union([

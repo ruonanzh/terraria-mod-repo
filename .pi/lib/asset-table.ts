@@ -1,3 +1,4 @@
+import { dotnetPath } from "./runtime.ts";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { join } from "node:path";
@@ -17,18 +18,22 @@ export async function reader(cwd: string) {
     )
   )
     await run(
-      "dotnet",
+      await dotnetPath(),
       ["build", "reader.csproj", "-c", "Release", "-p:NuGetAudit=false"],
       { cwd: dir, windowsHide: true, timeout: 120000 },
     );
   return dll;
 }
 export async function catalog(cwd: string, assembly: string) {
-  const { stdout } = await run("dotnet", [await reader(cwd), assembly], {
-    windowsHide: true,
-    maxBuffer: 16 * 1024 * 1024,
-    timeout: 30000,
-  });
+  const { stdout } = await run(
+    await dotnetPath(),
+    [await reader(cwd), assembly],
+    {
+      windowsHide: true,
+      maxBuffer: 16 * 1024 * 1024,
+      timeout: 30000,
+    },
+  );
   const { table, aliases } = JSON.parse(stdout) as {
     table: string;
     aliases: Record<string, string[]>;

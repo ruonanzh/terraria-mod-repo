@@ -8,9 +8,12 @@ export default function register(pi: ExtensionAPI) {
     name: "inspect_game_code",
     label: "Inspect game code",
     description:
-      "Check coverage with status, rebuild with dump, search literal text across types, or read a type or method body. Queries rebuild missing or stale local caches.",
+      "Check coverage with status, rebuild with dump, search file paths and lines for literal text, or read a type or method body. Queries rebuild missing or stale local caches.",
+    promptSnippet:
+      "Search local Terraria or tModLoader code and read a type or member",
     promptGuidelines: [
       "Use inspect_game_code search to find callers and body to verify them. Check status for coverage before interpreting empty results.",
+      "Use inspect_game_code with the qualified type name if a short name is ambiguous. The tool rebuilds stale caches automatically.",
     ],
     parameters: Type.Object({
       source: Type.Union([Type.Literal("vanilla"), Type.Literal("tml")]),
@@ -77,7 +80,7 @@ export default function register(pi: ExtensionAPI) {
       } catch (e) {
         throw Error(
           "CODE_QUERY: Check the target, assembly and .NET SDK. " +
-            truncate(String(e), 12),
+            truncate(String(e), 64),
         );
       }
     },

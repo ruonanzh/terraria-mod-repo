@@ -1,5 +1,14 @@
 import { resolve } from "node:path";
 import { Worker } from "node:worker_threads";
+import { pathToFileURL } from "node:url";
+
+// Adapted from STS2 6a9e411 character-atlas/chat.ts for absolute cache paths.
+export function previewMarkdown(path: string) {
+  const target = pathToFileURL(path)
+    .href.replaceAll("(", "%28")
+    .replaceAll(")", "%29");
+  return `![Texture comparison](${target})`;
+}
 
 // The extensions can be loaded separately in more than one workspace.
 // Share a single worker slot in the host for asset parsing and rendering.

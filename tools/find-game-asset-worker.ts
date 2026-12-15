@@ -12,6 +12,7 @@ import {
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { readPaths } from "../.pi/lib/game-paths.ts";
+import { dotnetPath } from "../.pi/lib/runtime.ts";
 import { catalog, reader } from "../.pi/lib/asset-table.ts";
 import { decodePng, encodePng, readPngSize } from "../.pi/lib/art-png.ts";
 import { sheet, straightAlpha } from "./asset-image.ts";
@@ -156,7 +157,7 @@ async function run() {
       : [p.id ? byId(p.id) : byKey(p.key)];
   const cache = join(tmpdir(), "terraria-assets-v1");
   mkdirSync(cache, { recursive: true });
-  const engine = spawn("dotnet", [await reader(cwd)], {
+  const engine = spawn(await dotnetPath(), [await reader(cwd)], {
     windowsHide: true,
     stdio: ["pipe", "pipe", "ignore"],
   });

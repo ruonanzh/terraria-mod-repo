@@ -10,3 +10,13 @@ test("Glow_1, zero alpha and unrecoverable channels", () => {
     [26, 42, 131, 127, 0, 0, 0, 0, 255, 255, 26, 100],
   );
 });
+
+// Adapted from STS2 6a9e411 scripts/test-generate-2d-asset.mjs.
+test("chat preview targets preserve spaces, parentheses, hashes and percent signs", async () => {
+  const { previewMarkdown } = await import("../.pi/lib/asset-worker.ts");
+  const path = "Character (Test) #1%/preview.png";
+  assert.match(
+    previewMarkdown(path),
+    /Character%20%28Test%29%20%231%25\/preview.png\)$/,
+  );
+});

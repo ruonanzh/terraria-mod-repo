@@ -1,5 +1,6 @@
 import test from "node:test";
 import {
+  existsSync,
   mkdtempSync,
   mkdirSync,
   writeFileSync,
@@ -8,9 +9,9 @@ import {
   readdirSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readPaths } from "../.pi/lib/game-paths.ts";
 import { encodePng } from "../.pi/lib/art-png.ts";
 test(
@@ -99,6 +100,30 @@ test(
     });
     const call = async (p) =>
       (await tool.execute("", p, undefined, undefined, { cwd })).details;
+    if (
+      process.platform === "win32" &&
+      process.env.ProgramFiles &&
+      existsSync(join(process.env.ProgramFiles, "dotnet", "dotnet.exe"))
+    ) {
+      // Exercise the installed SDK fallback for both catalog and extraction.
+      const path = process.env.PATH;
+      const isolatedKey = "Images/Probe_" + randomUUID();
+      writeFileSync(
+        join(gameDir, images, basename(isolatedKey) + ".xnb"),
+        data,
+      );
+      try {
+        process.env.PATH = process.env.SystemRoot + "\\System32";
+        const result = await call({
+          action: "extract",
+          source: "vanilla",
+          key: isolatedKey,
+        });
+        assert.equal(result.success, 1, JSON.stringify(result));
+      } finally {
+        process.env.PATH = path;
+      }
+    }
     const initial = digest();
     assert.equal((await call({ action: "search", query: key })).total, 2);
     const batch = await call({

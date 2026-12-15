@@ -2,68 +2,168 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { existsSync } from "node:fs";
 import { readPaths, savePaths } from "./game-paths.ts";
+import { join, isAbsolute } from "node:path";
+import os from "node:os";
 const run = promisify(execFile);
+
+// Candidate discovery adapted from sts2-mod-repo@6a9e411 .pi/lib/dotnet.ts.
+export function dotnetCandidates(): string[] {
+  const bin = process.platform === "win32" ? "dotnet.exe" : "dotnet";
+  const out = ["dotnet"];
+  out.push(join(os.homedir(), ".dotnet", bin));
+  if (process.platform === "win32") {
+    out.push("C:\\Program Files\\dotnet\\dotnet.exe");
+    if (process.env.LOCALAPPDATA)
+      out.push(
+        join(process.env.LOCALAPPDATA, "Microsoft", "dotnet", "dotnet.exe"),
+      );
+  } else if (process.platform === "darwin") {
+    out.push("/usr/local/share/dotnet/dotnet");
+  }
+  return [...new Set(out)];
+}
+export function resolveOnPath(name: string): string | null {
+  const dirs = (process.env.PATH ?? "").split(
+    process.platform === "win32" ? ";" : ":",
+  );
+  const exts =
+    process.platform === "win32"
+      ? (process.env.PATHEXT ?? ".EXE;.CMD;.BAT").split(";").filter(Boolean)
+      : [""];
+  for (const dir of dirs) {
+    if (!isAbsolute(dir)) continue;
+    for (const ext of exts) {
+      const p = join(dir, name + ext);
+      if (existsSync(p)) return p;
+    }
+  }
+  return null;
+}
+
+async function query(bin: string, arg: string) {
+  try {
+    return (await run(bin, [arg], { windowsHide: true, timeout: 10000 }))
+      .stdout;
+  } catch {
+    return "";
+  }
+}
+
+function installed(output: string, pattern: RegExp) {
+  return output.split(/\r?\n/).flatMap((line) => {
+    const match = line.match(pattern);
+    return match ? [Number(match[1])] : [];
+  });
+}
+
+export async function probeDotnet(
+  candidates = [
+    ...new Set(
+      dotnetCandidates()
+        .map((bin) => (bin === "dotnet" ? resolveOnPath(bin) : bin))
+        .filter((bin): bin is string => !!bin && existsSync(bin)),
+    ),
+  ],
+  list = query,
+) {
+  const results = await Promise.all(
+    candidates.map(async (path) => {
+      const [runtime, sdks] = await Promise.all([
+        list(path, "--list-runtimes"),
+        list(path, "--list-sdks"),
+      ]);
+      return {
+        path,
+        rt: installed(runtime, /^Microsoft\.NETCore\.App (\d+)\./),
+        sdk: installed(sdks, /^(\d+)\./),
+      };
+    }),
+  );
+  const score = (p: (typeof results)[number]) =>
+    (p.rt.includes(8) ? 1000 : 0) + Math.max(0, ...p.sdk);
+  return (
+    results.sort((a, b) => score(b) - score(a))[0] ?? {
+      path: "dotnet",
+      rt: [],
+      sdk: [],
+    }
+  );
+}
+
+export async function dotnetPath() {
+  return (await probeDotnet()).path;
+}
 export function assess(
   target: string,
   game: boolean,
   tml: boolean,
   runtimes: number[],
   sdks: number[],
+  guide = false,
 ) {
-  const ready =
-    target === "pack"
-      ? game
-      : target === "tml"
-        ? tml && runtimes.includes(8) && sdks.some((v) => v >= 8)
-        : game && runtimes.includes(8) && sdks.some((v) => v >= 8);
+  const missing: string[] = [];
+  const steps: string[] = [];
+  if (target !== "tml" && !game) {
+    missing.push("Terraria");
+    steps.push("Locate Terraria with try_set_game_dir.");
+  }
+  if (target === "tml" && !tml) {
+    missing.push("tModLoader");
+    steps.push(
+      "Record tmlDir with set_game_dir or install tModLoader from https://store.steampowered.com/app/1281930/ .",
+    );
+  }
+  if (target !== "pack") {
+    const required = [];
+    if (!runtimes.includes(8)) required.push(".NET 8 runtime");
+    if (!sdks.some((v) => v >= 8)) required.push(".NET SDK 8 or later");
+    if (required.length) {
+      missing.push(...required);
+      steps.push(
+        "Get " +
+          required.join(" and ") +
+          " from https://dotnet.microsoft.com/download/dotnet/8.0 .",
+      );
+    }
+  }
+  const ready = missing.length === 0;
   const detail = JSON.stringify({
     target,
     game,
     tml,
     runtimes,
     sdks,
+    missing,
     buildVerified: false,
   });
   return {
     ok: ready,
     text: ready
       ? "PASS: Prerequisites detected. " + detail
-      : "PARTIAL: Missing prerequisites. " +
+      : "FAIL: Missing prerequisites. " +
         detail +
-        "\nNEXT: Check game paths and use install_runtime for guidance.",
+        (guide
+          ? "\nNEXT: " +
+            steps.join(" ") +
+            " Run check_runtime again. Nothing installed."
+          : "\nNEXT: Use install_runtime with target " +
+            target +
+            " for guidance."),
   };
 }
 export async function runtime(cwd: string, target: string, guide: boolean) {
   const p = readPaths(cwd);
-  async function list(arg: string) {
-    try {
-      const { stdout } = await run("dotnet", [arg], {
-        windowsHide: true,
-        timeout: 10000,
-      });
-      return stdout
-        .split(/\r?\n/)
-        .map((l) =>
-          arg === "--list-sdks"
-            ? l.match(/^(\d+)\./)
-            : l.match(/^Microsoft\.NETCore\.App (\d+)\./),
-        )
-        .filter(Boolean)
-        .map((m) => Number(m![1]));
-    } catch {
-      return [];
-    }
-  }
-  const [rt, sdk] =
+  const { rt, sdk, path } =
     target === "pack"
-      ? [[], []]
-      : await Promise.all([list("--list-runtimes"), list("--list-sdks")]);
+      ? { rt: [], sdk: [], path: undefined }
+      : await probeDotnet();
   const result = assess(
     target,
     !!p.gameAssembly && existsSync(p.gameAssembly),
     !!p.tmlAssembly && existsSync(p.tmlAssembly),
     rt,
     sdk,
+    guide,
   );
   if (target === "tml")
     result.text +=
@@ -71,17 +171,8 @@ export async function runtime(cwd: string, target: string, guide: boolean) {
       (p.tmlVersion ?? "unknown") +
       " Branch: " +
       (p.tmlBranch ?? "unknown");
-  if (guide && !result.ok)
-    result.text =
-      result.text.split("\n")[0] +
-      "\nNEXT: Locate Terraria with try_set_game_dir." +
-      (target === "tml"
-        ? " Install tModLoader from https://store.steampowered.com/app/1281930/ ."
-        : "") +
-      (target !== "pack"
-        ? " Check the .NET 8 runtime and SDK at https://dotnet.microsoft.com/download/dotnet/8.0 ."
-        : "") +
-      " Run check_runtime again. Nothing installed.";
-  savePaths(cwd, { ...p, runtime: { target, rt, sdk, ready: result.ok } });
+  savePaths(cwd, {
+    runtime: { target, rt, sdk, dotnet: path, ready: result.ok },
+  });
   return result;
 }

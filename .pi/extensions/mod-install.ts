@@ -1,35 +1,64 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { project, toolFailure } from "../lib/mod-artifacts.ts";
-import { install } from "../lib/mod-installation.ts";
+import { install, InstallFailure } from "../lib/mod-installation.ts";
+// Adapted from AOTA 4d2fb22.
+function failure(reason: string, detail: string, next: string) {
+  const text = `FAIL: ${detail}\nNEXT: ${next}`;
+  return {
+    content: [{ type: "text" as const, text }],
+    details: { ok: false, reason, detail, text },
+  };
+}
+
 export default function register(pi: ExtensionAPI) {
   pi.registerTool({
     name: "install_mod",
     label: "install mod",
     description:
       "Install the last validated artifact or uninstall its unchanged copy by receipt. Does not enable mods.",
+    promptSnippet:
+      "Install a validated project or remove its recorded game copy",
+    promptGuidelines: [
+      "For installation, run install_mod after validate_mod passes.",
+      "Use install_mod with action=uninstall when the player requests removal.",
+    ],
     parameters: Type.Object({
-      modDir: Type.String(),
+      modDir: Type.String({
+        description:
+          "Player mod directory under your_mods/. Relative paths start at the workspace root.",
+      }),
       action: Type.Optional(
         Type.Union([Type.Literal("install"), Type.Literal("uninstall")]),
       ),
     }),
     async execute(_id, p, signal, _update, ctx) {
       const mod = project(ctx.cwd, p.modDir);
-      const result = await install(mod, p.action ?? "install").catch((e) => {
-        toolFailure(e);
+      const action = p.action ?? "install";
+      if (action !== "install" && action !== "uninstall")
+        throw new Error("INVALID_ACTION: Choose install or uninstall.");
+      try {
+        const result = await install(mod, action);
         return {
-          ok: false,
-          text:
-            "FAIL: " +
-            String(e) +
-            "\nNEXT: Check paths, receipt and validation before retrying.",
+          content: [{ type: "text" as const, text: result.text }],
+          details: result,
         };
-      });
-      return {
-        content: [{ type: "text" as const, text: result.text }],
-        details: result,
-      };
+      } catch (e) {
+        toolFailure(e);
+        if (e instanceof InstallFailure)
+          return failure(
+            e.reason,
+            e.message,
+            e.reason === "NO_TARGET"
+              ? "Run try_set_game_dir or set_game_dir."
+              : "Run validate_mod and fix the reported problems.",
+          );
+        return failure(
+          "INSTALL_CONFLICT",
+          String(e),
+          "Check the installation receipt and the installed copy before retrying.",
+        );
+      }
     },
   });
 }

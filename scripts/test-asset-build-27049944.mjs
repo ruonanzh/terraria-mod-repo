@@ -30,7 +30,17 @@ test(
         { cwd },
       );
       console.log(JSON.stringify({ action, params, details }));
-      if (action === "preview") assert.equal(content[1].type, "image");
+      if (action === "preview") {
+        assert.equal(content[1].type, "image");
+        const match = content[0].text.match(
+          /!\[Texture comparison\]\((file:\/\/[^)]+)\)/,
+        );
+        assert(match, "Provide the preview as a ready-to-use chat image");
+        assert.equal(
+          fs.readFileSync(new URL(match[1])).toString("base64"),
+          content[1].data,
+        );
+      }
       return details;
     }
     const { aliases, dimensions } = await catalog(

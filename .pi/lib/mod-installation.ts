@@ -2,6 +2,10 @@ import { join, basename, dirname, resolve, isAbsolute } from "node:path";
 import { randomUUID } from "node:crypto";
 import {
   mkdirSync,
+  constants,
+  realpathSync,
+  rmdirSync,
+  type Stats,
   readFileSync,
   writeFileSync,
   renameSync,
@@ -29,21 +33,99 @@ function child(root: string, name: string) {
     throw Error("Invalid install identity");
   return join(root, name);
 }
+// Ownership checks and transaction exclusion adapted from AOTA 4d2fb22.
+interface InstallRecord {
+  name: string;
+  installedDir: string;
+  hash: string;
+  project: string;
+  kind: "pack" | "tml";
+}
+
+// Older Windows receipts used the caller's spelling, including short names.
+// Accept it only while the plain sibling still resolves to this exact project.
+function recordedProject(mod: string, name: string) {
+  if (name === basename(mod)) return true;
+  if (process.platform !== "win32" || /[. ]$/.test(name)) return false;
+  const path = child(dirname(mod), name);
+  return requirePlain(path)?.isDirectory() && realpathSync.native(path) === mod;
+}
+
+function readRecord(path: string): InstallRecord | null {
+  const stat = requirePlain(path);
+  if (!stat) return null;
+  if (!stat.isFile()) throw Error(`Expected a regular file at ${path}.`);
+  try {
+    const record = JSON.parse(
+      readFileSync(path, "utf8"),
+    ) as Partial<InstallRecord>;
+    if (
+      typeof record.name === "string" &&
+      typeof record.installedDir === "string" &&
+      typeof record.project === "string" &&
+      (record.kind === "pack" || record.kind === "tml") &&
+      typeof record.hash === "string" &&
+      /^[a-f0-9]{64}$/.test(record.hash)
+    )
+      return record as InstallRecord;
+  } catch {
+    // Preserve the file when it does not contain a readable ownership record.
+  }
+  throw Error(`Could not read the mod install record at ${path}.`);
+}
+
+export class InstallFailure extends Error {
+  constructor(
+    reason: InstallFailure["reason"],
+    message: string,
+    cause?: unknown,
+  ) {
+    super(message, { cause });
+    this.reason = reason;
+  }
+  readonly reason: "NO_TARGET" | "INVALID_ARTIFACTS";
+}
+
+const installsInProgress = new Set<string>();
 export async function install(
   mod: string,
   action: "install" | "uninstall",
   options: { save?: string; beforeReceipt?: () => void } = {},
 ) {
+  mod = project(dirname(dirname(mod)), mod);
+  const key = mod.toLowerCase();
+  if (installsInProgress.has(key))
+    throw Error("An operation for this project is in progress.");
+  installsInProgress.add(key);
+  try {
+    return await transact(mod, action, options);
+  } finally {
+    installsInProgress.delete(key);
+  }
+}
+async function transact(
+  mod: string,
+  action: "install" | "uninstall",
+  options: { save?: string; beforeReceipt?: () => void } = {},
+) {
   const cwd = dirname(dirname(mod));
-  project(cwd, mod);
   const paths = readPaths(cwd),
     receipt = join(mod, ".pi-mod.json");
-  const prior = requirePlain(receipt)
-    ? JSON.parse(readFileSync(receipt, "utf8"))
-    : undefined;
-  const next = action === "install" ? await verified(mod) : undefined;
+  const source = requirePlain(mod)!;
+  const prior = readRecord(receipt);
+  if (!paths.gameAssembly && !paths.tmlAssembly)
+    throw new InstallFailure(
+      "NO_TARGET",
+      "The recorded game directory is missing or invalid.",
+    );
+  const next =
+    action === "install"
+      ? await verified(mod).catch((e) => {
+          throw new InstallFailure("INVALID_ARTIFACTS", String(e), e);
+        })
+      : undefined;
   if (!next && !prior) throw Error("No installation receipt");
-  const kind = next?.kind ?? prior.kind;
+  const kind = next?.kind ?? prior!.kind;
   if (!["pack", "tml"].includes(kind) || (prior && prior.kind !== kind))
     throw Error("Package type changed");
   const pack = kind === "pack",
@@ -57,10 +139,10 @@ export async function install(
     ? join(save, "ResourcePacks")
     : join(save, "tModLoader", "Mods");
   if (!root || !isAbsolute(root) || root !== expected)
-    throw Error("Recheck install root");
+    throw new InstallFailure("NO_TARGET", "Recheck install root");
   const assembly = pack ? paths.gameAssembly : paths.tmlAssembly;
   if (!assembly || !requirePlain(assembly)?.isFile())
-    throw Error("Recheck game paths");
+    throw new InstallFailure("NO_TARGET", "Recheck game paths");
   requirePlain(save);
   if (!pack) requirePlain(dirname(root));
   requirePlain(root);
@@ -68,9 +150,9 @@ export async function install(
   let old: string | undefined;
   if (prior) {
     if (
-      prior.project !== basename(mod) ||
-      typeof prior.name !== "string" ||
-      prior.installedDir !== (pack ? basename(mod) : prior.name + ".tmod")
+      !recordedProject(mod, prior.project) ||
+      (pack && prior.name !== prior.project) ||
+      prior.installedDir !== (pack ? prior.project : prior.name + ".tmod")
     )
       throw Error("Receipt mismatch");
     old = child(root, prior.installedDir);
@@ -80,8 +162,9 @@ export async function install(
     )
       throw Error("Installed copy changed");
   }
+  const projectName = prior?.project ?? basename(mod);
   const target = next
-    ? child(root, pack ? basename(mod) : next.name + ".tmod")
+    ? child(root, pack ? projectName : next.name + ".tmod")
     : undefined;
   if (target && target !== old && requirePlain(target))
     throw Error("Install target occupied: " + target);
@@ -101,26 +184,61 @@ export async function install(
     stage = join(root, ".stage-" + id),
     backup = join(root, ".previous-" + id),
     tmp = receipt + "." + id;
+  // Only track exclusive creations. Never recursively delete an occupied staging path.
+  const owned = new Map<string, Stats>();
+  function remember(path: string) {
+    const stat = requirePlain(path);
+    if (!stat) throw Error("Installed copy changed");
+    owned.set(path, stat);
+  }
+  function matches(path: string, currentPath = path): boolean {
+    if (path !== stage && path !== tmp && !matches(dirname(path))) return false;
+    const original = owned.get(path);
+    const current = requirePlain(currentPath);
+    return (
+      !!original &&
+      !!current &&
+      original.ino === current.ino &&
+      original.dev === current.dev &&
+      (original.isDirectory() ||
+        (original.size === current.size &&
+          original.mtimeMs === current.mtimeMs))
+    );
+  }
+  function makeStageDirectory(path: string) {
+    if (owned.has(path)) {
+      if (!matches(path)) throw Error("Installed copy changed");
+      return;
+    }
+    if (path !== stage) makeStageDirectory(dirname(path));
+    mkdirSync(path);
+    remember(path);
+  }
   let moved = false,
     placed = false;
   try {
     if (target) {
       if (pack) {
-        mkdirSync(stage);
+        makeStageDirectory(stage);
         for (const f of next.list) {
-          mkdirSync(dirname(join(stage, f)), { recursive: true });
-          copyFileSync(join(next.root, f), join(stage, f));
+          const dest = join(stage, f);
+          makeStageDirectory(dirname(dest));
+          copyFileSync(join(next.root, f), dest, constants.COPYFILE_EXCL);
+          remember(dest);
         }
-      } else copyFileSync(next.artifact, stage);
+      } else {
+        copyFileSync(next.artifact, stage, constants.COPYFILE_EXCL);
+        remember(stage);
+      }
       if (digest(stage) !== next.artifactHash)
         throw Error("Staged digest mismatch");
       writeFileSync(
         tmp,
         JSON.stringify(
           {
-            project: basename(mod),
+            project: projectName,
             kind,
-            name: next.name,
+            name: pack ? projectName : next.name,
             installedDir: basename(target),
             hash: next.artifactHash,
           },
@@ -129,6 +247,7 @@ export async function install(
         ),
         { flag: "wx" },
       );
+      remember(tmp);
     }
     if (old) {
       renameSync(old, backup);
@@ -139,17 +258,79 @@ export async function install(
       placed = true;
     }
     options.beforeReceipt?.();
+    const current = requirePlain(mod);
+    if (
+      !current?.isDirectory() ||
+      current.ino !== source.ino ||
+      current.dev !== source.dev ||
+      JSON.stringify(readRecord(receipt)) !== JSON.stringify(prior)
+    )
+      throw Error("Receipt mismatch");
+    if (moved && digest(backup) !== prior!.hash)
+      throw Error("Installed copy changed");
+    if (target && !matches(tmp)) throw Error("Receipt mismatch");
     if (target) renameSync(tmp, receipt);
     else rmSync(receipt);
   } catch (e) {
-    if (placed && target) renameSync(target, stage);
-    if (old && moved) renameSync(backup, old);
+    // AOTA 4d2fb22: never overwrite a newly occupied path during rollback.
+    try {
+      if (placed && target && requirePlain(target)) {
+        if (
+          requirePlain(stage) ||
+          !matches(stage, target) ||
+          digest(target) !== next.artifactHash
+        )
+          throw Error("Installed copy changed");
+        renameSync(target, stage);
+      }
+      if (old && moved) {
+        if (requirePlain(old)) throw Error("Install target occupied: " + old);
+        renameSync(backup, old);
+      }
+    } catch {
+      const recovery = moved
+        ? "Inspect the preserved copy at " +
+          backup +
+          " and restore it to " +
+          old +
+          " without overwriting other files."
+        : "Inspect the changed installation at " + target + " before retrying.";
+      return {
+        ok: false,
+        reason: "RESTORE_FAILED",
+        text: "FAIL: Could not roll back the installation.\nNEXT: " + recovery,
+      };
+    } finally {
+      // A secondary cleanup error must not hide the recovery path.
+      for (const [path, original] of [...owned].reverse()) {
+        try {
+          if (!matches(path)) continue;
+          if (original.isDirectory()) rmdirSync(path);
+          else rmSync(path);
+        } catch {
+          // Keep the original transaction error.
+        }
+      }
+    }
     throw e;
-  } finally {
-    rmSync(tmp, { force: true });
-    rmSync(stage, { recursive: true, force: true });
   }
-  if (moved) rmSync(backup, { recursive: true, force: true });
+  if (moved) {
+    try {
+      rmSync(backup, { recursive: true, force: true });
+    } catch {
+      return {
+        ok: false,
+        installed: Boolean(target),
+        reason: target ? "INSTALL_CLEANUP" : "UNINSTALL_CLEANUP",
+        text:
+          "PARTIAL: " +
+          (target ? "Installed " + target : "Removed " + old) +
+          ". Could not delete the backup at " +
+          backup +
+          ".\nNEXT: Check write access and clean up the named backup.",
+      };
+    }
+  }
   return {
     ok: true,
     text:

@@ -48,7 +48,10 @@ test("register and execute path and runtime tools in an isolated workspace", (t)
   assert.match(tool("try-set-game-dir", "try_set_game_dir"), /recorded/);
   const file = join(cwd, ".gamer-agent.local.json"),
     before = readFileSync(file);
-  assert.match(tool("check-game-paths", "check_game_paths"), /PASS/);
+  assert.match(
+    tool("check-game-paths", "check_game_paths"),
+    /PASS[\s\S]*subscription status unknown/i,
+  );
   assert.deepEqual(readFileSync(file), before);
   assert.match(
     tool("set-game-dir", "set_game_dir", { gameDir: dir }),
@@ -58,6 +61,34 @@ test("register and execute path and runtime tools in an isolated workspace", (t)
     tool("runtime-check", "check_runtime", { target: "pack" }),
     /PASS/,
   );
+  const manual = join(cwd, "Manual Terraria");
+  mkdirSync(manual);
+  writeFileSync(join(manual, "Terraria.exe"), "");
+  for (const state of [
+    { ...JSON.parse(before), gameDir: manual },
+    { gameDir: manual },
+  ]) {
+    const raw = JSON.stringify(state);
+    writeFileSync(file, raw);
+    assert.match(
+      tool("check-game-paths", "check_game_paths"),
+      /FAIL:.*NEXT:.*try_set_game_dir/s,
+    );
+    assert.equal(readFileSync(file, "utf8"), raw);
+    assert.match(tool("try-set-game-dir", "try_set_game_dir"), /recorded/);
+    assert.equal(
+      JSON.parse(readFileSync(file)).gameAssembly,
+      join(manual, "Terraria.exe"),
+    );
+    assert.match(
+      tool("check-game-paths", "check_game_paths"),
+      /PASS[\s\S]*subscription status unknown/i,
+    );
+    assert.match(
+      tool("runtime-check", "check_runtime", { target: "pack" }),
+      /PASS/,
+    );
+  }
   assert.match(
     tool("runtime-install", "install_runtime", { target: "tml" }),
     /1281930/,

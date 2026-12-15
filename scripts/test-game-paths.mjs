@@ -70,3 +70,88 @@ for (const mode of ["same", "split", "vanilla"])
     assert.equal(readPaths(cwd).tmlDir, tml);
     assert.match(paths(cwd, "set", { gameDir: cwd }, opts).text, /WARN/);
   });
+
+// Adapted from aota-mod-repo@4d2fb22 scripts/test-path-tools.mjs.
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), "Paths "));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const game = join(root, "steamapps/common/Terraria");
+  mkdirSync(game, { recursive: true });
+  writeFileSync(join(game, "Terraria.exe"), "");
+  const state = join(root, ".gamer-agent.local.json");
+  const opts = { steamRoots: [root], save: root };
+  return { root, game, state, opts };
+}
+test("blank inputs never check remembered paths or record fallback directories", (t) => {
+  const f = fixture(t);
+  const cached = JSON.stringify({ gameDir: f.game });
+  writeFileSync(f.state, cached);
+  for (const blank of ["", " \t"]) {
+    for (const arg of [
+      { gameDir: blank },
+      { tmlDir: blank },
+      { gameDir: f.game, tmlDir: blank },
+    ]) {
+      for (const mode of ["check", "set"])
+        assert.throws(
+          () => paths(f.root, mode, arg, f.opts),
+          /INVALID_PATH_INPUT/,
+        );
+    }
+  }
+  assert.equal(readFileSync(f.state, "utf8"), cached);
+});
+test("Steam fallback preserves unrelated state and keeps unverified workshop unknown", (t) => {
+  const f = fixture(t);
+  writeFileSync(f.state, JSON.stringify({ custom: 42 }));
+  assert.ok(paths(f.root, "auto", {}, f.opts).ok);
+  const state = readPaths(f.root);
+  assert.equal(state.gameDir, f.game);
+  assert.equal(state.workshopDir, undefined);
+  assert.equal(state.custom, 42);
+  assert.doesNotMatch(paths(f.root, "check", {}, f.opts).text, /custom/);
+});
+test("explicit paths are trimmed before validation", (t) => {
+  const f = fixture(t);
+  assert.ok(paths(f.root, "check", { gameDir: " " + f.game + " " }, f.opts).ok);
+});
+test("changing loader copy invalidates cached assembly and readiness", (t) => {
+  const f = fixture(t);
+  writeFileSync(
+    f.state,
+    JSON.stringify({
+      tmlDir: f.game,
+      tmlAssembly: join(f.game, "Terraria.exe"),
+      runtime: { ready: true },
+    }),
+  );
+  assert.equal(readPaths(f.root).tmlAssembly, undefined);
+  assert.equal(readPaths(f.root).runtime, undefined);
+});
+
+test("invalid workspace state is preserved until repaired or moved", (t) => {
+  const f = fixture(t);
+  for (const content of ["{", "null", "[]"]) {
+    writeFileSync(f.state, content);
+    assert.throws(() => paths(f.root, "auto", {}, f.opts), /STATE_READ/);
+    assert.equal(readFileSync(f.state, "utf8"), content);
+  }
+});
+
+test("an occupied state file is preserved and a failed write leaves no temporary file", async (t) => {
+  const { readdirSync } = await import("node:fs");
+  const f = fixture(t);
+  mkdirSync(f.state);
+  writeFileSync(join(f.state, "keep"), "original");
+  assert.throws(
+    () => paths(f.root, "set", { gameDir: f.game }, f.opts),
+    /STATE_READ/,
+  );
+  assert.equal(readFileSync(join(f.state, "keep"), "utf8"), "original");
+  assert.equal(
+    readdirSync(f.root).some((name) =>
+      name.startsWith(".gamer-agent.local.json.tmp-"),
+    ),
+    false,
+  );
+});

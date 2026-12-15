@@ -1,7 +1,8 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { readFileSync } from "node:fs";
-import { runAssetWorker } from "../lib/asset-worker.ts";
+import { previewMarkdown, runAssetWorker } from "../lib/asset-worker.ts";
+import { truncate } from "../lib/tool-output.ts";
 
 export default function register(pi: ExtensionAPI) {
   const id = Type.Integer({ minimum: 1 });
@@ -10,6 +11,11 @@ export default function register(pi: ExtensionAPI) {
     label: "Find game asset",
     description:
       "Find Terraria images in vanilla files and Workshop resource packs. Use search with a name, game ID, key or type. Use preview with ids for a numbered sheet. Use info with id for dimensions and source. Use extract with id or source and key for the original size PNG. Use batch with source and either keys or type.",
+    promptSnippet:
+      "Compare and extract original Terraria and Workshop textures",
+    promptGuidelines: [
+      "Use find_game_asset search before preview. Preserve the source and returned ID when selecting an image for extraction.",
+    ],
     parameters: Type.Object({
       action: Type.Union([
         Type.Literal("search"),
@@ -54,9 +60,11 @@ export default function register(pi: ExtensionAPI) {
       const text =
         details.status +
         " " +
-        (Buffer.byteLength(body) > 48000
-          ? Buffer.from(body).subarray(0, 47000).toString() + " ... [truncated]"
-          : body) +
+        truncate(body) +
+        (details.preview
+          ? "\nChat Markdown. Use the player's language in the label. Keep the link target.\n" +
+            previewMarkdown(details.preview)
+          : "") +
         (details.next ? "\nNEXT: " + details.next : "");
       const content = [
         { type: "text" as const, text },

@@ -1,7 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { readPaths } from "../lib/game-paths.ts";
-import { inspect, truncate } from "../lib/decompile.ts";
+import { ApiNoMatch, inspect, truncate } from "../lib/decompile.ts";
 
 export default function register(pi: ExtensionAPI) {
   pi.registerTool({
@@ -9,8 +9,11 @@ export default function register(pi: ExtensionAPI) {
     label: "Inspect game API",
     description:
       "Read an assembly directly. Search names, list members, decompile C#, read IL or find string literals without building a full cache.",
+    promptSnippet:
+      "Look up type and member names in Terraria or tModLoader before writing code",
     promptGuidelines: [
-      "Use inspect_game_api for known types. Select vanilla for Terraria or tml for tModLoader.",
+      "Call inspect_game_api before using an unfamiliar type or member. Use search for a short substring, then members for the declaring type.",
+      "Use inspect_game_api for IL, string literals or a known type without building a full cache.",
     ],
     parameters: Type.Object({
       source: Type.Union([Type.Literal("vanilla"), Type.Literal("tml")]),
@@ -73,6 +76,33 @@ export default function register(pi: ExtensionAPI) {
           details: { source: q.source, build },
         };
       } catch (e) {
+        if (e instanceof ApiNoMatch) {
+          const target = q.target ?? "";
+          const suggestions = e.output
+            .split("\n")
+            .filter((l) => l.startsWith("#   did you mean:"))
+            .map((l) => l.replace("#   did you mean:", "").trim())
+            .slice(0, 2);
+          return {
+            content: [
+              {
+                type: "text" as const,
+                text: [
+                  `FAIL: nothing matched "${target}" in ${e.label}.`,
+                  ...suggestions.map((s) => `Did you mean: ${s}`),
+                  "NEXT: try a shorter search or check the spelling.",
+                ].join("\n"),
+              },
+            ],
+            details: {
+              ok: false,
+              reason: "NO_MATCH",
+              target,
+              source: q.source,
+              build,
+            },
+          };
+        }
         throw Error(
           "CODE_QUERY: Check the target, assembly and .NET SDK. " +
             truncate(String(e), 12),

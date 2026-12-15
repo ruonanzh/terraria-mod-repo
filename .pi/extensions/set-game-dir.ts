@@ -7,6 +7,12 @@ export default function register(pi: ExtensionAPI) {
     label: "set game dir",
     description:
       "Record supplied installation directories after verification. Report fallback paths when detection replaces an invalid directory.",
+    promptSnippet:
+      "Record the Terraria or tModLoader installation supplied by the player",
+    promptGuidelines: [
+      "Use set_game_dir to validate and record gameDir for Terraria or tmlDir for tModLoader.",
+      "If set_game_dir reports a fallback, tell the player which path is in use. Check it before installing.",
+    ],
     parameters: Type.Object({
       gameDir: Type.Optional(Type.String()),
       tmlDir: Type.Optional(Type.String()),

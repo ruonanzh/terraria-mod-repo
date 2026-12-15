@@ -1,4 +1,5 @@
 import {
+  mkdirSync,
   readFileSync,
   openSync,
   readSync,
@@ -8,7 +9,7 @@ import {
   renameSync,
   rmSync,
 } from "node:fs";
-import { basename, join, resolve, isAbsolute } from "node:path";
+import { dirname, basename, join, resolve, isAbsolute } from "node:path";
 import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -33,6 +34,25 @@ const file = (cwd: string) => join(cwd, ".gamer-agent.local.json");
 export function readPaths(cwd: string): Paths {
   try {
     const state: Paths = JSON.parse(readFileSync(file(cwd), "utf8"));
+    if (!state || typeof state !== "object" || Array.isArray(state))
+      throw new TypeError();
+    for (const key of ["gameDir", "tmlDir"] as const) {
+      const value = state[key];
+      if (typeof value === "string" && value.trim())
+        state[key] = expandHome(value);
+    }
+    if (
+      state.tmlDir &&
+      state.tmlAssembly &&
+      inspect(state.tmlDir, "1281930")?.assembly !== state.tmlAssembly
+    ) {
+      delete state.tmlAssembly;
+      delete state.tmlVersion;
+      delete state.tmlBranch;
+      delete state.tmlBuild;
+      delete state.tmlWorkshopDir;
+      delete state.runtime;
+    }
     // The desktop path picker only updates gameDir. Discard stale derived values on read.
     if (
       state.gameDir &&
@@ -51,14 +71,48 @@ export function readPaths(cwd: string): Paths {
     throw Error("STATE_READ: Check .gamer-agent.local.json", { cause: e });
   }
 }
-export function savePaths(cwd: string, p: Paths) {
-  const tmp = file(cwd) + ".tmp-" + randomUUID();
+// Adapted from aota-mod-repo@4d2fb22 .pi/lib/game-paths.ts.
+const statePath = file;
+export function savePaths(cwd: string, patch: Paths): Paths {
+  const next = { ...readPaths(cwd), ...patch };
+  const file = statePath(cwd);
+  const tmp = `${file}.tmp-${process.pid}-${randomUUID()}`;
+  let ownsTemp = false;
   try {
-    writeFileSync(tmp, JSON.stringify(p, null, 2), { flag: "wx" });
-    renameSync(tmp, file(cwd));
-  } finally {
-    rmSync(tmp, { force: true });
+    mkdirSync(dirname(file), { recursive: true });
+    const fd = openSync(tmp, "wx");
+    ownsTemp = true;
+    try {
+      writeFileSync(fd, `${JSON.stringify(next, null, 2)}\n`);
+    } finally {
+      closeSync(fd);
+    }
+    renameSync(tmp, file);
+  } catch (cause) {
+    if (ownsTemp) {
+      try {
+        rmSync(tmp, { force: true });
+      } catch {
+        /* Preserve the original write error. */
+      }
+    }
+    throw new Error(
+      `STATE_WRITE_FAILED: Cannot write the workspace state file at ${file}.`,
+      { cause },
+    );
   }
+  return next;
+}
+export const expandHome = (p: string): string => {
+  const t = p.trim();
+  if (t !== "~" && !t.startsWith("~/")) return t;
+  return join(process.env.HOME ?? process.env.USERPROFILE ?? "", t.slice(2));
+};
+export function resolveUserPath(cwd: string, path: string): string {
+  if (typeof path !== "string" || !path.trim()) {
+    throw new Error("INVALID_PATH_INPUT: Supply a nonempty path.");
+  }
+  return resolve(cwd, expandHome(path));
 }
 function reg(key: string, value: string) {
   try {
@@ -87,12 +141,29 @@ export function saveRoot() {
     throw Error("SAVE_ROOT: Cannot locate system Documents");
   return join(docs, "My Games", "Terraria");
 }
+function parseLibraryFolders(steamRoot: string): string[] {
+  try {
+    const text = readFileSync(
+      join(steamRoot, "steamapps", "libraryfolders.vdf"),
+      "utf8",
+    );
+    const roots: string[] = [];
+    const re = /"path"\s+"([^"]+)"/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null)
+      roots.push(m[1].replace(/\\\\/g, "\\"));
+    return roots;
+  } catch {
+    return [];
+  }
+}
 function steamRoots() {
   if (process.env.TERRARIA_TEST_STEAM) return [process.env.TERRARIA_TEST_STEAM];
   if (process.platform === "darwin")
     return [join(homedir(), "Library/Application Support/Steam")];
   return [
     reg("HKCU\\Software\\Valve\\Steam", "SteamPath") || "",
+    join(process.env.ProgramFiles || "C:/Program Files", "Steam"),
     join(process.env["ProgramFiles(x86)"] || "C:/Program Files (x86)", "Steam"),
   ].filter(Boolean);
 }
@@ -166,13 +237,11 @@ export function paths(
   const discover = mode !== "check";
   const roots = discover ? (options.steamRoots ?? steamRoots()) : [];
   const libs = new Set(roots);
-  for (const r of roots)
-    for (const m of text(join(r, "steamapps/libraryfolders.vdf")).matchAll(
-      /"path"\s+"([^"]+)"/g,
-    ))
-      libs.add(m[1].replace(/\\\\/g, "\\"));
+  for (const root of roots)
+    for (const lib of parseLibraryFolders(root)) libs.add(lib);
   function find(id: string, arg?: string, cached?: string) {
-    const explicit = arg ? inspect(resolve(cwd, arg), id) : undefined;
+    const explicit =
+      arg !== undefined ? inspect(resolveUserPath(cwd, arg), id) : undefined;
     if (explicit) return explicit;
     if (arg) {
       if (!discover) return;
@@ -181,7 +250,13 @@ export function paths(
     const saved = inspect(cached, id);
     if (saved) return saved;
     for (const lib of libs) {
-      const hit = inspect(manifest(join(lib, "steamapps"), id)?.dir, id);
+      const apps = join(lib, "steamapps");
+      const hit =
+        inspect(manifest(apps, id)?.dir, id) ??
+        inspect(
+          join(apps, "common", id === "105600" ? "Terraria" : "tModLoader"),
+          id,
+        );
       if (hit) return hit;
     }
   }
@@ -212,11 +287,18 @@ export function paths(
     tmlRoot: join(save, "tModLoader", "Mods"),
     runtime: old.runtime,
   };
-  if (!isDir(a.workshop)) warnings.push("Terraria Workshop unavailable.");
+  if (!isDir(a.workshop))
+    warnings.push(
+      "Terraria Workshop directory unavailable. Subscription status unknown.",
+    );
   if (!b) warnings.push("tModLoader unavailable. Vanilla packs are supported.");
   else if (!isDir(b.workshop))
-    warnings.push("tModLoader Workshop unavailable.");
+    warnings.push(
+      "tModLoader Workshop directory unavailable. Subscription status unknown.",
+    );
   if (
+    old.gameAssembly !== next.gameAssembly ||
+    old.tmlAssembly !== next.tmlAssembly ||
     old.gameDir !== next.gameDir ||
     old.tmlDir !== next.tmlDir ||
     old.gameVersion !== next.gameVersion ||
@@ -225,8 +307,20 @@ export function paths(
     old.gameBuild !== next.gameBuild ||
     old.tmlBuild !== next.tmlBuild
   )
-    delete next.runtime;
-  const changed = JSON.stringify(old) !== JSON.stringify(next);
+    next.runtime = undefined;
+  const changed = Object.keys(next).some(
+    (key) => old[key as keyof Paths] !== next[key as keyof Paths],
+  );
+  if (
+    !discover &&
+    changed &&
+    params.gameDir === undefined &&
+    params.tmlDir === undefined
+  )
+    return {
+      ok: false,
+      text: "FAIL: Recorded paths are incomplete or outdated.\nNEXT: Run try_set_game_dir to refresh the recorded paths, then run check_game_paths again.",
+    };
   if (discover && changed) savePaths(cwd, next);
   const action = !discover
     ? "checked"

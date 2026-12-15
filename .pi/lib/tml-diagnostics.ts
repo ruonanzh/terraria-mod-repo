@@ -1,3 +1,4 @@
+import { dotnetPath } from "./runtime.ts";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { join, resolve } from "node:path";
@@ -86,7 +87,7 @@ async function prepare(tmlDir: string) {
     join(dir, "Hjson.dll"),
   );
   try {
-    await run("dotnet", ["build", "check.csproj", "-o", "out"], {
+    await run(await dotnetPath(), ["build", "check.csproj", "-o", "out"], {
       cwd: dir,
       windowsHide: true,
       env: {
@@ -129,7 +130,7 @@ export async function diagnose(
       join(cwd, "files.json"),
       JSON.stringify(list.map((f) => f.replaceAll("\\", "/"))),
     );
-    const { stdout } = await run("dotnet", [helper, resolve(root)], {
+    const { stdout } = await run(await dotnetPath(), [helper, resolve(root)], {
       cwd,
       windowsHide: true,
     });

@@ -14,6 +14,7 @@ import {
 import { basename, dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
+import { dotnetPath } from "./runtime.ts";
 const run = promisify(execFile);
 export function freshness(key: object, manifest: any) {
   return !manifest
@@ -33,19 +34,18 @@ async function probe(
   args: string[],
   signal?: AbortSignal,
 ) {
+  const dotnet = await dotnetPath();
   if (!compiling.has(project)) {
     compiling.set(
       project,
-      run(
-        "dotnet",
-        ["build", project, "-c", "Release", "-p:NuGetAudit=false"],
-        { windowsHide: true },
-      ).finally(() => compiling.delete(project)),
+      run(dotnet, ["build", project, "-c", "Release", "-p:NuGetAudit=false"], {
+        windowsHide: true,
+      }).finally(() => compiling.delete(project)),
     );
   }
   await compiling.get(project);
   const { stdout } = await run(
-    "dotnet",
+    dotnet,
     [
       "--roll-forward",
       "Major",
@@ -60,6 +60,16 @@ async function probe(
   );
   return stdout;
 }
+export class ApiNoMatch extends Error {
+  readonly label: string;
+  readonly output: string;
+  constructor(label: string, output: string) {
+    super(output);
+    this.label = label;
+    this.output = output;
+  }
+}
+
 export interface Query {
   source: "vanilla" | "tml";
   action: string;
@@ -123,7 +133,28 @@ export async function inspect(
     if (member) args.push("--member", member);
     if (args.some((a, i) => i % 2 && a.startsWith("--")))
       throw Error("Invalid option value");
-    const output = await probe(project, file, args, signal);
+    // STS2@6a9e411 inspect-game-api.ts: preserve stdout on a normal type miss.
+    const query = async () => {
+      try {
+        return await probe(project, file, args, signal);
+      } catch (error) {
+        const { code, stdout } = error as { code?: number; stdout?: string };
+        if (code === 1 && stdout?.startsWith("# ERROR: no result for target="))
+          return stdout;
+        throw error;
+      }
+    };
+    let output = await query();
+    if (output.startsWith("# ERROR: no result for target=")) {
+      // The probe prints the spelling hint on line four, even for a one-line query.
+      if (limit < 4) {
+        args[3] = "4";
+        output = await query();
+      }
+      throw new ApiNoMatch(label, output);
+    }
+    if (/^# (search|strings): 0 match\(es\)/.test(output))
+      throw new ApiNoMatch(label, output);
     if (output.includes("# ERROR:")) throw Error(output);
     return label + "\n" + output;
   }
@@ -134,7 +165,9 @@ export async function inspect(
     manifest = JSON.parse(await readFile(join(dir, "MANIFEST.json"), "utf8"));
   } catch {}
   const state =
-    manifest && listTree(dir).length !== manifest.summary?.files
+    manifest &&
+    (manifest.summary?.failed > 0 ||
+      listTree(dir).length !== manifest.summary?.files)
       ? "stale"
       : freshness(key, manifest);
   if (action === "status")
@@ -191,32 +224,47 @@ export async function inspect(
   if (action === "dump") return JSON.stringify(manifest);
   const header = label + " files=" + manifest.summary.files + "\n";
   if (action === "search") {
-    const hits: string[] = [];
-    for (const path of listTree(dir)) {
-      signal?.throwIfAborted();
-      const lines = (await readFile(join(dir, path), "utf8")).split("\n");
-      for (const [i, line] of lines.entries())
-        if (line.toLowerCase().includes(target.toLowerCase())) {
-          hits.push(path + ":" + (i + 1) + " " + line.trim());
-          if (hits.length > limit)
-            return header + hits.slice(0, limit).join("\n") + "\n... truncated";
-        }
-    }
-    return header + (hits.join("\n") || "0 matches");
+    const { hits, capped } = takeCapped(
+      await searchTree(dir, target, limit + 1, signal),
+      limit,
+    );
+    return (
+      header +
+      searchHeader(
+        target,
+        hits.length,
+        new Set(hits.map((h) => h.file)).size,
+        capped,
+        limit,
+      ) +
+      "\n" +
+      (hits
+        .map((h) => (h.line ? h.file + ":" + h.line + " " + h.text : h.file))
+        .join("\n") || "0 matches")
+    );
   }
   const path = findTypeFile(dir, target);
   if (!path) throw Error("Type missing or ambiguous. Use search.");
   const code = await readFile(join(dir, path), "utf8");
-  const body =
-    action === "body"
-      ? extractMethod(code, member)
-          .map((m) => m.text)
-          .join("\n")
-      : code;
-  if (!body) throw Error("Member missing. Check type.");
+  let title = path,
+    body = code;
+  if (action === "body") {
+    const { hits, capped } = takeCapped(extractMethod(code, member, 21), 20);
+    if (!hits.length) {
+      const listed = takeCapped(listMembers(code, 61), 60);
+      throw Error(
+        "Member missing. Check type.\n" +
+          memberListHeader(listed.hits.length, listed.capped) +
+          "\n" +
+          listed.hits.join("\n"),
+      );
+    }
+    title = bodyHeader(path, member, hits.length, capped);
+    body = hits.map((h) => h.text).join("\n\n");
+  }
   return (
     header +
-    path +
+    title +
     " offset=" +
     offset +
     "\n" +
@@ -237,14 +285,13 @@ export function listTree(dir: string, depth = 0, prefix = ""): string[] {
 }
 export function findTypeFile(dir: string, typeName: string): string | null {
   const wanted = typeName.trim().replace(/\./g, "/").toLowerCase();
-  const short = typeName.split(".").pop()!.toLowerCase();
   const files = listTree(dir);
   const exact = files.find((f) => f.toLowerCase() === `${wanted}.cs`);
   if (exact) return exact;
-  const suffix = files.find((f) => f.toLowerCase().endsWith(`/${wanted}.cs`));
-  if (suffix) return suffix;
-  const byShort = files.filter((f) => f.toLowerCase().endsWith(`/${short}.cs`));
-  return byShort.length === 1 ? byShort[0] : null;
+  const matches = files.filter((f) =>
+    f.toLowerCase().endsWith(`/${wanted}.cs`),
+  );
+  return matches.length === 1 ? matches[0] : null;
 }
 export interface MethodBlock {
   signature: string;
@@ -321,9 +368,107 @@ export function extractMethod(
   return blocks;
 }
 
-export function truncate(text: string, maxLines = 200) {
-  const body = text.split("\n", maxLines).join("\n");
-  const bytes = Buffer.from(body);
-  if (bytes.length <= 48000 && body === text) return text;
-  return bytes.subarray(0, 48000).toString() + "\n... truncated";
+export { truncate } from "./tool-output.ts";
+
+// STS2@6a9e411 dump reader, with asynchronous, cancellable tree search.
+export interface TreeHit {
+  file: string;
+  line: number;
+  text: string;
+}
+
+/** Search the tree for a name: file paths first, then lines. */
+export async function searchTree(
+  dir: string,
+  query: string,
+  limit = 50,
+  signal?: AbortSignal,
+): Promise<TreeHit[]> {
+  const needle = query.toLowerCase();
+  const hits: TreeHit[] = [];
+  const files = listTree(dir);
+  for (const rel of files) {
+    signal?.throwIfAborted();
+    if (rel.toLowerCase().includes(needle)) {
+      hits.push({ file: rel, line: 0, text: "" });
+      if (hits.length >= limit) return hits;
+    }
+  }
+  for (const rel of files) {
+    signal?.throwIfAborted();
+    const lines = (await readFile(join(dir, rel), "utf8")).split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      if (!lines[i].toLowerCase().includes(needle)) continue;
+      hits.push({ file: rel, line: i + 1, text: lines[i].trim() });
+      if (hits.length >= limit) return hits;
+    }
+  }
+  return hits;
+}
+
+/**
+ * Ask a search for one hit more than you show. A list that ended and a list that
+ * was cut then differ, and the header can say which one it is.
+ */
+export function takeCapped<T>(
+  hits: T[],
+  limit: number,
+): { hits: T[]; capped: boolean } {
+  return { hits: hits.slice(0, limit), capped: hits.length > limit };
+}
+
+/** First line of a tree search. Only files seen before the cap are counted. */
+export function searchHeader(
+  target: string,
+  matches: number,
+  files: number,
+  capped: boolean,
+  limit = 50,
+): string {
+  const cut = capped ? ` - capped at ${limit} hits, so more may match` : "";
+  return `# search "${target}": ${matches} match(es) in ${files} file(s)${cut}`;
+}
+
+/** First line of one member's bodies. */
+export function bodyHeader(
+  rel: string,
+  member: string | undefined,
+  blocks: number,
+  capped: boolean,
+  limit = 20,
+): string {
+  const cut = capped
+    ? ` - capped at ${limit} blocks, so more overloads may match`
+    : "";
+  return `# ${rel}${member ? ` :: ${member}` : ""}: ${blocks} block(s)${cut}`;
+}
+
+/** Heading of the member list a failed body lookup returns. */
+export function memberListHeader(
+  members: number,
+  capped: boolean,
+  limit = 60,
+): string {
+  const cut = capped
+    ? ` - capped at ${limit} members; search for the member instead`
+    : "";
+  return `# members in this file: ${members} listed${cut}`;
+}
+/** Declaration-shaped lines: what a reader can ask for by name. */
+export function listMembers(source: string, limit = 60): string[] {
+  const out: string[] = [];
+  for (const line of source.split("\n")) {
+    const t = line.trim();
+    if (
+      !/^(public|private|protected|internal|static|sealed|abstract|override|virtual|async|readonly|event|partial)\b/.test(
+        t,
+      )
+    )
+      continue;
+    if (!/[(=>]/.test(t)) continue;
+    if (/\b(class|struct|interface|enum|delegate)\b/.test(t)) continue;
+    out.push(`  ${t}`);
+    if (out.length >= limit) break;
+  }
+  return out;
 }

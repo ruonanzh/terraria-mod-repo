@@ -1,21 +1,42 @@
 ---
 name: mod-installer
-description: "Use when a player requests installation, replacement, removal or instructions for trying a completed project."
+description: 'Use when the player wants to install, try, or uninstall a workspace mod. Covers game files, restart, and gameplay checks.'
 ---
 
-# Install or remove
+# Install a mod into the game
 
-Read the bound project and its last validation. Follow setup-workspace if the paths changed.
-For an installation request, call install_mod with modDir and action install.
-If validation is missing or stale, run validate_mod again and check the result before retrying.
-If another package owns the target, preserve it. Agree on a new identity and rebuild.
-Report the actual location. Leave other enabled packages unchanged.
+**Goal**. Install or uninstall the game copy requested by the player.
 
-For vanilla, open Workshop and enable the pack in Resource Packs. Check the selected language.
-For tModLoader, enable the mod in Manage Mods and reload.
-Ask the player to check the requested effect and an unaffected case.
+## 1. Install
 
-Before removal, have the player disable the package and close the game.
-Call install_mod with action uninstall only for the requested project.
-If the receipt or files disagree, preserve both and explain the conflict.
-Reopen the game to check restoration. Do not delete player saves.
+Start this procedure only when the player asks to install the mod in their game. Use the bound project. Follow `setup-workspace` if the paths changed.
+
+If validation is missing or stale, run `validate_mod` again. After it passes, run `install_mod` with `modDir=your_mods/<mod_directory_name>` and `action=install`.
+
+Replace the placeholder with the actual directory name. Check the installed pack manifest or compiled package at the reported path. Report the actual location. If another package owns the target, preserve it. Agree on a new identity and rebuild.
+
+## 2. Uninstall
+
+Before removal, have the player disable the package and close the game. When the player requests removal, run `install_mod` with the same `modDir` and `action="uninstall"`. The workspace source stays available for reinstallation.
+
+If the tool reports changed or unrecorded files, tell the player which copy needs review. If the receipt or installed files disagree, preserve both. Do not delete player saves or change unrelated packages.
+
+## 3. Restart
+
+For vanilla, open Workshop and enable the pack in Resource Packs. Check the selected language and pack order. For tModLoader, enable the mod in Manage Mods and reload. Leave unrelated packages unchanged.
+
+## 4. Check the log
+
+When checking a new tModLoader installation, read the current launch log if available. Identify the internal mod name and check for loading errors. A mod count alone cannot identify the installed project.
+
+For vanilla, check the enabled pack and the affected menu or asset. Distinguish copying files, enabling the package and observing the change.
+
+## 5. Check capability behavior
+
+Ask the player to check the requested effect and an unaffected case. For example, compare the recipe with seven Dirt Blocks and with one fewer.
+
+After removal, use a fresh run to check the original behavior. For a language pack, compare the targeted label and one unchanged menu item.
+
+Say whether each result came from visible play or a headless run. See [failure checks](../../../docs/traps.md) if the result differs.
+
+Use `mod-page` for a finished-mod summary only when the session has a writable bound mod directory. Otherwise, summarize in text.

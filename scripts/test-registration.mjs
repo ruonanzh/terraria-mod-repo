@@ -50,3 +50,89 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     );
   assert.deepEqual(readdirSync("editors"), ["terraria_mod_page"]);
 });
+
+const skill = (name) =>
+  readFileSync(join(".pi/skills", name, "SKILL.md"), "utf8");
+
+test("player-facing guidance names defaults, destructive changes and read-only fallbacks", () => {
+  const text = skill("how-to-speak");
+  assert.match(text, /name every default/i);
+  assert.match(text, /what will be lost/i);
+  assert.match(text, /Game Helper[\s\S]*answer in text/i);
+  assert.match(text, /tool failure from mod failure/i);
+  assert.match(text, /build number/i);
+});
+
+test("setup checks paths before the selected runtime and rechecks after guidance", () => {
+  const text = skill("setup-workspace");
+  assert.match(
+    text,
+    /try_set_game_dir[\s\S]*set_game_dir[\s\S]*check_game_paths[\s\S]*check_runtime[\s\S]*install_runtime[\s\S]*check_runtime/,
+  );
+  assert.match(text, /wait for its result/i);
+  assert.match(text, /pack[\s\S]*tml[\s\S]*code/);
+});
+
+test("creation separates questions, proposals, implementation and game evidence", () => {
+  const text = skill("mod-creator");
+  assert.match(text, /which cause remains unconfirmed/i);
+  assert.match(text, /only file to write before confirmation/i);
+  assert.match(text, /save and load paths/i);
+  assert.match(text, /recipe 7[\s\S]*world/);
+  assert.match(text, /never start tModLoader to test a vanilla pack/i);
+});
+
+test("installation distinguishes loader counts, project identity and behavior after removal", () => {
+  const text = skill("mod-installer");
+  assert.match(text, /current launch log/i);
+  assert.match(text, /receipt/i);
+  assert.match(text, /fresh run/i);
+  assert.match(
+    text,
+    /without a writable bound mod directory|otherwise, summarize in text/i,
+  );
+});
+
+test("skills do not direct players to another game's loader or maintainer scripts", () => {
+  for (const name of readdirSync(".pi/skills"))
+    assert.doesNotMatch(
+      skill(name),
+      /GDPatch|RitsuLib|AOTA|Godot|node scripts\//i,
+    );
+});
+
+test("registered tools expose English discovery hints and name their own workflow steps", async () => {
+  const issues = [];
+  for (const file of readdirSync(".pi/extensions").filter((f) =>
+    f.endsWith(".ts"),
+  )) {
+    const { default: register } = await import("../.pi/extensions/" + file);
+    register({
+      registerTool(tool) {
+        if (!tool.promptSnippet?.trim())
+          issues.push(tool.name + " missing snippet");
+        if (
+          !tool.promptGuidelines?.length ||
+          !tool.promptGuidelines.every((s) => s.includes(tool.name))
+        )
+          issues.push(tool.name + " missing named usage guidance");
+        const text = [
+          tool.description,
+          tool.promptSnippet,
+          ...(tool.promptGuidelines ?? []),
+        ].join(" ");
+        assert.doesNotMatch(text, /GDPatch|RitsuLib|AOTA|Godot/i);
+      },
+    });
+  }
+  assert.deepEqual(issues, []);
+});
+
+test("asset replies distinguish evidence, source paths and preview targets", () => {
+  const reply = skill("how-to-speak");
+  assert.match(reply, /%20.*%28.*%29.*%23.*%25/);
+  assert.match(reply, /pixel differences/i);
+  assert.match(reply, /numeric build/i);
+  assert.match(reply, /fallback behavior/i);
+  assert.match(skill("mod-creator"), /tableKey/);
+});
