@@ -1,6 +1,6 @@
 ---
 name: setup-workspace
-description: 'Use for initial setup, after the game path or machine changes, or when the player asks whether the workspace is ready.'
+description: 'Use before creating or revising a Terraria mod, after a path or machine change, or when the player asks whether the workspace is ready.'
 ---
 
 # Get the workspace ready
@@ -9,7 +9,7 @@ description: 'Use for initial setup, after the game path or machine changes, or 
 
 ## 1. Required input
 
-Find the game yourself first. Ask for the game directory only when discovery fails.
+Reuse a recorded path when available. If the location is unknown, try automatic discovery before asking the player for a directory.
 
 | Item | Default |
 |---|---|
@@ -18,11 +18,13 @@ Find the game yourself first. Ask for the game directory only when discovery fai
 
 ## 2. Steps
 
-During setup, run each step separately. Wait for its result before starting the next step.
+Run each step separately. Wait for its result before starting the next step. This also applies inside `codemode`. Never run discovery, path checks, and runtime checks in parallel. Wait for setup to pass before looking up game data or calling `create_mod_folder`.
 
-1. Reuse a recorded path for a read-only check. For initial discovery, run `try_set_game_dir`. If discovery fails, ask for the install directory and record it with `set_game_dir`. Use `gameDir` for Terraria and `tmlDir` for tModLoader. They can be in different Steam libraries.
+For the same workspace and target in this session, reuse successful checks while the paths, game build, and prerequisites remain unchanged. Repeat the affected checks after a change or a failed lookup.
+
+1. If a path is already recorded, go to step 2. Otherwise, run `try_set_game_dir`. If discovery fails, ask for the missing directory and record it with `set_game_dir`. Use `gameDir` for Terraria and `tmlDir` for tModLoader. They can be in different Steam libraries.
 2. Once the path is recorded or confirmed, run `check_game_paths` without arguments. Check the reported paths and any fallback warnings.
-3. If the path check fails, follow its recovery instruction and repeat the check.
+3. If the path check fails, stop. For a missing or stale path, repeat discovery and then run `check_game_paths` again. If discovery cannot find the installation, ask for the missing path. Do not continue until the check returns PASS.
 4. Only after `check_game_paths` returns PASS, run `check_runtime` with the selected target. For missing prerequisites, run `install_runtime` with the same target. It provides guidance only. Recommend only components in the missing list. The .NET 8 runtime and an SDK at version 8 or later can have different versions. After the player finishes setup, run `check_runtime` again.
 
 Keep the two installation roots separate. Never install a loader into Terraria. Check each Workshop separately. A missing Workshop directory does not establish subscription status or prevent local work.

@@ -20,7 +20,8 @@ export default function register(pi: ExtensionAPI) {
     promptSnippet:
       "Install a validated project or remove its recorded game copy",
     promptGuidelines: [
-      "For installation, run install_mod after validate_mod passes.",
+      "Use install_mod with action=install only when the player explicitly requests installation or an update to the game copy and validate_mod has passed for this version.",
+      "Design approval alone does not authorize install_mod. Keep the validated project in the workspace unless the player requested installation.",
       "Use install_mod with action=uninstall when the player requests removal.",
     ],
     parameters: Type.Object({

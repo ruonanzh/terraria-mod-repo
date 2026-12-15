@@ -11,9 +11,9 @@ Use existing game art to test gameplay by default. Create new art only when the 
 
 1. Read [the documentation index](../../../docs/INDEX.md) and open the entry matching the request. Prefer game code, original resources, and current behavior when they differ from the guide.
 2. For a research-only question, use the lookup steps below. Answer in the player's language and stop without creating a project. For a reported failure, distinguish the documented case from the player's run. State which cause remains unconfirmed and what evidence would distinguish it.
-3. For a mod request, identify the target, the change, and the result the player can observe. Use the closest reference. Before confirmation, use the relevant lookup below to resolve facts that affect the proposal.
-4. As soon as those facts are established, present the proposal. Reuse the bound project. If needed, bind a directory with `create_mod_folder` before the first write. Use the Page rules in `mod-page` to write the proposal under `.preview/`. Skip the maintainer directory `scripts/` during mod sessions.
-5. Show the page to the player and end the turn. The proposal page is the only file to write before confirmation. Process feedback through `mod-page`. Wait for explicit confirmation before implementing. Never write another project.
+3. For a request to make or change a mod, identify the target, the change, and the result the player can observe. Follow `setup-workspace` first. Use `pack` for a vanilla resource pack or `tml` for a gameplay mod. If setup is blocked, explain what is missing and stop. Once setup passes, use the closest reference and the lookup steps below to resolve facts that affect the proposal.
+4. Reuse the bound project. If none is bound, call `create_mod_folder` once and wait for it to succeed. For a new design or a change to the agreed behavior, values, or wording, follow `mod-page` and write the proposal under `.preview/`. If a bug prevents the already confirmed design from working, go directly to the implementation, validation, and testing steps in the bound project. Skip the maintainer directory `scripts/` during mod sessions.
+5. Show the proposal and end the turn. The proposal page is the only file to write before confirmation. If the player changes the request, update that page and wait for confirmation of the revised design. Ask about the design alone. Never include installation in that question. Never write another project.
 
 ## Look up an open question
 
@@ -59,4 +59,4 @@ node tools/headless-test/run.ts your_mods/clay_recipe world
 
 ## Install when requested
 
-When the player requests installation into their game, follow `mod-installer`. Report isolated test results separately from observations in the player's installation.
+After validation and testing, report the result. Leave the game copy unchanged unless the player explicitly requested installation or an update for this version. If they did, follow `mod-installer` without asking again. Report isolated test results separately from observations in the player's installation.
