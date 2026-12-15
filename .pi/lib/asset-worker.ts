@@ -7,7 +7,7 @@ export function previewMarkdown(path: string) {
   const target = pathToFileURL(path)
     .href.replaceAll("(", "%28")
     .replaceAll(")", "%29");
-  return `![Texture comparison](${target})`;
+  return `![Texture comparison](${target})\n\n[Open texture comparison](${target})`;
 }
 
 // The extensions can be loaded separately in more than one workspace.

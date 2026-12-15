@@ -36,7 +36,7 @@ Include the actual mod directory, asset directories, and PNG file name. Check th
 Copy the encoded target from the tool when available.
 Use `%20` for a space, `%28` for `(`, `%29` for `)`, `%23` for `#`, and `%25` for `%`.
 
-For a read-only comparison without a bound project, use the actual preview path from the tool. Do not create a project to display it. Pixel differences alone cannot tell you how an artist made a texture. Describe visible differences and give each source.
+For a read-only comparison without a bound project, use the actual preview path from the tool. Keep both the inline preview and the separate file link in your reply. Do not create a project to display it. Pixel differences alone cannot tell you how an artist made a texture. Describe visible differences and give each source.
 
 ## Describe what the player can check
 

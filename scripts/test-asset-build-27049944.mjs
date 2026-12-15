@@ -36,6 +36,10 @@ test(
           /!\[Texture comparison\]\((file:\/\/[^)]+)\)/,
         );
         assert(match, "Provide the preview as a ready-to-use chat image");
+        assert(
+          content[0].text.includes(`\n\n[Open texture comparison](${match[1]})`),
+          "Provide a separate file link when the inline image is unavailable",
+        );
         assert.equal(
           fs.readFileSync(new URL(match[1])).toString("base64"),
           content[1].data,

@@ -62,7 +62,7 @@ export default function register(pi: ExtensionAPI) {
         " " +
         truncate(body) +
         (details.preview
-          ? "\nChat Markdown. Use the player's language in the label. Keep the link target.\n" +
+          ? "\nChat Markdown. Include both the preview and the separate file link. Use the player's language in the labels. Keep the link targets.\n" +
             previewMarkdown(details.preview)
           : "") +
         (details.next ? "\nNEXT: " + details.next : "");
