@@ -34,12 +34,13 @@ test(
       JSON.stringify({
         gameDir,
         workshopDir,
-        gameAssembly: paths.gameAssembly,
+        gameAssembly: join(gameDir, "Terraria.exe"),
         gameBuild: paths.gameBuild,
       }),
     );
     const images = "Content/Images";
     mkdirSync(join(gameDir, images), { recursive: true });
+    cpSync(paths.gameAssembly, join(gameDir, "Terraria.exe"));
     const key = "Images/Inventory_Back";
     const data = readFileSync(
       join(paths.gameDir, images, "Inventory_Back.xnb"),

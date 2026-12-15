@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import {
   cpSync,
+  mkdirSync,
   mkdtempSync,
   rmSync,
   writeFileSync,
@@ -44,6 +45,16 @@ test("pack validation and transaction boundaries", async (t) => {
   writeFileSync(join(cwd, ".gamer-agent.local.json"), JSON.stringify(state));
   const first = readFileSync(file, "utf8");
   writeFileSync(join(cwd, ".gamer-agent.local.json"), "{}");
+  assert.match((await validate(mod)).text, /^PARTIAL/);
+  writeFileSync(join(cwd, ".gamer-agent.local.json"), JSON.stringify(state));
+  assert.equal((await validate(mod)).ok, true);
+  mkdirSync(join(cwd, "moved"));
+  writeFileSync(join(cwd, "moved", "Terraria.exe"), "second build");
+  writeFileSync(
+    join(cwd, ".gamer-agent.local.json"),
+    JSON.stringify({ ...state, gameDir: join(cwd, "moved") }),
+  );
+  await assert.rejects(verified(mod));
   assert.match((await validate(mod)).text, /^PARTIAL/);
   writeFileSync(join(cwd, ".gamer-agent.local.json"), JSON.stringify(state));
   assert.equal((await validate(mod)).ok, true);

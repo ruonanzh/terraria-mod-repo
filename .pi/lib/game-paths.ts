@@ -32,7 +32,20 @@ export interface Paths {
 const file = (cwd: string) => join(cwd, ".gamer-agent.local.json");
 export function readPaths(cwd: string): Paths {
   try {
-    return JSON.parse(readFileSync(file(cwd), "utf8"));
+    const state: Paths = JSON.parse(readFileSync(file(cwd), "utf8"));
+    // The desktop path picker only updates gameDir. Discard stale derived values on read.
+    if (
+      state.gameDir &&
+      state.gameAssembly &&
+      inspect(state.gameDir, "105600")?.assembly !== state.gameAssembly
+    ) {
+      delete state.gameAssembly;
+      delete state.gameVersion;
+      delete state.gameBuild;
+      delete state.workshopDir;
+      delete state.runtime;
+    }
+    return state;
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
     throw Error("STATE_READ: Check .gamer-agent.local.json", { cause: e });
