@@ -1,4 +1,4 @@
-# unfake portrait converter
+# unfake pixel art converter
 
 The source and Cargo lockfile match the copy in `ruonanzh/probably-stolen-mod-repo` at commit `54bf2b5`.
 That repository identifies upstream as `jenissimo/unfake.js`, version `v1.4.0`, commit `663686899e8394dfda25efd7f2a947f008c6f676`.

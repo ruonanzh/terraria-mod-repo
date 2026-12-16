@@ -1,7 +1,7 @@
-# FFmpeg tools for battle videos
+# FFmpeg tools for Terraria walk cycles
 
 The workspace bundles FFmpeg and ffprobe for Apple Silicon macOS and Windows x64.
-The battle video tool uses these programs to inspect MP4 files, extract frames, and create GIF previews.
+The video tool uses these programs to inspect cached MP4 files and extract frames.
 
 | Platform | FFmpeg bytes | ffprobe bytes | Checksums |
 | --- | ---: | ---: | --- |
@@ -39,6 +39,9 @@ After replacing a bundled pair, record its new hashes and file sizes.
 node --test scripts/test-battle-video-decoder.mjs scripts/test-battle-video-tool.mjs
 ```
 
-On each platform, process an existing battle video through `generate_2d_asset` with `action=process` and `type=battle_video`.
+On each platform, use `generate_2d_asset` with `type=town_npc`, `action=process` and `video=process` for a cached walk video.
 Confirm that the tool runs the bundled pair with system FFmpeg absent.
-Check for eight output frames and a one-second GIF.
+Reuse the bound project, original reference and video job name. Omit `frames` to check the default selection.
+In `.pi/lib/battle-video-decode.ts`, the decoder selects 8 frames by default and reads the final frame separately.
+In `.pi/lib/battle-video-tool.ts`, check the selected PNGs and compare `tail-check.png` with the first frame and approved pose.
+Use `action=assemble` without `video` to map the selected poses into a sheet. Review the APNG for a multi-frame state with a playback rate.

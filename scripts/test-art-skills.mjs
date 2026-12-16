@@ -73,3 +73,13 @@ test('Documented art calls use registered fields and omit provider boilerplate',
   assert.deepEqual(jobs.map(p => p.video), ['submit', 'resume', 'process'])
   assert.equal(new Set(jobs.map(p => p.name)).size, 1)
 })
+
+test('Vendor instructions match cached video selection and sheet previews', async () => {
+  const { VIDEO_FRAME_COUNT } = await import('../.pi/lib/battle-video-decode.ts')
+  const usage = readFileSync(new URL('../vendor/ffmpeg/README.md', import.meta.url), 'utf8')
+  for (const term of ['type=town_npc', 'action=process', 'video=process', VIDEO_FRAME_COUNT + ' frames', 'tail-check.png', 'APNG']) {
+    assert.ok(usage.includes(term), term)
+  }
+  assert.doesNotMatch(usage, /type=battle_video|\bGIF\b/i)
+  assert.match(readFileSync(new URL('../vendor/unfake/README.md', import.meta.url), 'utf8'), /^# unfake pixel art/)
+})
