@@ -31,8 +31,10 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   });
   const extension = await jiti.import("../.pi/extensions/generate-2d-asset.ts");
   let fields;
+  let description;
   extension.default({
     registerTool(tool) {
+      description = tool.description;
       fields = tool.parameters.properties;
     },
   });
@@ -57,7 +59,17 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   );
   assert.match(fields.gradient.description, /Required for mode=gradient/);
   assert.match(fields.recolor.description, /action=process only/);
-  assert.match(fields.mask.description, /process.*recolor/);
+  for (const text of [
+    description,
+    fields.palette.description,
+    fields.canvas.description,
+  ])
+    assert.match(text, /action=generate for static images/);
+  assert.match(fields.name.description, /action=process for static images/);
+  assert.match(
+    fields.mask.description,
+    /action=generate and action=process for static images.*recolor/,
+  );
 });
 test("registered offline processing delivers inline PNG and encoded relative links", async (t) => {
   let tool;

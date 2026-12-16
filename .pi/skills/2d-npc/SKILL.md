@@ -16,7 +16,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<rest_frame_png>` | The complete 32 by 26 resting frame cropped from NPC_1. |
 | `<pose_name>` | A fresh preview name for the resting pose. |
 | `<approved_concept_png>` | The exact concept PNG approved by the player. Reuse it for related poses. |
-| `<palette_gpl>` | The approved GPL palette in the bound mod. For a palette saved by a still call, use its `palettePath`. |
+| `<palette_gpl>` | The approved GPL palette in the bound mod. If the call that generated a static image saved the palette, use its `palettePath`. |
 | `<slime_sheet_png>` | The complete original NPC_1 sheet used for the frame crop. |
 | `<sheet_name>` | A fresh preview name for the assembled sheet. |
 | `<pose_png>` | The finished resting pose at the generation call's `path`. Use it for cell 0 after approval. |

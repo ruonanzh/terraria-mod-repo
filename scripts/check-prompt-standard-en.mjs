@@ -13,6 +13,7 @@
  *   4. No marketing adjective: seamless, robust, cutting-edge, powerful, best-in-class.
  *   5. No descriptive sentence longer than 25 words.
  *   6. No `folder` outside a literal. The standard uses `directory`.
+ *   7. Flag common uses of `still` as an art term, including skill descriptions.
  *
  * Usage: node scripts/check-prompt-standard-en.mjs
  */
@@ -25,6 +26,14 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SKIP_DIRS = new Set([".git", "node_modules", "your_mods", "bin", "obj"]);
 
 const MAX_WORDS = 25;
+
+// Require noun context for "call" and "retry". Both can be verbs after the adverb "still".
+const ART_TERMS = [
+  /\bstill[ -]+(?:images?|generation)\b/i,
+  /\b(?:a|the|any|each|another|one|new|finished|original|first|next|previous|all)\s+still[ -]+(?:calls?|retr(?:y|ies))\b/i,
+  /\b(?:a|the|another|each|any)\s+(?:(?:approved|generated)\s+)?still(?=$|[.,!?:|'"]|\s+(?:from|for|before|after|with|to|in|as|and|or|is)\b)/i,
+  /\bstills\b/i,
+];
 
 const MARKETING = [
   /\bseamless(ly)?\b/i,
@@ -118,7 +127,11 @@ for (const file of collect()) {
         "Use English prose. Localized strings belong inside code examples.",
       );
     }
-    // Frontmatter and table rules are structure, not prose.
+    const visible = text.replace(/\]\([^)]*\)/g, "]").replace(/\*\*/g, "");
+    if (ART_TERMS.some((pattern) => pattern.test(visible))) {
+      report(file, n, "term", 'Use "static image" for artwork or "frame" for part of an animation.');
+    }
+    // Other prose checks skip frontmatter.
     if (/^[a-z_]+:\s/.test(text) && n <= 10) return;
 
     if (text.includes(";")) {

@@ -248,7 +248,7 @@ test("memberListHeader says when the member list was cut", () => {
   assert.equal(memberListHeader(3, false), "# members in this file: 3 listed");
   assert.equal(
     memberListHeader(60, true),
-    "# members in this file: 60 listed - capped at 60 members; search for the member instead",
+    "# members in this file: 60 listed - capped at 60 members. Search for the member instead",
   );
 });
 

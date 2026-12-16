@@ -34,7 +34,7 @@ export default function register(pi: ExtensionAPI) {
         Type.Integer({
           minimum: 1,
           maximum: 500,
-          description: "Result limit, default 50",
+          description: "Maximum output lines including headers. Defaults to 50.",
         }),
       ),
       offset: Type.Optional(

@@ -18,8 +18,8 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<walk_page_png>` | The corrected pose page with the first walk pose in its top-left 40 by 56 rectangle. |
 | `<walk_frame_png>` | The original 40 by 56 walk frame cropped from the Guide sheet. Reuse its exact path for resume and process. |
 | `<video_job_name>` | A fresh name for submission. Reuse it to resume the job and process the saved clip. |
-| `<approved_pose_png>` | The approved native-size first frame checked against the original walk frame. Use the finished still call's `path` for a generated pose. |
-| `<palette_gpl>` | The approved GPL palette in the bound mod. For a palette saved by a still call, use its `palettePath`. |
+| `<approved_pose_png>` | The approved native-size first frame checked against the original walk frame. For a generated pose, use the `path` returned by the call that generated it. |
+| `<palette_gpl>` | The approved GPL palette in the bound mod. If the call that generated a static image saved the palette, use its `palettePath`. |
 
 Read TownNPCProfiles.cs, Main.cs and NPC.cs. Confirm the body, head and variant keys together.
 For the Siamese cat use the cat template after verifying 28 cells of 44 by 40. Compare the other five variants unchanged.

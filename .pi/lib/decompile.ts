@@ -450,7 +450,7 @@ export function memberListHeader(
   limit = 60,
 ): string {
   const cut = capped
-    ? ` - capped at ${limit} members; search for the member instead`
+    ? ` - capped at ${limit} members. Search for the member instead`
     : "";
   return `# members in this file: ${members} listed${cut}`;
 }

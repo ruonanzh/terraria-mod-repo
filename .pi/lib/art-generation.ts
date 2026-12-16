@@ -65,7 +65,7 @@ export const generationFields = {
       minItems: 2,
       maxItems: 2,
       description:
-        "Optional [width,height] in pixels for refs or static generate. Omit to fit the reference automatically.",
+        "Optional [width,height] in pixels for refs or action=generate for static images. Omit to fit the reference automatically.",
     }),
   ),
   video: Type.Optional(

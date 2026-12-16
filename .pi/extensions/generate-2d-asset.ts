@@ -46,7 +46,7 @@ export default function register(pi: ExtensionAPI) {
     name: "generate_2d_asset",
     label: "Create Terraria art",
     description:
-      "Measure a Terraria PNG with refs. After paid confirmation, static generate saves raw art, processes it, checks the result and returns a comparison preview and review card under the bound modDir. Use process for offline adjustments, check to inspect a PNG or recolor to edit the reference offline. Use assemble with a verified sheet layout for frame mapping.",
+      "Measure a Terraria PNG with refs. After paid confirmation, action=generate for static images saves the raw PNG, processes it and checks the result. It returns a comparison preview and review card under the bound modDir. Use process for offline adjustments, check to inspect a PNG or recolor to edit the reference offline. Use assemble with a verified sheet layout for frame mapping.",
     promptSnippet: "Measure, recolor, generate and verify Terraria PNG art.",
     promptGuidelines: [
       "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Review the returned preview. For adjustments use process with the cached raw PNG.",
@@ -68,7 +68,7 @@ export default function register(pi: ExtensionAPI) {
       name: Type.Optional(
         Type.String({
           description:
-            "Required for generate. Use a fresh job name of 1 to 100 ASCII letters, digits, underscores or hyphens. Omit for automatic naming in static process.",
+            "Required for generate. Use a fresh job name of 1 to 100 ASCII letters, digits, underscores or hyphens. Omit for automatic naming with action=process for static images.",
         }),
       ),
       prompt: Type.Optional(
@@ -80,7 +80,7 @@ export default function register(pi: ExtensionAPI) {
       mask: Type.Optional(
         Type.String({
           description:
-            "Use a project PNG the same size as the reference. For static generate and process, nonzero alpha selects cells. For recolor, nonzero alpha selects pixels.",
+            "Use a project PNG the same size as the reference. When using action=generate and action=process for static images, nonzero alpha selects cells. For recolor, nonzero alpha selects pixels.",
         }),
       ),
       mode: Type.Optional(
@@ -122,7 +122,7 @@ export default function register(pi: ExtensionAPI) {
           [Type.String(), Type.Array(Type.String(), { maxItems: 256 })],
           {
             description:
-              "Required for static generate. Use up to 256 #RRGGBB colors or a project file in GPL or one-color-per-line format.",
+              "Required when using action=generate for static images. Use up to 256 #RRGGBB colors or a project file in GPL or one-color-per-line format.",
           },
         ),
       ),

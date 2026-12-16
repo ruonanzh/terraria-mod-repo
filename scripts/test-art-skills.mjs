@@ -20,7 +20,7 @@ test('Art overview routes a local recolor without a paid retry', () => {
   assert.ok(call.mask && call.reference && !call.source)
   for (const [, href] of text.matchAll(/\]\(([^)#]+)/g)) assert.ok(existsSync(new URL(href, overview)), href)
 })
-test('Generated stills include a comparison and visual review', () => {
+test('Generated static images include a comparison and visual review', () => {
   const text = readFileSync(overview, 'utf8')
   for (const term of ['image 1', 'image 2', 'image 3', 'origin', 'mask', 'unselected', 'restore', '## Process and review',
     'automatically prepares', 'comparison preview', 'silhouette', 'shading', 'pixel scale',

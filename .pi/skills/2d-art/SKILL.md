@@ -61,7 +61,7 @@ Never save credentials. If generation is unavailable, use an approved local imag
 
 ## Process and review
 
-For still images, `action=generate` automatically prepares the reference, generates the artwork, restores the original pixel scale and returns a comparison preview.
+For static images, `action=generate` automatically prepares the reference, generates the artwork, restores the original pixel scale and returns a comparison preview.
 
 Use `action=process` to reprocess a cached source without another paid generation.
 
@@ -86,7 +86,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | Placeholder | Value |
 | --- | --- |
 | `your_mods/<mod_directory_name>` | The bound mod directory. |
-| `<reference_png>` | The extracted original for the selected slot. Reuse it for recolor and check. For a still retry, use the exact original from the generation call. |
+| `<reference_png>` | The extracted original for the selected slot. Reuse it for recolor and check. To process the cached PNG offline, use the exact original from the generation call. |
 | `<recolor_name>` | A fresh name for the recolor. |
 | `<source_color>` | A visible `#RRGGBB` color from the `palette` returned by refs. |
 | `<target_color>` | The approved replacement color in `#RRGGBB` format. |
@@ -94,7 +94,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<check_name>` | A fresh name for the comparison. |
 | `<finished_png>` | The recolor call's `path` or the finished candidate PNG to check. |
 | `<retry_name>` | A fresh name for the retry. Keep the first result. |
-| `<raw_png>` | The `raw` PNG path returned by the original still generation call. |
+| `<raw_png>` | The `raw` PNG path returned by the call that generated the static image. |
 | `<tile_sheet_png>` | The complete original Tiles_59 PNG extracted for this build. |
 | `<chair_sheet_png>` | The complete original Tiles_15 PNG extracted for this build. |
 
@@ -110,7 +110,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 {"action":"check","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<check_name>","source":"<finished_png>"}
 ```
 
-To retry a still from [Items](../2d-item/SKILL.md), reuse its original reference and cached raw PNG.
+For [Items](../2d-item/SKILL.md), process the cached PNG offline using the original reference and the raw PNG returned by `action=generate`.
 
 ```json
 {"action":"process","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<retry_name>","source":"<raw_png>"}

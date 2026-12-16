@@ -13,7 +13,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | Placeholder | Value |
 | --- | --- |
 | `your_mods/<mod_directory_name>` | The bound mod directory. |
-| `<reference_png>` | The extracted same-use original item icon. Keep this reference for any still retry. |
+| `<reference_png>` | The extracted same-use original item icon. Keep this reference to process the cached PNG offline. |
 | `<item_name>` | A fresh preview name for the generated icon. |
 | `<star_sheet_png>` | The complete original Item_75 sheet extracted for this build. |
 | `<star_sheet_name>` | A fresh preview name for the assembled sheet. |
@@ -32,7 +32,7 @@ Replace the example bottle prompt and colors with the requested design and appro
 {"action":"generate","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
 ```
 
-Review the returned comparison preview. Approve the still before deriving light changes locally.
+Review the returned comparison preview. Approve the static image before deriving light changes locally.
 
 ## Distinguish animation from state changes
 

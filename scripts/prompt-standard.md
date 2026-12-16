@@ -4,6 +4,11 @@
 
 Use Resource Packs for the vanilla list and Mods for tModLoader packages. Preserve identifiers such as UI.ResourcePacks and DirtBlock.
 
+Use "static image" or "static images" for artwork without animation. Avoid "still image" and "still" as an art noun.
+Use "frame" for one image in an animation. Keep literals such as `type=static` intact.
+Keep "still" as an adverb when it means "even now".
+Say "process the cached PNG offline" when reusing existing output. Say "generate a new static image" when requesting new artwork.
+
 ## Instructions
 
 Write short English sentences. Use directory for a path. Avoid semicolons, vague lists and marketing claims.
