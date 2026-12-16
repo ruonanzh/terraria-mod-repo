@@ -7,7 +7,30 @@ const escape = (text) =>
     .replaceAll('"', "&quot;");
 const img = (bytes, w, h, alt) =>
   `<img src="data:image/png;base64,${bytes.toString("base64")}" width="${w}" height="${h}" alt="${escape(alt)}">`;
-export function renderArtCard(name, original, asset, zoom, sheet) {
+function itemViews(item) {
+  if (item === undefined) return "";
+  if (!item)
+    return '<p class="notice">Game textures unavailable. Only the sprite comparison is shown.</p>';
+
+  function row(pair, title, scale = 2) {
+    const { width, height } = readPngSize(pair.original);
+    const cell = (bytes, label) =>
+      `<td>${img(bytes, width * scale, height * scale, title + " · " + label)}</td>`;
+    return `<tr><th scope="row">${title}</th>${cell(pair.original, "Original")}${cell(pair.finished, "Proposal")}</tr>`;
+  }
+  const shown = item.held === "shown" && item.right && item.left;
+  return `<section class="scenes">
+<h2>Item preview</h2><p>Offline simulation. Appearance in Terraria may differ.</p>
+<table><thead><tr><td></td><th scope="col">Original</th><th scope="col">Proposal</th></tr></thead>
+<tbody>${row(item.slot, "Inventory slot", 3)}${row(item.world, "World drop")}
+${shown ? row(item.right, "Held item · Facing right") + row(item.left, "Held item · Facing left") : ""}
+</tbody></table>
+${shown ? "" : item.held === "hidden" ? "<p>This item is hidden while in use.</p>" : "<p>Held preview pending. Check the pose in Terraria.</p>"}
+${item.clipped ? '<p class="notice">Some pixels fall outside the preview. Check the item in Terraria.</p>' : ""}
+</section>`;
+}
+
+export function renderArtCard(name, original, asset, zoom, sheet, item) {
   function preview(bytes, title, scale) {
     const { width, height } = readPngSize(bytes);
     return (
@@ -39,7 +62,7 @@ export function renderArtCard(name, original, asset, zoom, sheet) {
             "</section>",
         )
         .join("") +
-      "</main><h2>Complete sheets</h2>"
+      "</main>"
     : "";
 
   function iconViews(bytes, title) {
@@ -50,12 +73,38 @@ export function renderArtCard(name, original, asset, zoom, sheet) {
   }
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(name)}</title><style>
-:root{--ground:#111827;--panel:#1d2940;--frame:#405570;--accent:#49c6b9;--heading:#f4eddb;--text:#f7f3ee}
-*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1200px;background:var(--ground);color:var(--text);font:16px/1.5 system-ui,sans-serif}
-h1,h2{color:var(--heading);font-family:serif}main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr))}
-section,textarea{background:var(--panel);border:1px solid var(--frame);padding:16px;min-width:0}
-img{image-rendering:pixelated;display:block}.large,.native{overflow:auto}.native{display:flex;align-items:center;gap:8px}.native span{padding:8px;background:#eee}.native span+span{background:#161616}
-label{display:block;color:var(--accent);margin-top:20px}textarea{width:100%;font:inherit;color:var(--text)}
-</style><body><h1>${escape(name)}</h1>${review}<main>${iconViews(original, "Original")}${iconViews(asset, "Proposal")}</main>
-<label>What should change?<textarea name="feedback" rows="4"></textarea></label></body></html>`;
+body.art-document{margin:0;background:#111827}
+.art-card{--ground:#111827;--panel:#1d2940;--frame:#405570;--accent:#49c6b9;--heading:#f4eddb;--text:#f7f3ee}
+.art-card,.art-card *{box-sizing:border-box}.art-card{container-type:inline-size;margin:auto;padding:24px;max-width:1200px;background:var(--ground);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+.art-card h1,.art-card h2{color:var(--heading);font-family:serif}.art-card main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr))}
+.art-card section,.art-card textarea{background:var(--panel);border:1px solid var(--frame);padding:16px;min-width:0}
+.art-card img{image-rendering:pixelated;display:block}.art-card .large,.art-card .native{overflow:auto}.art-card .native{display:flex;align-items:center;gap:8px}.art-card .native span{padding:8px;background:#eee}.art-card .native span+span{background:#161616}
+.art-card label{display:block;color:var(--accent);margin-top:20px}.art-card textarea{width:100%;font:inherit;color:var(--text)}
+${
+  item === undefined
+    ? ""
+    : `
+.art-card{max-width:960px;padding:clamp(10px,3vw,24px);overflow-wrap:anywhere}
+.art-card main:last-of-type section{text-align:center}.art-card .large img{margin:auto;max-width:none}.art-card .native{justify-content:safe center}.art-card .native img{max-width:none}
+.art-card thead td{width:24%}
+.art-card h1,.art-card h2{margin:0 0 12px;font-family:inherit;line-height:1.2}.art-card h2{font-size:20px}
+.art-card h1:before{content:"";display:inline-block;width:8px;height:8px;margin:0 18px 6px 8px;background:#e0fff4;box-shadow:-6px 0 var(--accent),6px 0 var(--accent),0 -6px var(--accent),0 6px var(--accent)}
+.art-card .scenes{margin-bottom:24px;padding:clamp(8px,2vw,20px);border-top:3px solid var(--accent)}
+.art-card .scenes p{margin:8px 0;color:#c2d1e5;font-size:14px}
+.art-card table{width:100%;border-collapse:collapse;table-layout:fixed}
+.art-card th,.art-card td{padding:8px;border-bottom:1px solid var(--frame)}
+.art-card th{font-size:15px;font-weight:600}.art-card thead th:last-child{color:var(--accent)}
+.art-card tbody th{text-align:left}.art-card tbody td{background:#152037}.art-card tbody td+td{border-left:1px solid var(--frame)}
+.art-card td img{margin:auto}
+.art-card p.notice,.art-card .scenes p.notice{padding:10px;background:#362d26;color:#ffda93;border-left:3px solid #ffc863}
+@container(max-width:710px){
+.art-card tr{display:grid;grid-template-columns:1fr 1fr}.art-card thead td{display:none}
+.art-card tbody th{grid-column:span 2;text-align:center;font-size:14px}
+.art-card td{padding:6px 0;display:grid;place-items:center}
+}
+@container(max-width:500px){.art-card td img{width:112px;height:auto;max-width:100%}.art-card td img[width="156"]{width:104px}}
+`
+}
+</style><body class="art-document"><div class="art-card"><h1>${escape(name)}</h1>${itemViews(item)}${review}${item !== undefined ? "<h2>Sprite comparison</h2>" : sheet ? "<h2>Complete sheets</h2>" : ""}<main>${iconViews(original, "Original")}${iconViews(asset, "Proposal")}</main>
+<label>What should change?<textarea name="feedback" rows="4"></textarea></label></div></body></html>`;
 }

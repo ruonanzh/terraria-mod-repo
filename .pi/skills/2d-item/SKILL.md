@@ -47,7 +47,7 @@ Use [static images](../2d-static/SKILL.md) for recoloring, generation, offline p
 For a redraw, replace the example subject and palette with the approved design.
 
 ```json
-{"action":"generate","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
+{"action":"generate","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","itemPreview":{"held":true},"palette":["#183644","#86e5ae","#ffffff"]}
 ```
 
 Inspect the comparison preview. Compare the visible outline and empty margins at native size.
@@ -81,8 +81,11 @@ Check the actual crop before approving details near the lower edge.
 
 Open `design-card.modpage.html`. Compare the original and finished PNG at native size and with nearest-neighbor zoom.
 The returned card shows the comparison and, for sheets, frame strips.
-Compose any needed scenes separately offline. Use the exact finished pixels and existing game art.
-Label these views as simulations. Do not pay to generate scenes.
+For static items, include `itemPreview` in each call that creates a card. The card shows the inventory slot and world drop.
+Set `held` to `true` to preview both directions. Set `held` to `false` if the game hides the sprite. Omit `held` if the pose is unknown.
+For a known hand position, set `itemPreview.grip` to `[x,y]` in pixels from the top left of the sampled frame.
+`item_sheet` cards include the inventory slot and world drop automatically. The food template also previews both held directions by default.
+These views are offline simulations. Do not pay to generate scenes.
 
 - Slot. Check apparent size and transparent padding.
 - Drop. Check contrast against the world background.

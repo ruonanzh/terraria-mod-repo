@@ -93,6 +93,9 @@ test('Item review covers in-game visuals and stays within art scope', () => {
 })
 test('Item cards distinguish simulated previews from in-game visibility', () => {
   const text = read('2d-item').toLowerCase()
+  assert.match(text, /"itempreview":\{"held":true\}/)
+  assert.match(text, /grip.*top left/)
+  assert.doesNotMatch(text, /compose any needed scenes separately/)
   assert.match(text, /\bcard\b/)
   assert.match(text, /simulat|mock[- ]?up|approximation/)
   assert.match(text, /in[- ]game|in terraria|running game/)

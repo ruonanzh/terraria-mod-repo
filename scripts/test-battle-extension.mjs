@@ -53,6 +53,23 @@ test("registered assembler delivers a comparison card and loop with no network s
   assert.equal(result.content[1].mimeType, "image/png");
   const card = readFileSync(join(cwd, result.details.card), "utf8");
   assert.ok(card.includes("Try-on"));
+  await assert.rejects(
+    tool.execute(
+      "tile",
+      {
+        action: "assemble",
+        type: "static",
+        reference,
+        modDir,
+        itemPreview: {},
+        sheet: { template: "tile", rows: 1, columns: 1, step: [32, 52] },
+      },
+      undefined,
+      undefined,
+      ctx,
+    ),
+    /INVALID_ITEM_PREVIEW/,
+  );
   assert.ok(card.includes("Illustrative"));
   assert.ok(
     card.includes(
@@ -90,6 +107,11 @@ test("registered assembler delivers a comparison card and loop with no network s
       undefined,
       ctx,
     );
+    const html = readFileSync(join(cwd, response.details.card), "utf8");
+    assert.equal(
+      html.includes("Game textures unavailable"),
+      type === "item_sheet",
+    );
     const loop = readFileSync(
       join(cwd, response.details.states[index].animated),
     );
@@ -98,4 +120,77 @@ test("registered assembler delivers a comparison card and loop with no network s
   assert.ok(
     readFileSync(join(cwd, result.details.card)).includes("data:image/png"),
   );
+});
+
+test("item scene budget preserves the assembled sheet, state loop and comparison", async (t) => {
+  let tool;
+  register({
+    registerTool(value) {
+      tool = value;
+    },
+  });
+  mkdirSync(".preview", { recursive: true });
+  const cwd = mkdtempSync(resolve(".preview/item-budget-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const modDir = "your_mods/Test",
+    reference = modDir + "/ref.png";
+  mkdirSync(join(cwd, modDir), { recursive: true });
+  mkdirSync(join(cwd, "tools"));
+  const png = (width, height) =>
+    encodePng({ width, height, rgba: Buffer.alloc(width * height * 4, 255) });
+  writeFileSync(join(cwd, reference), png(2, 2));
+  writeFileSync(join(cwd, modDir, "stage.png"), png(240, 56));
+  writeFileSync(
+    join(cwd, "tools/find-game-asset-worker.ts"),
+    `
+    import { workerData, parentPort } from "node:worker_threads";
+    import { mkdirSync, writeFileSync } from "node:fs";
+    import { tmpdir } from "node:os";
+    import { join } from "node:path";
+    import { randomUUID } from "node:crypto";
+    const dir = join(tmpdir(), "terraria-assets-v1");
+    mkdirSync(dir, { recursive: true });
+    const manifest = join(dir, randomUUID() + ".json");
+    const items = workerData.params.keys.map(() => ({ png: "your_mods/Test/stage.png" }));
+    writeFileSync(manifest, JSON.stringify({ items }));
+    parentPort.postMessage({ manifest, success: items.length });
+  `,
+  );
+  const ctx = {
+    cwd,
+    sessionManager: {
+      getEntries: () => [
+        { type: "custom", customType: "mod", data: { modPath: modDir } },
+      ],
+    },
+  };
+  const assemble = async (count) =>
+    (
+      await tool.execute(
+        "sheet",
+        {
+          action: "assemble",
+          type: "item_sheet",
+          reference,
+          modDir,
+          sheet: {
+            template: "custom",
+            rows: 1,
+            columns: 1,
+            step: [2, 2],
+            states: [{ name: "world", frames: Array(count).fill(0), fps: 10 }],
+          },
+        },
+        undefined,
+        undefined,
+        ctx,
+      )
+    ).details;
+  const normal = await assemble(2);
+  assert.match(readFileSync(join(cwd, normal.card), "utf8"), /Item preview/);
+  const large = await assemble(1900);
+  assert.equal(large.ok, true);
+  assert.deepEqual(readFileSync(join(cwd, large.output)), png(2, 2));
+  for (const path of [large.preview, large.card, large.states[0].animated])
+    assert.ok(readFileSync(join(cwd, path)).length);
 });

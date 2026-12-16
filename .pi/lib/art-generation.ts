@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { toolFailure } from "./mod-artifacts.ts";
 import { Type } from "typebox";
 import type { ArtParams } from "./static-art-tool.ts";
+import { validateItemPreview } from "./art-item-preview.ts";
 import { decodePng } from "./art-png.ts";
 import {
   createPaletteSwatch,
@@ -92,6 +93,7 @@ export async function runArtGeneration(
     const mod = findBoundMod(ctx, workspace, params);
     signal?.throwIfAborted();
     if (params.video) {
+      validateItemPreview(params, 0, 0);
       if (params.video === "submit" && params.action !== "generate")
         throw Error("INVALID_ACTION");
       if (params.video === "submit") {
@@ -117,6 +119,7 @@ export async function runArtGeneration(
 
     const source = readArtReference(workspace, mod, params.reference);
     const grid = measureGrid(source, params.block);
+    validateItemPreview(params, grid.width, grid.height);
     if (!grid.visible) throw Error("EMPTY_REFERENCE");
     if (grid.uncertain) throw Error("VERIFY_GRID");
     const canvas = artCanvas(grid.width, grid.height, params.canvas);
@@ -233,6 +236,7 @@ export async function runArtGeneration(
             reference: params.reference,
             name: params.name,
             action: "process",
+            itemPreview: params.itemPreview,
             source: raw,
             geometry,
             block: grid.block,

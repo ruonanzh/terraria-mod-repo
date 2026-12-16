@@ -54,6 +54,24 @@ export default function register(pi: ExtensionAPI) {
     parameters: Type.Object({
       action: Type.Union(actions.map((v) => Type.Literal(v))),
       type: Type.Union(artTypes.map((v) => Type.Literal(v))),
+      itemPreview: Type.Optional(
+        Type.Object(
+          {
+            held: Type.Optional(Type.Boolean()),
+            grip: Type.Optional(
+              Type.Array(Type.Integer({ minimum: 0 }), {
+                minItems: 2,
+                maxItems: 2,
+              }),
+            ),
+          },
+          {
+            additionalProperties: false,
+            description:
+              "Preview a static item in the inventory and world. Item sheets include these views automatically. Set held to true or false when known. Use grip for the hand position [x,y] in frame pixels.",
+          },
+        ),
+      ),
       modDir: Type.String(),
       reference: Type.String({
         description:

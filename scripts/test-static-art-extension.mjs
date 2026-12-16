@@ -51,6 +51,10 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   ])
     assert.ok(fields[key].description, key);
   assert.match(fields.source.description, /raw/);
+  assert.match(fields.itemPreview.description, /inventory and world/);
+  assert.equal(fields.itemPreview.properties.held.type, "boolean");
+  assert.equal(fields.itemPreview.properties.grip.minItems, 2);
+  assert.equal(fields.itemPreview.properties.grip.maxItems, 2);
   assert.match(fields.mode.description, /Required for action=recolor/);
   assert.match(fields.map.description, /Required for mode=map/);
   assert.match(
@@ -125,6 +129,44 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   );
   assert.equal((await call({ action: "refs" })).details.geometry, undefined);
   const hue = { action: "recolor", mode: "hue", targetColor: "#ff0000" };
+  const card = ({ details }) => readFileSync(join(cwd, details.card), "utf8");
+  await assert.rejects(
+    call({ action: "process", type: "item_sheet", itemPreview: {} }),
+    /INVALID_ITEM_PREVIEW/,
+  );
+  const small = modDir + "/small.png";
+  writeFileSync(
+    join(cwd, small),
+    encodePng({ width: 2, height: 2, rgba: Buffer.alloc(16, 255) }),
+  );
+  const mismatch = await call({
+    action: "check",
+    source: small,
+    itemPreview: { held: true, grip: [3, 3] },
+  });
+  assert.equal(mismatch.details.ok, false);
+  assert.equal(mismatch.details.check.dimensions, false);
+  assert.ok(existsSync(join(cwd, mismatch.details.comparison)));
+  assert.doesNotMatch(card(mismatch), /Game textures unavailable|Item preview/);
+  assert.doesNotMatch(card(result), /Game textures unavailable|Item preview/);
+  for (const options of [
+    hue,
+    { action: "process" },
+    { action: "check", source: mixed },
+  ]) {
+    const item = await call({
+      ...options,
+      itemPreview: { held: true, grip: [1, 2] },
+    });
+    assert.match(card(item), /Game textures unavailable/);
+  }
+  for (const itemPreview of [
+    { held: 1 },
+    { grip: [1, 4] },
+    { grip: [1] },
+    null,
+  ])
+    await assert.rejects(call({ ...hue, itemPreview }), /INVALID_ITEM_PREVIEW/);
   for (const options of [
     hue,
     { action: "recolor", mode: "gradient", gradient: ["#000000", "#ff0000"] },

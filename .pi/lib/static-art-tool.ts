@@ -6,6 +6,8 @@ import { dirname, join } from "node:path";
 import { writeGpl } from "./art-gpl.ts";
 import { artCanvas } from "./art-generation.ts";
 import { renderArtCard } from "../../tools/art-card/render.mjs";
+import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
+import type { ItemPreview } from "./item-scenes.ts";
 import { MAX_IMAGE_PIXELS, decodePng, readPngSize } from "./art-png.ts";
 import {
   checkedPath,
@@ -46,6 +48,7 @@ export type ArtParams = {
   crop?: ArtCrop;
   geometry?: StaticGeometry;
   recolor?: Record<string, string>;
+  itemPreview?: ItemPreview;
   mode?: "map" | "hue" | "gradient";
   map?: Record<string, string>;
   targetColor?: string;
@@ -62,6 +65,7 @@ const recolorFields = new Set([
   "name",
   "block",
   "mask",
+  "itemPreview",
   ...colorFields,
 ]);
 export function hasRecolorInput(p: ArtParams) {
@@ -180,6 +184,10 @@ export async function runStaticArtTool(
   const workspace = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, workspace, p);
   const reference = readArtReference(workspace, mod, p.reference);
+  if (p.itemPreview !== undefined) {
+    const { width, height } = readPngSize(reference);
+    validateItemPreview(p, width, height);
+  }
   if (p.action === "process") p = restoreRecipe(workspace, mod, p, reference);
   if (p.action === "refs") {
     const grid = measureGrid(reference, p.block);
@@ -269,6 +277,9 @@ export async function finishStaticArt(
   if (!zoom) throw Error("COMPARISON_TOO_LARGE");
   const comparison = padComparison(reference, png);
   const preview = padComparison(reference, png, zoom);
+  const scenes = check.dimensions
+    ? await itemCardScenes(workspace, mod, p, reference, png, signal)
+    : undefined;
   signal?.throwIfAborted();
   const job =
     reservedJob ?? jobPath(workspace, mod, "art-", p.name ?? randomUUID());
@@ -281,7 +292,16 @@ export async function finishStaticArt(
   };
   const card = save(
     "design-card.modpage.html",
-    Buffer.from(renderArtCard(p.name ?? "Terraria art", reference, png, zoom)),
+    Buffer.from(
+      renderArtCard(
+        p.name ?? "Terraria art",
+        reference,
+        png,
+        zoom,
+        undefined,
+        scenes,
+      ),
+    ),
   );
   return {
     ok: check.dimensions,

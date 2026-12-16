@@ -1,3 +1,5 @@
+import type { ItemScenes } from "../../.pi/lib/item-scenes.ts";
+
 export function renderArtCard(
   name: string,
   original: Buffer,
@@ -7,4 +9,5 @@ export function renderArtCard(
     views: { name: string; strip: Buffer; loop?: Buffer; timing?: string }[];
     tryOn?: Buffer;
   },
+  item?: ItemScenes | null,
 ): string;

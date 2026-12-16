@@ -1,4 +1,5 @@
 import { renderArtCard } from "../../tools/art-card/render.mjs";
+import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import { Type } from "typebox";
 import { realpathSync } from "node:fs";
 import { join } from "node:path";
@@ -167,13 +168,26 @@ export async function runArtSheet(
   const tryOn = sheet.layers?.length
     ? encodePng(overlay(table.step, sheet.layers, frames, load))
     : undefined;
+  const [, , frameWidth, frameHeight] = table.cells[0];
+  validateItemPreview(p, frameWidth, frameHeight, table);
+  const scenes = await itemCardScenes(root, mod, p, ref, image, signal, {
+    ...table,
+    template: sheet.template,
+  });
   const card = add(
     "design-card.modpage.html",
     Buffer.from(
-      renderArtCard(p.name ?? "Terraria art", original, png, design.scale, {
-        views,
-        tryOn,
-      }),
+      renderArtCard(
+        p.name ?? "Terraria art",
+        original,
+        png,
+        design.scale,
+        {
+          views,
+          tryOn,
+        },
+        scenes,
+      ),
     ),
   );
   const wear = tryOn ? add("overlay.png", tryOn) : undefined;
