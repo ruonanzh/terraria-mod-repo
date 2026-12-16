@@ -78,26 +78,42 @@ Follow mod-creator for validation and delivery. Check the affected view, an unch
 
 ## Local examples
 
-Replace Spring with the bound project. Use workspace-relative paths inside that project or the extracted original PNG path as reference.
-Use fresh names of 1 to 100 letters, digits, underscores or hyphens. Keep the same name to resume a video.
-Use the source colors returned by refs. This example assumes a selected blue and a matching mask.
+Use fresh names of 1 to 100 letters, digits, underscores or hyphens.
+
+Replace every value in angle brackets before calling `generate_2d_asset`.
+Use workspace-relative paths for files in the bound mod directory. For extracted originals, use the PNG path returned by `find_game_asset`.
+
+| Placeholder | Value |
+| --- | --- |
+| `your_mods/<mod_directory_name>` | The bound mod directory. |
+| `<reference_png>` | The extracted original for the selected slot. Reuse it for recolor and check. For a still retry, use the exact original from the generation call. |
+| `<recolor_name>` | A fresh name for the recolor. |
+| `<source_color>` | A visible `#RRGGBB` color from the `palette` returned by refs. |
+| `<target_color>` | The approved replacement color in `#RRGGBB` format. |
+| `<mask_png>` | A native-size mask prepared for the selected region of the original. |
+| `<check_name>` | A fresh name for the comparison. |
+| `<finished_png>` | The recolor call's `path` or the finished candidate PNG to check. |
+| `<retry_name>` | A fresh name for the retry. Keep the first result. |
+| `<raw_png>` | The `raw` PNG path returned by the original still generation call. |
+| `<tile_sheet_png>` | The complete original Tiles_59 PNG extracted for this build. |
+| `<chair_sheet_png>` | The complete original Tiles_15 PNG extracted for this build. |
 
 ```json
-{"action":"refs","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/slot.png"}
+{"action":"refs","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>"}
 ```
 
 ```json
-{"action":"recolor","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/slot.png","name":"slot_green","mode":"map","map":{"#4466aa":"#448866"},"mask":"your_mods/Spring/.preview/rim.png"}
+{"action":"recolor","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<recolor_name>","mode":"map","map":{"<source_color>":"<target_color>"},"mask":"<mask_png>"}
 ```
 
 ```json
-{"action":"check","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/slot.png","name":"slot_review","source":"your_mods/Spring/.preview/art-slot_green/result.png"}
+{"action":"check","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<check_name>","source":"<finished_png>"}
 ```
 
-To retry a still, reuse the original reference and cached raw.png with a fresh name.
+To retry a still from [Items](../2d-item/SKILL.md), reuse its original reference and cached raw PNG.
 
 ```json
-{"action":"process","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/bottle.png","name":"bottle_small","source":"your_mods/Spring/.preview/art-bottle/raw.png"}
+{"action":"process","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<retry_name>","source":"<raw_png>"}
 ```
 
 Keep the comparison and card separate from the game PNG.
@@ -122,13 +138,13 @@ Check the placing item, tile registration, adjacency, direction, anchor, drop an
 On Windows 1.4.6.2 build 27049944, Tiles_59 is 288 by 270. Check edges and gaps before recoloring.
 
 ```json
-{"action":"refs","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/Tiles_59.png","sheet":{"build":"1.4.6.2/27049944","template":"tile","columns":16,"rows":15,"step":[18,18],"sample":[16,16]}}
+{"action":"refs","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<tile_sheet_png>","sheet":{"build":"1.4.6.2/27049944","template":"tile","columns":16,"rows":15,"step":[18,18],"sample":[16,16]}}
 ```
 
 For the first chair pair in Tiles_15 (72 by 2038), region limits sampling to the selected style. Keep the full PNG.
 
 ```json
-{"action":"refs","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/Tiles_15.png","sheet":{"build":"1.4.6.2/27049944","template":"furniture","columns":2,"rows":2,"step":[18,18],"sample":[16,16],"rowHeights":[16,18],"region":[0,0,34,36],"states":[{"name":"left","frames":[0,2]},{"name":"right","frames":[1,3]}]}}
+{"action":"refs","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<chair_sheet_png>","sheet":{"build":"1.4.6.2/27049944","template":"furniture","columns":2,"rows":2,"step":[18,18],"sample":[16,16],"rowHeights":[16,18],"region":[0,0,34,36],"states":[{"name":"left","frames":[0,2]},{"name":"right","frames":[1,3]}]}}
 ```
 
 Compare adjacent and isolated placements, both directions, world reload and recovered item counts.

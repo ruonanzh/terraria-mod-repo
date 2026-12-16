@@ -15,7 +15,8 @@ test('Art overview routes a local recolor without a paid retry', () => {
   }
   const call = examples(text).find(p => p.action === 'recolor')
   assert.equal(call?.mode, 'map')
-  assert.deepEqual(call.map, { '#4466aa': '#448866' })
+  assert.deepEqual(call.map, { '<source_color>': '<target_color>' })
+  assert.equal(examples(text).find(p => p.action === 'check').source, '<finished_png>')
   assert.ok(call.mask && call.reference && !call.source)
   for (const [, href] of text.matchAll(/\]\(([^)#]+)/g)) assert.ok(existsSync(new URL(href, overview)), href)
 })
@@ -42,6 +43,40 @@ const routes = {
 }
 const examples = text => [...text.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)].map(m => JSON.parse(m[1]))
 const read = name => readFileSync(new URL('../' + name + '/SKILL.md', overview), 'utf8')
+for (const name of ['art', ...Object.keys(routes)]) {
+  test('Art placeholders are documented locally in 2d-' + name, () => {
+    const skill = read('2d-' + name)
+    const lines = skill.split(/\r?\n/)
+    const header = lines.indexOf('| Placeholder | Value |')
+    assert.ok(header >= 0, 'Missing placeholder table')
+    assert.match(lines[header + 1], /^\| *:?-+:? *\| *:?-+:? *\|$/)
+    const documented = []
+    for (const line of lines.slice(header + 2)) {
+      if (!line.startsWith('|')) break
+      const row = line.match(/^\| *`([^`]+)` *\| *(.+)\|$/)
+      assert.ok(row?.[2].trim(), line)
+      documented.push(row[1])
+    }
+    const calls = examples(skill)
+    const used = JSON.stringify(calls).match(/(?:your_mods\/)?<[a-z][a-z0-9_]*>/g)
+    assert.deepEqual(documented.sort(), [...new Set(used)].sort())
+    assert.doesNotMatch(skill, /your_mods\/Spring/)
+    for (const p of calls) {
+      assert.equal(p.modDir, 'your_mods/<mod_directory_name>')
+      const tokens = [p.reference, p.source, p.mask, p.playerRef, p.name]
+      if (typeof p.palette === 'string') tokens.push(p.palette)
+      for (const entry of p.sheet?.mapping ?? []) {
+        assert.ok(Number.isInteger(entry.to))
+        tokens.push(entry.source)
+      }
+      for (const layer of p.sheet?.layers ?? []) {
+        if (layer.frame !== undefined) assert.ok(Number.isInteger(layer.frame))
+        tokens.push(layer.source, layer.tint)
+      }
+      for (const value of tokens) if (value !== undefined) assert.match(value, /^<[a-z][a-z0-9_]*>$/)
+    }
+  })
+}
 for (const [name, [type, template, width, height]] of Object.entries(routes)) {
   test('Art route and usable sheet example for ' + name, () => {
     assert.ok(read('2d-art').includes('../2d-' + name + '/SKILL.md'))
@@ -80,12 +115,17 @@ test('Documented art calls use registered fields and omit provider boilerplate',
   assert.ok(read('2d-item').includes('comparison preview'))
   const retry = examples(read('2d-art')).find(p => p.action === 'process' && !p.video)
   assert.equal(retry.reference, still.reference)
-  assert.equal(retry.source, still.modDir + '/.preview/art-' + still.name + '/raw.png')
+  assert.equal(still.reference, '<reference_png>')
+  assert.equal(retry.source, '<raw_png>')
   assert.ok(retry.name && retry.name !== still.name)
   assert.ok(!('geometry' in retry))
   const jobs = calls.filter(p => p.video)
   assert.deepEqual(jobs.map(p => p.video), ['submit', 'resume', 'process'])
-  assert.equal(new Set(jobs.map(p => p.name)).size, 1)
+  for (const job of jobs) {
+    assert.equal(job.name, '<video_job_name>')
+    assert.equal(job.reference, jobs[0].reference)
+  }
+  assert.deepEqual(jobs[2].frames, [21, 23, 25])
 })
 
 test('Vendor instructions match cached video selection and sheet previews', async () => {

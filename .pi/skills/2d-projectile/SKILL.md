@@ -6,7 +6,16 @@ description: Create following pet poses or check rotating projectile frames.
 # Create following pet poses or check rotating projectile frames
 
 Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, references, local processing, checks and recovery.
-Use the bound project and replace example paths with the selected files.
+
+Replace every value in angle brackets before calling `generate_2d_asset`.
+Use workspace-relative paths for files in the bound mod directory. For extracted originals, use the PNG path returned by `find_game_asset`.
+
+| Placeholder | Value |
+| --- | --- |
+| `your_mods/<mod_directory_name>` | The bound mod directory. |
+| `<original_bunny_png>` | The extracted 48 by 320 `Projectile_111` sheet. |
+| `<bunny_preview_name>` | A fresh preview name for the assembled bunny sheet. |
+| `<bunny_pose_page_png>` | The four-column PNG of approved poses with the rising pose in the first 48 by 40 cell of row two. |
 
 Trace Projectile.cs and Main.cs to confirm the drawing owner. For a town pet, use [town NPCs](../2d-town-npc/SKILL.md).
 For Projectile_111, approve poses 0, 4, 6 and 7 before filling the transitions.
@@ -14,7 +23,7 @@ For generation, use pose with the corresponding original and approved design. De
 Keep the same facing direction and pixel scale across the page.
 
 ```json
-{"action":"assemble","type":"projectile","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/Projectile_111.png","name":"rabbit","sheet":{"build":"1.4.6.2/27049944","template":"bunny","mapping":[{"to":4,"source":"your_mods/Spring/.preview/page.png","crop":[0,40,48,40]}]}}
+{"action":"assemble","type":"projectile","modDir":"your_mods/<mod_directory_name>","reference":"<original_bunny_png>","name":"<bunny_preview_name>","sheet":{"build":"1.4.6.2/27049944","template":"bunny","mapping":[{"to":4,"source":"<bunny_pose_page_png>","crop":[0,40,48,40]}]}}
 ```
 
 This crop selects the fifth cell on a four-column page. Compare the 48 by 320 sheet with the original.

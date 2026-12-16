@@ -6,7 +6,20 @@ description: Create town NPC variants, heads and walk cycles.
 # Create town NPC variants, heads and walk cycles
 
 Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, references, local processing, checks and recovery.
-Use the bound project and replace example paths with the selected files.
+
+Replace every value in angle brackets before calling `generate_2d_asset`.
+Use workspace-relative paths for files in the bound mod directory. For extracted originals, use the PNG path returned by `find_game_asset`.
+
+| Placeholder | Value |
+| --- | --- |
+| `your_mods/<mod_directory_name>` | The bound mod directory. |
+| `<guide_sheet_png>` | The complete original Guide body sheet extracted for the selected variant. |
+| `<sheet_name>` | A fresh preview name for the repaired sheet. |
+| `<walk_page_png>` | The corrected pose page with the first walk pose in its top-left 40 by 56 rectangle. |
+| `<walk_frame_png>` | The original 40 by 56 walk frame cropped from the Guide sheet. Reuse its exact path for resume and process. |
+| `<video_job_name>` | A fresh name for submission. Reuse it to resume the job and process the saved clip. |
+| `<approved_pose_png>` | The approved native-size first frame checked against the original walk frame. Use the finished still call's `path` for a generated pose. |
+| `<palette_gpl>` | The approved GPL palette in the bound mod. For a palette saved by a still call, use its `palettePath`. |
 
 Read TownNPCProfiles.cs, Main.cs and NPC.cs. Confirm the body, head and variant keys together.
 For the Siamese cat use the cat template after verifying 28 cells of 44 by 40. Compare the other five variants unchanged.
@@ -21,7 +34,7 @@ For the Guide, keep standing 0 and airborne 1 separate. Walk uses 2 through 15.
 Check interactions at 16 through 20 and directional hands and accessories at 21 through 25 against actual reachable states.
 
 ```json
-{"action":"assemble","type":"town_npc","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/guide.png","name":"walk_repair","sheet":{"build":"1.4.6.2/27049944","template":"guide","mapping":[{"to":2,"source":"your_mods/Spring/.preview/walk_page.png","crop":[0,0,40,56]}]}}
+{"action":"assemble","type":"town_npc","modDir":"your_mods/<mod_directory_name>","reference":"<guide_sheet_png>","name":"<sheet_name>","sheet":{"build":"1.4.6.2/27049944","template":"guide","mapping":[{"to":2,"source":"<walk_page_png>","crop":[0,0,40,56]}]}}
 ```
 
 Repeat the mapping for each changed pose. Compare the walk strip and 10 fps preview with the original. Verify speed in play.
@@ -30,22 +43,23 @@ Repeat the mapping for each changed pose. Compare the walk strip and 10 fps prev
 
 Use only an approved native frame checked against a single-frame original. Remove any magenta key conflict before sending.
 The tool adds the fixed side camera, in-place loop, background and identity constraints.
+Adapt the example walk prompt to the requested motion.
 Add lastFrame only for an intentional endpoint comparison. Keep all other inputs fixed.
 
 ```json
-{"action":"generate","type":"town_npc","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/step40x56.png","name":"walk_a","video":"submit","source":"your_mods/Spring/.preview/approved.png","prompt":"Walk with alternating heel strikes and clear opposite arm swings.","palette":"your_mods/Spring/.preview/colors.gpl"}
+{"action":"generate","type":"town_npc","modDir":"your_mods/<mod_directory_name>","reference":"<walk_frame_png>","name":"<video_job_name>","video":"submit","source":"<approved_pose_png>","prompt":"Walk with alternating heel strikes and clear opposite arm swings.","palette":"<palette_gpl>"}
 ```
 
 Save the task ID. Keep the original reference path on resume and process. Resume the same name after submission or a pending status. If submission is uncertain, check provider history and stop.
 
 ```json
-{"action":"process","type":"town_npc","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/step40x56.png","name":"walk_a","video":"resume"}
+{"action":"process","type":"town_npc","modDir":"your_mods/<mod_directory_name>","reference":"<walk_frame_png>","name":"<video_job_name>","video":"resume"}
 ```
 
 Select 1 to 32 strictly increasing zero-based indices from the saved video. Exclude the final frame. The following three frames illustrate selection only.
 
 ```json
-{"action":"process","type":"town_npc","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/step40x56.png","name":"walk_a","video":"process","frames":[21,23,25]}
+{"action":"process","type":"town_npc","modDir":"your_mods/<mod_directory_name>","reference":"<walk_frame_png>","name":"<video_job_name>","video":"process","frames":[21,23,25]}
 ```
 
 Check actual resolution, crop, cycle length, duplicate poses and drift. Keep the original video, selection record and frame paths.
