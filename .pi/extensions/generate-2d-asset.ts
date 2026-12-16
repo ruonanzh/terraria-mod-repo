@@ -406,7 +406,7 @@ export default function register(pi: ExtensionAPI) {
       if (typeof preview === "string" && /\.png$/i.test(preview)) {
         const bytes = readRequired(ctx.cwd, join(ctx.cwd, preview));
 
-        deliver(ctx, preview);
+        deliver(ctx, preview, p, details);
         return {
           content: [
             { type: "text" as const, text: body },

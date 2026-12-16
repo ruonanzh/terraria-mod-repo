@@ -50,14 +50,31 @@ Supply a fresh name for generation. For offline sheet assembly, omit `name` for 
 | `<food_sheet_png>` | The complete original PNG for the selected food. |
 | `<finished_food_sheet_png>` | The finished PNG with all three food states. |
 
+## Reuse a vanilla texture
+
+Read the vanilla item texture path from C#. Omit the `Terraria/` prefix when passing the key to `find_game_asset`.
+For example, for `Terraria/Images/Item_4015` (hamburger), call `find_game_asset` with `{"action":"extract","source":"vanilla","key":"Images/Item_4015"}`.
+Pass the full PNG from `items[0].png` for both `reference` and `source` to `generate_2d_asset`.
+Use `action=check` with the type for that game view.
+For the hamburger, check all three rows with `type=food`. Review the resulting Art Card in `.preview/`.
+Leave the vanilla binding in C#. The mod needs no copy of this PNG.
+
 ## Static item
 
 Use [static images](../2d-static/SKILL.md) for recoloring, generation, offline processing and checks.
+Keep `type=item` when using those color settings. Choose a fresh name for each recolor. This example shifts the hue to blue.
+
+```json
+{"action":"recolor","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","mode":"hue","targetColor":"#3366ff"}
+```
+
 For a redraw, replace the example subject and palette with the approved design.
 
 ```json
 {"action":"generate","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
 ```
+
+If you have only a generic image card, run `action=check` on the finished PNG to get the item card.
 
 ```json
 {"action":"check","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","source":"<finished_png>"}

@@ -105,16 +105,25 @@ async function prepare(tmlDir: string) {
   return join(dir, "out", "check.dll");
 }
 
+export type ItemBinding = { key: string } & (
+  | { kind: "static" | "food" }
+  | { kind: "animation"; ticksPerFrame: number; frames: number; world: boolean }
+);
+
 export async function diagnose(
   root: string,
   list: string[],
   tmlDir: string,
-): Promise<{ warnings: string[]; errors: string[] }> {
+): Promise<{
+  warnings: string[];
+  errors: string[];
+  itemBindings: ItemBinding[];
+}> {
   const warnings = checkManifest(
     await readFile(join(root, "build.txt"), "utf8"),
   );
   if (!list.some((f) => /\.(cs|hjson)$/i.test(f)))
-    return { warnings, errors: [] };
+    return { warnings, errors: [], itemBindings: [] };
   if (!builds.has(tmlDir))
     builds.set(
       tmlDir,
@@ -138,6 +147,7 @@ export async function diagnose(
     return {
       warnings: warnings.concat(result.warnings),
       errors: result.errors,
+      itemBindings: result.itemBindings,
     };
   } finally {
     await rm(cwd, { recursive: true, force: true });

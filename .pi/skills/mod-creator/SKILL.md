@@ -69,6 +69,10 @@ node tools/headless-test/run.ts your_mods/clay_recipe world
 5. If the probe fails, read the probe log. Fix the cause of the failure. Run `validate_mod` again. Repeat the failed probe. Check [documented discrepancies](../../../docs/traps.md) when the symptom matches.
 6. Report observed values and log paths. Identify checks that remain pending, including headless gameplay on unsupported platforms and visible input or layout. Recipe registration alone cannot prove ingredient consumption. Separate build, server and client evidence. Update the result page in a writable bound project.
 
+Trace each final texture for a new or changed item to the packaged file or the vanilla key in C#.
+In the final reply, show the item preview inline and link its matching Art Card and finished PNG.
+Follow [2d-art](../2d-art/SKILL.md) for the matching checks and [how-to-speak](../how-to-speak/SKILL.md) for the final reply.
+
 ## Install when requested
 
 After validation and testing, report the result. Leave the game copy unchanged unless the player explicitly requested installation or an update for this version. If they did, follow `mod-installer` without asking again. Report isolated test results separately from observations in the player's installation.

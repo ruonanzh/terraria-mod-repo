@@ -11,7 +11,7 @@ import {
 } from "node:fs";
 import { readPaths } from "./game-paths.ts";
 import { buildTml, readTmod, isExcludedInput } from "./tml-build.ts";
-import { diagnose } from "./tml-diagnostics.ts";
+import { diagnose, type ItemBinding } from "./tml-diagnostics.ts";
 import { decodePng } from "./art-png.ts";
 import { readDimensions } from "./asset-table.ts";
 
@@ -123,6 +123,7 @@ export async function validate(path: string, signal?: AbortSignal) {
   try {
     signal?.throwIfAborted();
     const { kind, name, root, list, inputHash } = input(mod);
+    let itemBindings: ItemBinding[] | undefined;
     let artifact = root,
       log = "",
       version = "",
@@ -192,6 +193,7 @@ export async function validate(path: string, signal?: AbortSignal) {
           errors: ["Build skipped"],
         };
       const diagnostics = await diagnose(root, list, tmlDir);
+      itemBindings = diagnostics.itemBindings;
       warnings.push(...diagnostics.warnings);
       if (diagnostics.errors.length) throw Error(diagnostics.errors.join("\n"));
       loaderHash = sha(join(tmlDir, "tModLoader.dll"));
@@ -221,6 +223,7 @@ export async function validate(path: string, signal?: AbortSignal) {
       artifact,
       artifactHash,
       inputHash,
+      itemBindings,
       tmlDir,
       gameAssembly,
       build,

@@ -53,7 +53,10 @@ Keep the previous valid result until the revision passes.
 Package only approved game files. Keep comparisons and working files in `.preview/`.
 
 - For a vanilla Resource Pack, match the original key, case and dimensions under `pack/Content/`.
-- For new content or custom drawing, put the PNG under `src/<InternalName>/`. Verify the tModLoader texture binding in code.
+- For a new texture or custom drawing, put the PNG under `src/<InternalName>/`. Verify the tModLoader texture binding in code.
+
+For a new or changed item that uses a vanilla texture directly, follow [item art](../2d-item/SKILL.md).
+Match each card to the final texture and type. Exclude cards for unused alternatives.
 
 Run `validate_mod` and follow [mod-creator](../mod-creator/SKILL.md) for testing and delivery.
 Check loading, the affected view, an unchanged case and restoration after disabling the change.

@@ -17,15 +17,32 @@ Use these rules for every reply in the Terraria mod workspace.
 6. When you show a picture to the player, put the picture directly in your chat reply. Use Markdown image syntax, for example `![Preview](your_mods/my_mod/.preview/preview.png)`. Use the actual path to the image, relative to the session’s working directory.
 7. Link the design page in the same message as its image when both exist. Use actual workspace-relative paths.
 
-Example reply for a finished texture. Replace both paths and labels with those for the current project.
+## Deliver finished art
+
+In the final reply, show the final art for new or changed content even if you showed it in the proposal.
+Use the animation preview when available. Otherwise show the checked static preview.
+For each item, link its Art Card and finished PNG separately. For other art, link the finished file and any available card. Link the summary Mod Page once.
+
+Replace each target with the actual workspace-relative path. Translate the labels.
+
+| Placeholder | Value |
+| --- | --- |
+| `<preview_path>` | The checked preview for this texture. |
+| `<design_card_path>` | The matching Art Card from the same check. |
+| `<finished_png_path>` | The complete checked PNG. |
+| `<summary_path>` | The finished mod summary. |
 
 ```md
-![Inventory slot preview](your_mods/my_pack/.preview/slot.png)
+![Preview](<preview_path>)
 
-[Open the texture comparison](your_mods/my_pack/.preview/slot.modpage.html)
+[Art Card](<design_card_path>)
+
+[Finished PNG](<finished_png_path>)
+
+[Mod Page](<summary_path>)
 ```
 
-Keep the full path from `your_mods/` in each target, including the mod name and preview directory. Check that both targets exist from the session’s working directory. Omit duplicate filename lists.
+Keep the full path from `your_mods/` in each target, including the mod name and preview directory. Check that all targets exist from the session’s working directory. Omit duplicate filename lists.
 
 ## PNG previews
 
