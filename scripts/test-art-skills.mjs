@@ -72,6 +72,29 @@ test('Art overview covers design approval, integration and review', () => {
     assert.ok(text.includes(term), term)
   }
 })
+test('Item art links related sprites and explains vanilla extraction', () => {
+  const text = read('2d-item')
+  for (const name of ['projectile', 'equipment', 'tile']) {
+    assert.ok(text.includes('](../2d-' + name + '/SKILL.md)'), name)
+  }
+  for (const term of ['find_game_asset', 'vanilla', 'extract', 'Images/Item_75']) {
+    assert.ok(text.includes(term), term)
+  }
+})
+test('Item review covers in-game visuals and stays within art scope', () => {
+  const text = read('2d-item').toLowerCase()
+  for (const term of ['inventory', 'world', 'held', 'resource pack', 'tmodloader']) {
+    assert.ok(text.includes(term), term)
+  }
+  assert.doesNotMatch(text, /\b(crafting|recipes?|stacking|locali[sz]\w*|player saves?|save files?)\b/)
+})
+test('Item cards distinguish simulated previews from in-game visibility', () => {
+  const text = read('2d-item').toLowerCase()
+  assert.match(text, /\bcard\b/)
+  assert.match(text, /simulat|mock[- ]?up|approximation/)
+  assert.match(text, /in[- ]game|in terraria|running game/)
+  assert.match(text, /visib|hidden|shown|appear|display|drawn/)
+})
 test('Sheet guidance covers mapping, frames and preview layers', () => {
   const text = read('2d-sheet')
   for (const term of ['mapping', 'frame', 'layers', 'crop', 'offset', 'source', 'check']) {

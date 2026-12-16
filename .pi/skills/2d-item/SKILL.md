@@ -1,57 +1,99 @@
 ---
 name: 2d-item
-description: Create or check item icons, animated drops and food states.
+description: Create or check Terraria item art for inventory slots, world drops, held items, animated icons and food platters.
 ---
 
-# Create or check item icons, animated drops and food states
+# Item art
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, review and integration.
-For a single icon, see [static images](../2d-static/SKILL.md).
-For cell mapping and previews, see [sprite sheets](../2d-sheet/SKILL.md).
+Follow [Terraria pixel art](../2d-art/SKILL.md) for design approval and paid requests.
+For a specification question, give the texture key, dimensions and sampled frames. Stop there.
 
-Replace every value in angle brackets before calling `generate_2d_asset`.
-Use workspace-relative paths for files in the bound mod directory. For extracted originals, use the PNG path returned by `find_game_asset`.
+## Which views change?
+
+Trace the requested views in the target build. Check inventory in `UI/ItemSlot.cs`, drops in `Main.DrawItem_GetBasics` and held art in `Player.GetItemDrawFrame` and `PlayerDrawLayers.cs`.
+Record the texture and source rectangle for each view. If they share pixels, edit them once and review every affected view.
+If the player wants only one shared view changed, explain the other effects before replacing the texture.
+
+For example, compare a bow's inventory icon with its held sprite. Check whether they use the same item texture.
+The arrow in flight belongs to [projectiles](../2d-projectile/SKILL.md).
+Use [equipment](../2d-equipment/SKILL.md) for worn art and [tiles and furniture](../2d-tile/SKILL.md) for placed objects.
+Keep their inventory icons here.
+
+## Select the original
+
+For a replacement, extract the exact target. For a new item, choose an original with a similar use, silhouette and material.
+For example, call `find_game_asset` with `{"action":"extract","source":"vanilla","key":"Images/Item_75"}`.
+Use the full-size PNG path from `items[0].png` as `<star_sheet_png>`.
+The 75 in the key is a game item number. For extraction by `id`, copy the search result ID.
+Keep the complete sheet as the reference.
+
+Replace the placeholders before calling `generate_2d_asset`. Use workspace-relative paths for project files.
+Supply a fresh name for generation. For offline sheet assembly, omit `name` for automatic naming or choose a fresh one.
 
 | Placeholder | Value |
 | --- | --- |
 | `your_mods/<mod_directory_name>` | The bound mod directory. |
-| `<reference_png>` | The extracted same-use original item icon. Keep this reference to process the cached PNG offline. |
+| `<reference_png>` | The extracted static item PNG. Keep it to process the cached PNG offline. |
 | `<item_name>` | A fresh preview name for the generated icon. |
-| `<star_sheet_png>` | The complete original Item_75 sheet extracted for this build. |
-| `<star_sheet_name>` | A fresh preview name for the assembled sheet. |
-| `<glint_frame_png>` | One approved 22 by 24 replacement frame for cell 3, without gap rows. |
-| `<food_sheet_png>` | The complete original sheet extracted for the selected food. |
-| `<finished_food_sheet_png>` | The complete replacement sheet prepared for the same food, including all three states. |
+| `<star_sheet_png>` | The complete Item_75 PNG returned by extraction. |
+| `<glint_frame_png>` | The approved 22 by 24 frame for cell 3 without gap rows. |
+| `<food_sheet_png>` | The complete original PNG for the selected food. |
+| `<finished_food_sheet_png>` | The finished PNG with all three food states. |
 
-Choose a same-use original by silhouette, light and material. Preserve its scale, empty border and palette roles.
-For a static item such as Item_188 (20 by 26), compare the inventory slot and world drop.
-Extra transparent padding can shrink the apparent icon. Check both views again after cropping.
-For a local edit, keep only the selected region visible in the mask. Keep highlights sparse.
-For a requested redraw, name the object and identifying detail in one or two English sentences.
-Replace the example bottle prompt and colors with the requested design and approved palette.
+## Static item
+
+Use [static images](../2d-static/SKILL.md) for recoloring, generation, offline processing and checks.
+For a redraw, replace the example subject and palette with the approved design.
 
 ```json
 {"action":"generate","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
 ```
 
-Review the returned comparison preview. Approve the static image before deriving light changes locally.
+Inspect the comparison preview. Compare the visible outline and empty margins at native size.
+Extra padding can make the item look smaller in a slot. Recheck the drop and held position after cropping.
 
-## Distinguish animation from state changes
+## Animated item
 
-Check Main.cs, UI/ItemSlot.cs and DrawAnimationVertical. Item_75 stores eight forward cells at a stride of 26.
-Only the first 24 rows of each cell are sampled. Keep the two gap rows unchanged.
+Use [sprite sheets](../2d-sheet/SKILL.md) for mapping, assembly and checks.
+On vanilla build `1.4.6.2/27049944`, Item_75 has eight cells. Each starts 26 rows after the previous one.
+`DrawAnimationVertical.GetFrame` samples the top 24 rows. Leave the last two rows unchanged.
 
 ```json
-{"action":"assemble","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<star_sheet_png>","name":"<star_sheet_name>","sheet":{"build":"1.4.6.2/27049944","template":"star","mapping":[{"to":3,"source":"<glint_frame_png>"}]}}
+{"action":"assemble","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<star_sheet_png>","sheet":{"build":"1.4.6.2/27049944","template":"star","mapping":[{"to":3,"source":"<glint_frame_png>"}]}}
 ```
 
-Compare the inventory's 14 steps with the world's 15 steps and the five-count threshold. Check reversal and the last frame.
-If a highlight disappears, inspect the gap rows. Check world animation registration separately for a new item.
-For food, compare three uses independently. A same-size swap can put the wrong image on the plate.
+Check both loops at five ticks per step. Inventory plays cells 0 through 7 and back to 1.
+The drop adds cell 0 as step 15. Inspect the reversal and loop boundary. If the glint disappears, check the gap rows.
+
+## Food states
+
+On the same vanilla build, the three equal rows represent different uses. Check each separately.
+Inventory and drops skip the bottom two pixel rows of the first cell. Held art uses the full middle row.
+`TileDrawing.cs` uses the full bottom row on a food platter. The food template shows full cells.
+Check the actual crop before approving details near the lower edge.
 
 ```json
 {"action":"check","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<food_sheet_png>","source":"<finished_food_sheet_png>","sheet":{"build":"1.4.6.2/27049944","template":"food"}}
 ```
 
-Check inventory, held and plated views. Keep the internal name stable for a new collectible.
-Check both localized names, crafting, stacking and a fresh reload after changing the display name.
+## Review the item card
+
+Open `design-card.modpage.html`. Compare the original and finished PNG at native size and with nearest-neighbor zoom.
+The returned card shows the comparison and, for sheets, frame strips.
+Compose any needed scenes separately offline. Use the exact finished pixels and existing game art.
+Label these views as simulations. Do not pay to generate scenes.
+
+- Slot. Check apparent size and transparent padding.
+- Drop. Check contrast against the world background.
+- Held. Check alignment with the hand and facing in both directions. Omit this scene if the game hides the held sprite.
+- Plated food. Check that the bottom row appears on the platter.
+
+Mark unconfirmed views as pending. Show the preview and link the card and finished PNG.
+Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise. Keep the previous version and repeat the affected checks.
+
+## Bind and verify
+
+For integration, bind the approved PNG to the intended Resource Pack key or tModLoader item texture.
+For animated items, verify inventory registration and world animation separately.
+Run in-game checks for loading, each affected view, an unchanged item and restoration after disabling the change.
+Report client observations separately from simulations and build results. If a view differs, check the binding and sampled rectangle.
