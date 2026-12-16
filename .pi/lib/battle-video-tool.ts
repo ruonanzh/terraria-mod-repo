@@ -510,8 +510,60 @@ export async function runBattleVideoTool(
     paths,
     ...reviewData,
   });
+  signal?.throwIfAborted();
+  const target = checkStatic(reference, reference, receipt.block).target;
+  const { warnings, motion, repairs } = reviewVideoMotion(
+    samples,
+    approved,
+    receipt.palette,
+    /\b(?:walk(?:s|ing|ed)?|strid(?:e|es|ing))\b/i.test(receipt.text?.text ?? ""),
+    target.block,
+    target.origin,
+  );
+  const candidates = repairs.map((image, index) => {
+    if (!image) return null;
+    const file = "fringe-v2-" + decoded.sampledFrames[index] + ".png";
+    const png = encodePng(image);
+    if (!checkStatic(reference, png, receipt.block).styleOk) return null;
+    write(file, png);
+    return relative(file);
+  });
+  const reviewFile = "motion-v2-" + decoded.sampledFrames.join("-") + ".json";
+  const observations = motion.map((m, i) => ({
+    ...m,
+    sourceFrame: decoded.sampledFrames[i],
+    candidate: candidates[i],
+  }));
+  save(reviewFile, {
+    version: 2,
+    ...binding,
+    selection: relative(selection),
+    warnings,
+    observations,
+  });
+  const advice = [];
+  if (warnings.includes("NO_SILHOUETTE_MOTION"))
+    advice.push(
+      "The walk outline stays fixed. Reselect cached frames or repair poses locally.",
+    );
+  if (warnings.includes("CHROMA_FRINGE"))
+    advice.push(
+      "Compare purple edges with the approved colors and any cleanup candidates. Keep intentional violet.",
+    );
+  if (
+    !approved ||
+    !reviewData.tailValidation.ok ||
+    !reviewData.firstValidation.ok
+  )
+    advice.push(
+      "Compare the clip endpoints with the approved pose before assembly.",
+    );
   return {
     ok: true,
+    warnings,
+    observations,
+    motionReport: relative(reviewFile),
+    next: advice.join(" ") || undefined,
     raw,
     request,
     taskId,
@@ -519,6 +571,7 @@ export async function runBattleVideoTool(
     paths,
     ...reviewData,
     review:
+      warnings.length > 0 ||
       !approved ||
       !reviewData.tailValidation.ok ||
       !reviewData.firstValidation.ok,
@@ -528,4 +581,117 @@ export async function runBattleVideoTool(
     crop,
     scale,
   };
+}
+
+// Pixel counts use native coordinates. A different RGB hash need not imply a different pose.
+export function reviewVideoMotion(
+  samples: PngImage[],
+  approved: PngImage | undefined,
+  palette: string[],
+  walk: boolean,
+  block = 1,
+  origin: readonly number[] = [0, 0],
+) {
+  const violet = (r: number, g: number, b: number) => Math.min(r, b) - g;
+  const protectedColors: number[][] = palette.map((c) =>
+    Array.from(Buffer.from(c.slice(1), "hex")),
+  );
+  if (approved)
+    for (let p = 0; p < approved.rgba.length; p += 4) {
+      const r = approved.rgba;
+      if (r[p + 3] && violet(r[p], r[p + 1], r[p + 2]) > 10)
+        protectedColors.push([r[p], r[p + 1], r[p + 2]]);
+    }
+  // Avoid suppressing legitimate violet designs, including colors altered by video compression.
+  const protect = protectedColors.some(([r, g, b]) => violet(r, g, b) > 10);
+  const repairs: (PngImage | undefined)[] = [];
+  const motion = samples.map((image, i) => {
+    const { rgba, width, height } = image;
+    const prev = samples[(i + samples.length - 1) % samples.length].rgba;
+    let occupancy = 0,
+      sx = 0,
+      sy = 0,
+      baseline = 0,
+      outlineDelta = 0,
+      rgbDelta = 0,
+      fringePixels = 0,
+      repairedPixels = 0;
+    const edge = new Set<number>();
+    let repair: PngImage | undefined;
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const p = 4 * (y * width + x);
+        const visible = !!rgba[p + 3];
+        if (visible !== !!prev[p + 3]) outlineDelta++;
+        if (!visible) continue;
+        if (prev[p + 3] && rgba.readUIntBE(p, 3) !== prev.readUIntBE(p, 3))
+          rgbDelta++;
+        occupancy++;
+        sx += x + 0.5;
+        sy += y + 0.5;
+        baseline = y + 1;
+        if (protect || violet(rgba[p], rgba[p + 1], rgba[p + 2]) < 32) continue;
+        const neighbors = [
+          x ? p - 4 : -1,
+          x + 1 < width ? p + 4 : -1,
+          y ? p - 4 * width : -1,
+          y + 1 < height ? p + 4 * width : -1,
+        ];
+        if (!neighbors.some((n) => n >= 0 && !rgba[n + 3])) continue;
+        const bx = x - ((x - origin[0] + block) % block),
+          by = y - ((y - origin[1] + block) % block);
+        if (bx >= 0 && by >= 0 && bx + block <= width && by + block <= height)
+          edge.add(4 * (by * width + bx));
+      }
+    fringePixels = edge.size * block * block;
+    // A candidate only. Keep alpha and the native logical grid by replacing edge blocks.
+    if (fringePixels && approved) {
+      repair = { ...image, rgba: Buffer.from(rgba) };
+      for (const p of edge) {
+        let nearest = -1,
+          distance = Infinity;
+        const x = (p / 4) % width,
+          y = Math.floor(p / 4 / width);
+        for (let dy = -2; dy <= 2; dy++)
+          for (let dx = -2; dx <= 2; dx++) {
+            if (x + dx < 0 || x + dx >= width || y + dy < 0 || y + dy >= height)
+              continue;
+            const n = p + 4 * (dy * width + dx);
+            if (!rgba[n + 3] || violet(rgba[n], rgba[n + 1], rgba[n + 2]) > 10)
+              continue;
+            const d = dx * dx + dy * dy;
+            if (d < distance) {
+              nearest = n;
+              distance = d;
+            }
+          }
+        if (nearest >= 0)
+          for (let j = 0; j < block; j++)
+            for (let i = 0; i < block; i++) {
+              rgba.copy(
+                repair.rgba,
+                p + 4 * (j * width + i),
+                nearest,
+                nearest + 3,
+              );
+              repairedPixels++;
+            }
+      }
+    }
+    repairs.push(repairedPixels ? repair : undefined);
+    return {
+      occupancy,
+      outlineDelta,
+      rgbDelta,
+      baseline: baseline || null,
+      centroid: occupancy ? [sx / occupancy, sy / occupancy] : null,
+      fringePixels,
+      repairedPixels,
+    };
+  });
+  const warnings: string[] = [];
+  if (walk && samples.length > 1 && motion.every((m) => !m.outlineDelta))
+    warnings.push("NO_SILHOUETTE_MOTION");
+  if (motion.some((m) => m.fringePixels)) warnings.push("CHROMA_FRINGE");
+  return { warnings, motion, repairs };
 }

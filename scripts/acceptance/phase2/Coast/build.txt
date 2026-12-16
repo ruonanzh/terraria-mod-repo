@@ -1,0 +1,3 @@
+displayName = Coast
+author = Lab
+version = 1.0

@@ -36,7 +36,7 @@ Add lastFrame only for an intentional endpoint comparison. Keep all other inputs
 {"action":"generate","type":"town_npc","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/step40x56.png","name":"walk_a","video":"submit","source":"your_mods/Spring/.preview/approved.png","prompt":"Walk with alternating heel strikes and clear opposite arm swings.","palette":"your_mods/Spring/.preview/colors.gpl"}
 ```
 
-Save the task ID. Resume the same name after submission or a pending status. If submission is uncertain, check provider history and stop.
+Save the task ID. Keep the original reference path on resume and process. Resume the same name after submission or a pending status. If submission is uncertain, check provider history and stop.
 
 ```json
 {"action":"process","type":"town_npc","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/step40x56.png","name":"walk_a","video":"resume"}
@@ -49,6 +49,10 @@ Select 1 to 32 strictly increasing zero-based indices from the saved video. Excl
 ```
 
 Check actual resolution, crop, cycle length, duplicate poses and drift. Keep the original video, selection record and frame paths.
+Compare each silhouette with the preceding selection. The first comparison wraps to the last selected pose.
+A changing PNG hash can reflect color noise alone. For NO_SILHOUETTE_MOTION, try a different interval in the saved clip. Repair the walk locally if the outline stays fixed.
+For CHROMA_FRINGE, compare the original frame and any separate cleanup candidate against the approved colors. Keep intentional violet.
+Inspect the motion report for foot height, center drift and source indices. Review the true first and final frames separately from the selection.
 Reselect locally to fill the walk sequence. Map the returned paths to the walking cells only.
 Shift the loop start or repair a drifting head locally while retaining vertical movement.
 Compare both routes for foot sliding, arm continuity, first-to-last transition, cost and repairs. Recheck turning, movement and restoration in game.

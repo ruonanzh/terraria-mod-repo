@@ -128,6 +128,15 @@ test("submit once, resume safely and reselect cached MP4 frames offline", async 
     assert.ok(selected[name + "Validation"].bounds);
   }
   assert.equal(selected.frameChecks.length, 3);
+  assert.deepEqual(
+    selected.observations.map((m) => m.sourceFrame),
+    [1, 6, 9],
+  );
+  assert.equal(
+    JSON.parse(readFileSync(join(cwd, selected.motionReport))).version,
+    2,
+  );
+  assert.notEqual(selected.motionReport, selected.selection);
   for (const k of [
     "tailVsFirst",
     "tailVsApproved",
@@ -186,4 +195,39 @@ test("reject audio before frame processing", async () => {
     ),
     /VIDEO_SOURCE_HAS_AUDIO/,
   );
+});
+test("walk review distinguishes RGB noise, silhouette motion and protected violet", async () => {
+  const { reviewVideoMotion } = await import("../.pi/lib/battle-video-tool.ts");
+  const pose = (x, color) => {
+    const rgba = Buffer.alloc(4 * 4 * 4);
+    rgba.set([...color, 255], 4 * (4 + x));
+    rgba.set([75, 73, 30, 255], 4 * (8 + x));
+    return { width: 4, height: 4, rgba };
+  };
+  const a = pose(1, [50, 40, 30]),
+    b = pose(1, [51, 41, 31]),
+    c = pose(2, [100, 0, 120]);
+  const still = reviewVideoMotion([a, b], a, [], true);
+  assert.ok(still.warnings.includes("NO_SILHOUETTE_MOTION"));
+  assert.equal(still.motion[1].outlineDelta, 0);
+  assert.equal(still.motion[1].rgbDelta, 1);
+  assert.deepEqual(reviewVideoMotion([a, b], a, [], false).warnings, []);
+  const moving = reviewVideoMotion([a, c], a, [], true);
+  assert.deepEqual(moving.warnings, ["CHROMA_FRINGE"]);
+  assert.equal(moving.motion[1].outlineDelta, 4);
+  assert.equal(moving.motion[1].baseline, 3);
+  assert.equal(moving.motion[1].centroid[0] - moving.motion[0].centroid[0], 1);
+  assert.equal(moving.motion[1].fringePixels, 1);
+  assert.deepEqual(
+    [...moving.repairs[1].rgba.subarray(24, 28)],
+    [75, 73, 30, 255],
+  );
+  assert.equal(c.rgba[24], 100);
+  for (const safe of [
+    reviewVideoMotion([c], c, [], true),
+    reviewVideoMotion([c], a, ["#69007d"], true),
+  ]) {
+    assert.deepEqual(safe.warnings, []);
+    assert.equal(safe.repairs[0], undefined);
+  }
 });

@@ -1,0 +1,11 @@
+Mods: {
+  Coast: {
+    Items: {
+      Keepsake: {
+        DisplayName: Coastal Keepsake
+        Tooltip: A memory of the tide
+      }
+    }
+    Greeting: "Keepsake {0}"
+  }
+}

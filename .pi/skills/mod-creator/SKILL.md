@@ -7,6 +7,9 @@ description: "Use to investigate Terraria mechanics, design a resource pack, wri
 
 ## Start with the request
 
+Before proposing a lower stack limit, read the [save precautions](../../../docs/tml.md#lowering-a-stack-limit).
+Warn the player about first-load loss and include backups and advance splitting in the proposal.
+
 Use existing game art to test gameplay by default. Create new art only when the player explicitly requests it. Keep game assets out of distributed examples.
 For texture specifications, recoloring, new artwork or frame checks, follow [Terraria pixel art](../2d-art/SKILL.md).
 
@@ -19,6 +22,7 @@ For texture specifications, recoloring, new artwork or frame checks, follow [Ter
 ## Look up an open question
 
 For gameplay, use the [inventory and Void Bag example](../../../docs/tml.md) to trace a candidate hook from its XML entry to each caller. Compare the requested case with a case that should stay unchanged.
+For a Void Bag question, distinguish closing the storage window from toggling the item. Verify both item IDs and the stored item's eligibility.
 
 1. Use the recorded installation. If its path is missing, follow `setup-workspace`.
 2. For a localized or ambiguous item, use `find_game_asset` to match names and IDs. For a mod-created name, read its reference or bound source.

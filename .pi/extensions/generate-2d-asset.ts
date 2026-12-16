@@ -141,6 +141,11 @@ export default function register(pi: ExtensionAPI) {
                             : "Review the indicated dimensions and grid samples before using this texture.");
         body += "\nNEXT: " + next;
       }
+      if (typeof details.motionReport === "string")
+        body +=
+          "\n[Frame motion and edge review](" +
+          markdownPath(details.motionReport) +
+          ")";
       if (typeof details.card === "string")
         body += "\n[Review and annotate](" + markdownPath(details.card) + ")";
       if (typeof details.wear === "string")
