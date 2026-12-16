@@ -1,4 +1,4 @@
-import { dotnetPath } from "./runtime.ts";
+import { dotnetToolPathEnv, dotnetPath } from "./runtime.ts";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { join, resolve } from "node:path";
@@ -92,6 +92,7 @@ async function prepare(tmlDir: string) {
       windowsHide: true,
       env: {
         ...process.env,
+        ...dotnetToolPathEnv,
         DOTNET_CLI_HOME: dir,
         DOTNET_CLI_TELEMETRY_OPTOUT: "1",
       },
@@ -141,6 +142,7 @@ export async function diagnose(
     );
     const { stdout } = await run(await dotnetPath(), [helper, resolve(root)], {
       cwd,
+      env: { ...process.env, ...dotnetToolPathEnv },
       windowsHide: true,
     });
     const result = JSON.parse(stdout);

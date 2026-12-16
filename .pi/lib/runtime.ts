@@ -6,6 +6,11 @@ import { join, isAbsolute } from "node:path";
 import os from "node:os";
 const run = promisify(execFile);
 
+// A fresh CLI home triggers SDK first-run setup, including a persistent user PATH edit on Windows.
+export const dotnetToolPathEnv = {
+  DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: "false",
+} as const;
+
 // Candidate discovery adapted from sts2-mod-repo@6a9e411 .pi/lib/dotnet.ts.
 export function dotnetCandidates(): string[] {
   const bin = process.platform === "win32" ? "dotnet.exe" : "dotnet";
@@ -42,8 +47,12 @@ export function resolveOnPath(name: string): string | null {
 
 async function query(bin: string, arg: string) {
   try {
-    return (await run(bin, [arg], { windowsHide: true, timeout: 10000 }))
-      .stdout;
+    const { stdout } = await run(bin, [arg], {
+      windowsHide: true,
+      timeout: 10000,
+      env: { ...process.env, ...dotnetToolPathEnv },
+    });
+    return stdout;
   } catch {
     return "";
   }

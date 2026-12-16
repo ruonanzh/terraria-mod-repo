@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { diagnose, checkManifest } from "../.pi/lib/tml-diagnostics.ts";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
+import { ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
 test("manifest line and reference checks", () => {
   assert.match(checkManifest("# header\n\nversion = v1")[0], /build.txt:3/);
@@ -17,6 +18,23 @@ test("manifest line and reference checks", () => {
   assert.match(checkManifest("weakReferences = A@v1")[0], /version/);
 });
 const { TML_DIAGNOSTIC_CASES: cases, TML_DIAGNOSTIC_DIR: tml } = process.env;
+test("diagnostic build and helper receive the SDK PATH opt-out", { skip: !cases || !tml }, async (t) => {
+  const launches = [];
+  const spawn = ChildProcess.prototype.spawn;
+  t.mock.method(ChildProcess.prototype, "spawn", function (options) {
+    if (/^dotnet(?:\.exe)?$/i.test(basename(options.file))) {
+      assert.ok(options.envPairs.includes("DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false"));
+      launches.push(options.args.slice(1));
+    }
+    return spawn.call(this, options);
+  });
+  const root = join(cases, "clean", "LabClay");
+  const { errors } = await diagnose(root, ["build.txt", "LabClay.cs", "Sample.png"], tml);
+  assert.deepEqual(errors, []);
+  assert.ok(launches.some((args) => args.includes("check.csproj")));
+  assert.ok(launches.some((args) => args.some((arg) => basename(arg) === "check.dll")));
+});
+
 for (const [name, code] of Object.entries({
   clean: "",
   repair: "",

@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { checkRecipe, checkEvent } from "../tools/headless-test/run.ts";
@@ -78,7 +79,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { validate, verified } from "../.pi/lib/mod-artifacts.ts";
 
-test("isolated loader uses its own macOS native library path", (t) => {
+test("isolated loader protects the user PATH and sets the macOS native library path", (t) => {
   const root = mkdtempSync(join(tmpdir(), "loader environment "));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const tmlDir = join(root, "install");
@@ -93,6 +94,10 @@ test("isolated loader uses its own macOS native library path", (t) => {
   ])
     writeFileSync(join(tmlDir, name), "fixture");
   const isolated = prepare(tmlDir, join(root, "run"));
+  const received = execFileSync(process.execPath, [
+    "-p", "process.env.DOTNET_ADD_GLOBAL_TOOLS_TO_PATH",
+  ], { env: isolated.env, encoding: "utf8", windowsHide: true });
+  assert.equal(received.trim(), "false");
   assert.equal(
     isolated.env.DYLD_LIBRARY_PATH,
     process.platform === "darwin" ? join(isolated.cwd, libraries) : undefined,

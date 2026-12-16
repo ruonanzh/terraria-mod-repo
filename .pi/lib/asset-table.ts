@@ -1,4 +1,4 @@
-import { dotnetPath } from "./runtime.ts";
+import { dotnetToolPathEnv, dotnetPath } from "./runtime.ts";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { join } from "node:path";
@@ -20,7 +20,12 @@ export async function reader(cwd: string) {
     await run(
       await dotnetPath(),
       ["build", "reader.csproj", "-c", "Release", "-p:NuGetAudit=false"],
-      { cwd: dir, windowsHide: true, timeout: 120000 },
+      {
+        cwd: dir,
+        windowsHide: true,
+        timeout: 120000,
+        env: { ...process.env, ...dotnetToolPathEnv },
+      },
     );
   return dll;
 }
@@ -30,6 +35,7 @@ export async function catalog(cwd: string, assembly: string) {
     [await reader(cwd), assembly],
     {
       windowsHide: true,
+      env: { ...process.env, ...dotnetToolPathEnv },
       maxBuffer: 16 * 1024 * 1024,
       timeout: 30000,
     },

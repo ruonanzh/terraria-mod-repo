@@ -1,4 +1,4 @@
-import { dotnetPath } from "./runtime.ts";
+import { dotnetToolPathEnv, dotnetPath } from "./runtime.ts";
 import assert from "node:assert/strict";
 import {
   spawn,
@@ -137,7 +137,7 @@ export function prepare(tmlDir: string, root: string, signal?: AbortSignal) {
   for (const key of ["HOME", "USERPROFILE", "DOTNET_CLI_HOME"])
     env[key] = join(root, "home");
   for (const key of ["TMP", "TEMP", "TMPDIR"]) env[key] = join(root, "temp");
-  Object.assign(env, {
+  Object.assign(env, dotnetToolPathEnv, {
     APPDATA: join(root, "roaming"),
     LOCALAPPDATA: join(root, "local"),
     DOTNET_CLI_TELEMETRY_OPTOUT: "1",

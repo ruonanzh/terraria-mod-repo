@@ -16,7 +16,7 @@ import {
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
-import { dotnetPath } from "../.pi/lib/runtime.ts";
+import { dotnetToolPathEnv, dotnetPath } from "../.pi/lib/runtime.ts";
 import { catalog, reader } from "../.pi/lib/asset-table.ts";
 import { decodePng, encodePng, readPngSize } from "../.pi/lib/art-png.ts";
 import { sheet, straightAlpha } from "./asset-image.ts";
@@ -169,6 +169,7 @@ async function run() {
   mkdirSync(cache, { recursive: true });
   const engine = spawn(await dotnetPath(), [await reader(cwd)], {
     windowsHide: true,
+    env: { ...process.env, ...dotnetToolPathEnv },
     stdio: ["pipe", "pipe", "ignore"],
   });
   const lines = createInterface({ input: engine.stdout })[

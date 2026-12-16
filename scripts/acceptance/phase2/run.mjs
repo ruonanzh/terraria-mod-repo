@@ -1,6 +1,7 @@
 // node scripts/acceptance/phase2/run.mjs <trusted-tML> <A3-fresh-save/Worlds> <existing-scratch-directory>
 // The A3 world must be disposable. Copy only its LabWorld.wld into each new save.
 // Requires Node.js 24, the .NET 8 SDK and the matching 2026.10 stable tML build.
+import { dotnetToolPathEnv } from "../../../.pi/lib/runtime.ts";
 import assert from "node:assert/strict";
 import { join, resolve } from "node:path";
 import {
@@ -38,7 +39,7 @@ for (const key of [
   "TMPDIR",
 ])
   process.env[key] = root;
-Object.assign(process.env, {
+Object.assign(process.env, dotnetToolPathEnv, {
   DOTNET_CLI_TELEMETRY_OPTOUT: "1",
   DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: "1",
   UseSharedCompilation: "false",

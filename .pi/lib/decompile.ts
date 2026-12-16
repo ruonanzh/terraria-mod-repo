@@ -14,7 +14,7 @@ import {
 import { basename, dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
-import { dotnetPath } from "./runtime.ts";
+import { dotnetToolPathEnv, dotnetPath } from "./runtime.ts";
 const run = promisify(execFile);
 export function freshness(key: object, manifest: any) {
   return !manifest
@@ -39,6 +39,7 @@ async function probe(
     compiling.set(
       project,
       run(dotnet, ["build", project, "-c", "Release", "-p:NuGetAudit=false"], {
+        env: { ...process.env, ...dotnetToolPathEnv },
         windowsHide: true,
       }).finally(() => compiling.delete(project)),
     );
@@ -56,7 +57,12 @@ async function probe(
       basename(file),
       ...args,
     ],
-    { signal, windowsHide: true, maxBuffer: 16 * 1024 * 1024 },
+    {
+      env: { ...process.env, ...dotnetToolPathEnv },
+      signal,
+      windowsHide: true,
+      maxBuffer: 16 * 1024 * 1024,
+    },
   );
   return stdout;
 }

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { reader } from "../.pi/lib/asset-table.ts";
-import { dotnetPath, dotnetCandidates } from "../.pi/lib/runtime.ts";
+import { dotnetToolPathEnv, dotnetPath, dotnetCandidates } from "../.pi/lib/runtime.ts";
 
 function texture(flags, rgba) {
   const readerName = Buffer.from("Microsoft.Xna.Framework.Content.Texture2DReader");
@@ -42,7 +42,10 @@ function texture(flags, rgba) {
 }
 
 const hasSdk = dotnetCandidates().some((candidate) => {
-  const result = spawnSync(candidate, ["--list-sdks"], { encoding: "utf8" });
+  const result = spawnSync(candidate, ["--list-sdks"], {
+    env: { ...process.env, ...dotnetToolPathEnv },
+    encoding: "utf8",
+  });
   return result.status === 0 && result.stdout.trim().length > 0;
 });
 
@@ -60,6 +63,7 @@ test("XNB reader accepts the profile bit independently of LZX compression", {
     return { path, sha256: createHash("sha256").update(bytes).digest("hex") };
   });
   const result = spawnSync(await dotnetPath(), [await reader(process.cwd())], {
+    env: { ...process.env, ...dotnetToolPathEnv },
     input: inputs.map(({ path }) => path).join("\n") + "\n",
     encoding: "utf8",
   });
