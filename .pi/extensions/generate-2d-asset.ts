@@ -108,6 +108,12 @@ export default function register(pi: ExtensionAPI) {
         ),
       ),
       modDir: Type.String(),
+      out: Type.Optional(
+        Type.String({
+          description:
+            "Workspace-relative output PNG path under the bound mod directory. Use a unique filename. Existing files are never overwritten.",
+        }),
+      ),
       reference: Type.String({
         description:
           "Workspace-relative original PNG or the PNG path from find_game_asset. Reuse the saved original or an identical reference for offline processing.",

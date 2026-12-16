@@ -64,6 +64,27 @@ test("bound references, offline retry, conflicts, traversal, links and read-only
   assert.equal(painted.source, reference);
   assert.equal(painted.palettePath, undefined);
   await assert.rejects(run(request), /OUTPUT_CONFLICT/);
+  const out = modDir + "/.preview/\u9009\u9879 A/slot_v1.png";
+  const version = { ...request, name: undefined, out };
+  const v1 = await run(version);
+  assert.equal(v1.path, out);
+  const bytes = readFileSync(join(cwd, out));
+  assert.deepEqual(decodePng(bytes).rgba, expected);
+  await assert.rejects(run(version), /OUTPUT_CONFLICT/);
+  const concurrent = { ...version, out: modDir + "/.preview/shared.png" };
+  const attempts = await Promise.allSettled([run(concurrent), run(concurrent)]);
+  assert.equal(attempts.filter((a) => a.status === "fulfilled").length, 1);
+  assert.match(attempts.find((a) => a.status === "rejected").reason.message, /OUTPUT_CONFLICT/);
+  const v2 = await run({
+    ...version,
+    out: out.replace("v1", "v2"),
+    map: { "#ffffff": "#99aabb" },
+  });
+  assert.notDeepEqual(readFileSync(join(cwd, v2.path)), bytes);
+  assert.deepEqual(readFileSync(join(cwd, out)), bytes);
+  for (const bad of ["your_mods/B/x.png", modDir + "/../B/x.png", modDir + "/x.jpg", ""])
+    await assert.rejects(run({ ...version, out: bad }), /INVALID_PATH/);
+  await assert.rejects(run({ action: "refs", out }), /INVALID_ACTION/);
   await assert.rejects(
     run({ ...request, mask: "your_mods/B/m.png" }),
     /INVALID_PATH/,
@@ -84,6 +105,7 @@ test("bound references, offline retry, conflicts, traversal, links and read-only
     /INVALID_PATH/,
   );
   symlinkSync(join(cwd, "your_mods/B"), join(root, "link"), "junction");
+  await assert.rejects(run({ ...version, out: modDir + "/link/x.png" }), /LINK/);
   await assert.rejects(run({ reference: modDir + "/link/file.png" }), /LINK/);
   entries.push({ type: "custom", customType: "game-helper" });
   await assert.rejects(run(request), /HELPER_READ_ONLY/);

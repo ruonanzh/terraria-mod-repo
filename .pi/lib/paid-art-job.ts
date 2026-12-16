@@ -55,6 +55,7 @@ type PaidArtJob<T extends GenerationReceipt, R> = {
   ctx: ArtToolContext;
   workspace: string;
   job: string;
+  out?: string;
   signal?: AbortSignal;
   dialog: ConsentDialog;
   prepare: () => Promise<PreparedArtJob<T>>;
@@ -66,19 +67,21 @@ type PaidArtJob<T extends GenerationReceipt, R> = {
 const activeJobs = new Set<string>();
 
 export async function runPaidArtJob<T extends GenerationReceipt, R>({
-  pi, ctx, workspace, job, signal, dialog, prepare, finish, failed, failureReason,
+  pi, ctx, workspace, job, out, signal, dialog, prepare, finish, failed, failureReason,
 }: PaidArtJob<T, R>): Promise<R> {
   const fail = (code: string, raw?: string, reason?: string) => failed({ code, raw, reason });
   const rawPath = join(job, "raw.png");
   const requestPath = join(job, "request.json");
   const existingOutput = () => fail("OUTPUT_EXISTS",
     checkedPath(workspace, rawPath, "file") ? portablePath(workspace, rawPath) : undefined);
-  if (activeJobs.has(job)) return fail("OUTPUT_BUSY");
+  const busy = () => activeJobs.has(job) || (out && activeJobs.has(out));
+  if (busy()) return fail("OUTPUT_BUSY");
   if (checkedPath(workspace, job, "directory")) return existingOutput();
   const prepared = await prepare();
 
-  if (activeJobs.has(job)) return fail("OUTPUT_BUSY");
+  if (busy()) return fail("OUTPUT_BUSY");
   activeJobs.add(job);
+  if (out) activeJobs.add(out);
   let reserved = false;
   let savedRequest = false;
   let savedRaw: string | undefined;
@@ -105,6 +108,7 @@ export async function runPaidArtJob<T extends GenerationReceipt, R>({
     });
     if (consent === "cancelled") return fail("ARK_GENERATION_CANCELLED_BY_PLAYER");
     if (consent !== "confirmed" || signal?.aborted) return fail("ARK_GENERATION_NOT_CONFIRMED");
+    if (out && checkedPath(workspace, out, "file")) return fail("OUTPUT_CONFLICT");
     for (const { name, bytes } of [...prepared.references, ...(prepared.localFiles ?? [])]) publish(workspace, join(job, name), bytes);
     publish(workspace, requestPath, receipt);
     savedRequest = true;
@@ -118,6 +122,7 @@ export async function runPaidArtJob<T extends GenerationReceipt, R>({
     return fail(failureCode(error, savedRaw ? "PROCESS_FAILED" : "GENERATION_FAILED", signal), savedRaw, failureReason?.(error));
   } finally {
     activeJobs.delete(job);
+    if (out) activeJobs.delete(out);
     if (reserved && !savedRequest) {
       try {
         if (checkedPath(workspace, job, "directory")) rmdirSync(job);

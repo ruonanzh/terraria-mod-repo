@@ -71,6 +71,7 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   ])
     assert.ok(fields[key].description, key);
   assert.match(fields.source.description, /raw/);
+  assert.match(fields.out.description, /unique filename/);
   for (const key of ["action", "type"]) {
     const field = fields[key];
     for (const option of field.anyOf) {
@@ -332,15 +333,25 @@ test("static generate delivers checked art and recovers offline from a mismatche
       post.mock.callCount() ? png(105, 104) : png(width, height),
     );
   });
-  const generate = (name) =>
+  const generate = (name, out) =>
     call({
       type: "item",
       action: "generate",
+      out,
       name,
       palette: ["#123456"],
       prompt: "Redraw",
     });
-  const { details, content } = await generate("first");
+  const out = modDir + "/.preview/star_v1.png";
+  const [first, concurrent] = await Promise.all([
+    generate("first", out),
+    generate("other", out),
+  ]);
+  assert.equal(concurrent.details.code, "OUTPUT_BUSY");
+  const { details, content } = first;
+  assert.equal(details.path, out);
+  assert.equal((await generate("blocked", out)).details.code, "OUTPUT_CONFLICT");
+  assert.equal(post.mock.callCount(), 1);
   assert.equal(details.check?.dimensions, true, JSON.stringify(details));
   const read = (file) => readFileSync(join(cwd, file));
   for (const key of ["raw", "path", "comparison", "preview", "card", "request"])
@@ -349,7 +360,9 @@ test("static generate delivers checked art and recovers offline from a mismatche
   assert.equal(content[1].data, read(details.preview).toString("base64"));
   assertDelivery({ details, content });
   assert.match(read(details.card).toString(), /Game textures unavailable/);
-  const again = await call({ action: "process", source: details.raw });
+  const revised = modDir + "/.preview/star_v2.png";
+  const again = await call({ action: "process", source: details.raw, out: revised });
+  assert.equal(again.details.path, revised);
   assert.deepEqual(read(again.details.path), read(details.path));
   assert.deepEqual(again.details.crop, details.geometry.crop);
   assert.equal(post.mock.callCount(), 1);
@@ -361,7 +374,9 @@ test("static generate delivers checked art and recovers offline from a mismatche
     /^PARTIAL.*\nNEXT: .*previous job.*Do not regenerate.*action=process.*original\.png as reference.*raw PNG path as source/,
   );
   assert.equal(post.mock.callCount(), 1);
-  const partial = await generate("second");
+  const failedOut = modDir + "/.preview/unprocessed.png";
+  const partial = await generate(undefined, failedOut);
+  assert.equal(existsSync(join(cwd, failedOut)), false);
   assert.match(partial.content[0].text, /^PARTIAL.*\nNEXT: .*process.*crop/i);
   assert.ok(read(partial.details.raw).length);
   assert.ok(read(partial.details.request).length);

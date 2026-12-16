@@ -68,6 +68,14 @@ Keep `type=item` when using those color settings. Choose a fresh name for each r
 {"action":"recolor","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","mode":"hue","targetColor":"#3366ff"}
 ```
 
+```json
+{"action":"recolor","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","out":"your_mods/<mod_directory_name>/.preview/star_v1.png","mode":"hue","targetColor":"#3366FF"}
+```
+
+```json
+{"action":"recolor","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","out":"your_mods/<mod_directory_name>/.preview/star_v2.png","mode":"hue","targetColor":"#9933FF"}
+```
+
 For a redraw, replace the example subject and palette with the approved design.
 
 ```json

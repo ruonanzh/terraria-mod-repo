@@ -10,6 +10,7 @@ import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import type { ItemPreview } from "./item-scenes.ts";
 import { MAX_IMAGE_PIXELS, decodePng, readPngSize } from "./art-png.ts";
 import {
+  artOutput,
   checkedPath,
   findBoundMod,
   getPalette,
@@ -17,6 +18,7 @@ import {
   modFile,
   portablePath,
   publish,
+  publishArtOutput,
   readArtReference,
   readRequired,
   reserveJob,
@@ -39,6 +41,7 @@ export type ArtParams = {
   modDir: string;
   reference: string;
   name?: string;
+  out?: string;
   source?: string;
   sources?: string[];
   frames?: number | number[];
@@ -69,6 +72,7 @@ const recolorFields = new Set([
   "modDir",
   "reference",
   "name",
+  "out",
   "block",
   "mask",
   "itemPreview",
@@ -189,6 +193,7 @@ export async function runStaticArtTool(
     );
   const workspace = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, workspace, p);
+  const out = artOutput(workspace, mod, p);
   const reference = readArtReference(workspace, mod, p.reference);
   if (p.itemPreview !== undefined) {
     const { width, height } = readPngSize(reference);
@@ -243,6 +248,8 @@ export async function runStaticArtTool(
     palette,
     mask,
     signal,
+    undefined,
+    out,
   );
 }
 
@@ -256,6 +263,7 @@ export async function finishStaticArt(
   mask: Buffer | undefined,
   signal?: AbortSignal,
   reservedJob?: string,
+  out?: string,
 ) {
   const grid = measureGrid(reference, p.block);
   const result =
@@ -325,10 +333,12 @@ export async function finishStaticArt(
       ? portablePath(workspace, join(job, "original.png"))
       : save("original.png", reference),
     source: p.source ?? p.reference,
-    path: save("result.png", png),
     comparison: save("comparison.png", comparison),
     preview: save("preview.png", preview),
     zoom,
     palettePath: palette && save("colors.gpl", Buffer.from(writeGpl(palette))),
+    path: out && check.dimensions
+      ? publishArtOutput(workspace, out, png)
+      : save("result.png", png),
   };
 }

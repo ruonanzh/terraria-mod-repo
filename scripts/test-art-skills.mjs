@@ -23,6 +23,14 @@ test('Static art supports a local recolor without a paid retry', () => {
   assert.equal(calls.find(p => p.action === 'check').source, '<finished_png>')
   assert.ok(call.mask && call.reference && !call.source)
 })
+test('Recolor examples keep two versions of the same reference', () => {
+  for (const [type, stem] of [['static', 'slot'], ['item', 'star']]) {
+    const versions = examples(read('2d-' + type)).filter(p => p.action === 'recolor' && p.out)
+    assert.deepEqual(versions.map(p => p.out), [1, 2].map(v => 'your_mods/<mod_directory_name>/.preview/' + stem + '_v' + v + '.png'))
+    assert.equal(versions[0].reference, versions[1].reference)
+    assert.notDeepEqual(versions[0].map ?? versions[0].targetColor, versions[1].map ?? versions[1].targetColor)
+  }
+})
 test('Generated static images include a comparison and visual review', () => {
   const text = read('2d-static').toLowerCase()
   assert.match(text, /original[^.]*image 1/)

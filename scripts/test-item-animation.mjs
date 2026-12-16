@@ -40,6 +40,17 @@ function fixture(t) {
   return { read, write, run, base, sources: [reference, second] };
 }
 
+test("animate and assemble publish versioned PNGs without replacing a sheet", async (t) => {
+  const { run, read, sources } = fixture(t);
+  for (const params of [{ action: "animate", animation: "glow" }, { action: "assemble", sources }]) {
+    const out = "your_mods/Demo/.preview/" + params.action + "_v1.png";
+    const result = await run({ ...params, out });
+    assert.equal(result.output, out);
+    assert.ok(decodePng(read(out)).height > 6);
+    await assert.rejects(run({ ...params, out }), /OUTPUT_CONFLICT/);
+  }
+});
+
 test("ordered frames, transparent final gap, tick rounding and copied PNG", async (t) => {
   const { run, read, write, sources, base } = fixture(t);
   const result = await run({

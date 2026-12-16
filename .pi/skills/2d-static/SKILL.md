@@ -85,6 +85,14 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 ```
 
 ```json
+{"action":"recolor","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","out":"your_mods/<mod_directory_name>/.preview/slot_v1.png","mode":"map","map":{"#3F4197":"#7BE7BE"}}
+```
+
+```json
+{"action":"recolor","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","out":"your_mods/<mod_directory_name>/.preview/slot_v2.png","mode":"map","map":{"#3F4197":"#45C99A"}}
+```
+
+```json
 {"action":"check","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<check_name>","source":"<finished_png>"}
 ```
 

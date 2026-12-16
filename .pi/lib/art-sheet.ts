@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import {
   type ArtToolContext,
+  artOutput,
+  publishArtOutput,
   findBoundMod,
   getPalette,
   readArtReference,
@@ -79,6 +81,7 @@ export async function runArtSheet(
   const root = realpathSync.native(ctx.cwd),
     mod = findBoundMod(ctx, root, p);
   const sheet = p.sheet as Sheet;
+  const out = artOutput(root, mod, p);
   const simple =
     p.type === "item_sheet" &&
     sheet === undefined &&
@@ -137,8 +140,7 @@ export async function runArtSheet(
     files.set(path, data);
     return portablePath(root, path);
   };
-  const output = add("sheet.png", png),
-    comparison = add("comparison.png", design.large),
+  const comparison = add("comparison.png", design.large),
     native = add("native.png", design.native);
   if (animation)
     add(
@@ -245,6 +247,7 @@ export async function runArtSheet(
   signal?.throwIfAborted();
   if (!reserveJob(root, job)) throw Error("OUTPUT_CONFLICT");
   for (const [path, bytes] of files) publish(root, path, bytes);
+  const output = publishArtOutput(root, out && !gapChanges ? out : join(job, "sheet.png"), png);
   return {
     ok: !gapChanges,
     review: issues.length > 0,

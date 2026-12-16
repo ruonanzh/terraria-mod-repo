@@ -139,8 +139,13 @@ export function readRequired(
 }
 
 /** Publish a complete file once. A retrieval may reuse a byte-identical artifact. */
-export function publish(root: string, path: string, bytes: Buffer): void {
-  const previous = readChecked(root, path);
+export function publish(
+  root: string,
+  path: string,
+  bytes: Buffer,
+  exclusive = false,
+): void {
+  const previous = exclusive ? undefined : readChecked(root, path);
   if (previous) {
     if (!previous.equals(bytes)) throw new Error("OUTPUT_CONFLICT");
     return;
@@ -154,11 +159,35 @@ export function publish(root: string, path: string, bytes: Buffer): void {
     linkSync(temp, path);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
-    if (!readChecked(root, path)?.equals(bytes))
+    if (exclusive || !readChecked(root, path)?.equals(bytes))
       throw new Error("OUTPUT_CONFLICT");
   } finally {
     if (checkedPath(root, temp, "file")) unlinkSync(temp);
   }
+}
+
+export function artOutput(
+  workspace: string,
+  mod: string,
+  params: { action: string; out?: string; video?: unknown },
+) {
+  if (params.out === undefined) return;
+  if (
+    params.video ||
+    !["generate", "process", "recolor", "assemble", "animate"].includes(params.action)
+  )
+    throw Error("INVALID_ACTION");
+  const path = modFile(workspace, mod, params.out, ".png");
+  if (checkedPath(workspace, path, "file")) throw Error("OUTPUT_CONFLICT");
+  return path;
+}
+
+export function publishArtOutput(workspace: string, path: string, png: Buffer) {
+  const parent = dirname(path);
+  if (!checkedPath(workspace, parent, "directory"))
+    mkdirSync(parent, { recursive: true });
+  publish(workspace, path, png, true);
+  return portablePath(workspace, path);
 }
 
 export function findBoundMod(

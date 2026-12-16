@@ -1,4 +1,5 @@
 import { realpathSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { toolFailure } from "./mod-artifacts.ts";
 import { Type } from "typebox";
@@ -11,6 +12,7 @@ import {
   measureGrid,
 } from "./static-art.ts";
 import {
+  artOutput,
   findBoundMod,
   getPalette,
   jobPath,
@@ -91,6 +93,7 @@ export async function runArtGeneration(
   try {
     const workspace = realpathSync.native(ctx.cwd);
     const mod = findBoundMod(ctx, workspace, params);
+    const out = artOutput(workspace, mod, params);
     signal?.throwIfAborted();
     if (params.video) {
       validateItemPreview(params, 0, 0);
@@ -115,7 +118,9 @@ export async function runArtGeneration(
       );
     }
     if (params.action !== "generate") throw new Error("INVALID_ACTION");
-    const job = jobPath(workspace, mod, "art-", params.name);
+    const name =
+      params.name ?? (out && createHash("sha256").update(out).digest("hex"));
+    const job = jobPath(workspace, mod, "art-", name);
 
     const source = readArtReference(workspace, mod, params.reference);
     const grid = measureGrid(source, params.block);
@@ -198,6 +203,7 @@ export async function runArtGeneration(
       ctx,
       workspace,
       job,
+      out,
       signal,
       dialog: {
         title: "Generate Terraria art",
@@ -247,6 +253,7 @@ export async function runArtGeneration(
           mask,
           signal,
           job,
+          out,
         )),
       }),
       failed: (error) => ({
