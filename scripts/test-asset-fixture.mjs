@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
-import { readPaths } from "../.pi/lib/game-paths.ts";
+import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { encodePng } from "../.pi/lib/art-png.ts";
 test(
   "Windows assets on build 27049944",
@@ -26,7 +26,7 @@ test(
     const gameDir = join(cwd, "game"),
       workshopDir = join(cwd, "105600");
     const paths = readPaths(process.cwd());
-    assert(paths.gameAssembly);
+    assert(paths.gameDir && paths.gameAssembly);
     for (const dir of ["tools", ".pi/lib"])
       cpSync(resolve(dir), join(cwd, dir), {
         recursive: true,
@@ -46,7 +46,7 @@ test(
     cpSync(paths.gameAssembly, join(gameDir, "Terraria.exe"));
     const key = "Images/Inventory_Back";
     const data = readFileSync(
-      join(paths.gameDir, images, "Inventory_Back.xnb"),
+      join(vanillaContentDir(paths.gameDir, paths.gameAssembly), key + ".xnb"),
     );
     for (const [file, bytes] of Object.entries({
       Bad: data.subarray(0, -3),

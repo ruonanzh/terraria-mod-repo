@@ -11,11 +11,14 @@ class Reader
         using var header = new BinaryReader(src);
         if (src.Length < 10 || header.ReadUInt32() != 0x77424e58 || header.ReadByte() != 5) throw new InvalidDataException("header");
         byte flags = header.ReadByte();
-        if (flags != 0 && flags != 128) throw new InvalidDataException("flags");
+        const byte profileFlag = 0x01;
+        const byte lzxFlag = 0x80;
+        if ((flags & ~(profileFlag | lzxFlag)) != 0) throw new InvalidDataException("flags");
+        bool compressed = (flags & lzxFlag) != 0;
         if (header.ReadInt32() != bytes.Length) throw new InvalidDataException("truncated");
-        int expected = flags == 0 ? bytes.Length - 10 : header.ReadInt32();
+        int expected = compressed ? header.ReadInt32() : bytes.Length - 10;
         if (expected < 1 || expected > 67108864) throw new InvalidDataException("payload_size");
-        using var r = new BinaryReader(flags == 0 ? src : new LzxDecoderStream(src, expected, bytes.Length - 14));
+        using var r = new BinaryReader(compressed ? new LzxDecoderStream(src, expected, bytes.Length - 14) : src);
         if (r.Read7BitEncodedInt() != 1 || r.ReadString().Split(',')[0] != "Microsoft.Xna.Framework.Content.Texture2DReader") throw new InvalidDataException("reader");
         if (r.ReadInt32() != 0 || r.Read7BitEncodedInt() != 0 || r.Read7BitEncodedInt() != 1 || r.ReadInt32() != 0) throw new InvalidDataException("unsupported");
         int w = r.ReadInt32(), h = r.ReadInt32();

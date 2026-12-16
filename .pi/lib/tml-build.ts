@@ -143,6 +143,8 @@ export function prepare(tmlDir: string, root: string, signal?: AbortSignal) {
     DOTNET_CLI_TELEMETRY_OPTOUT: "1",
     DOTNET_PROCESSOR_COUNT: "4",
   });
+  if (process.platform === "darwin")
+    env.DYLD_LIBRARY_PATH = join(cwd, "Libraries", "Native", "OSX");
   const log = join(root, "out.log");
   async function run(extra: string[], monitor?: Monitor) {
     const args = [

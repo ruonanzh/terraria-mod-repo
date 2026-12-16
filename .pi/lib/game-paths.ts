@@ -9,7 +9,7 @@ import {
   renameSync,
   rmSync,
 } from "node:fs";
-import { dirname, basename, join, resolve, isAbsolute } from "node:path";
+import { dirname, basename, join, relative, resolve, isAbsolute } from "node:path";
 import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -199,6 +199,16 @@ function productVersion(path: string) {
   } finally {
     closeSync(fd);
   }
+}
+export function vanillaContentDir(gameDir: string, gameAssembly: string) {
+  const assembly = relative(gameDir, gameAssembly);
+  const bundle = join("Terraria.app", "Contents");
+  if (
+    assembly === join(bundle, "Resources", "Terraria.exe") ||
+    assembly === join(bundle, "MacOS", "Terraria.exe")
+  )
+    return join(gameDir, bundle, "Resources", "Content");
+  return join(gameDir, "Content");
 }
 function inspect(dir: string | undefined, id: string) {
   if (!dir || !isAbsolute(dir) || !isDir(dir)) return;

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { checkRecipe, checkEvent } from "../tools/headless-test/run.ts";
-import { managed } from "../.pi/lib/tml-build.ts";
+import { managed, prepare } from "../.pi/lib/tml-build.ts";
 
 const expected = { run: "fresh", name: "LabClay", count: 7 };
 const hit = {
@@ -68,6 +68,7 @@ test("timeout stops only owned child and waits for close", async () => {
 
 import {
   cpSync,
+  mkdirSync,
   mkdtempSync,
   realpathSync,
   rmSync,
@@ -76,6 +77,27 @@ import {
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { validate, verified } from "../.pi/lib/mod-artifacts.ts";
+
+test("isolated loader uses its own macOS native library path", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "loader environment "));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const tmlDir = join(root, "install");
+  const libraries = join("Libraries", "Native", "OSX");
+  mkdirSync(join(tmlDir, libraries), { recursive: true });
+  mkdirSync(join(tmlDir, "Content"));
+  for (const name of [
+    "tModLoader.dll",
+    "tModLoader.deps.json",
+    "tModLoader.runtimeconfig.json",
+    "tMLMod.targets",
+  ])
+    writeFileSync(join(tmlDir, name), "fixture");
+  const isolated = prepare(tmlDir, join(root, "run"));
+  assert.equal(
+    isolated.env.DYLD_LIBRARY_PATH,
+    process.platform === "darwin" ? join(isolated.cwd, libraries) : undefined,
+  );
+});
 
 test("the host and the headless runner can use aliases of the same workspace", async (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "runner alias "));

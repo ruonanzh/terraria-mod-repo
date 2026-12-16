@@ -15,7 +15,7 @@ import {
 } from "node:fs";
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
-import { readPaths } from "../.pi/lib/game-paths.ts";
+import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { dotnetPath } from "../.pi/lib/runtime.ts";
 import { catalog, reader } from "../.pi/lib/asset-table.ts";
 import { decodePng, encodePng, readPngSize } from "../.pi/lib/art-png.ts";
@@ -39,7 +39,7 @@ type Row = {
 const rows: Row[] = [];
 function scan(root: string, source: string, version: unknown) {
   function walk(key: string) {
-    const path = join(root, "Content", key);
+    const path = join(root, key);
     if (!dir(path)) return;
     for (const file of readdirSync(path, { withFileTypes: true })) {
       const name = key + "/" + file.name;
@@ -59,10 +59,12 @@ function scan(root: string, source: string, version: unknown) {
       }
     }
   }
-  if (dir(root) && dir(join(root, "Content"))) walk("Images");
+  if (dir(root)) walk("Images");
 }
 async function run() {
-  if (!gameDir || !gameAssembly || !dir(join(gameDir, "Content", "Images")))
+  const content =
+    gameDir && gameAssembly && vanillaContentDir(gameDir, gameAssembly);
+  if (!content || !gameAssembly || !dir(content) || !dir(join(content, "Images")))
     return {
       status: "FAIL",
       reason: "Game images unavailable.",
@@ -72,7 +74,7 @@ async function run() {
   const lower = new Map(
     [...dimensions.keys()].map((k) => [k.toLowerCase(), k]),
   );
-  scan(gameDir, "vanilla", gameBuild);
+  scan(content, "vanilla", gameBuild);
   if (workshopDir && basename(workshopDir) === "105600" && dir(workshopDir)) {
     for (const source of readdirSync(workshopDir)) {
       if (!/^\d{1,20}$/.test(source)) continue;
@@ -81,7 +83,11 @@ async function run() {
       try {
         if (json(join(root, "workshop.json")).ContentType !== "ResourcePack")
           continue;
-        scan(root, source, json(join(root, "pack.json")).Version);
+        scan(
+          join(root, "Content"),
+          source,
+          json(join(root, "pack.json")).Version,
+        );
       } catch {
         continue;
       }
