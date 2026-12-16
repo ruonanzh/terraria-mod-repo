@@ -16,8 +16,9 @@ If the player wants only one shared view changed, explain the other effects befo
 
 For example, compare a bow's inventory icon with its held sprite. Check whether they use the same item texture.
 The arrow in flight belongs to [projectiles](../2d-projectile/SKILL.md).
-Use [equipment](../2d-equipment/SKILL.md) for worn art and [tiles and furniture](../2d-tile/SKILL.md) for placed objects.
-Keep their inventory icons here.
+Use [equipment](../2d-equipment/SKILL.md) for sprites displayed on the player when equipped.
+Use [tiles and furniture](../2d-tile/SKILL.md) for sprites displayed in the world after placement.
+Use this skill for their inventory icons.
 
 ## Select the original
 

@@ -14,6 +14,7 @@
  *   5. No descriptive sentence longer than 25 words.
  *   6. No `folder` outside a literal. The standard uses `directory`.
  *   7. Flag common uses of `still` as an art term, including skill descriptions.
+ *   8. Flag ambiguous names for equipment and tile sprites.
  *
  * Usage: node scripts/check-prompt-standard-en.mjs
  */
@@ -130,6 +131,9 @@ for (const file of collect()) {
     const visible = text.replace(/\]\([^)]*\)/g, "]").replace(/\*\*/g, "");
     if (ART_TERMS.some((pattern) => pattern.test(visible))) {
       report(file, n, "term", 'Use "static image" for artwork or "frame" for part of an animation.');
+    }
+    if (/\b(?:worn\s+art|removable\s+clothing\s+as\s+worn|placed\s+objects?)\b/i.test(visible)) {
+      report(file, n, "term", "Specify the inventory icon, the sprite on the player when equipped or the sprite in the world after placement.");
     }
     // Other prose checks skip frontmatter.
     if (/^[a-z_]+:\s/.test(text) && n <= 10) return;

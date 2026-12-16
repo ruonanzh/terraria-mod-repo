@@ -9,6 +9,12 @@ Use "frame" for one image in an animation. Keep literals such as `type=static` i
 Keep "still" as an adverb when it means "even now".
 Say "process the cached PNG offline" when reusing existing output. Say "generate a new static image" when requesting new artwork.
 
+Name the view when you describe item art.
+Use "inventory icon" for the image in an inventory slot.
+Use "sprite displayed on the player when equipped" for equipment.
+Use "sprite displayed in the world after placement" for tiles and furniture.
+Avoid "worn art", "removable clothing as worn", "placed object" and "placed objects".
+
 ## Instructions
 
 Write short English sentences. Use directory for a path. Avoid semicolons, vague lists and marketing claims.

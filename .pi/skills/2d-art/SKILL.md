@@ -15,11 +15,11 @@ For a specification question, give the resource key, pixel dimensions and a matc
 Choose by what the player sees. Check the drawing code if ownership is unclear.
 
 - [Items](../2d-item/SKILL.md) for inventory icons, including a single PNG, animated drops and food states.
-- [Tiles and furniture](../2d-tile/SKILL.md) for placed objects. Use Items for their inventory icons.
+- [Tiles and furniture](../2d-tile/SKILL.md) for sprites displayed in the world after placement. Use Items for their inventory icons.
 - [Enemies and critters](../2d-npc/SKILL.md) for poses shared across animation states.
 - [Town NPCs](../2d-town-npc/SKILL.md) for residents, town pets, heads, variants and walk cycles.
 - [Projectiles](../2d-projectile/SKILL.md) for following pets and rotating sprites drawn as projectiles.
-- [Equipment](../2d-equipment/SKILL.md) for removable clothing as worn.
+- [Equipment](../2d-equipment/SKILL.md) for sprites displayed on the player when equipped.
 - [Hair](../2d-hair/SKILL.md) for normal and under-hat styles.
 - [Player skin](../2d-player-skin/SKILL.md) for shared base parts.
 
