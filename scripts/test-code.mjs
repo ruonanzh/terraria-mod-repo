@@ -55,12 +55,14 @@ import { inspect, truncate } from "../.pi/lib/decompile.ts";
 import {
   mkdir,
   mkdtemp,
+  cp,
   copyFile,
+  symlink,
   writeFile,
   readFile,
   rm,
 } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 test("UTF-8 truncation", () =>
   assert.ok(Buffer.byteLength(truncate("€".repeat(50000))) < 50000));
 test("upgrades and invalid assemblies preserve the other source", async (t) => {
@@ -156,12 +158,14 @@ test("upgrades and invalid assemblies preserve the other source", async (t) => {
       } finally {
         stub.deregister();
       }
-      const { symlink } = await import("node:fs/promises");
-      await symlink(
-        join(cwd, "tools"),
-        join(root, "tools"),
-        process.platform === "win32" ? "junction" : "dir",
-      );
+      if (process.platform === "win32") {
+        await symlink(join(cwd, "tools"), join(root, "tools"), "junction");
+      } else {
+        await cp(join(cwd, "tools/api-probe"), join(root, "tools/api-probe"), {
+          recursive: true,
+          filter: (path) => !["bin", "obj"].includes(basename(path)),
+        });
+      }
       await writeFile(
         join(root, ".gamer-agent.local.json"),
         JSON.stringify({ gameAssembly: file, gameBuild: "fixture" }),
