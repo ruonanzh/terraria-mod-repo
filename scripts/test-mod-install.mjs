@@ -13,7 +13,14 @@ import {
   readFileSync,
   existsSync,
 } from "node:fs";
-import { validate, verified, toolFailure } from "../.pi/lib/mod-artifacts.ts";
+import { createHash, randomUUID } from "node:crypto";
+import {
+  validate,
+  verified,
+  toolFailure,
+  sha,
+  treeHash,
+} from "../.pi/lib/mod-artifacts.ts";
 import registerInstall from "../.pi/extensions/mod-install.ts";
 import registerLint from "../.pi/extensions/mod-lint.ts";
 import { install } from "../.pi/lib/mod-installation.ts";
@@ -529,3 +536,64 @@ test(
     assert(!existsSync(s.target));
   },
 );
+
+test("registered install explains a duplicate internal name under a different filename", async (t) => {
+  const s = registered(t);
+  const mod = join(s.cwd, "your_mods", "coast");
+  const src = join(mod, "src", "Coast");
+  const tmlRoot = join(s.save, "tModLoader", "Mods");
+  const tmlAssembly = join(s.cwd, "tModLoader.dll");
+  const id = randomUUID();
+  const validation = join(mod, "obj", "validation");
+  const output = join(validation, id, "save", "Mods");
+  const artifact = join(output, "Coast.tmod");
+  for (const dir of [src, tmlRoot, output]) mkdirSync(dir, { recursive: true });
+  writeFileSync(tmlAssembly, "loader");
+  writeFileSync(join(src, "build.txt"), "version = 1.0");
+  writeFileSync(
+    join(s.cwd, ".gamer-agent.local.json"),
+    JSON.stringify({ tmlDir: s.cwd, tmlRoot, tmlAssembly }),
+  );
+
+  // Header-only fixture for readTmod. No compiler or game process.
+  const body = Buffer.from("\x05Coast");
+  const size = Buffer.alloc(4);
+  size.writeUInt32LE(body.length);
+  const bytes = Buffer.concat([
+    Buffer.from("TMOD\x051.0.0"),
+    createHash("sha1").update(body).digest(),
+    Buffer.alloc(256),
+    size,
+    body,
+  ]);
+  writeFileSync(artifact, bytes);
+  writeFileSync(
+    join(validation, "current.json"),
+    JSON.stringify({
+      ok: true,
+      id,
+      kind: "tml",
+      name: "Coast",
+      mod,
+      artifact,
+      tmlDir: s.cwd,
+      loaderHash: sha(tmlAssembly),
+      artifactHash: sha(artifact),
+      inputHash: treeHash(src),
+    }),
+  );
+  const other = join(tmlRoot, "Sunset.tmod");
+  writeFileSync(other, bytes);
+  const result = await s.install("your_mods/coast");
+  assertFail(result);
+  assert.equal(result.details.reason, "INSTALL_CONFLICT");
+  assert.match(result.content, /Internal name taken: Sunset\.tmod/);
+  assert.match(
+    result.content,
+    /NEXT: Compare .*unique internal name.*rebuild.*validate_mod/i,
+  );
+  assert.match(result.content, /renaming .*\.tmod.*does not/i);
+  assert.deepEqual(readFileSync(other), bytes);
+  assert.deepEqual(readdirSync(tmlRoot), ["Sunset.tmod"]);
+  assert.ok(!existsSync(join(mod, ".pi-mod.json")));
+});

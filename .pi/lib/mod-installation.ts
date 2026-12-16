@@ -74,6 +74,8 @@ function readRecord(path: string): InstallRecord | null {
   throw Error(`Could not read the mod install record at ${path}.`);
 }
 
+export class InternalNameConflict extends Error {}
+
 export class InstallFailure extends Error {
   constructor(
     reason: InstallFailure["reason"],
@@ -176,7 +178,7 @@ async function transact(
         requirePlain(other)?.isFile() &&
         readTmod(other).name === next.name
       )
-        throw Error("Internal name taken: " + f);
+        throw new InternalNameConflict("Internal name taken: " + f);
     }
   }
   mkdirSync(root, { recursive: true });

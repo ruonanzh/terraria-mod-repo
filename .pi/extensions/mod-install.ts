@@ -1,7 +1,11 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { project, toolFailure } from "../lib/mod-artifacts.ts";
-import { install, InstallFailure } from "../lib/mod-installation.ts";
+import {
+  install,
+  InstallFailure,
+  InternalNameConflict,
+} from "../lib/mod-installation.ts";
 // Adapted from AOTA 4d2fb22.
 function failure(reason: string, detail: string, next: string) {
   const text = `FAIL: ${detail}\nNEXT: ${next}`;
@@ -57,7 +61,9 @@ export default function register(pi: ExtensionAPI) {
         return failure(
           "INSTALL_CONFLICT",
           String(e),
-          "Check the installation receipt and the installed copy before retrying.",
+          e instanceof InternalNameConflict
+            ? "Compare the installed mod and the project to check whether they are the same mod. For a new mod, choose a unique internal name, rebuild and run validate_mod before retrying. Renaming the .tmod file does not change its internal name."
+            : "Check the installation receipt and the installed copy before retrying.",
         );
       }
     },
