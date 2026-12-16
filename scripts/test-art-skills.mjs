@@ -19,10 +19,11 @@ test('Art overview routes a local recolor without a paid retry', () => {
   assert.ok(call.mask && call.reference && !call.source)
   for (const [, href] of text.matchAll(/\]\(([^)#]+)/g)) assert.ok(existsSync(new URL(href, overview)), href)
 })
-test('Pixel checks distinguish dimensions, sampling and visual quality', () => {
+test('Generated stills include a comparison and visual review', () => {
   const text = readFileSync(overview, 'utf8')
-  for (const term of ['origin', 'RGBA', 'W/g', 'H/g', 'integer', 'semi-transparent',
-    'nearest', 'mask', 'image 1', 'image 2', 'image 3', 'unselected', 'restore']) {
+  for (const term of ['image 1', 'image 2', 'image 3', 'origin', 'mask', 'unselected', 'restore', '## Process and review',
+    'automatically prepares', 'comparison preview', 'silhouette', 'shading', 'pixel scale',
+    'transparency', 'animation consistency', 'NEXT', 'manually edited PNG']) {
     assert.ok(text.includes(term), term)
   }
   assert.doesNotMatch(text, /champion|zodiac|godot/i)
@@ -74,7 +75,14 @@ test('Documented art calls use registered fields and omit provider boilerplate',
   }
   for (const template of ['tile','furniture']) assert.ok(calls.some(p => p.sheet?.template === template))
   assert.ok(calls.some(p => p.pose && p.playerRef))
-  assert.ok(calls.some(p => p.geometry))
+  const still = examples(read('2d-item')).find(p => p.action === 'generate')
+  assert.ok(still && !('canvas' in still))
+  assert.ok(read('2d-item').includes('comparison preview'))
+  const retry = examples(read('2d-art')).find(p => p.action === 'process' && !p.video)
+  assert.equal(retry.reference, still.reference)
+  assert.equal(retry.source, still.modDir + '/.preview/art-' + still.name + '/raw.png')
+  assert.ok(retry.name && retry.name !== still.name)
+  assert.ok(!('geometry' in retry))
   const jobs = calls.filter(p => p.video)
   assert.deepEqual(jobs.map(p => p.video), ['submit', 'resume', 'process'])
   assert.equal(new Set(jobs.map(p => p.name)).size, 1)

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import register from "../.pi/extensions/generate-2d-asset.ts";
 import {
   existsSync,
+  readFileSync,
   mkdtempSync,
   writeFileSync,
   mkdirSync,
@@ -11,9 +12,13 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { encodePng } from "../.pi/lib/art-png.ts";
+import {
+  arkPngResponse,
+  useArkImageCredential,
+} from "./fixtures/ark-image.mjs";
 import { fileURLToPath } from "node:url";
 
-test("recolor schema identifies required inputs with desktop TypeBox", async (t) => {
+test("static schema identifies required inputs with desktop TypeBox", async (t) => {
   const deps = new URL("../../pi-desktop/node_modules/", import.meta.url);
   const loader = new URL("jiti/lib/jiti.mjs", deps);
   if (!existsSync(loader))
@@ -31,6 +36,19 @@ test("recolor schema identifies required inputs with desktop TypeBox", async (t)
       fields = tool.parameters.properties;
     },
   });
+  for (const key of [
+    "source",
+    "reference",
+    "name",
+    "geometry",
+    "crop",
+    "block",
+    "palette",
+    "mask",
+    "canvas",
+  ])
+    assert.ok(fields[key].description, key);
+  assert.match(fields.source.description, /raw/);
   assert.match(fields.mode.description, /Required for action=recolor/);
   assert.match(fields.map.description, /Required for mode=map/);
   assert.match(
@@ -170,4 +188,87 @@ test("registered offline processing delivers inline PNG and encoded relative lin
     result.content[0].text,
     /\[Open texture comparison\]\(your_mods\//,
   );
+});
+
+test("static generate delivers checked art and recovers offline from a mismatched canvas", async (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "generated-art-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  useArkImageCredential(t, cwd);
+  const modDir = "your_mods/test";
+  mkdirSync(join(cwd, modDir), { recursive: true });
+  const reference = modDir + "/slot.png";
+  const png = (width, height) =>
+    encodePng({ width, height, rgba: Buffer.alloc(width * height * 4, 255) });
+  writeFileSync(join(cwd, reference), png(52, 52));
+  let tool;
+  register({
+    registerTool(value) {
+      tool = value;
+    },
+    getSettings: () => ({}),
+  });
+  const ctx = {
+    cwd,
+    hasUI: true,
+    sessionManager: {
+      getEntries: () => [
+        { type: "custom", customType: "mod", data: { modPath: modDir } },
+      ],
+    },
+    ui: { confirm: async () => true },
+  };
+  const call = (params) =>
+    tool.execute(
+      "id",
+      { modDir, reference, type: "static", ...params },
+      undefined,
+      undefined,
+      ctx,
+    );
+  const post = t.mock.method(globalThis, "fetch", async (_, init) => {
+    const [width, height] = JSON.parse(init.body).size.split("x").map(Number);
+    return arkPngResponse(
+      post.mock.callCount() ? png(105, 104) : png(width, height),
+    );
+  });
+  const generate = (name) =>
+    call({ action: "generate", name, palette: ["#123456"], prompt: "Redraw" });
+  const { details, content } = await generate("first");
+  assert.equal(details.check?.dimensions, true, JSON.stringify(details));
+  const read = (file) => readFileSync(join(cwd, file));
+  for (const key of ["raw", "path", "comparison", "preview", "card", "request"])
+    assert.ok(read(details[key]).length, key);
+  assert.notEqual(details.raw, details.preview);
+  assert.equal(content[1].data, read(details.preview).toString("base64"));
+  assert.match(content[0].text, /Review and annotate/);
+  const again = await call({ action: "process", source: details.raw });
+  assert.deepEqual(read(again.details.path), read(details.path));
+  assert.deepEqual(again.details.crop, details.geometry.crop);
+  assert.equal(post.mock.callCount(), 1);
+  const duplicate = await generate("first");
+  assert.equal(duplicate.details.raw, details.raw);
+  assert.match(
+    duplicate.content[0].text,
+    /^PARTIAL.*\nNEXT: .*previous job.*Do not regenerate/,
+  );
+  assert.equal(post.mock.callCount(), 1);
+  const partial = await generate("second");
+  assert.match(partial.content[0].text, /^PARTIAL.*\nNEXT: .*process.*crop/i);
+  assert.ok(read(partial.details.raw).length);
+  assert.ok(read(partial.details.request).length);
+  assert.deepEqual(read(partial.details.reference), read(reference));
+  assert.match(
+    partial.content[0].text,
+    /Omit name.*fresh name.*Do not regenerate/,
+  );
+  const fixed = await call({
+    action: "process",
+    reference: partial.details.reference,
+    source: partial.details.raw,
+    crop: [0, 0, 104, 104],
+    palette: ["#abcdef"],
+  });
+  assert.equal(fixed.details.check.dimensions, true);
+  assert.notDeepEqual(read(fixed.details.path), read(details.path));
+  assert.equal(post.mock.callCount(), 2);
 });

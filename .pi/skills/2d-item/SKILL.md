@@ -15,10 +15,10 @@ For a local edit, keep only the selected region visible in the mask. Keep highli
 For a requested redraw, name the object and identifying detail in one or two English sentences.
 
 ```json
-{"action":"generate","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/bottle.png","name":"bottle","canvas":[960,1248],"prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
+{"action":"generate","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/bottle.png","name":"bottle","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
 ```
 
-Use the raw image and geometry in the local processing example. Approve the still before deriving light changes locally.
+Review the returned comparison preview. Approve the still before deriving light changes locally.
 
 ## Distinguish animation from state changes
 

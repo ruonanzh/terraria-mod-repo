@@ -46,24 +46,41 @@ export default function register(pi: ExtensionAPI) {
     name: "generate_2d_asset",
     label: "Create Terraria art",
     description:
-      "Measure an extracted reference PNG, generate paid art with confirmation, process a cached source or check a PNG. Use assemble with a verified sheet layout for frame mapping. Writes new previews under the bound modDir. Use a workspace-relative reference or the original PNG path from find_game_asset. Use crop [x,y,width,height] or the returned geometry for padded art. Use action=recolor to edit the reference offline without a source. Choose one mode and its matching color input.",
+      "Measure a Terraria PNG with refs. After paid confirmation, static generate saves raw art, processes it, checks the result and returns a comparison preview and review card under the bound modDir. Use process for offline adjustments, check to inspect a PNG or recolor to edit the reference offline. Use assemble with a verified sheet layout for frame mapping.",
     promptSnippet: "Measure, recolor, generate and verify Terraria PNG art.",
     promptGuidelines: [
-      "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Reuse the raw source for offline changes.",
+      "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Review the returned preview. For adjustments use process with the cached raw PNG.",
     ],
     parameters: Type.Object({
       action: Type.Union(actions.map((v) => Type.Literal(v))),
       type: Type.Union(artTypes.map((v) => Type.Literal(v))),
       modDir: Type.String(),
-      reference: Type.String(),
-      source: text,
-      name: text,
-      prompt: text,
+      reference: Type.String({
+        description:
+          "Workspace-relative original PNG or the PNG path from find_game_asset. Reuse the saved original or an identical reference for offline processing.",
+      }),
+      source: Type.Optional(
+        Type.String({
+          description:
+            "For process, use the saved raw PNG path to reuse the matching job settings offline. Explicit settings override saved values. For check, supply the candidate PNG.",
+        }),
+      ),
+      name: Type.Optional(
+        Type.String({
+          description:
+            "Required for generate. Use a fresh job name of 1 to 100 ASCII letters, digits, underscores or hyphens. Omit for automatic naming in static process.",
+        }),
+      ),
+      prompt: Type.Optional(
+        Type.String({
+          description: "Describe the requested change for paid generation.",
+        }),
+      ),
       playerRef: text,
       mask: Type.Optional(
         Type.String({
           description:
-            "For process, a nontransparent mask selects cells. For recolor, use a project PNG the same size as the reference. Nonzero alpha selects pixels.",
+            "Use a project PNG the same size as the reference. For static generate and process, nonzero alpha selects cells. For recolor, nonzero alpha selects pixels.",
         }),
       ),
       mode: Type.Optional(
@@ -101,20 +118,42 @@ export default function register(pi: ExtensionAPI) {
       ),
       chromaKey: text,
       palette: Type.Optional(
-        Type.Union([
-          Type.String(),
-          Type.Array(Type.String(), { maxItems: 256 }),
-        ]),
+        Type.Union(
+          [Type.String(), Type.Array(Type.String(), { maxItems: 256 })],
+          {
+            description:
+              "Required for static generate. Use up to 256 #RRGGBB colors or a project file in GPL or one-color-per-line format.",
+          },
+        ),
       ),
-      block: Type.Optional(Type.Integer({ minimum: 1 })),
-      crop: Type.Optional(vector(4)),
-      geometry: Type.Optional(
-        Type.Object({
-          size: vector(2),
-          canvas: vector(2),
-          crop: vector(4),
-          scale: Type.Integer({ minimum: 1 }),
+      block: Type.Optional(
+        Type.Integer({
+          minimum: 1,
+          description:
+            "Verified logical pixel size in reference pixels. Omit for grid detection or reuse the saved job value.",
         }),
+      ),
+      crop: Type.Optional(
+        Type.Array(Type.Integer(), {
+          minItems: 4,
+          maxItems: 4,
+          description:
+            "For process, override geometry with a verified [x,y,width,height] rectangle in raw PNG pixels.",
+        }),
+      ),
+      geometry: Type.Optional(
+        Type.Object(
+          {
+            size: vector(2),
+            canvas: vector(2),
+            crop: vector(4),
+            scale: Type.Integer({ minimum: 1 }),
+          },
+          {
+            description:
+              "For process, use the geometry returned by refs or generate to remove canvas padding. Omit for a matching cached job.",
+          },
+        ),
       ),
       recolor: Type.Optional(
         Type.Object(
@@ -161,8 +200,10 @@ export default function register(pi: ExtensionAPI) {
         details = { ok: false, code };
       }
       const code = String(details.code ?? "");
+      const cachedStatic = details.raw && p.action === "generate" && !p.video;
       if (
         !details.ok &&
+        !cachedStatic &&
         /^(INVALID_|WRONG_MOD|PALETTE_REQUIRED|MASK_SIZE|EMPTY_REFERENCE|APPROVED_FRAME_REQUIRED)/.test(
           code,
         )
@@ -182,6 +223,13 @@ export default function register(pi: ExtensionAPI) {
       if (status !== "PASS") {
         const next =
           details.next ??
+          (cachedStatic
+            ? code === "OUTPUT_EXISTS"
+              ? "This raw PNG belongs to a previous job. Verify its original.png before using process with that reference and raw path. Omit name or choose a fresh name. Do not regenerate."
+              : status === "WARN"
+                ? "Review the comparison and check results. For offline changes use process with the raw path as source and the matching reference. Do not regenerate."
+                : "Use process offline with the raw path as source and the matching reference to reuse saved settings. Omit name or choose a fresh name. Verify crop if the canvas differs. Do not regenerate."
+            : undefined) ??
           (code === "VERIFY_GRID"
             ? "Check the drawing code and set block to the verified integer size before generation."
             : /CANCEL|NOT_CONFIRMED/.test(code)

@@ -61,7 +61,12 @@ export function artCanvas(
 export const generationFields = {
   pose: Type.Optional(Type.Boolean()),
   canvas: Type.Optional(
-    Type.Array(Type.Integer(), { minItems: 2, maxItems: 2 }),
+    Type.Array(Type.Integer(), {
+      minItems: 2,
+      maxItems: 2,
+      description:
+        "Optional [width,height] in pixels for refs or static generate. Omit to fit the reference automatically.",
+    }),
   ),
   video: Type.Optional(
     Type.Union([
@@ -151,8 +156,9 @@ export async function runArtGeneration(
       prompt +=
         " Side view. Keep the baseline and frame spacing." +
         (identity ? " Preserve the approved design in image 2." : "");
+    let mask: Buffer | undefined;
     if (params.mask) {
-      const mask = readRequired(
+      mask = readRequired(
         workspace,
         modFile(workspace, mod, params.mask, ".png"),
       );
@@ -176,6 +182,14 @@ export async function runArtGeneration(
       prompt +=
         " Preserve the character design in image " + references.length + ".";
     }
+    const metadata = {
+      geometry,
+      grid,
+      margins,
+      reference: portablePath(workspace, join(job, "original.png")),
+      request: portablePath(workspace, join(job, "request.json")),
+    };
+    const { finishStaticArt } = await import("./static-art-tool.ts");
     return await runPaidArtJob<GenerationReceipt, Record<string, unknown>>({
       pi: settings,
       ctx,
@@ -190,7 +204,10 @@ export async function runArtGeneration(
       prepare: async () => ({
         canvas,
         references,
-        localFiles: [{ name: "original.png", bytes: source }],
+        localFiles: [
+          { name: "original.png", bytes: source },
+          ...(mask ? [{ name: "native-mask.png", bytes: mask }] : []),
+        ],
         receipt: (region) => ({
           version: 1,
           region,
@@ -198,21 +215,41 @@ export async function runArtGeneration(
           aspectRatio: canvas.join(":"),
           background: "transparent",
           geometry,
+          masked: !!mask,
           palette,
           grid,
           margins,
         }),
       }),
-      finish: async (_recipe, _bytes, raw) => ({
-        ok: true,
+      finish: async (_recipe, bytes, raw) => ({
+        ...metadata,
         raw,
-        preview: raw,
-        geometry,
-        grid,
-        margins,
-        request: portablePath(workspace, join(job, "request.json")),
+        ...(await finishStaticArt(
+          workspace,
+          mod,
+          {
+            modDir: params.modDir,
+            type: params.type,
+            reference: params.reference,
+            name: params.name,
+            action: "process",
+            source: raw,
+            geometry,
+            block: grid.block,
+          },
+          source,
+          bytes,
+          palette,
+          mask,
+          signal,
+          job,
+        )),
       }),
-      failed: (error) => ({ ok: false, ...error }),
+      failed: (error) => ({
+        ok: false,
+        ...error,
+        ...(error.raw && error.code !== "OUTPUT_EXISTS" ? metadata : {}),
+      }),
     });
   } catch (error) {
     toolFailure(error);

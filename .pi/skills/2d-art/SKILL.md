@@ -52,23 +52,25 @@ The tool adds framing, shading, pixel scale, margins and numbered references. Do
 - Image generation uses the enlarged full original as image 1. For static art the palette is image 2.
 - The optional mask comes next. The optional playerRef follows the mask, or becomes image 3 without a mask.
 - With `pose=true` and playerRef, the approved design is image 2. The palette is image 3, followed by any mask.
-- Use a native-size PNG mask with nontransparent blocks only where changes are allowed. Apply it again during local processing.
+- Use a native-size PNG mask with nontransparent blocks only where changes are allowed.
 
 Use `action=generate` with a new preview name, prompt and palette. Wait for the paid request confirmation.
 On refusal or cancellation, stop the request. Keep any job ID and check the outcome before another submission.
 Keep approved inputs, attachment order, prompt, request settings, job ID and raw PNG under the bound project's `.preview/`.
 Never save credentials. If generation is unavailable, use an approved local image or report the missing input.
 
-## Convert and inspect
+## Process and review
 
-Use `action=process` with a new name and the cached source for local changes. Reuse the raw image for crops, palette edits and previews.
-Only a fresh generation needs another paid confirmation. Follow the reported NEXT if processing is blocked.
+For still images, `action=generate` automatically prepares the reference, generates the artwork, restores the original pixel scale and returns a comparison preview.
 
-1. Measure each active region separately. For a W by H original with g by g blocks, compare RGBA within visible blocks at the recorded origin. Ignore fully transparent blocks. Preserve semi-transparent edges and glow. For mixed or unknown grids, keep the original and check drawing code before conversion. Use `block=1` only for verified single-pixel art. Native recoloring can proceed without resampling. The tool aligns complete cells to the measured origin and preserves transparent padding.
-2. Enlarge all reference frames by the same integer k. The model sees blocks of side g times k. Record padding and offsets. Remove padding using the actual returned dimensions. Divide the crop width by W/g and height by H/g. Both ratios must give the same integer. Correct the crop or layout if they disagree.
-3. Quantize to the chosen palette. Reduce to logical size with unfake using nearest, no alignment and no elastic sampling. Quantize again. Repair edges at logical size and enlarge by g with nearest-neighbor sampling. Preserve unselected pixels. Skip conversion for a matching original.
-4. For a single PNG, skip assembly. For sheets, retain empty cells and repeated references. Check all states that use a repaired frame.
-5. Use `action=check` on the result. Compare the raw PNG, original and finished image at native size and integer zoom. Check dimensions, origin, block colors and sampled areas independently. Report the file and failing cell. Separate loading errors from visual issues such as flicker or uneven shading.
+Use `action=process` to reprocess a cached source without another paid generation.
+
+Review the result against the original at native size. Check the silhouette, shading, pixel scale, transparency and animation consistency.
+Check that unselected pixels and empty cells remain unchanged.
+
+If the result needs correction, reuse the cached source. Follow the reported NEXT when processing is blocked.
+
+Use `action=check` for an existing or manually edited PNG.
 
 Show the preview and a separate file link. Use [mod-page](../mod-page/SKILL.md) for annotations and revisions.
 Keep the previous valid result until the revision passes. Include only the approved game files in the package.
@@ -92,15 +94,13 @@ Use the source colors returned by refs. This example assumes a selected blue and
 {"action":"check","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/slot.png","name":"slot_review","source":"your_mods/Spring/.preview/art-slot_green/result.png"}
 ```
 
-For a generated image, pass its raw path as source. Copy the returned geometry exactly.
-This example assumes a 20 by 26 reference enlarged 48 times. Replace the palette with the approved colors or GPL path.
+To retry a still, reuse the original reference and cached raw.png with a fresh name.
 
 ```json
-{"action":"process","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/bottle.png","name":"bottle_small","source":"your_mods/Spring/.preview/art-bottle/raw.png","geometry":{"size":[20,26],"canvas":[960,1248],"crop":[0,0,960,1248],"scale":48},"palette":["#183644","#86e5ae","#ffffff"]}
+{"action":"process","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/bottle.png","name":"bottle_small","source":"your_mods/Spring/.preview/art-bottle/raw.png"}
 ```
 
-If the raw image changed proportions, verify the actual crop [x,y,width,height] before supplying it instead of geometry.
-Use the resulting path for check. Keep the comparison and card separate from the game PNG.
+Keep the comparison and card separate from the game PNG.
 
 ## Sheets
 
@@ -111,7 +111,7 @@ Use from for another cell in a matching sheet or crop for a source rectangle. Sp
 A mapping source overrides the shared source. Supply offset for a smaller patch. Transparent patch pixels replace existing pixels.
 Use flip for horizontal reversal. Anchor records a point inside the destination. Position the pixels with offset.
 For cumulative changes, include all approved mappings or start from the previous result.
-Use action=check with the complete output as source, original reference and no mapping. Compare affected states and untouched gaps.
+For an existing sheet, use action=check with the complete output as source, original reference and no mapping. Compare affected states and untouched gaps.
 Custom states replace defaults. Add fps for animated previews of equal-size frames. Check real timing in the client.
 For try-on, list layers from back to front. Use frame for the current sheet or source for a separate PNG.
 Crop and offset must fit one step. Tint multiplies RGB for preview. Check actual dyes in the client.

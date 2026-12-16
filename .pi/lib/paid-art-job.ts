@@ -38,7 +38,7 @@ export function readGenerationReceipt(workspace: string, job: string): object | 
   if (!saved || saved.version !== 1 || !saved.region || !["cn", "global"].includes(saved.region) || typeof saved.prompt !== "string") {
     throw new Error("INVALID_TASK_RECEIPT");
   }
-  return saved;
+  return { ...saved, hasMaskReference: Array.isArray(payload.references) && payload.references.includes("mask.png") };
 }
 
 export function failureCode(error: unknown, fallback: string, signal?: AbortSignal): string {

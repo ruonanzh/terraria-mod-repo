@@ -1,11 +1,14 @@
 import { realpathSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import { readGenerationReceipt } from "./paid-art-job.ts";
+import { dirname, join } from "node:path";
 import { writeGpl } from "./art-gpl.ts";
 import { artCanvas } from "./art-generation.ts";
 import { renderArtCard } from "../../tools/art-card/render.mjs";
 import { MAX_IMAGE_PIXELS, decodePng, readPngSize } from "./art-png.ts";
 import {
+  checkedPath,
   findBoundMod,
   getPalette,
   jobPath,
@@ -67,6 +70,96 @@ export function hasRecolorInput(p: ArtParams) {
   );
 }
 
+function restoreRecipe(
+  workspace: string,
+  mod: string,
+  p: ArtParams,
+  reference: Buffer,
+) {
+  if (
+    !p.source ||
+    !/(?:^|[\\/])art-[a-zA-Z0-9_-]+[\\/]raw\.png$/i.test(p.source)
+  )
+    return p;
+  const job = dirname(modFile(workspace, mod, p.source, ".png"));
+  const parent = checkedPath(workspace, dirname(job), "directory");
+  const preview = checkedPath(workspace, join(mod, ".preview"), "directory");
+  if (
+    !parent ||
+    !preview ||
+    parent.dev !== preview.dev ||
+    parent.ino !== preview.ino
+  )
+    return p;
+  const recipe = readGenerationReceipt(workspace, job) as
+    | {
+        geometry?: StaticGeometry;
+        palette?: unknown;
+        grid?: { block: number };
+        masked?: boolean;
+        hasMaskReference: boolean;
+      }
+    | undefined;
+  const nativeMask = join(job, "native-mask.png");
+  const maskRequired =
+    "MASK_REQUIRED: Supply the native-resolution mask PNG used for this generation.";
+  if (!recipe) {
+    if (
+      !p.mask &&
+      (checkedPath(workspace, nativeMask, "file") ||
+        checkedPath(workspace, join(job, "mask.png"), "file"))
+    )
+      throw Error(maskRequired);
+    return p;
+  }
+  if (!recipe.geometry) throw Error("INVALID_TASK_RECEIPT");
+  const original = join(job, "original.png");
+  if (!reference.equals(readRequired(workspace, original)))
+    throw Error(
+      "REFERENCE_MISMATCH: Use the saved original as reference. Path: " +
+        portablePath(workspace, original),
+    );
+  const { width, height } = readPngSize(reference);
+  if (
+    !Array.isArray(recipe.palette) ||
+    !recipe.palette.length ||
+    recipe.palette.length > 256 ||
+    !recipe.palette.every(
+      (c) => typeof c === "string" && /^#[a-f0-9]{6}$/i.test(c),
+    ) ||
+    !Number.isSafeInteger(recipe.grid?.block) ||
+    (recipe.masked !== undefined && typeof recipe.masked !== "boolean") ||
+    !isDeepStrictEqual(
+      recipe.geometry,
+      referenceGeometry(
+        [width, height],
+        artCanvas(width, height, recipe.geometry.canvas),
+      ),
+    )
+  )
+    throw Error("INVALID_TASK_RECEIPT");
+  if (p.mask !== undefined && (typeof p.mask !== "string" || !p.mask.trim()))
+    throw Error("INVALID_MASK");
+  if (
+    !p.mask &&
+    (recipe.masked
+      ? !checkedPath(workspace, nativeMask, "file")
+      : recipe.hasMaskReference ||
+        checkedPath(workspace, join(job, "mask.png"), "file") ||
+        checkedPath(workspace, nativeMask, "file"))
+  )
+    throw Error(maskRequired);
+  return {
+    ...p,
+    geometry: p.geometry ?? recipe.geometry,
+    block: p.block ?? recipe.grid?.block,
+    palette: p.palette ?? recipe.palette,
+    mask:
+      p.mask ??
+      (recipe.masked ? portablePath(workspace, nativeMask) : undefined),
+  };
+}
+
 export async function runStaticArtTool(
   p: ArtParams,
   ctx: ArtToolContext,
@@ -87,9 +180,10 @@ export async function runStaticArtTool(
   const workspace = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, workspace, p);
   const reference = readArtReference(workspace, mod, p.reference);
-  const grid = measureGrid(reference, p.block);
-
+  if (p.action === "process") p = restoreRecipe(workspace, mod, p, reference);
   if (p.action === "refs") {
+    const grid = measureGrid(reference, p.block);
+
     const { rgba } = decodePng(reference);
     const colors = new Set<string>();
     for (let i = 0; i < rgba.length && colors.size <= 256; i += 4)
@@ -126,6 +220,30 @@ export async function runStaticArtTool(
   const mask = p.mask
     ? readRequired(workspace, modFile(workspace, mod, p.mask, ".png"))
     : undefined;
+  return finishStaticArt(
+    workspace,
+    mod,
+    p,
+    reference,
+    raw,
+    palette,
+    mask,
+    signal,
+  );
+}
+
+export async function finishStaticArt(
+  workspace: string,
+  mod: string,
+  p: ArtParams,
+  reference: Buffer,
+  raw: Buffer,
+  palette: string[] | undefined,
+  mask: Buffer | undefined,
+  signal?: AbortSignal,
+  reservedJob?: string,
+) {
+  const grid = measureGrid(reference, p.block);
   const result =
     p.action === "process"
       ? await processStatic(reference, raw, { ...p, palette, mask }, signal)
@@ -152,8 +270,10 @@ export async function runStaticArtTool(
   const comparison = padComparison(reference, png);
   const preview = padComparison(reference, png, zoom);
   signal?.throwIfAborted();
-  const job = jobPath(workspace, mod, "art-", p.name ?? randomUUID());
-  if (!reserveJob(workspace, job)) throw Error("OUTPUT_CONFLICT");
+  const job =
+    reservedJob ?? jobPath(workspace, mod, "art-", p.name ?? randomUUID());
+  if (!reservedJob && !reserveJob(workspace, job))
+    throw Error("OUTPUT_CONFLICT");
   const save = (name: string, data: Buffer) => {
     const file = join(job, name);
     publish(workspace, file, data);
@@ -175,7 +295,9 @@ export async function runStaticArtTool(
     scale: result?.scale,
     crop: result?.crop,
     sourceSize: readPngSize(raw),
-    reference: save("original.png", reference),
+    reference: reservedJob
+      ? portablePath(workspace, join(job, "original.png"))
+      : save("original.png", reference),
     source: p.source ?? p.reference,
     path: save("result.png", png),
     comparison: save("comparison.png", comparison),
