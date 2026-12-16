@@ -1,10 +1,46 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import register from "../.pi/extensions/generate-2d-asset.ts";
-import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  writeFileSync,
+  mkdirSync,
+  rmSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { encodePng } from "../.pi/lib/art-png.ts";
+import { fileURLToPath } from "node:url";
+
+test("recolor schema identifies required inputs with desktop TypeBox", async (t) => {
+  const deps = new URL("../../pi-desktop/node_modules/", import.meta.url);
+  const loader = new URL("jiti/lib/jiti.mjs", deps);
+  if (!existsSync(loader))
+    return t.skip("Install sibling pi-desktop dependencies.");
+  const { createJiti } = await import(loader.href);
+  const jiti = createJiti(import.meta.url, {
+    moduleCache: false,
+    tryNative: false,
+    alias: { typebox: fileURLToPath(new URL("typebox/build/index.mjs", deps)) },
+  });
+  const extension = await jiti.import("../.pi/extensions/generate-2d-asset.ts");
+  let fields;
+  extension.default({
+    registerTool(tool) {
+      fields = tool.parameters.properties;
+    },
+  });
+  assert.match(fields.mode.description, /Required for action=recolor/);
+  assert.match(fields.map.description, /Required for mode=map/);
+  assert.match(
+    fields.targetColor.description,
+    /Required for mode=hue.*non-gray/,
+  );
+  assert.match(fields.gradient.description, /Required for mode=gradient/);
+  assert.match(fields.recolor.description, /action=process only/);
+  assert.match(fields.mask.description, /process.*recolor/);
+});
 test("registered offline processing delivers inline PNG and encoded relative links", async (t) => {
   let tool;
   register({
@@ -58,6 +94,29 @@ test("registered offline processing delivers inline PNG and encoded relative lin
     /^WARN/,
   );
   assert.equal((await call({ action: "refs" })).details.geometry, undefined);
+  const hue = { action: "recolor", mode: "hue", targetColor: "#ff0000" };
+  for (const options of [
+    hue,
+    { action: "recolor", mode: "gradient", gradient: ["#000000", "#ff0000"] },
+  ]) {
+    const painted = await call(options);
+    assert.equal(painted.details.ok, true);
+    assert.match(painted.content[0].text, /Review and annotate/);
+    assert.equal(painted.content[1].mimeType, "image/png");
+  }
+  for (const extra of [
+    { source: mixed },
+    { video: "submit" },
+    { sheet: {} },
+    { prompt: "art" },
+    { palette: ["#000000"] },
+    { recolor: {} },
+    { crop: [0, 0, 2, 2] },
+    { action: "generate" },
+    { action: "process" },
+    { action: "assemble" },
+  ])
+    await assert.rejects(call({ ...hue, ...extra }), /INVALID_RECOLOR/);
   assert.equal(
     (await call({ action: "generate", name: "unsafe" })).details.code,
     "VERIFY_GRID",

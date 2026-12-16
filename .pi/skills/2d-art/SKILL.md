@@ -35,7 +35,11 @@ For sheets, map each state to its frame, stride and visible area. Never infer fr
 
 Use `generate_2d_asset` with the bound `modDir`, `type=static` and the same-slot `reference` for one image.
 Use `action=refs` to inspect the reference before choosing the composition and palette.
-For a recolor, skip `action=generate`. Keep the original as the source and limit the edit to the selected region.
+For color changes, use `action=recolor` on the original PNG.
+Use `mode=map` for exact color replacements.
+Use `mode=hue` to change colors while preserving shading.
+Use `mode=gradient` to apply a new color ramp.
+Use a mask to restrict the edit to selected areas.
 For an existing candidate, go directly to `action=check`.
 
 ## Generate only on request
@@ -81,7 +85,7 @@ Use the source colors returned by refs. This example assumes a selected blue and
 ```
 
 ```json
-{"action":"process","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/slot.png","name":"slot_green","recolor":{"#4466aa":"#448866"},"mask":"your_mods/Spring/.preview/rim.png"}
+{"action":"recolor","type":"static","modDir":"your_mods/Spring","reference":"your_mods/Spring/.preview/slot.png","name":"slot_green","mode":"map","map":{"#4466aa":"#448866"},"mask":"your_mods/Spring/.preview/rim.png"}
 ```
 
 ```json

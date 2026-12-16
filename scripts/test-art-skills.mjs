@@ -10,7 +10,13 @@ test('Art overview routes a local recolor without a paid retry', () => {
     'action=process', 'action=check', 'cancel', 'confirmation', 'cached', 'native size']) {
     assert.ok(text.includes(entry), entry)
   }
-  assert.match(text, /recolor[^.]*skip[^.]*generate/i)
+  for (const term of ['action=recolor', 'mode=map', 'mode=hue', 'mode=gradient']) {
+    assert.ok(text.includes(term), term)
+  }
+  const call = examples(text).find(p => p.action === 'recolor')
+  assert.equal(call?.mode, 'map')
+  assert.deepEqual(call.map, { '#4466aa': '#448866' })
+  assert.ok(call.mask && call.reference && !call.source)
   for (const [, href] of text.matchAll(/\]\(([^)#]+)/g)) assert.ok(existsSync(new URL(href, overview)), href)
 })
 test('Pixel checks distinguish dimensions, sampling and visual quality', () => {
@@ -68,7 +74,7 @@ test('Documented art calls use registered fields and omit provider boilerplate',
   }
   for (const template of ['tile','furniture']) assert.ok(calls.some(p => p.sheet?.template === template))
   assert.ok(calls.some(p => p.pose && p.playerRef))
-  assert.ok(calls.some(p => p.recolor) && calls.some(p => p.geometry))
+  assert.ok(calls.some(p => p.geometry))
   const jobs = calls.filter(p => p.video)
   assert.deepEqual(jobs.map(p => p.video), ['submit', 'resume', 'process'])
   assert.equal(new Set(jobs.map(p => p.name)).size, 1)

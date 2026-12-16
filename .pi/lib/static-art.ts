@@ -13,9 +13,12 @@ export type ArtCrop = readonly [
   width: number,
   height: number,
 ];
+function isRgbHex(color: string) {
+  return typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color);
+}
+
 function normalizeColor(color: string) {
-  if (!/^#[0-9a-f]{6}$/i.test(color))
-    throw new Error("Use #RRGGBB for colors.");
+  if (!isRgbHex(color)) throw new Error("Use #RRGGBB for colors.");
   return color.toLowerCase();
 }
 
@@ -28,6 +31,125 @@ export function normalizePalette(palette: readonly string[]): string[] {
 function rgb(color: string): Rgb {
   const [r, g, b] = Buffer.from(color.slice(1), "hex");
   return [r, g, b];
+}
+
+type RecolorOptions = {
+  mode?: "map" | "hue" | "gradient";
+  map?: Record<string, string>;
+  targetColor?: string;
+  gradient?: string[];
+  mask?: Buffer;
+};
+
+function recolorColor(value: string) {
+  if (!isRgbHex(value))
+    throw Error("INVALID_COLOR: Use #RRGGBB for each color.");
+  return rgb(value);
+}
+
+// Rec. 709 weights on encoded RGB channels, normalized to [0, 1].
+function brightness([r, g, b]: Rgb) {
+  return (2126 * r + 7152 * g + 722 * b) / 2550000;
+}
+
+function colorTransform(
+  options: RecolorOptions,
+): (pixel: Rgb) => number[] | undefined {
+  const { mode, map, targetColor, gradient } = options;
+  if (
+    (mode !== "map" && map !== undefined) ||
+    (mode !== "hue" && targetColor !== undefined) ||
+    (mode !== "gradient" && gradient !== undefined)
+  )
+    throw Error(
+      "INVALID_OPTIONS: Supply only the color inputs for the selected mode.",
+    );
+  switch (mode) {
+    case "map": {
+      if (
+        !map ||
+        typeof map !== "object" ||
+        Array.isArray(map) ||
+        !Object.keys(map).length
+      )
+        throw Error(
+          "INVALID_MAP: Provide at least one #RRGGBB to #RRGGBB pair.",
+        );
+      const replacements = new Map<string, Rgb>();
+      for (const [from, to] of Object.entries(map)) {
+        const key = recolorColor(from).join(",");
+        if (replacements.has(key))
+          throw Error("INVALID_MAP: Specify each source color only once.");
+        replacements.set(key, recolorColor(to));
+      }
+      return (pixel) => replacements.get(pixel.join(","));
+    }
+    case "hue": {
+      if (!targetColor)
+        throw Error("INVALID_TARGET_COLOR: Provide targetColor as #RRGGBB.");
+      const target = recolorColor(targetColor);
+      const low = Math.min(...target);
+      const span = Math.max(...target) - low;
+      if (!span)
+        throw Error(
+          "INVALID_TARGET_COLOR: Choose a non-gray targetColor with a defined hue.",
+        );
+      // HSL saturation and lightness depend only on the channel extrema.
+      return (pixel) => {
+        const min = Math.min(...pixel);
+        const range = Math.max(...pixel) - min;
+        return target.map((c) => min + Math.round(((c - low) * range) / span));
+      };
+    }
+    case "gradient": {
+      if (!Array.isArray(gradient) || gradient.length < 2)
+        throw Error("INVALID_GRADIENT: Provide at least two #RRGGBB stops.");
+      const stops = Array.from(gradient, recolorColor);
+      if (
+        stops.some(
+          (stop, i) => i > 0 && brightness(stop) < brightness(stops[i - 1]),
+        )
+      )
+        throw Error("INVALID_GRADIENT: Order stops from dark to light.");
+      return (pixel) => {
+        const position = brightness(pixel) * (stops.length - 1);
+        const i = Math.min(Math.floor(position), stops.length - 2);
+        return stops[i].map((c, j) =>
+          Math.round(c + (stops[i + 1][j] - c) * (position - i)),
+        );
+      };
+    }
+    default:
+      throw Error("INVALID_MODE: Choose map, hue or gradient.");
+  }
+}
+
+export function recolorStatic(
+  reference: Buffer,
+  options: RecolorOptions,
+  signal?: AbortSignal,
+): Buffer {
+  signal?.throwIfAborted();
+  const transform = colorTransform(options ?? {});
+  const source = decodePng(reference);
+  let mask: PngImage | undefined;
+  if (options.mask !== undefined) {
+    try {
+      mask = decodePng(options.mask);
+    } catch {
+      throw Error("INVALID_MASK: Provide a valid PNG mask.");
+    }
+    if (mask.width !== source.width || mask.height !== source.height)
+      throw Error("INVALID_MASK: Match the reference width and height.");
+  }
+  const { rgba } = source;
+  for (let i = 0; i < rgba.length; i += 4) {
+    if (!rgba[i + 3] || (mask && !mask.rgba[i + 3])) continue;
+    const replacement = transform([rgba[i], rgba[i + 1], rgba[i + 2]]);
+    if (replacement) rgba.set(replacement, i);
+  }
+  signal?.throwIfAborted();
+  return encodePng(source);
 }
 
 function compositeOver(image: PngImage, background: Rgb) {

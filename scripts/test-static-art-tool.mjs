@@ -42,6 +42,33 @@ test("bound references, offline retry, conflicts, traversal, links and read-only
       { cwd, sessionManager: { getEntries: () => entries } },
     );
   assert.equal((await run({ action: "refs" })).grid.block, 2);
+  const mask = modDir + "/mask.png";
+  const rgba = Buffer.alloc(64);
+  rgba[3] = 1;
+  writeFileSync(join(cwd, mask), encodePng({ width: 4, height: 4, rgba }));
+  const request = {
+    action: "recolor",
+    mode: "map",
+    map: { "#ffffff": "#112233" },
+    name: "masked",
+    mask,
+  };
+  const painted = await run(request);
+  const expected = Buffer.alloc(64, 255);
+  expected.write("112233", "hex");
+  assert.deepEqual(
+    decodePng(readFileSync(join(cwd, painted.path))).rgba,
+    expected,
+  );
+  assert.equal(painted.check.dimensions, true);
+  assert.equal(painted.source, reference);
+  assert.equal(painted.palettePath, undefined);
+  await assert.rejects(run(request), /OUTPUT_CONFLICT/);
+  await assert.rejects(
+    run({ ...request, mask: "your_mods/B/m.png" }),
+    /INVALID_PATH/,
+  );
+  await assert.rejects(run({ ...request, mask: "" }), /INVALID_/);
   const first = await run({ recolor: { "#ffffff": "#000000" } });
   assert.equal(decodePng(readFileSync(join(cwd, first.path))).rgba[0], 0);
   assert.deepEqual(readFileSync(join(cwd, reference)), original);
@@ -59,5 +86,6 @@ test("bound references, offline retry, conflicts, traversal, links and read-only
   symlinkSync(join(cwd, "your_mods/B"), join(root, "link"), "junction");
   await assert.rejects(run({ reference: modDir + "/link/file.png" }), /LINK/);
   entries.push({ type: "custom", customType: "game-helper" });
+  await assert.rejects(run(request), /HELPER_READ_ONLY/);
   await assert.rejects(run({}), /HELPER_READ_ONLY/);
 });

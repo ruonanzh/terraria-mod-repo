@@ -20,6 +20,7 @@ import {
 import {
   measureGrid,
   processStatic,
+  recolorStatic,
   checkStatic,
   padComparison,
   referenceGeometry,
@@ -42,15 +43,47 @@ export type ArtParams = {
   crop?: ArtCrop;
   geometry?: StaticGeometry;
   recolor?: Record<string, string>;
+  mode?: "map" | "hue" | "gradient";
+  map?: Record<string, string>;
+  targetColor?: string;
+  gradient?: string[];
   chromaKey?: string;
   [key: string]: unknown;
 };
+const colorFields = ["mode", "map", "targetColor", "gradient"];
+const recolorFields = new Set([
+  "action",
+  "type",
+  "modDir",
+  "reference",
+  "name",
+  "block",
+  "mask",
+  ...colorFields,
+]);
+export function hasRecolorInput(p: ArtParams) {
+  return (
+    p.action === "recolor" || colorFields.some((key) => p[key] !== undefined)
+  );
+}
+
 export async function runStaticArtTool(
   p: ArtParams,
   ctx: ArtToolContext,
   signal?: AbortSignal,
 ) {
   signal?.throwIfAborted();
+  if (
+    hasRecolorInput(p) &&
+    (p.action !== "recolor" ||
+      Object.keys(p).some(
+        (key) => p[key] !== undefined && !recolorFields.has(key),
+      ) ||
+      (p.mask !== undefined && (typeof p.mask !== "string" || !p.mask.trim())))
+  )
+    throw Error(
+      "INVALID_RECOLOR_OPTIONS: Use action=recolor with a reference and one mode. Omit processing, sheet and generation options. Supply a PNG path or omit mask.",
+    );
   const workspace = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, workspace, p);
   const reference = readArtReference(workspace, mod, p.reference);
@@ -84,10 +117,12 @@ export async function runStaticArtTool(
           : undefined,
     };
   }
-  if (!["check", "process"].includes(p.action)) throw Error("INVALID_ACTION");
+  if (!["check", "process", "recolor"].includes(p.action))
+    throw Error("INVALID_ACTION");
   if (p.action === "check" && !p.source) throw Error("SOURCE_REQUIRED");
   const raw = p.source ? readArtReference(workspace, mod, p.source) : reference;
-  const palette = getPalette(workspace, mod, p.palette);
+  const palette =
+    p.action === "recolor" ? undefined : getPalette(workspace, mod, p.palette);
   const mask = p.mask
     ? readRequired(workspace, modFile(workspace, mod, p.mask, ".png"))
     : undefined;
@@ -95,7 +130,20 @@ export async function runStaticArtTool(
     p.action === "process"
       ? await processStatic(reference, raw, { ...p, palette, mask }, signal)
       : undefined;
-  const png = result?.png ?? raw;
+  const png =
+    p.action === "recolor"
+      ? recolorStatic(
+          reference,
+          {
+            mode: p.mode,
+            map: p.map,
+            targetColor: p.targetColor,
+            gradient: p.gradient,
+            mask,
+          },
+          signal,
+        )
+      : (result?.png ?? raw);
   const check = checkStatic(reference, png, p.block);
   const [width, height] = check.actual;
   const pixels = (width + grid.width + 2) * Math.max(height, grid.height);

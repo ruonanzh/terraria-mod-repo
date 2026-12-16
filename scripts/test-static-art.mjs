@@ -8,6 +8,7 @@ import {
   padComparison,
   measureGrid,
   processStatic,
+  recolorStatic,
   checkStatic,
 } from "../.pi/lib/static-art.ts";
 const native =
@@ -116,6 +117,86 @@ test("the game reference has centered integer pixels and the separate swatch use
 });
 
 const png = (w, h, fn) => encodeGridPng(image(w, h, fn));
+
+test("native map preserves irregular pixels, hidden RGB and alpha", () => {
+  const source = png(5, 3, (x, y) => (x === y ? dark : [228, 124, 50, x * 50]));
+  const mask = png(5, 3, (x) => (x === 4 ? clear : [0, 0, 0, 1]));
+  const map = { "#E47c32": "#aaBBcc" };
+  const out = decodePng(recolorStatic(source, { mode: "map", map, mask }));
+  const expected = image(5, 3, (x, y) =>
+    x === y
+      ? dark
+      : x && x !== 4
+        ? [170, 187, 204, x * 50]
+        : [228, 124, 50, x * 50],
+  );
+  assert.equal(out.width, 5);
+  assert.equal(out.height, 3);
+  assert.deepEqual(out.rgba, expected.rgba);
+  const noop = recolorStatic(source, {
+    mode: "map",
+    map: { "#abcdef": "#ffffff" },
+  });
+  assert.deepEqual(decodePng(noop).rgba, decodePng(source).rgba);
+});
+
+test("hue preserves HSL saturation and lightness including grayscale", () => {
+  const source = png(2, 1, (x) =>
+    x ? [88, 88, 88, 255] : [202, 102, 130, 47],
+  );
+  const out = decodePng(
+    recolorStatic(source, { mode: "hue", targetColor: "#123422" }),
+  );
+  assert.deepEqual(at(out, 0, 0), [102, 202, 149, 47]);
+  assert.deepEqual(at(out, 1, 0), [88, 88, 88, 255]);
+});
+
+test("gradient uses weighted RGB brightness across evenly spaced stops", () => {
+  const source = png(
+    4,
+    1,
+    (x) =>
+      [black, [255, 0, 0, 50], [128, 128, 128, 255], [255, 255, 255, 255]][x],
+  );
+  const out = decodePng(
+    recolorStatic(source, {
+      mode: "gradient",
+      gradient: ["#000000", "#ff0000", "#ffffff"],
+    }),
+  );
+  assert.deepEqual(
+    [...out.rgba],
+    [0, 0, 0, 255, 108, 0, 0, 50, 255, 1, 1, 255, 255, 255, 255, 255],
+  );
+});
+
+test("native recolor rejects invalid options and honors cancellation", () => {
+  const source = png(1, 1, () => dark);
+  const hue = { mode: "hue", targetColor: "#0000ff" };
+  for (const options of [
+    {},
+    { mode: "other" },
+    { mode: "map" },
+    { mode: "map", map: {} },
+    { mode: "map", map: { "#123456": ["#ffffff"] } },
+    { mode: "map", map: { 123456: "#ffffff" } },
+    { mode: "gradient", gradient: ["#000000"] },
+    { mode: "gradient", gradient: ["#ffffff", "#000000"] },
+    { mode: "hue" },
+    { ...hue, targetColor: "#555555" },
+    { ...hue, map: {} },
+    { ...hue, gradient: [] },
+    { ...hue, mask: png(2, 1, () => black) },
+    { ...hue, mask: Buffer.alloc(0) },
+  ])
+    assert.throws(
+      () => recolorStatic(source, options),
+      /^Error: INVALID_\w+: .+/,
+    );
+  assert.throws(() => recolorStatic(source, hue, AbortSignal.abort()), {
+    name: "AbortError",
+  });
+});
 test(
   "same native size can conceal a broken logical grid",
   { skip: !native },
