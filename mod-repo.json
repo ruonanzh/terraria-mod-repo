@@ -22,6 +22,7 @@
   "additionalTools": [
     "inspect_game_api",
     "inspect_game_code",
-    "find_game_asset"
+    "find_game_asset",
+    "generate_2d_asset"
   ]
 }

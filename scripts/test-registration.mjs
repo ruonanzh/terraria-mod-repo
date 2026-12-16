@@ -26,6 +26,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "check_game_paths",
     "check_runtime",
     "find_game_asset",
+    "generate_2d_asset",
     "inspect_game_api",
     "inspect_game_code",
     "install_mod",
@@ -36,6 +37,14 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
   ]);
   const skills = readdirSync(".pi/skills").sort();
   assert.deepEqual(skills, [
+    "2d-art",
+    "2d-equipment",
+    "2d-hair",
+    "2d-item",
+    "2d-npc",
+    "2d-player-skin",
+    "2d-projectile",
+    "2d-town-npc",
     "how-to-speak",
     "mod-creator",
     "mod-installer",
@@ -76,7 +85,12 @@ test("setup checks paths before the selected runtime and rechecks after guidance
 test("creation separates questions, proposals, implementation and game evidence", () => {
   const text = skill("mod-creator");
   assert.match(text, /which cause remains unconfirmed/i);
-  assert.match(text, /only file to write before confirmation/i);
+  assert.match(text, /only authored deliverable before confirmation/i);
+  assert.match(text, /disposable local proposal images under `\.preview\/`/i);
+  assert.match(
+    text,
+    /no paid generation, implementation, writes to `pack\/` or `src\/`, or installation/i,
+  );
   assert.match(text, /save and load paths/i);
   assert.match(text, /recipe 7[\s\S]*world/);
   assert.match(text, /never start tModLoader to test a vanilla pack/i);
