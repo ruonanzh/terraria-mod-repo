@@ -3,31 +3,35 @@ import { readFileSync, existsSync } from 'node:fs'
 import test from 'node:test'
 
 const overview = new URL('../.pi/skills/2d-art/SKILL.md', import.meta.url)
-test('Art overview routes a local recolor without a paid retry', () => {
-  const text = readFileSync(overview, 'utf8')
-  assert.match(text, /^---\r?\nname: 2d-art\r?\ndescription: .+/)
+test('Static art supports a local recolor without a paid retry', () => {
+  const text = read('2d-static')
   for (const entry of ['generate_2d_asset', 'type=static', 'action=refs', 'action=generate',
-    'action=process', 'action=check', 'cancel', 'confirmation', 'cached', 'native size']) {
+    'action=process', 'action=check', 'cancel', 'confirm', 'cached']) {
     assert.ok(text.includes(entry), entry)
   }
   for (const term of ['action=recolor', 'mode=map', 'mode=hue', 'mode=gradient']) {
     assert.ok(text.includes(term), term)
   }
-  const call = examples(text).find(p => p.action === 'recolor')
+  const calls = examples(text)
+  assert.ok(text.includes('](../2d-item/SKILL.md)'))
+  for (const action of ['refs', 'process', 'recolor', 'check']) {
+    assert.ok(calls.some(p => p.action === action && p.type === 'static' && p.reference === '<reference_png>'), action)
+  }
+  const call = calls.find(p => p.action === 'recolor')
   assert.equal(call?.mode, 'map')
   assert.deepEqual(call.map, { '<source_color>': '<target_color>' })
-  assert.equal(examples(text).find(p => p.action === 'check').source, '<finished_png>')
+  assert.equal(calls.find(p => p.action === 'check').source, '<finished_png>')
   assert.ok(call.mask && call.reference && !call.source)
-  for (const [, href] of text.matchAll(/\]\(([^)#]+)/g)) assert.ok(existsSync(new URL(href, overview)), href)
 })
 test('Generated static images include a comparison and visual review', () => {
-  const text = readFileSync(overview, 'utf8')
-  for (const term of ['image 1', 'image 2', 'image 3', 'origin', 'mask', 'unselected', 'restore', '## Process and review',
-    'automatically prepares', 'comparison preview', 'silhouette', 'shading', 'pixel scale',
-    'transparency', 'animation consistency', 'NEXT', 'manually edited PNG']) {
+  const text = read('2d-static').toLowerCase()
+  assert.match(text, /original[^.]*image 1/)
+  assert.match(text, /palette[^.]*image 2/)
+  assert.match(text, /pose=true[^\n]*image 2[^\n]*palette[^\n]*image 3/)
+  for (const term of ['mask', 'playerref', 'automatically prepares',
+    'comparison preview', 'pixel scale', 'manually edited', 'unselected', 'restore', 'next']) {
     assert.ok(text.includes(term), term)
   }
-  assert.doesNotMatch(text, /champion|zodiac|godot/i)
 })
 
 import register from '../.pi/extensions/generate-2d-asset.ts'
@@ -43,9 +47,68 @@ const routes = {
 }
 const examples = text => [...text.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)].map(m => JSON.parse(m[1]))
 const read = name => readFileSync(new URL('../' + name + '/SKILL.md', overview), 'utf8')
-for (const name of ['art', ...Object.keys(routes)]) {
+const pages = ['static', 'sheet', 'tile', ...Object.keys(routes)]
+function checkPage(name) {
+  const text = read(name)
+  assert.equal(text.match(/^---\r?\nname: ([\w-]+)\r?\ndescription: .+/)?.[1], name)
+  assert.doesNotMatch(text, /champion|zodiac|godot/i)
+  for (const [, href] of text.matchAll(/\]\(([^)#]+)/g)) {
+    const target = new URL(href, new URL('../' + name + '/SKILL.md', overview))
+    if (target.protocol === 'file:') assert.ok(existsSync(target), href)
+  }
+  return text
+}
+test('Art overview delegates examples to specialized pages', () => {
+  const text = checkPage('2d-art')
+  assert.doesNotMatch(text, /```json/i)
+  for (const name of [...pages.map(n => '2d-' + n), 'mod-creator', 'mod-page']) {
+    assert.ok(text.includes('](../' + name + '/SKILL.md)'), name)
+  }
+})
+test('Art overview covers design approval, integration and review', () => {
+  const text = read('2d-art').toLowerCase()
+  for (const term of ['request', 'design', 'confirm', 'paid', 'cancel', 'resource pack', 'tmodloader',
+    'native size', 'silhouette', 'shading', 'pixel scale', 'transparency', 'animation', 'restore', 'validate_mod']) {
+    assert.ok(text.includes(term), term)
+  }
+})
+test('Sheet guidance covers mapping, frames and preview layers', () => {
+  const text = read('2d-sheet')
+  for (const term of ['mapping', 'frame', 'layers', 'crop', 'offset', 'source', 'check']) {
+    assert.ok(text.includes(term), term)
+  }
+  const calls = examples(text)
+  assert.ok(calls.some(p => p.action === 'assemble' && p.sheet?.mapping?.length))
+  for (const call of calls.filter(p => p.sheet?.mapping)) {
+    const route = Object.values(routes).find(([, template]) => template === call.sheet.template)
+    assert.ok(route, call.sheet.template)
+    const { cells } = layout(call.type, call.sheet, route[2], route[3])
+    const destinations = new Set()
+    for (const piece of call.sheet.mapping) {
+      assert.ok(cells[piece.to] && !destinations.has(piece.to))
+      destinations.add(piece.to)
+      if (piece.from !== undefined) assert.ok(cells[piece.from] && !piece.crop)
+    }
+  }
+})
+test('Tile and furniture examples sample the original sheets and preserve other styles', () => {
+  const text = read('2d-tile')
+  assert.match(text, /unchanged|untouched|preserve/i)
+  const calls = examples(text)
+  for (const [template, width, height, count, last] of [
+    ['tile', 288, 270, 240, [270,252,16,16]], ['furniture', 72, 2038, 4, [18,18,16,18]]
+  ]) {
+    const call = calls.find(p => p.sheet?.template === template && p.action === 'refs')
+    assert.ok(call, template)
+    const { cells } = layout(call.type, call.sheet, width, height)
+    assert.equal(cells.length, count)
+    assert.deepEqual(cells.at(-1), last)
+  }
+})
+for (const name of pages) {
   test('Art placeholders are documented locally in 2d-' + name, () => {
-    const skill = read('2d-' + name)
+    const skill = checkPage('2d-' + name)
+    assert.ok(skill.includes('](../2d-art/SKILL.md)'))
     const lines = skill.split(/\r?\n/)
     const header = lines.indexOf('| Placeholder | Value |')
     assert.ok(header >= 0, 'Missing placeholder table')
@@ -58,6 +121,7 @@ for (const name of ['art', ...Object.keys(routes)]) {
       documented.push(row[1])
     }
     const calls = examples(skill)
+    assert.ok(calls.length)
     const used = JSON.stringify(calls).match(/(?:your_mods\/)?<[a-z][a-z0-9_]*>/g)
     assert.deepEqual(documented.sort(), [...new Set(used)].sort())
     assert.doesNotMatch(skill, /your_mods\/Spring/)
@@ -79,22 +143,19 @@ for (const name of ['art', ...Object.keys(routes)]) {
 }
 for (const [name, [type, template, width, height]] of Object.entries(routes)) {
   test('Art route and usable sheet example for ' + name, () => {
-    assert.ok(read('2d-art').includes('../2d-' + name + '/SKILL.md'))
     const skill = read('2d-' + name)
-    assert.ok(skill.includes('name: 2d-' + name) && skill.includes('../2d-art/SKILL.md'))
     const call = examples(skill).find(p => p.sheet?.template === template)
     assert.equal(call.type, type)
     const { cells } = layout(type, call.sheet, width, height)
     for (const m of call.sheet.mapping ?? []) assert.ok(cells[m.to])
     if (['equipment','hair','player_skin'].includes(type)) assert.ok(call.sheet.layers.length >= 2)
-    assert.doesNotMatch(skill, /champion|zodiac|Godot/i)
   })
 }
 test('Documented art calls use registered fields and omit provider boilerplate', () => {
   assert.ok(read('mod-creator').includes('../2d-art/SKILL.md'))
   let fields
   register({ registerTool(tool) { fields = tool.parameters.properties ?? tool.parameters } })
-  const calls = ['art', ...Object.keys(routes)].flatMap(n => examples(read('2d-' + n)))
+  const calls = pages.flatMap(n => examples(read('2d-' + n)))
   for (const p of calls) {
     for (const key of Object.keys(p)) assert.ok(Object.hasOwn(fields, key), key)
     if (p.sheet) {
@@ -111,9 +172,9 @@ test('Documented art calls use registered fields and omit provider boilerplate',
   for (const template of ['tile','furniture']) assert.ok(calls.some(p => p.sheet?.template === template))
   assert.ok(calls.some(p => p.pose && p.playerRef))
   const still = examples(read('2d-item')).find(p => p.action === 'generate')
-  assert.ok(still && !('canvas' in still))
+  assert.ok(still?.type === 'static' && !('canvas' in still))
   assert.ok(read('2d-item').includes('comparison preview'))
-  const retry = examples(read('2d-art')).find(p => p.action === 'process' && !p.video)
+  const retry = examples(read('2d-static')).find(p => p.action === 'process' && !p.video)
   assert.equal(retry.reference, still.reference)
   assert.equal(still.reference, '<reference_png>')
   assert.equal(retry.source, '<raw_png>')

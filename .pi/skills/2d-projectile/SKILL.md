@@ -5,7 +5,8 @@ description: Create following pet poses or check rotating projectile frames.
 
 # Create following pet poses or check rotating projectile frames
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, references, local processing, checks and recovery.
+Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, review and integration.
+For cell mapping and previews, see [sprite sheets](../2d-sheet/SKILL.md).
 
 Replace every value in angle brackets before calling `generate_2d_asset`.
 Use workspace-relative paths for files in the bound mod directory. For extracted originals, use the PNG path returned by `find_game_asset`.

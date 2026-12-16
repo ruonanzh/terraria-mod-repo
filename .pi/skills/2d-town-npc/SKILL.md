@@ -5,7 +5,9 @@ description: Create town NPC variants, heads and walk cycles.
 
 # Create town NPC variants, heads and walk cycles
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, references, local processing, checks and recovery.
+Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, review and integration.
+For a single pose, see [static images](../2d-static/SKILL.md).
+For cell mapping and previews, see [sprite sheets](../2d-sheet/SKILL.md).
 
 Replace every value in angle brackets before calling `generate_2d_asset`.
 Use workspace-relative paths for files in the bound mod directory. For extracted originals, use the PNG path returned by `find_game_asset`.
