@@ -40,7 +40,6 @@ test("registered assembler delivers a comparison card and loop with no network s
   };
   const sheet = {
     template: "slime",
-    build: "1.4.6.2/27049944",
     layers: [{ frame: 0 }],
   };
   const result = await tool.execute(
@@ -83,7 +82,7 @@ test("registered assembler delivers a comparison card and loop with no network s
       {
         action: "assemble",
         type,
-        sheet: { template, build: sheet.build },
+        sheet: { template },
         modDir,
         reference,
       },

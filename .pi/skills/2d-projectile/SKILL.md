@@ -24,7 +24,7 @@ For generation, use pose with the corresponding original and approved design. De
 Keep the same facing direction and pixel scale across the page.
 
 ```json
-{"action":"assemble","type":"projectile","modDir":"your_mods/<mod_directory_name>","reference":"<original_bunny_png>","name":"<bunny_preview_name>","sheet":{"build":"1.4.6.2/27049944","template":"bunny","mapping":[{"to":4,"source":"<bunny_pose_page_png>","crop":[0,40,48,40]}]}}
+{"action":"assemble","type":"projectile","modDir":"your_mods/<mod_directory_name>","reference":"<original_bunny_png>","name":"<bunny_preview_name>","sheet":{"template":"bunny","mapping":[{"to":4,"source":"<bunny_pose_page_png>","crop":[0,40,48,40]}]}}
 ```
 
 This crop selects the fifth cell on a four-column page. Compare the 48 by 320 sheet with the original.

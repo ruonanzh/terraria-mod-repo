@@ -10,7 +10,7 @@ For a specification question, give the texture key, dimensions and sampled frame
 
 ## Which views change?
 
-Trace the requested views in the target build. Check inventory in `UI/ItemSlot.cs`, drops in `Main.DrawItem_GetBasics` and held art in `Player.GetItemDrawFrame` and `PlayerDrawLayers.cs`.
+Trace the requested views in the draw calls. Check inventory in `UI/ItemSlot.cs`, drops in `Main.DrawItem_GetBasics` and held art in `Player.GetItemDrawFrame` and `PlayerDrawLayers.cs`.
 Record the texture and source rectangle for each view. If they share pixels, edit them once and review every affected view.
 If the player wants only one shared view changed, explain the other effects before replacing the texture.
 
@@ -55,11 +55,11 @@ Extra padding can make the item look smaller in a slot. Recheck the drop and hel
 ## Animated item
 
 Use [sprite sheets](../2d-sheet/SKILL.md) for mapping, assembly and checks.
-On vanilla build `1.4.6.2/27049944`, Item_75 has eight cells. Each starts 26 rows after the previous one.
+The Item_75 example has eight cells. Each starts 26 rows after the previous one.
 `DrawAnimationVertical.GetFrame` samples the top 24 rows. Leave the last two rows unchanged.
 
 ```json
-{"action":"assemble","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<star_sheet_png>","sheet":{"build":"1.4.6.2/27049944","template":"star","mapping":[{"to":3,"source":"<glint_frame_png>"}]}}
+{"action":"assemble","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<star_sheet_png>","sheet":{"template":"star","mapping":[{"to":3,"source":"<glint_frame_png>"}]}}
 ```
 
 Check both loops at five ticks per step. Inventory plays cells 0 through 7 and back to 1.
@@ -67,13 +67,13 @@ The drop adds cell 0 as step 15. Inspect the reversal and loop boundary. If the 
 
 ## Food states
 
-On the same vanilla build, the three equal rows represent different uses. Check each separately.
+The three equal rows represent different uses. Check each separately.
 Inventory and drops skip the bottom two pixel rows of the first cell. Held art uses the full middle row.
 `TileDrawing.cs` uses the full bottom row on a food platter. The food template shows full cells.
 Check the actual crop before approving details near the lower edge.
 
 ```json
-{"action":"check","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<food_sheet_png>","source":"<finished_food_sheet_png>","sheet":{"build":"1.4.6.2/27049944","template":"food"}}
+{"action":"check","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<food_sheet_png>","source":"<finished_food_sheet_png>","sheet":{"template":"food"}}
 ```
 
 ## Review the item card
@@ -96,4 +96,4 @@ Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to 
 For integration, bind the approved PNG to the intended Resource Pack key or tModLoader item texture.
 For animated items, verify inventory registration and world animation separately.
 Run in-game checks for loading, each affected view, an unchanged item and restoration after disabling the change.
-Report client observations separately from simulations and build results. If a view differs, check the binding and sampled rectangle.
+Report client observations separately from simulations and compilation results. If a view differs, check the binding and sampled rectangle.

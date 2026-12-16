@@ -14,7 +14,6 @@ type Piece = {
   flip?: boolean;
 };
 export type Sheet = {
-  build: string;
   template: string;
   columns?: number;
   rows?: number;
@@ -33,11 +32,8 @@ const state = (name: string, frames: number[], fps?: number) => ({
   frames,
   fps,
 });
-const vanilla = "1.4.6.2/27049944",
-  tml = "1.4.4.9+2026.10.3.1";
-// Measured layouts are scoped to these builds. Frame numbers are zero-based.
+// Frame numbers are zero-based.
 export function layout(type: string, s: Sheet, w: number, h: number) {
-  if (!s?.build?.trim()) throw Error("BUILD_REQUIRED");
   let columns = 1,
     rows = 0,
     step: ArtSize = [w, h],
@@ -48,15 +44,10 @@ export function layout(type: string, s: Sheet, w: number, h: number) {
   const explicit = ["custom", "tile", "furniture"].includes(s.template);
   if (
     !explicit &&
-    [s.columns, s.rows, s.step, s.sample].some((v) => v !== undefined)
+    ([s.columns, s.rows, s.step].some((v) => v !== undefined) ||
+      (s.template !== "hair" && s.sample !== undefined))
   )
     throw Error("PRESET_LAYOUT: Use custom for other geometry");
-  if (
-    !explicit &&
-    s.build !== vanilla &&
-    !(s.build === tml && ["hair", "food"].includes(s.template))
-  )
-    throw Error("UNKNOWN_BUILD: Supply a custom layout");
   if (s.region) {
     if (
       !["tile", "furniture", "custom"].includes(s.template) ||
@@ -131,7 +122,15 @@ export function layout(type: string, s: Sheet, w: number, h: number) {
       expected = "hair";
       rows = 14;
       step = [w, 56];
-      sample = [w, s.build === vanilla ? 54 : 56];
+      if (
+        s.sample !== undefined &&
+        (!Array.isArray(s.sample) ||
+          s.sample.length !== 2 ||
+          s.sample[0] !== w ||
+          ![54, 56].includes(s.sample[1]))
+      )
+        throw Error("INVALID_SAMPLE");
+      sample = s.sample ?? [w, 54];
       states = [
         state(
           "body frames",

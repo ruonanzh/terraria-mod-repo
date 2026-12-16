@@ -44,7 +44,7 @@ test("single page remake preserves all other Guide cells and cannot overwrite an
     source,
     modDir,
     name: "walk",
-    sheet: { template: "guide", build: "1.4.6.2/27049944", mapping },
+    sheet: { template: "guide", mapping },
   };
   const result = await runArtSheet(p, ctx);
   assert.equal(result.ok, true);

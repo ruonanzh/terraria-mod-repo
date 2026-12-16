@@ -28,7 +28,7 @@ Columns 2 through 6 hold arm poses. Columns 7 and 8 hold four stretch levels.
 Check for a glow layer before treating a 448-row texture as one coat.
 
 ```json
-{"action":"assemble","type":"equipment","modDir":"your_mods/<mod_directory_name>","reference":"<original_coat_png>","name":"<sleeve_preview_name>","sheet":{"build":"1.4.6.2/27049944","template":"coat","mapping":[{"to":2,"source":"<sleeve_patch_png>","crop":[0,0,8,8],"offset":[12,24]}],"layers":[{"source":"<body_layer_png>","crop":[0,0,40,56]},{"frame":0},{"frame":2,"tint":"<sleeve_tint>"}]}}
+{"action":"assemble","type":"equipment","modDir":"your_mods/<mod_directory_name>","reference":"<original_coat_png>","name":"<sleeve_preview_name>","sheet":{"template":"coat","mapping":[{"to":2,"source":"<sleeve_patch_png>","crop":[0,0,8,8],"offset":[12,24]}],"layers":[{"source":"<body_layer_png>","crop":[0,0,40,56]},{"frame":0},{"frame":2,"tint":"<sleeve_tint>"}]}}
 ```
 
 This example patches an eight-pixel square. Verify the actual sleeve bounds and draw order first.

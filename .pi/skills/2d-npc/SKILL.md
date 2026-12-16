@@ -23,7 +23,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<sheet_name>` | A fresh preview name for the assembled sheet. |
 | `<pose_png>` | The finished resting pose at the generation call's `path`. Use it for cell 0 after approval. |
 
-Check Main.cs and NPC.cs for the target build. List the actions sharing each pose.
+Check Main.cs and NPC.cs for the draw calls. List the actions sharing each pose.
 For NPC_1, start with the resting shape and its most compressed pose. Review the silhouette and ground contact before drawing transitions.
 Use the complete same-action frame as reference. Use the exact approved concept PNG as playerRef.
 Adapt the sprout slime prompt to the requested design.
@@ -35,7 +35,7 @@ Adapt the sprout slime prompt to the requested design.
 Review the finished pose before assembly. For a page, use one scale and pitch, then crop each corrected cell.
 
 ```json
-{"action":"assemble","type":"npc","modDir":"your_mods/<mod_directory_name>","reference":"<slime_sheet_png>","name":"<sheet_name>","sheet":{"build":"1.4.6.2/27049944","template":"slime","mapping":[{"source":"<pose_png>","to":0}]}}
+{"action":"assemble","type":"npc","modDir":"your_mods/<mod_directory_name>","reference":"<slime_sheet_png>","name":"<sheet_name>","sheet":{"template":"slime","mapping":[{"source":"<pose_png>","to":0}]}}
 ```
 
 The sheet is 32 by 52. Check both 26-row cells in idle, moving and special states.

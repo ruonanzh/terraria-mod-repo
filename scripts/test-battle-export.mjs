@@ -7,7 +7,6 @@ test("swap immutable cells, repeat a source, detect changed gutters and conflict
   ref.rgba.fill(11, 0, 22 * 24 * 4);
   ref.rgba.fill(22, 22 * 26 * 4, 22 * 50 * 4);
   const sheet = {
-    build: "1.4.6.2/27049944",
     template: "star",
     mapping: [
       { to: 0, from: 1 },
@@ -46,7 +45,7 @@ test("a lowered baseline reports drift without snapping the pose to the floor", 
   source.rgba[4 * 32 * 10 + 3] = 255;
   const result = assemble(
     "npc",
-    { build: "1.4.6.2/27049944", template: "slime" },
+    { template: "slime" },
     reference,
     source,
   );
@@ -58,7 +57,7 @@ test("fully transparent measured sheets flag review and keep intentional empty c
   const ref = newImage(360, 224);
   const result = assemble(
     "player_skin",
-    { build: "1.4.6.2/27049944", template: "skin_coat" },
+    { template: "skin_coat" },
     ref,
   );
   assert.deepEqual(result.issues, ["All sampled cells are empty"]);

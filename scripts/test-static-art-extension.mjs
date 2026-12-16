@@ -179,7 +179,6 @@ test("registered offline processing delivers inline PNG and encoded relative lin
       source: reference,
       sheet: {
         template: "custom",
-        build: "fixture",
         columns: 1,
         rows: 2,
         step: [4, 2],

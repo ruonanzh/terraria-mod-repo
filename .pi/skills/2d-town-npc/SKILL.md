@@ -36,7 +36,7 @@ For the Guide, keep standing 0 and airborne 1 separate. Walk uses 2 through 15.
 Check interactions at 16 through 20 and directional hands and accessories at 21 through 25 against actual reachable states.
 
 ```json
-{"action":"assemble","type":"town_npc","modDir":"your_mods/<mod_directory_name>","reference":"<guide_sheet_png>","name":"<sheet_name>","sheet":{"build":"1.4.6.2/27049944","template":"guide","mapping":[{"to":2,"source":"<walk_page_png>","crop":[0,0,40,56]}]}}
+{"action":"assemble","type":"town_npc","modDir":"your_mods/<mod_directory_name>","reference":"<guide_sheet_png>","name":"<sheet_name>","sheet":{"template":"guide","mapping":[{"to":2,"source":"<walk_page_png>","crop":[0,0,40,56]}]}}
 ```
 
 Repeat the mapping for each changed pose. Compare the walk strip and 10 fps preview with the original. Verify speed in play.

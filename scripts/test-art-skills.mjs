@@ -131,6 +131,7 @@ test('Tile and furniture examples sample the original sheets and preserve other 
 for (const name of pages) {
   test('Art placeholders are documented locally in 2d-' + name, () => {
     const skill = checkPage('2d-' + name)
+    if (name !== 'static') assert.doesNotMatch(skill, /\bbuilds?\b|\b\d+\.\d+\.\d+\.\d+\b|27049944/i, name)
     assert.ok(skill.includes('](../2d-art/SKILL.md)'))
     const lines = skill.split(/\r?\n/)
     const header = lines.indexOf('| Placeholder | Value |')
@@ -178,6 +179,8 @@ test('Documented art calls use registered fields and omit provider boilerplate',
   assert.ok(read('mod-creator').includes('../2d-art/SKILL.md'))
   let fields
   register({ registerTool(tool) { fields = tool.parameters.properties ?? tool.parameters } })
+  assert.ok(!Object.hasOwn(fields.sheet.properties ?? fields.sheet.inner, 'build'))
+  assert.ok(!fields.sheet.required?.includes('build'))
   const calls = pages.flatMap(n => examples(read('2d-' + n)))
   for (const p of calls) {
     for (const key of Object.keys(p)) assert.ok(Object.hasOwn(fields, key), key)

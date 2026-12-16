@@ -26,13 +26,13 @@ For outerwear, inspect parts 6 and 13 and verify inheritance from variant 0 or 4
 Choose the smallest region that contains the approved detail. Preserve the surrounding silhouette and transparent pixels.
 
 ```json
-{"action":"assemble","type":"player_skin","modDir":"your_mods/<mod_directory_name>","reference":"<original_base_png>","name":"<face_preview_name>","sheet":{"build":"1.4.6.2/27049944","template":"skin","mapping":[{"to":0,"source":"<face_patch_png>","offset":[12,10]}],"layers":[{"frame":0},{"source":"<hair_layer_png>","crop":[0,0,40,54]}]}}
+{"action":"assemble","type":"player_skin","modDir":"your_mods/<mod_directory_name>","reference":"<original_base_png>","name":"<face_preview_name>","sheet":{"template":"skin","mapping":[{"to":0,"source":"<face_patch_png>","offset":[12,10]}],"layers":[{"frame":0},{"source":"<hair_layer_png>","crop":[0,0,40,54]}]}}
 ```
 
 Player_0_0 measures 40 by 1118. Keep its shortened last cell. For Player_0_13 at 360 by 224 use skin_coat.
 
 ```json
-{"action":"refs","type":"player_skin","modDir":"your_mods/<mod_directory_name>","reference":"<original_outerwear_png>","sheet":{"build":"1.4.6.2/27049944","template":"skin_coat"}}
+{"action":"refs","type":"player_skin","modDir":"your_mods/<mod_directory_name>","reference":"<original_outerwear_png>","sheet":{"template":"skin_coat"}}
 ```
 
 Compare the base, equipped appearance and removal. Check dye, occlusion and an unselected variant in both directions.

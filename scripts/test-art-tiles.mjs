@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { layout } from "../.pi/lib/art-layout.ts";
 test("tile spacing and variable furniture row heights allow missing trailing padding", () => {
   const sheet = {
-    build: "1.4.4.9+2026.10.3.1",
     template: "tile",
     columns: 2,
     rows: 3,
