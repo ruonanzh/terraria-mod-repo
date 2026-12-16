@@ -1,3 +1,4 @@
+import { prepareAnimation, sheetDigest } from "./item-animation.ts";
 import { renderArtCard } from "../../tools/art-card/render.mjs";
 import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import { Type } from "typebox";
@@ -78,11 +79,15 @@ export async function runArtSheet(
   const root = realpathSync.native(ctx.cwd),
     mod = findBoundMod(ctx, root, p);
   const sheet = p.sheet as Sheet;
-  if (!sheet || !["assemble", "check", "refs"].includes(p.action))
+  const simple =
+    p.type === "item_sheet" &&
+    sheet === undefined &&
+    ["animate", "assemble", "check"].includes(p.action);
+  if (!simple && (!sheet || !["assemble", "check", "refs"].includes(p.action)))
     throw Error("SHEET_REQUIRED: Use refs, assemble or check with sheet");
-  if (p.action === "check" && (!p.source || sheet.mapping))
+  if (p.action === "check" && (!p.source || sheet?.mapping))
     throw Error("CHECK_REQUIRES_COMPLETE_SOURCE");
-  if ((sheet.layers?.length ?? 0) > 32) throw Error("TOO_MANY_LAYERS");
+  if ((sheet?.layers?.length ?? 0) > 32) throw Error("TOO_MANY_LAYERS");
   const cache = new Map<string, PngImage>();
   let budget = MAX_IMAGE_PIXELS;
   const load = (path: string) => {
@@ -97,7 +102,20 @@ export async function runArtSheet(
   };
   const ref = load(p.reference);
   const source = p.source !== undefined ? load(p.source) : undefined;
+  const prepared = simple
+    ? prepareAnimation(
+        root,
+        mod,
+        p,
+        ref,
+        source,
+        load,
+        getPalette(root, mod, p.palette),
+      )
+    : undefined;
+  const animation = prepared?.animation;
   const { image, frames, table, checks, issues, gapChanges, affected } =
+    prepared?.result ??
     assemble(
       p.type,
       sheet,
@@ -106,10 +124,11 @@ export async function runArtSheet(
       load,
       getPalette(root, mod, p.palette),
     );
-  const original = encodePng(ref),
+  const original = encodePng(prepared?.original ?? ref),
     png = encodePng(image);
-  const grid = checkStatic(original, png, p.block);
-  if (grid.mixed) issues.push("Mixed logical pixels: " + grid.mixed);
+  const grid = prepared?.grid ?? checkStatic(original, png, p.block);
+  if (!Array.isArray(grid) && grid.mixed)
+    issues.push("Mixed logical pixels: " + grid.mixed);
   const design = compareDesign(original, png);
   const job = jobPath(root, mod, "sheet-", p.name ?? randomUUID());
   const files = new Map<string, Buffer>();
@@ -119,8 +138,13 @@ export async function runArtSheet(
     return portablePath(root, path);
   };
   const output = add("sheet.png", png),
-    preview = add("comparison.png", design.large),
+    comparison = add("comparison.png", design.large),
     native = add("native.png", design.native);
+  if (animation)
+    add(
+      "animation.json",
+      Buffer.from(JSON.stringify({ sha256: sheetDigest(png), animation })),
+    );
   const views: {
     name: string;
     strip: Buffer;
@@ -145,11 +169,13 @@ export async function runArtSheet(
       ? Math.ceil(st.threshold / (st.counterStep ?? 1))
       : 1;
     const rate = st.threshold ? 60 : st.fps;
-    const timing = rate
-      ? st.threshold
-        ? "Illustrative: " + ticks + " updates per frame at 60 updates/s"
-        : "Illustrative: " + rate + " fps"
-      : undefined;
+    const timing = animation
+      ? ticks + " ticks per frame at 60 ticks/s"
+      : rate
+        ? st.threshold
+          ? "Illustrative: " + ticks + " updates per frame at 60 updates/s"
+          : "Illustrative: " + rate + " fps"
+        : undefined;
     const loop =
       rate && sequence.length > 1
         ? encodeApng(
@@ -165,25 +191,27 @@ export async function runArtSheet(
     views.push({ name: st.name, strip: stripBytes, loop, timing });
     return { ...st, strip, animated, timing };
   });
-  const tryOn = sheet.layers?.length
+  const tryOn = sheet?.layers?.length
     ? encodePng(overlay(table.step, sheet.layers, frames, load))
     : undefined;
   const [, , frameWidth, frameHeight] = table.cells[0];
   validateItemPreview(p, frameWidth, frameHeight, table);
   const scenes = await itemCardScenes(root, mod, p, ref, image, signal, {
     ...table,
-    template: sheet.template,
+    template: sheet?.template,
+    staticOriginal: prepared?.single,
   });
   const card = add(
     "design-card.modpage.html",
     Buffer.from(
       renderArtCard(
         p.name ?? "Terraria art",
-        original,
+        prepared ? encodePng(ref) : original,
         png,
         design.scale,
         {
           views,
+          animation,
           tryOn,
         },
         scenes,
@@ -197,7 +225,10 @@ export async function runArtSheet(
       JSON.stringify(
         {
           params: p,
-          table,
+          animation,
+          table: prepared
+            ? { ...table, staticOriginal: prepared.single }
+            : table,
           checks,
           issues,
           grid,
@@ -218,7 +249,8 @@ export async function runArtSheet(
     ok: !gapChanges,
     review: issues.length > 0,
     output,
-    preview,
+    preview: animation ? states[0].animated : comparison,
+    ...(animation ? { animation } : {}),
     native,
     wear,
     card,

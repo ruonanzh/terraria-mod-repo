@@ -40,6 +40,12 @@ export type ArtParams = {
   reference: string;
   name?: string;
   source?: string;
+  sources?: string[];
+  frames?: number | number[];
+  duration?: number;
+  animation?: "glow" | "twinkle" | "pulse" | "shine";
+  strength?: number;
+  world?: boolean;
   mask?: string;
   palette?: string | string[];
   prompt?: string;

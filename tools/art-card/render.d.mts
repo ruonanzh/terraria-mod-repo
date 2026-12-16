@@ -7,6 +7,7 @@ export function renderArtCard(
   zoom: number,
   sheet?: {
     views: { name: string; strip: Buffer; loop?: Buffer; timing?: string }[];
+    animation?: import("../../.pi/lib/item-animation.ts").ItemAnimation;
     tryOn?: Buffer;
   },
   item?: ItemScenes | null,

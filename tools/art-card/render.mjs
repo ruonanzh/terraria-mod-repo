@@ -39,6 +39,10 @@ export function renderArtCard(name, original, asset, zoom, sheet, item) {
       "</div>"
     );
   }
+  const a = sheet?.animation;
+  const facts = a
+    ? `<p>${escape(a.animation ?? "Custom")} · ${a.frames} frames · ${a.frameWidth} × ${a.frameHeight} px · ${a.gap} px gap after each frame · ${a.ticksPerFrame} ticks per frame · ${a.duration} s per loop · World drop: ${a.world ? "animated" : "static image"}</p>`
+    : "";
   const review = sheet
     ? "<h2>State previews</h2><main>" +
       (sheet.tryOn
@@ -105,6 +109,6 @@ ${
 @container(max-width:500px){.art-card td img{width:112px;height:auto;max-width:100%}.art-card td img[width="156"]{width:104px}}
 `
 }
-</style><body class="art-document"><div class="art-card"><h1>${escape(name)}</h1>${itemViews(item)}${review}${item !== undefined ? "<h2>Sprite comparison</h2>" : sheet ? "<h2>Complete sheets</h2>" : ""}<main>${iconViews(original, "Original")}${iconViews(asset, "Proposal")}</main>
+</style><body class="art-document"><div class="art-card"><h1>${escape(name)}</h1>${facts}${itemViews(item)}${review}${item !== undefined ? "<h2>Sprite comparison</h2>" : sheet ? "<h2>Complete sheets</h2>" : ""}<main>${iconViews(original, "Original")}${iconViews(asset, "Proposal")}</main>
 <label>What should change?<textarea name="feedback" rows="4"></textarea></label></div></body></html>`;
 }

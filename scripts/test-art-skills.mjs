@@ -37,7 +37,6 @@ test('Generated static images include a comparison and visual review', () => {
 import register from '../.pi/extensions/generate-2d-asset.ts'
 import { layout } from '../.pi/lib/art-layout.ts'
 const routes = {
-  item: ['item_sheet', 'star', 22, 208],
   npc: ['npc', 'slime', 32, 52],
   'town-npc': ['town_npc', 'guide', 40, 1456],
   projectile: ['projectile', 'bunny', 48, 320],
@@ -47,7 +46,7 @@ const routes = {
 }
 const examples = text => [...text.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)].map(m => JSON.parse(m[1]))
 const read = name => readFileSync(new URL('../' + name + '/SKILL.md', overview), 'utf8')
-const pages = ['static', 'sheet', 'tile', ...Object.keys(routes)]
+const pages = ['static', 'sheet', 'tile', 'item', ...Object.keys(routes)]
 function checkPage(name) {
   const text = read(name)
   assert.equal(text.match(/^---\r?\nname: ([\w-]+)\r?\ndescription: .+/)?.[1], name)
@@ -144,7 +143,7 @@ test('Sheet guidance covers mapping, frames and preview layers', () => {
   const calls = examples(text)
   assert.ok(calls.some(p => p.action === 'assemble' && p.sheet?.mapping?.length))
   for (const call of calls.filter(p => p.sheet?.mapping)) {
-    const route = Object.values(routes).find(([, template]) => template === call.sheet.template)
+    const route = [['item_sheet', 'star', 22, 208], ...Object.values(routes)].find(([, template]) => template === call.sheet.template)
     assert.ok(route, call.sheet.template)
     const { cells } = layout(call.type, call.sheet, route[2], route[3])
     const destinations = new Set()
@@ -264,4 +263,33 @@ test('Vendor instructions match cached video selection and sheet previews', asyn
   }
   assert.doesNotMatch(usage, /type=battle_video|\bGIF\b/i)
   assert.match(readFileSync(new URL('../vendor/unfake/README.md', import.meta.url), 'utf8'), /^# unfake pixel art/)
+})
+test('Animated items can be made and delivered from the item skill alone', () => {
+  const text = read('2d-item')
+  const calls = examples(text).filter(p => p.type === 'item_sheet' && !p.sheet)
+  assert.deepEqual(calls.map(p => p.action), ['animate', 'assemble', 'check'])
+  const [effect, assembly, check] = calls
+  assert.equal(effect.animation, 'glow')
+  assert.equal(effect.reference, '<finished_png>')
+  assert.ok(assembly.sources.length >= 2 && assembly.duration > 0)
+  assert.equal(check.source, '<finished_sheet_png>')
+  assert.equal(check.frames, assembly.sources.length)
+  assert.equal(check.duration, assembly.duration)
+  for (const term of ['twinkle', 'shine', 'pulse', 'strength', 'ticksPerFrame', 'DrawAnimationVertical',
+    'AnimatesAsSoul', 'animation preview', 'Art Card', 'finished PNG', '../2d-sheet/SKILL.md']) {
+    assert.ok(text.includes(term), term)
+  }
+})
+test('The registered item animation options preserve video frame selection', () => {
+  let tool
+  register({ registerTool(value) { tool = value } })
+  const fields = tool.parameters.properties ?? tool.parameters
+  for (const key of ['animation', 'sources', 'strength', 'duration', 'frames', 'world']) {
+    assert.ok(Object.hasOwn(fields, key), key)
+  }
+  const frames = fields.frames.inner ?? fields.frames
+  const choices = Object.values(frames.anyOf ?? frames).map(c => c.inner ?? c)
+  assert.ok(choices.some(c => c.minimum === 2 && c.maximum === 64))
+  assert.ok(choices.some(c => c.minItems === 1 && c.maxItems === 32))
+  assert.ok(tool.promptGuidelines.some(line => line.includes('2d-item') && line.includes('item_sheet')))
 })

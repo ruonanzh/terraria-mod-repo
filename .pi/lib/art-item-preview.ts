@@ -1,3 +1,4 @@
+import { validateAnimation } from "./item-animation.ts";
 import { decodePng, type PngImage } from "./art-png.ts";
 import { composeItemScenes } from "./item-scenes.ts";
 import { loadItemStage } from "./item-stage.ts";
@@ -6,6 +7,7 @@ import type { ArtParams } from "./static-art-tool.ts";
 type Table = Parameters<typeof composeItemScenes>[4];
 
 export function normalizeItemParams(p: ArtParams): ArtParams {
+  validateAnimation(p);
   if (p.type === "item") {
     if (!["refs", "generate", "process", "recolor", "check"].includes(p.action))
       throw Error("INVALID_ACTION");
@@ -25,12 +27,6 @@ export function normalizeItemParams(p: ArtParams): ArtParams {
       throw Error("TEMPLATE_TYPE_MISMATCH");
     return { ...p, type: "item_sheet", sheet: { ...sheet, template: "food" } };
   }
-  if (
-    p.type === "item_sheet" &&
-    !p.sheet &&
-    ["check", "assemble"].includes(p.action)
-  )
-    throw Error("SHEET_REQUIRED: Use refs, assemble or check with sheet");
   return p;
 }
 

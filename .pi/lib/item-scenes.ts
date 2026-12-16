@@ -18,7 +18,10 @@ export type ItemScenes = {
   held: "shown" | "hidden" | "pending";
   clipped: boolean;
 };
-type Table = ReturnType<typeof layout> & { template?: string };
+type Table = ReturnType<typeof layout> & {
+  template?: string;
+  staticOriginal?: boolean;
+};
 type View = "inventory" | "world" | "held";
 
 // AOTA's mountScroll with source-over extended to translucent backgrounds.
@@ -144,11 +147,17 @@ export function composeItemScenes(
       ? Math.ceil(state.threshold / (state.counterStep ?? 1))
       : 1;
     function render(source: PngImage) {
-      const indices = rate ? state.frames : state.frames.slice(0, 1);
+      const staticOriginal = table?.staticOriginal && source === original;
+      const indices = staticOriginal
+        ? [0]
+        : rate
+          ? state.frames
+          : state.frames.slice(0, 1);
       const cells = indices.map((index) => {
-        const cell: [number, number, number, number] = table
-          ? [...table.cells[index]]
-          : [0, 0, source.width, source.height];
+        const cell: [number, number, number, number] =
+          table && !staticOriginal
+            ? [...table.cells[index]]
+            : [0, 0, source.width, source.height];
         if (table?.template === "food" && view !== "held") cell[3] -= 2;
         if (!validCrop(cell, [source.width, source.height]))
           throw Error("INVALID_ITEM_FRAME");
@@ -166,6 +175,14 @@ export function composeItemScenes(
         grips.set(source, defaultGrip(source, cells));
       function frame(cell: ArtCrop) {
         let grip = options.grip;
+        if (staticOriginal && grip && table) {
+          const x = grip[0] - (table.cells[0][2] - source.width) / 2,
+            y = grip[1] - (table.cells[0][3] - source.height) / 2;
+          grip =
+            x >= 0 && x < source.width && y >= 0 && y < source.height
+              ? [x, y]
+              : defaultGrip(source, cells);
+        }
         const auto = grips.get(source);
         if (auto)
           grip = [
@@ -176,7 +193,7 @@ export function composeItemScenes(
         clipped ||= result.clipped;
         return result.image;
       }
-      if (!rate || state.frames.length === 1) return encodePng(frame(cells[0]));
+      if (!rate || cells.length === 1) return encodePng(frame(cells[0]));
       return encodeApng(
         cells.map((cell) => ({
           image: frame(cell),

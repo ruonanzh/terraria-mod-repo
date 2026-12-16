@@ -11,6 +11,7 @@ export function assemble(
   source: PngImage | undefined,
   load: (path: string) => PngImage,
   palette?: string[],
+  allowBaselineMotion = false,
 ) {
   const table = layout(type, s, ref.width, ref.height);
   const { cells, states } = table;
@@ -72,7 +73,7 @@ export function assemble(
           previous.bounds[1] -
           previous.bounds[3]
         : null;
-    if (baselineDelta)
+    if (baselineDelta && !allowBaselineMotion)
       issues.push(
         "Changed lower edge in cell " + i + " by " + baselineDelta + " px",
       );

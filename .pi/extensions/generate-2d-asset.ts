@@ -25,6 +25,7 @@ const actions = [
   "recolor",
   "check",
   "assemble",
+  "animate",
 ] as const;
 const colorPattern = "^#[0-9A-Fa-f]{6}$";
 const color = Type.String({ pattern: colorPattern });
@@ -49,11 +50,12 @@ export default function register(pi: ExtensionAPI) {
     name: "generate_2d_asset",
     label: "Create Terraria art",
     description:
-      "Measure a Terraria PNG with refs. After paid confirmation, action=generate for static images saves the raw PNG, processes it and checks the result. It returns a comparison preview and review card under the bound modDir. Use process for offline adjustments. Use check to inspect a PNG. Use recolor to edit the reference offline. Use assemble with a verified sheet layout for frame mapping.",
+      "Measure a Terraria PNG with refs. After paid confirmation, action=generate for static images saves the raw PNG, processes it and checks the result. It returns a comparison preview and review card under the bound modDir. Use process for offline adjustments. Use check to inspect a PNG. Use recolor to edit the reference offline. For item_sheet, animate one approved PNG or assemble ordered PNGs offline. Check a complete sheet with source. Use sheet for advanced frame mapping.",
     promptSnippet: "Measure, recolor, generate and verify Terraria PNG art.",
     promptGuidelines: [
-      "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Review the returned preview. For adjustments use process with the cached raw PNG.",
+      "For item art, read 2d-item before using generate_2d_asset. Choose item for a static image, item_sheet for animation or food for three food states.",
       "Use generate_2d_asset check for the final item PNG if you do not have its item card. Send the preview and the card link to the player.",
+      "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Review the returned preview. For adjustments use process with the cached raw PNG.",
     ],
     parameters: Type.Object({
       action: Type.Union(actions.map((v) => Type.Literal(v))),
@@ -195,6 +197,52 @@ export default function register(pi: ExtensionAPI) {
       ),
       ...generationFields,
       ...sheetFields,
+      frames: Type.Optional(
+        Type.Union(
+          [Type.Integer({ minimum: 2, maximum: 64 }), generationFields.frames],
+          {
+            description:
+              "For item_sheet, use an integer frame count. For video processing, use an array of source frame indices.",
+          },
+        ),
+      ),
+      animation: Type.Optional(
+        Type.Union(
+          ["glow", "twinkle", "pulse", "shine"].map((v) => Type.Literal(v)),
+          {
+            description:
+              "For animate, choose an offline effect for the approved single PNG in reference.",
+          },
+        ),
+      ),
+      sources: Type.Optional(
+        Type.Array(Type.String(), {
+          minItems: 2,
+          maxItems: 64,
+          description:
+            "For item_sheet assemble, supply equal-size frame PNG paths in playback order.",
+        }),
+      ),
+      duration: Type.Optional(
+        Type.Number({
+          exclusiveMinimum: 0,
+          description:
+            "Seconds per item animation loop. For check without saved settings, supply frames and duration.",
+        }),
+      ),
+      strength: Type.Optional(
+        Type.Number({
+          exclusiveMinimum: 0,
+          maximum: 1,
+          description: "Effect strength for animate.",
+        }),
+      ),
+      world: Type.Optional(
+        Type.Boolean({
+          description:
+            "Animate the world drop. Defaults to true for new animations.",
+        }),
+      ),
     }),
     async execute(_id, params, signal, _update, ctx) {
       let p = params as unknown as ArtParams;
@@ -207,7 +255,10 @@ export default function register(pi: ExtensionAPI) {
           details =
             p.action === "generate" || p.video
               ? await runArtGeneration(p, ctx, pi, signal)
-              : p.action === "assemble" || (p.sheet && p.action !== "process")
+              : p.action === "animate" ||
+                  p.action === "assemble" ||
+                  (p.type === "item_sheet" && p.action === "check") ||
+                  (p.sheet && p.action !== "process")
                 ? await runArtSheet(p, ctx, signal)
                 : await runStaticArtTool(p, ctx, signal);
       } catch (error) {
@@ -252,6 +303,11 @@ export default function register(pi: ExtensionAPI) {
       if (status !== "PASS") {
         const next =
           details.next ??
+          (details.animation
+            ? details.ok
+              ? "Review the animation preview and reported frame issues before using the sheet."
+              : "Clear visible pixels from the two gap rows after each frame and run check again."
+            : undefined) ??
           (cachedStatic
             ? code === "OUTPUT_EXISTS"
               ? "This raw PNG belongs to a previous job. Do not regenerate it. 1. Check that job's original.png. 2. Use action=process with original.png as reference and the raw PNG path as source. 3. Omit name or specify a new name."
@@ -287,7 +343,34 @@ export default function register(pi: ExtensionAPI) {
           markdownPath(details.motionReport) +
           ")";
       if (typeof details.card === "string") {
-        if (p.type === "item_sheet" || p.itemPreview !== undefined)
+        if (
+          details.ok &&
+          details.animation &&
+          typeof details.output === "string"
+        ) {
+          const { ticksPerFrame, frames, world } = details.animation as {
+            ticksPerFrame: number;
+            frames: number;
+            world: boolean;
+          };
+          body +=
+            "\nFor a new tModLoader item, register Main.RegisterItemAnimation(Type, new DrawAnimationVertical(" +
+            ticksPerFrame +
+            ", " +
+            frames +
+            ")).";
+          if (world)
+            body +=
+              " Set ItemID.Sets.AnimatesAsSoul[Type] = true for world drops.";
+          else body += " The world drop stays static.";
+          body +=
+            "\nSend the animation preview, Art Card and [finished PNG](" +
+            markdownPath(details.output) +
+            ") to the player.";
+        } else if (
+          !details.animation &&
+          (p.type === "item_sheet" || p.itemPreview !== undefined)
+        )
           body +=
             "\nSend the item card link and preview below to the player in your next reply.";
         body += "\n[Review and annotate](" + markdownPath(details.card) + ")";
