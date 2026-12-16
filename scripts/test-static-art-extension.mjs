@@ -18,6 +18,19 @@ import {
 } from "./fixtures/ark-image.mjs";
 import { fileURLToPath } from "node:url";
 
+function assertDelivery({ content, details }) {
+  const text = content[0].text;
+  assert.equal(text.match(/Send the item card link/g)?.length, 1);
+  assert.match(
+    text,
+    /Send the item card link.*\n\[Review and annotate\]\(your_mods\/.*\.html\)\n!\[Texture comparison\]\(your_mods\/.*\.png\)/,
+  );
+  assert.equal(
+    text.split("\n")[0].split(" ").slice(1).join(" "),
+    JSON.stringify(details),
+  );
+}
+
 test("static schema identifies required inputs with desktop TypeBox", async (t) => {
   const deps = new URL("../../pi-desktop/node_modules/", import.meta.url);
   const loader = new URL("jiti/lib/jiti.mjs", deps);
@@ -35,6 +48,10 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   extension.default({
     registerTool(tool) {
       description = tool.description;
+      assert.equal(
+        tool.promptGuidelines[1],
+        "Use generate_2d_asset check for the final item PNG if you do not have its item card. Send the preview and the card link to the player.",
+      );
       fields = tool.parameters.properties;
     },
   });
@@ -51,7 +68,14 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   ])
     assert.ok(fields[key].description, key);
   assert.match(fields.source.description, /raw/);
-  assert.match(fields.itemPreview.description, /inventory and world/);
+  assert.match(
+    fields.type.description,
+    /food for one PNG with inventory, held and plated food sprites/,
+  );
+  for (const type of ["item", "food"])
+    assert.ok(fields.type.anyOf.some((entry) => entry.const === type));
+  assert.ok(!fields.sheet.required?.includes("template"));
+  assert.match(fields.itemPreview.description, /automatic/);
   assert.equal(fields.itemPreview.properties.held.type, "boolean");
   assert.equal(fields.itemPreview.properties.grip.minItems, 2);
   assert.equal(fields.itemPreview.properties.grip.maxItems, 2);
@@ -149,6 +173,16 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   assert.ok(existsSync(join(cwd, mismatch.details.comparison)));
   assert.doesNotMatch(card(mismatch), /Game textures unavailable|Item preview/);
   assert.doesNotMatch(card(result), /Game textures unavailable|Item preview/);
+  assertDelivery(mismatch);
+  const itemRefs = await call({ type: "item", action: "refs" });
+  assert.equal(itemRefs.details.card, undefined);
+  assert.doesNotMatch(itemRefs.content[0].text, /Send the item card/);
+  assert.doesNotMatch(result.content[0].text, /Send the item card/);
+  for (const options of [hue, { action: "check", source: mixed }]) {
+    const automatic = await call({ ...options, type: "item" });
+    assert.match(card(automatic), /Game textures unavailable/);
+    assertDelivery(automatic);
+  }
   for (const options of [
     hue,
     { action: "process" },
@@ -158,6 +192,7 @@ test("registered offline processing delivers inline PNG and encoded relative lin
       ...options,
       itemPreview: { held: true, grip: [1, 2] },
     });
+    assertDelivery(item);
     assert.match(card(item), /Game textures unavailable/);
   }
   for (const itemPreview of [
@@ -285,7 +320,13 @@ test("static generate delivers checked art and recovers offline from a mismatche
     );
   });
   const generate = (name) =>
-    call({ action: "generate", name, palette: ["#123456"], prompt: "Redraw" });
+    call({
+      type: "item",
+      action: "generate",
+      name,
+      palette: ["#123456"],
+      prompt: "Redraw",
+    });
   const { details, content } = await generate("first");
   assert.equal(details.check?.dimensions, true, JSON.stringify(details));
   const read = (file) => readFileSync(join(cwd, file));
@@ -293,12 +334,14 @@ test("static generate delivers checked art and recovers offline from a mismatche
     assert.ok(read(details[key]).length, key);
   assert.notEqual(details.raw, details.preview);
   assert.equal(content[1].data, read(details.preview).toString("base64"));
-  assert.match(content[0].text, /Review and annotate/);
+  assertDelivery({ details, content });
+  assert.match(read(details.card).toString(), /Game textures unavailable/);
   const again = await call({ action: "process", source: details.raw });
   assert.deepEqual(read(again.details.path), read(details.path));
   assert.deepEqual(again.details.crop, details.geometry.crop);
   assert.equal(post.mock.callCount(), 1);
   const duplicate = await generate("first");
+  assert.doesNotMatch(duplicate.content[0].text, /Send the item card/);
   assert.equal(duplicate.details.raw, details.raw);
   assert.match(
     duplicate.content[0].text,

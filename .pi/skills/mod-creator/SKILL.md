@@ -12,6 +12,7 @@ Warn the player about first-load loss and include backups and advance splitting 
 
 Use existing game art to test gameplay by default. Create new art only when the player explicitly requests it. Keep game assets out of distributed examples.
 For texture specifications, recoloring, new artwork or frame checks, follow [Terraria pixel art](../2d-art/SKILL.md).
+For new or changed items, follow [Item art](../2d-item/SKILL.md) even when you reuse game art.
 
 1. Read [the documentation index](../../../docs/INDEX.md) and open the entry matching the request. Prefer game code, original resources, and current behavior when they differ from the guide.
 2. For a research-only question, use the lookup steps below. Answer in the player's language and stop without creating a project. For a reported failure, distinguish the documented case from the player's run. State which cause remains unconfirmed and what evidence would distinguish it.

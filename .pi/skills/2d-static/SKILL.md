@@ -16,6 +16,7 @@ Record the canvas, sampled rectangles, grid origin, pixel block size, anchor, fl
 If the grid is mixed or uncertain, verify the pixel size in the drawing code. Set `block` to the verified integer before generation or resampling.
 
 Use `generate_2d_asset` with the bound `modDir`, `type=static` and the same-slot `reference` for one image.
+Use `type=item` for a static item.
 Use `action=refs` to inspect the reference before choosing the composition and palette.
 For color changes, use `action=recolor` on the original PNG.
 Use `mode=map` for exact color replacements.

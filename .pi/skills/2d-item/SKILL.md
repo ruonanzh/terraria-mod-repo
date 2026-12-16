@@ -10,6 +10,12 @@ For a specification question, give the texture key, dimensions and sampled frame
 
 ## Which views change?
 
+Use `type=food` when the game uses separate images for the inventory, hand and platter.
+A reused hamburger PNG contains all three states. Check the complete PNG with `type=food`.
+Use `item_sheet` when the item itself changes frames over time.
+Use `item` for a single image. Confirm where the animation appears. A moving companion has a separate sprite.
+If you reuse a PNG, run `action=check` on the final file. Use the same item type for the final check.
+
 Trace the requested views in the draw calls. Check inventory in `UI/ItemSlot.cs`, drops in `Main.DrawItem_GetBasics` and held art in `Player.GetItemDrawFrame` and `PlayerDrawLayers.cs`.
 Record the texture and source rectangle for each view. If multiple views share pixels, edit the shared pixels once. Review every affected view.
 If the player wants only one shared view changed, explain the other effects before replacing the texture.
@@ -36,6 +42,7 @@ Supply a fresh name for generation. For offline sheet assembly, omit `name` for 
 | `your_mods/<mod_directory_name>` | The bound mod directory. |
 | `<reference_png>` | The extracted static item PNG. Keep it to process the cached PNG offline. |
 | `<item_name>` | A fresh preview name for the generated icon. |
+| `<finished_png>` | The final static item PNG, including a reused game image. |
 | `<star_sheet_png>` | The complete Item_75 PNG returned by extraction. |
 | `<glint_frame_png>` | The approved 22 by 24 frame for cell 3 without gap rows. |
 | `<food_sheet_png>` | The complete original PNG for the selected food. |
@@ -47,7 +54,11 @@ Use [static images](../2d-static/SKILL.md) for recoloring, generation, offline p
 For a redraw, replace the example subject and palette with the approved design.
 
 ```json
-{"action":"generate","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","itemPreview":{"held":true},"palette":["#183644","#86e5ae","#ffffff"]}
+{"action":"generate","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
+```
+
+```json
+{"action":"check","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","source":"<finished_png>"}
 ```
 
 Inspect the comparison preview. Compare the visible outline and empty margins at native size.
@@ -74,17 +85,17 @@ Inventory and drops skip the bottom two pixel rows of the first cell. Held art u
 Check the actual crop before approving details near the lower edge.
 
 ```json
-{"action":"check","type":"item_sheet","modDir":"your_mods/<mod_directory_name>","reference":"<food_sheet_png>","source":"<finished_food_sheet_png>","sheet":{"template":"food"}}
+{"action":"check","type":"food","modDir":"your_mods/<mod_directory_name>","reference":"<food_sheet_png>","source":"<finished_food_sheet_png>"}
 ```
 
 ## Review the item card
 
 Open `design-card.modpage.html`. Compare the original and finished PNG at native size and with nearest-neighbor zoom.
 The returned card shows the comparison and, for sheets, frame strips.
-For static items, include `itemPreview` in each call that creates a card. The card shows the inventory slot and world drop.
+Item cards include the inventory slot and world drop automatically. Use `itemPreview` only to specify the held view or grip.
 Set `held` to `true` to preview both directions. Set `held` to `false` if the game hides the sprite. Omit `held` if the pose is unknown.
 For a known hand position, set `itemPreview.grip` to `[x,y]` in pixels from the top left of the sampled frame.
-`item_sheet` cards include the inventory slot and world drop automatically. The food template also previews both held directions by default.
+Food cards preview both held directions by default.
 These views are offline simulations. Do not pay to generate scenes.
 
 - Slot. Check apparent size and transparent padding.
@@ -92,7 +103,7 @@ These views are offline simulations. Do not pay to generate scenes.
 - Held. Check alignment with the hand and facing in both directions. Omit this scene if the game hides the held sprite.
 - Plated food. Check that the bottom row appears on the platter.
 
-Mark unconfirmed views as pending. Show the preview and link the card and finished PNG.
+Mark unconfirmed views as pending. Send the preview and item card link to the player. Include a link to the finished PNG.
 Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise. Keep the previous version and repeat the affected checks.
 
 ## Bind and verify

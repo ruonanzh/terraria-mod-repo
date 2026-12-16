@@ -5,6 +5,35 @@ import type { ArtParams } from "./static-art-tool.ts";
 
 type Table = Parameters<typeof composeItemScenes>[4];
 
+export function normalizeItemParams(p: ArtParams): ArtParams {
+  if (p.type === "item") {
+    if (!["refs", "generate", "process", "recolor", "check"].includes(p.action))
+      throw Error("INVALID_ACTION");
+    const { itemPreview = {} } = p;
+    const item = { ...p, type: "static", itemPreview };
+    // Check option shape now. The selected handler checks grip bounds after decoding.
+    validateItemPreview(item, Infinity, Infinity);
+    return item;
+  }
+  if (p.type === "food") {
+    if (p.video || !["refs", "assemble", "check"].includes(p.action))
+      throw Error("INVALID_ACTION");
+    const { sheet = {} } = p;
+    if (!sheet || typeof sheet !== "object" || Array.isArray(sheet))
+      throw Error("INVALID_LAYOUT");
+    if ("template" in sheet && sheet.template !== "food")
+      throw Error("TEMPLATE_TYPE_MISMATCH");
+    return { ...p, type: "item_sheet", sheet: { ...sheet, template: "food" } };
+  }
+  if (
+    p.type === "item_sheet" &&
+    !p.sheet &&
+    ["check", "assemble"].includes(p.action)
+  )
+    throw Error("SHEET_REQUIRED: Use refs, assemble or check with sheet");
+  return p;
+}
+
 export function validateItemPreview(
   p: ArtParams,
   width: number,

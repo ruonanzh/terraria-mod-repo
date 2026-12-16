@@ -86,6 +86,19 @@ test("registered assembler delivers a comparison card and loop with no network s
         card.includes(readFileSync(join(cwd, file)).toString("base64")),
       );
   }
+  writeFileSync(
+    join(cwd, reference),
+    encodePng({ width: 20, height: 60, rgba: Buffer.alloc(4800, 255) }),
+  );
+  const food = await tool.execute(
+    "id",
+    { action: "check", type: "food", modDir, reference, source: reference },
+    undefined,
+    undefined,
+    ctx,
+  );
+  assert.equal(food.details.states.length, 3);
+  assert.equal(food.content[0].text.match(/Send the item card/g)?.length, 1);
   for (const [type, template, w, h, index, ticks] of [
     ["item_sheet", "star", 22, 208, 1, 5],
     ["projectile", "bunny", 48, 320, 1, 1],
@@ -106,6 +119,10 @@ test("registered assembler delivers a comparison card and loop with no network s
       undefined,
       undefined,
       ctx,
+    );
+    assert.equal(
+      response.content[0].text.match(/Send the item card/g)?.length ?? 0,
+      type === "item_sheet" ? 1 : 0,
     );
     const html = readFileSync(join(cwd, response.details.card), "utf8");
     assert.equal(

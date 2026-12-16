@@ -14,7 +14,7 @@ For a specification question, give the resource key, pixel dimensions and a matc
 
 Choose by what the player sees. Check the drawing code if ownership is unclear.
 
-- [Items](../2d-item/SKILL.md) for inventory icons, including a single PNG, animated drops and food states.
+- [Items](../2d-item/SKILL.md) for new or changed items, including items that reuse game art.
 - [Tiles and furniture](../2d-tile/SKILL.md) for sprites displayed in the world after placement. Use Items for their inventory icons.
 - [Enemies and critters](../2d-npc/SKILL.md) for poses shared across animation states.
 - [Town NPCs](../2d-town-npc/SKILL.md) for residents, town pets, heads, variants and walk cycles.

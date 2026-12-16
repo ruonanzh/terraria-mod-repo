@@ -40,7 +40,7 @@ const piece = {
 export const sheetFields = {
   sheet: opt(
     Type.Object({
-      template: Type.String(),
+      template: opt(Type.String()),
       columns: opt(i),
       rows: opt(i),
       step: opt(point),

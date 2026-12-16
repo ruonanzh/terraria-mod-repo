@@ -91,9 +91,44 @@ test('Item review covers in-game visuals and stays within art scope', () => {
   }
   assert.doesNotMatch(text, /\b(crafting|recipes?|stacking|locali[sz]\w*|player saves?|save files?)\b/)
 })
+for (const name of ['mod-creator', '2d-art']) {
+  test(name + ' routes new and changed items to item art even for reused textures', () => {
+    assert.match(read(name), /^(?=.*\.\.\/2d-item\/SKILL\.md)(?=.*new or changed items)(?=.*reuse game art).*$/m)
+  })
+}
+test('Static image guidance distinguishes item cards', () => {
+  assert.match(read('2d-static'), /type=item` for a static item/)
+})
+test('Reused food keeps its three states and food type through the final check', () => {
+  const text = read('2d-item')
+  const section = heading => text.split(/^## /m).find(s => s.startsWith(heading))
+  const routing = section('Which views change?')
+  assert.match(routing, /type=food.*inventory, hand and platter/)
+  assert.match(routing, /reused hamburger PNG contains all three states/)
+  assert.match(routing, /complete PNG with `type=food`/)
+  assert.match(routing, /reuse a PNG.*action=check.*final file\. Use the same item type for the final check/)
+  const checks = heading => examples(section(heading)).filter(p => p.action === 'check')
+  assert.deepEqual(checks('Static item').map(p => p.type), ['item'])
+  assert.deepEqual(checks('Food states').map(p => [p.type, p.source]), [['food', '<finished_food_sheet_png>']])
+})
+test('Item examples request automatic cards for reused images, animations and food', () => {
+  const text = read('2d-item')
+  const calls = examples(text)
+  for (const [type, action] of [['item', 'check'], ['item_sheet', 'assemble'], ['food', 'check']]) {
+    const call = calls.find(p => p.type === type && p.action === action)
+    assert.ok(call, type + ' ' + action)
+    assert.equal(call.itemPreview, undefined)
+    if (type !== 'item_sheet') assert.equal(call.sheet, undefined)
+  }
+  assert.match(text, /item itself changes frames/)
+  assert.match(text, /companion has a separate sprite/)
+  assert.match(text, /Send the preview and item card link to the player/)
+})
 test('Item cards distinguish simulated previews from in-game visibility', () => {
   const text = read('2d-item').toLowerCase()
-  assert.match(text, /"itempreview":\{"held":true\}/)
+  assert.match(text, /item cards include the inventory slot and world drop automatically/)
+  assert.match(text, /itempreview` only.*held.*grip/)
+  assert.match(text, /held` to `true`.*both directions/)
   assert.match(text, /grip.*top left/)
   assert.doesNotMatch(text, /compose any needed scenes separately/)
   assert.match(text, /\bcard\b/)
@@ -204,7 +239,7 @@ test('Documented art calls use registered fields and omit provider boilerplate',
   for (const template of ['tile','furniture']) assert.ok(calls.some(p => p.sheet?.template === template))
   assert.ok(calls.some(p => p.pose && p.playerRef))
   const still = examples(read('2d-item')).find(p => p.action === 'generate')
-  assert.ok(still?.type === 'static' && !('canvas' in still))
+  assert.ok(still?.type === 'item' && !('canvas' in still) && !('itemPreview' in still))
   assert.ok(read('2d-item').includes('comparison preview'))
   const retry = examples(read('2d-static')).find(p => p.action === 'process' && !p.video)
   assert.equal(retry.reference, still.reference)

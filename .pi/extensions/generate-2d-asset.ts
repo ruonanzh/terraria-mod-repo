@@ -16,6 +16,7 @@ import {
   markdownPath,
 } from "../lib/icon-chat-delivery.ts";
 
+import { normalizeItemParams } from "../lib/art-item-preview.ts";
 import { sheetFields, runArtSheet } from "../lib/art-sheet.ts";
 const actions = [
   "refs",
@@ -29,7 +30,9 @@ const colorPattern = "^#[0-9A-Fa-f]{6}$";
 const color = Type.String({ pattern: colorPattern });
 const artTypes = [
   "static",
+  "item",
   "item_sheet",
+  "food",
   "npc",
   "town_npc",
   "projectile",
@@ -50,10 +53,17 @@ export default function register(pi: ExtensionAPI) {
     promptSnippet: "Measure, recolor, generate and verify Terraria PNG art.",
     promptGuidelines: [
       "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Review the returned preview. For adjustments use process with the cached raw PNG.",
+      "Use generate_2d_asset check for the final item PNG if you do not have its item card. Send the preview and the card link to the player.",
     ],
     parameters: Type.Object({
       action: Type.Union(actions.map((v) => Type.Literal(v))),
-      type: Type.Union(artTypes.map((v) => Type.Literal(v))),
+      type: Type.Union(
+        artTypes.map((v) => Type.Literal(v)),
+        {
+          description:
+            "Use item for a single item image, item_sheet for animated items and food for one PNG with inventory, held and plated food sprites.",
+        },
+      ),
       itemPreview: Type.Optional(
         Type.Object(
           {
@@ -68,7 +78,7 @@ export default function register(pi: ExtensionAPI) {
           {
             additionalProperties: false,
             description:
-              "Preview a static item in the inventory and world. Item sheets include these views automatically. Set held to true or false when known. Use grip for the hand position [x,y] in frame pixels.",
+              "Item views are automatic. Set held to true or false when known. Use grip for the hand position [x,y] in frame pixels.",
           },
         ),
       ),
@@ -187,9 +197,10 @@ export default function register(pi: ExtensionAPI) {
       ...sheetFields,
     }),
     async execute(_id, params, signal, _update, ctx) {
-      const p = params as unknown as ArtParams;
+      let p = params as unknown as ArtParams;
       let details: Record<string, unknown>;
       try {
+        p = normalizeItemParams(p);
         if (hasRecolorInput(p))
           details = await runStaticArtTool(p, ctx, signal);
         else
@@ -275,8 +286,12 @@ export default function register(pi: ExtensionAPI) {
           "\n[Frame motion and edge review](" +
           markdownPath(details.motionReport) +
           ")";
-      if (typeof details.card === "string")
+      if (typeof details.card === "string") {
+        if (p.type === "item_sheet" || p.itemPreview !== undefined)
+          body +=
+            "\nSend the item card link and preview below to the player in your next reply.";
         body += "\n[Review and annotate](" + markdownPath(details.card) + ")";
+      }
       if (typeof details.wear === "string")
         body += "\n[Try-on overlay](" + markdownPath(details.wear) + ")";
       if (typeof details.firstCheck === "string")
