@@ -111,7 +111,7 @@ export default function register(pi: ExtensionAPI) {
       out: Type.Optional(
         Type.String({
           description:
-            "Workspace-relative output PNG path under the bound mod directory. Use a unique filename. Existing files are never overwritten.",
+            "Workspace-relative output PNG path under the bound mod directory. If the file exists, the tool appends a UUID to the filename. Use the returned path.",
         }),
       ),
       reference: Type.String({
@@ -331,6 +331,14 @@ export default function register(pi: ExtensionAPI) {
           ? "PARTIAL"
           : "FAIL";
       let body = status + " " + truncate(JSON.stringify(details), 120, 32000);
+      const output = details.output ?? details.path;
+      if (
+        details.ok &&
+        p.out &&
+        typeof output === "string" &&
+        output !== p.out.replaceAll("\\", "/")
+      )
+        body += "\nNOTE: OUTPUT_CONFLICT. Renamed to " + output + ".";
       if (status !== "PASS") {
         const next =
           details.next ??

@@ -71,7 +71,7 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   ])
     assert.ok(fields[key].description, key);
   assert.match(fields.source.description, /raw/);
-  assert.match(fields.out.description, /unique filename/);
+  assert.match(fields.out.description, /appends a UUID/);
   for (const key of ["action", "type"]) {
     const field = fields[key];
     for (const option of field.anyOf) {
@@ -167,6 +167,26 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   );
   assert.equal((await call({ action: "refs" })).details.geometry, undefined);
   const hue = { action: "recolor", mode: "hue", targetColor: "#ff0000" };
+  const slot = {
+    action: "recolor",
+    reference,
+    mode: "map",
+    map: { "#ffffff": "#7BE7BE" },
+    out: modDir + "/.preview/mint_mid.png",
+  };
+  const original = await call(slot);
+  const revision = await call({ ...slot, map: { "#ffffff": "#6FE3B8" } });
+  assert.equal(original.details.path, slot.out);
+  assert.doesNotMatch(original.content[0].text, /OUTPUT_CONFLICT/);
+  assert.match(revision.content[0].text, /^PASS /);
+  assert.match(revision.details.path, /mint_mid_[0-9a-f-]{36}\.png$/);
+  assert.ok(revision.content[0].text.includes(
+    "NOTE: OUTPUT_CONFLICT. Renamed to " + revision.details.path + ".",
+  ));
+  assert.notDeepEqual(
+    readFileSync(join(cwd, slot.out)),
+    readFileSync(join(cwd, revision.details.path)),
+  );
   const card = ({ details }) => readFileSync(join(cwd, details.card), "utf8");
   await assert.rejects(
     call({ action: "process", type: "item_sheet", itemPreview: {} }),
@@ -343,14 +363,17 @@ test("static generate delivers checked art and recovers offline from a mismatche
       prompt: "Redraw",
     });
   const out = modDir + "/.preview/star_v1.png";
+  mkdirSync(join(cwd, modDir, ".preview"));
+  writeFileSync(join(cwd, out), "prior version");
   const [first, concurrent] = await Promise.all([
     generate("first", out),
     generate("other", out),
   ]);
   assert.equal(concurrent.details.code, "OUTPUT_BUSY");
   const { details, content } = first;
-  assert.equal(details.path, out);
-  assert.equal((await generate("blocked", out)).details.code, "OUTPUT_CONFLICT");
+  assert.match(details.path, /star_v1_[0-9a-f-]{36}\.png$/);
+  assert.equal(readFileSync(join(cwd, out), "utf8"), "prior version");
+  assert.ok(content[0].text.includes("NOTE: OUTPUT_CONFLICT. Renamed to " + details.path + "."));
   assert.equal(post.mock.callCount(), 1);
   assert.equal(details.check?.dimensions, true, JSON.stringify(details));
   const read = (file) => readFileSync(join(cwd, file));
@@ -363,10 +386,15 @@ test("static generate delivers checked art and recovers offline from a mismatche
   const revised = modDir + "/.preview/star_v2.png";
   const again = await call({ action: "process", source: details.raw, out: revised });
   assert.equal(again.details.path, revised);
+  assert.doesNotMatch(again.content[0].text, /OUTPUT_CONFLICT/);
+  const renamed = await call({ action: "process", source: details.raw, out: revised });
+  assert.match(renamed.content[0].text, /^PASS /);
+  assert.ok(renamed.content[0].text.includes("NOTE: OUTPUT_CONFLICT. Renamed to " + renamed.details.path + "."));
+  assert.deepEqual(read(renamed.details.path), read(revised));
   assert.deepEqual(read(again.details.path), read(details.path));
   assert.deepEqual(again.details.crop, details.geometry.crop);
   assert.equal(post.mock.callCount(), 1);
-  const duplicate = await generate("first");
+  const duplicate = await generate("first", out);
   assert.doesNotMatch(duplicate.content[0].text, /Send the item card/);
   assert.equal(duplicate.details.raw, details.raw);
   assert.match(

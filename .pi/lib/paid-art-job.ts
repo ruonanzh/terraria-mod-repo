@@ -108,7 +108,7 @@ export async function runPaidArtJob<T extends GenerationReceipt, R>({
     });
     if (consent === "cancelled") return fail("ARK_GENERATION_CANCELLED_BY_PLAYER");
     if (consent !== "confirmed" || signal?.aborted) return fail("ARK_GENERATION_NOT_CONFIRMED");
-    if (out && checkedPath(workspace, out, "file")) return fail("OUTPUT_CONFLICT");
+    if (out) checkedPath(workspace, out, "file");
     for (const { name, bytes } of [...prepared.references, ...(prepared.localFiles ?? [])]) publish(workspace, join(job, name), bytes);
     publish(workspace, requestPath, receipt);
     savedRequest = true;

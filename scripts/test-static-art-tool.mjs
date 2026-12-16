@@ -70,11 +70,15 @@ test("bound references, offline retry, conflicts, traversal, links and read-only
   assert.equal(v1.path, out);
   const bytes = readFileSync(join(cwd, out));
   assert.deepEqual(decodePng(bytes).rgba, expected);
-  await assert.rejects(run(version), /OUTPUT_CONFLICT/);
+  const retry = await run({ ...version, map: { "#ffffff": "#99aabb" } });
+  assert.equal(retry.ok, true);
+  assert.equal(retry.path.replace(/_[0-9a-f-]{36}\.png$/, ".png"), out);
+  assert.notDeepEqual(readFileSync(join(cwd, retry.path)), bytes);
   const concurrent = { ...version, out: modDir + "/.preview/shared.png" };
-  const attempts = await Promise.allSettled([run(concurrent), run(concurrent)]);
-  assert.equal(attempts.filter((a) => a.status === "fulfilled").length, 1);
-  assert.match(attempts.find((a) => a.status === "rejected").reason.message, /OUTPUT_CONFLICT/);
+  const attempts = await Promise.all([run(concurrent), run(concurrent)]);
+  assert.equal(new Set(attempts.map((a) => a.path)).size, 2);
+  assert.ok(attempts.some((a) => a.path === concurrent.out));
+  for (const a of attempts) assert.deepEqual(readFileSync(join(cwd, a.path)), bytes);
   const v2 = await run({
     ...version,
     out: out.replace("v1", "v2"),

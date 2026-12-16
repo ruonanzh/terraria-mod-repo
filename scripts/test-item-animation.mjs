@@ -47,7 +47,10 @@ test("animate and assemble publish versioned PNGs without replacing a sheet", as
     const result = await run({ ...params, out });
     assert.equal(result.output, out);
     assert.ok(decodePng(read(out)).height > 6);
-    await assert.rejects(run({ ...params, out }), /OUTPUT_CONFLICT/);
+    const retry = await run({ ...params, out });
+    assert.notEqual(retry.output, out);
+    assert.equal(retry.output.replace(/_[0-9a-f-]{36}\.png$/, ".png"), out);
+    assert.deepEqual(read(retry.output), read(out));
   }
 });
 

@@ -247,7 +247,12 @@ export async function runArtSheet(
   signal?.throwIfAborted();
   if (!reserveJob(root, job)) throw Error("OUTPUT_CONFLICT");
   for (const [path, bytes] of files) publish(root, path, bytes);
-  const output = publishArtOutput(root, out && !gapChanges ? out : join(job, "sheet.png"), png);
+  const destination = out && !gapChanges ? out : undefined;
+  const internal = join(job, "sheet.png");
+  if (!destination) publish(root, internal, png, true);
+  const output = destination
+    ? publishArtOutput(root, destination, png)
+    : portablePath(root, internal);
   return {
     ok: !gapChanges,
     review: issues.length > 0,

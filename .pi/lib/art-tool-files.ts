@@ -178,7 +178,8 @@ export function artOutput(
   )
     throw Error("INVALID_ACTION");
   const path = modFile(workspace, mod, params.out, ".png");
-  if (checkedPath(workspace, path, "file")) throw Error("OUTPUT_CONFLICT");
+  // Validate links and file types now. Keep the requested path as the job key.
+  checkedPath(workspace, path, "file");
   return path;
 }
 
@@ -186,8 +187,21 @@ export function publishArtOutput(workspace: string, path: string, png: Buffer) {
   const parent = dirname(path);
   if (!checkedPath(workspace, parent, "directory"))
     mkdirSync(parent, { recursive: true });
-  publish(workspace, path, png, true);
-  return portablePath(workspace, path);
+  try {
+    publish(workspace, path, png, true);
+    return portablePath(workspace, path);
+  } catch (error) {
+    if (!(error instanceof Error) || error.message !== "OUTPUT_CONFLICT")
+      throw error;
+    checkedPath(workspace, path, "file");
+    const extension = path.slice(-4);
+    const renamed = join(
+      parent,
+      basename(path, extension) + "_" + randomUUID() + extension,
+    );
+    publish(workspace, renamed, png, true);
+    return portablePath(workspace, renamed);
+  }
 }
 
 export function findBoundMod(
