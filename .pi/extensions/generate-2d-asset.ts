@@ -50,20 +50,43 @@ export default function register(pi: ExtensionAPI) {
     name: "generate_2d_asset",
     label: "Create Terraria art",
     description:
-      "Measure a Terraria PNG with refs. After paid confirmation, action=generate for static images saves the raw PNG, processes it and checks the result. It returns a comparison preview and review card under the bound modDir. Use process for offline adjustments. Use check to inspect a PNG. Use recolor to edit the reference offline. For item_sheet, animate one approved PNG or assemble ordered PNGs offline. Check a complete sheet with source. Use sheet for advanced frame mapping.",
-    promptSnippet: "Measure, recolor, generate and verify Terraria PNG art.",
+      "Create, edit, inspect and preview Terraria PNG artwork, including UI textures, backgrounds, inventory icons, characters, equipment, tiles and sprite sheets. " +
+      "Measure image dimensions, pixel grids and colors. Recolor existing images offline with exact color replacement, hue changes, gradients or masks. " +
+      "Check candidate images against their references. Generate new artwork with player approval. Process cached images offline. " +
+      "Assemble sprite sheets and create supported animations. " +
+      "Image operations can produce finished PNGs, comparison previews and review cards under the bound modDir. Paid generation requires separate confirmation.",
+    promptSnippet:
+      "Create, edit, recolor, inspect and preview Terraria PNG textures and sprite sheets.",
     promptGuidelines: [
-      "For item art, read 2d-item before using generate_2d_asset. Choose item for a static image, item_sheet for animation or food for three food states.",
-      "Use generate_2d_asset check for the final item PNG if you do not have its item card. Send the preview and the card link to the player.",
-      "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Review the returned preview. For adjustments use process with the cached raw PNG.",
+      "Use generate_2d_asset for Terraria image analysis, editing, recoloring, generation, processing, checks and previews. This includes existing game textures and UI artwork.",
+      "Use generate_2d_asset recolor for color changes to existing PNGs. Use check for finished images, including images created or edited with scripts.",
+      "Before using generate_2d_asset, follow 2d-art to select the relevant skill. For item, item_sheet or food, follow 2d-item.",
+      "Use generate_2d_asset generate only when the player requests new artwork. Obtain separate confirmation for paid generation.",
     ],
     parameters: Type.Object({
-      action: Type.Union(actions.map((v) => Type.Literal(v))),
+      action: Type.Union(
+        actions.map((v) => Type.Literal(v)),
+        {
+          description:
+            "Use refs to inspect dimensions, pixel grids, colors or frame layouts. " +
+            "Use recolor to change existing colors offline. " +
+            "Use check to compare a candidate PNG with its reference. " +
+            "Use generate for new artwork. " +
+            "Use process to process a raw or cached PNG offline. " +
+            "Use assemble to combine or map frames. " +
+            "Use animate to create an item animation from one approved image.",
+        },
+      ),
       type: Type.Union(
         artTypes.map((v) => Type.Literal(v)),
         {
           description:
-            "Use item for a single item image, item_sheet for animated items and food for one PNG with inventory, held and plated food sprites.",
+            "Choose the type by how Terraria uses the texture. " +
+            "Use static for general PNG artwork, including UI textures, backgrounds and other images without a dedicated type. " +
+            "Use item for a static inventory icon, item_sheet for animated items and food for one PNG with inventory, held and plated food sprites. " +
+            "Use npc for enemies and critters. Use town_npc for town residents. Use projectile for projectiles and projectile-based pets. " +
+            "Use equipment for sprites displayed on the player when equipped. Use hair for hairstyles and player_skin for player body parts. " +
+            "Supply the sheet parameter when the relevant skill requires a frame layout or mapping.",
         },
       ),
       itemPreview: Type.Optional(
@@ -118,7 +141,9 @@ export default function register(pi: ExtensionAPI) {
           [Type.Literal("map"), Type.Literal("hue"), Type.Literal("gradient")],
           {
             description:
-              "Required for action=recolor. Choose map, hue or gradient.",
+              "Required for action=recolor. Use map to replace exact colors and preserve unlisted colors. " +
+              "Use hue to change hue while preserving saturation and lightness. Use gradient to remap shading from dark to light. " +
+              "Supply a mask to restrict changes to selected pixels.",
           },
         ),
       ),

@@ -48,10 +48,13 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   extension.default({
     registerTool(tool) {
       description = tool.description;
-      assert.equal(
-        tool.promptGuidelines[1],
-        "Use generate_2d_asset check for the final item PNG if you do not have its item card. Send the preview and the card link to the player.",
-      );
+      assert.match(tool.promptSnippet, /edit.*recolor.*preview.*sprite sheets/);
+      const guidance = tool.promptGuidelines.join("\n");
+      assert.match(guidance, /existing game textures and UI artwork/);
+      assert.match(guidance, /recolor for color changes to existing PNGs/);
+      assert.match(guidance, /check for finished images.*edited with scripts/);
+      assert.match(guidance, /2d-art.*item_sheet.*2d-item/);
+      assert.match(guidance, /player requests new artwork.*confirmation for paid generation/);
       fields = tool.parameters.properties;
     },
   });
@@ -68,6 +71,13 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   ])
     assert.ok(fields[key].description, key);
   assert.match(fields.source.description, /raw/);
+  for (const key of ["action", "type"]) {
+    const field = fields[key];
+    for (const option of field.anyOf) {
+      assert.match(field.description, new RegExp("\\b" + option.const + "\\b"));
+    }
+  }
+  assert.match(fields.type.description, /static for general PNG artwork.*UI textures/);
   assert.match(
     fields.type.description,
     /food for one PNG with inventory, held and plated food sprites/,
@@ -80,6 +90,7 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   assert.equal(fields.itemPreview.properties.grip.minItems, 2);
   assert.equal(fields.itemPreview.properties.grip.maxItems, 2);
   assert.match(fields.mode.description, /Required for action=recolor/);
+  assert.match(fields.mode.description, /map.*exact colors.*hue.*lightness.*gradient.*mask/);
   assert.match(fields.map.description, /Required for mode=map/);
   assert.match(
     fields.targetColor.description,
@@ -91,8 +102,10 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
     fields.canvas.description,
     /action=refs without a sheet.*action=generate for a static image/,
   );
-  for (const text of [description, fields.palette.description])
-    assert.match(text, /action=generate for static images/);
+  assert.match(description, /Recolor existing images offline/);
+  assert.match(description, /comparison previews and review cards/);
+  assert.match(description, /Paid generation requires separate confirmation/);
+  assert.match(fields.palette.description, /action=generate for static images/);
   assert.match(fields.name.description, /action=process for static images/);
   assert.match(
     fields.mask.description,
