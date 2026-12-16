@@ -329,7 +329,7 @@ async function transact(
           (target ? "Installed " + target : "Removed " + old) +
           ". Could not delete the backup at " +
           backup +
-          ".\nNEXT: Check write access and clean up the named backup.",
+          ".\nNEXT: Check write access to the directory that contains the backup. Confirm that the reported path identifies the backup before cleanup.",
       };
     }
   }
@@ -338,6 +338,6 @@ async function transact(
     text:
       "PASS: " +
       (target ? "Installed " + target : "Removed " + old) +
-      ". Enablement unchanged.",
+      ". The tool did not change which mods or resource packs the player enabled.",
   };
 }

@@ -44,3 +44,13 @@ test("only missing prerequisites produce installation instructions", () => {
   assert.doesNotMatch(runtime.text, /1281930/);
   assert.doesNotMatch(assess("pack", true, false, [], [], true).text, /NEXT:/);
 });
+
+for (const target of ["pack", "tml", "code"]) {
+  test("setup guidance retains target=" + target, () => {
+    const { text } = assess(target, false, false, [], [], true);
+    assert.match(text, /^FAIL:.*\nNEXT:/);
+    assert.ok(text.includes("check_runtime with target=" + target + " after setup"));
+    assert.match(text, /This tool did not install software/);
+    if (target === "tml") assert.match(text, /1281930.*set_game_dir with tmlDir/);
+  });
+}

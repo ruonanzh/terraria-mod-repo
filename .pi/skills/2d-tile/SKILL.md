@@ -33,4 +33,4 @@ For the first chair pair in Tiles_15 (72 by 2038), region limits sampling to the
 ```
 
 Compare adjacent and isolated placements, both directions, world reload and recovered item counts.
-If a cell is misplaced, repair its mapping and verify neighboring styles again.
+If a cell is misplaced, repair its mapping. After the repair, check the neighboring styles again.

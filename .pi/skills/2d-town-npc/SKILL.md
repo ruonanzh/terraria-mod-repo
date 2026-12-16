@@ -24,13 +24,13 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<palette_gpl>` | The approved GPL palette in the bound mod. If the call that generated a static image saved the palette, use its `palettePath`. |
 
 Read TownNPCProfiles.cs, Main.cs and NPC.cs. Confirm the body, head and variant keys together.
-For the Siamese cat use the cat template after verifying 28 cells of 44 by 40. Compare the other five variants unchanged.
+For the Siamese cat, check for 28 cells of 44 by 40 pixels before using the cat template. Check that the other five variants remain unchanged.
 The Guide's normal and shimmer bodies both measure 40 by 1456. Verify head IDs 1 and 72 separately.
 Check a new resident's own registration. ExamplePerson registers 25 frames despite borrowing Guide animation.
 
 ## Pose page
 
-Approve one representative pose before drawing the page. Use the original action as image 1 and the approved design as image 2 with pose enabled.
+Obtain the player's approval for one representative pose before drawing the page. Set `pose=true`. Use the original action as image 1 and the approved design as image 2.
 Describe alternating steps and opposite arm swings. Keep one scale, facing and baseline across cells. Preserve natural foot lifts.
 For the Guide, keep standing 0 and airborne 1 separate. Walk uses 2 through 15.
 Check interactions at 16 through 20 and directional hands and accessories at 21 through 25 against actual reachable states.

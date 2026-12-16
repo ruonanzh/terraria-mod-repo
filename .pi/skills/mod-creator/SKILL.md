@@ -16,8 +16,12 @@ For texture specifications, recoloring, new artwork or frame checks, follow [Ter
 1. Read [the documentation index](../../../docs/INDEX.md) and open the entry matching the request. Prefer game code, original resources, and current behavior when they differ from the guide.
 2. For a research-only question, use the lookup steps below. Answer in the player's language and stop without creating a project. For a reported failure, distinguish the documented case from the player's run. State which cause remains unconfirmed and what evidence would distinguish it.
 3. For a request to make or change a mod, identify the target, the change, and the result the player can observe. Follow `setup-workspace` first. Use `pack` for a vanilla resource pack or `tml` for a gameplay mod. If setup is blocked, explain what is missing and stop. Once setup passes, use the closest reference and the lookup steps below to resolve facts that affect the proposal.
-4. Reuse the bound project. If none is bound, call `create_mod_folder` once and wait for it to succeed. For a new design or a change to the agreed behavior, values, or wording, follow `mod-page` and write the proposal under `.preview/`. If a bug prevents the already confirmed design from working, go directly to the implementation, validation, and testing steps in the bound project. Skip the maintainer directory `scripts/` during mod sessions.
-5. Show the proposal and end the turn. The proposal page is the only authored deliverable before confirmation. For an art proposal only, use extracted originals and offline tools to make disposable local proposal images under `.preview/` in the bound project. Until confirmation, allow no paid generation, implementation, writes to `pack/` or `src/`, or installation. If the player changes the request, update that page and wait for confirmation of the revised design. Ask about the design alone. Never include installation in that question. Never write another project.
+4. Reuse the bound project. If no project is bound, call `create_mod_folder` once. Wait for the call to succeed. For a new design or a change to agreed behavior, values or wording, follow `mod-page`. Write that proposal under `.preview/`.
+
+   If a bug prevents the confirmed design from working, proceed directly to implementation in the bound project. Validate the fix. Test the fix. Skip the maintainer directory `scripts/` during mod sessions.
+5. Show the proposal. End the turn. Before confirmation, the proposal page is the only authored deliverable. For art proposals only, make disposable proposal images locally under the bound project's `.preview/`. Use extracted originals and offline tools for those images.
+
+   Until confirmation, prohibit paid generation, implementation, writes to `pack/` or `src/`, and installation. If the player changes the request, update the same page. Wait for confirmation of the revised design. Ask about the design alone. Never include installation in that question. Never write another project.
 
 ## Look up an open question
 
@@ -61,7 +65,7 @@ node tools/headless-test/run.ts your_mods/clay_recipe world
 ```
 
 4. For other recipes, write expected records to `.preview/recipes.json` and use `recipes` instead of `recipe 7`. Match the current package hash. Update the expectation after a quantity change. For persistence, verify the specific saved effect in a fresh process. The world probe checks only its own checkpoint.
-5. If the probe fails, read its log, correct the cause, validate again and rerun it. Check [documented discrepancies](../../../docs/traps.md) when the symptom matches.
+5. If the probe fails, read the probe log. Fix the cause of the failure. Run `validate_mod` again. Repeat the failed probe. Check [documented discrepancies](../../../docs/traps.md) when the symptom matches.
 6. Report observed values and log paths. Identify checks that remain pending, including headless gameplay on unsupported platforms and visible input or layout. Recipe registration alone cannot prove ingredient consumption. Separate build, server and client evidence. Update the result page in a writable bound project.
 
 ## Install when requested

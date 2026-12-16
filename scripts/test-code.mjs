@@ -5,6 +5,15 @@ import {
   extractMethod,
   findTypeFile,
 } from "../.pi/lib/decompile.ts";
+test("code inspection distinguishes search and method limits", async () => {
+  let tool;
+  (await import("../.pi/extensions/inspect-game-code.ts")).default({
+    registerTool: (value) => (tool = value),
+  });
+  const fields = tool.parameters.properties ?? tool.parameters;
+  assert.match((fields.limit.inner ?? fields.limit).description, /search hits.*50.*body.*20/);
+});
+
 test("source, build, coverage and binary must match", () => {
   const key = {
     source: "vanilla",

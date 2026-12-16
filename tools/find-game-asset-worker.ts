@@ -66,7 +66,7 @@ async function run() {
     return {
       status: "FAIL",
       reason: "Game images unavailable.",
-      next: "Configure the vanilla installation.",
+      next: "Follow the setup-workspace skill to check the Terraria installation.",
     };
   const { aliases, dimensions } = await catalog(cwd, gameAssembly);
   const lower = new Map(
@@ -243,7 +243,7 @@ async function run() {
     failed,
     next:
       !success || failed + missing
-        ? "Check source files and search again."
+        ? "Check the requested assets and their source files. Then repeat the failed operation."
         : undefined,
   };
   if (batch) {

@@ -40,7 +40,7 @@ test("pack validation and transaction boundaries", async (t) => {
   const { cwd, mod, save, file, target, state } = setup(t);
   const first = readFileSync(file, "utf8");
   writeFileSync(join(cwd, ".gamer-agent.local.json"), "{}");
-  assert.match((await validate(mod)).text, /^PARTIAL/);
+  assert.match((await validate(mod)).text, /^PARTIAL: .*Terraria assembly\.\nNEXT: Run try_set_game_dir/);
   writeFileSync(join(cwd, ".gamer-agent.local.json"), JSON.stringify(state));
   assert.equal((await validate(mod)).ok, true);
   mkdirSync(join(cwd, "moved"));
@@ -342,6 +342,7 @@ for (const action of ["install", "uninstall"]) {
       assert.equal(result.details.ok, false);
       if (fault === "cleanup") {
         assert.match(result.content, /^PARTIAL:.*\nNEXT:/);
+        assert.match(result.content, /NEXT: Check write access.*reported path.*before cleanup/);
         assert.equal(result.details.reason, action.toUpperCase() + "_CLEANUP");
         assert.equal(result.details.installed, action === "install");
         assert.equal(existsSync(record), action === "install");
@@ -476,6 +477,7 @@ test("workspace aliases share the installation lock", async (t) => {
   const updated = await updating;
   assert.match(String(result), /in progress/);
   assertPass(updated);
+  assert.match(updated.content, /did not change which mods or resource packs the player enabled/);
 });
 
 test(
@@ -590,7 +592,7 @@ test("registered install explains a duplicate internal name under a different fi
   assert.match(result.content, /Internal name taken: Sunset\.tmod/);
   assert.match(
     result.content,
-    /NEXT: Compare .*unique internal name.*rebuild.*validate_mod/i,
+    /NEXT: Compare .*unique internal name.*validate_mod to rebuild.*Retry installation only if validation passes/i,
   );
   assert.match(result.content, /renaming .*\.tmod.*does not/i);
   assert.deepEqual(readFileSync(other), bytes);

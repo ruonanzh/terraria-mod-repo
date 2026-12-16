@@ -155,3 +155,14 @@ test("an occupied state file is preserved and a failed write leaves no temporary
     false,
   );
 });
+
+test("fallback identifies each invalid directory by product", (t) => {
+  const f = fixture(t);
+  const loader = join(f.root, "steamapps/common/tModLoader");
+  mkdirSync(loader);
+  writeFileSync(join(loader, "tModLoader.dll"), "");
+  const result = paths(f.root, "set", { gameDir: "bad", tmlDir: "bad" }, f.opts);
+  assert.match(result.text, /^PASS:/);
+  for (const product of ["Terraria", "tModLoader"])
+    assert.ok(result.text.includes("WARN: The supplied path for " + product + " is invalid."));
+});

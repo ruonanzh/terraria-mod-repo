@@ -65,7 +65,7 @@ export const generationFields = {
       minItems: 2,
       maxItems: 2,
       description:
-        "Optional [width,height] in pixels for refs or action=generate for static images. Omit to fit the reference automatically.",
+        "Use canvas with action=refs without a sheet or with action=generate for a static image. Specify [width,height] in pixels. Omit canvas to fit the reference automatically.",
     }),
   ),
   video: Type.Optional(

@@ -85,7 +85,10 @@ test("submit once, resume safely and reselect cached MP4 frames offline", async 
   assert.equal((await call("submit")).code, "OUTPUT_EXISTS");
   assert.equal((await call("resume")).code, "BAD_VIDEO_DOWNLOAD");
   url = "https://example.com/raw";
-  assert.equal((await call("resume")).ok, true);
+  const resumed = await call("resume");
+  assert.equal(resumed.ok, true);
+  assert.match(result.next, /video=resume.*same job name.*Do not submit/);
+  assert.match(resumed.next, /video=process.*frame indices in frames/);
   assert.equal(
     (await call("process", { frames: [4, 1] })).code,
     "INVALID_FRAMES",

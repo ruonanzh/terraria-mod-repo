@@ -59,16 +59,16 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
   );
   assert.match(fields.gradient.description, /Required for mode=gradient/);
   assert.match(fields.recolor.description, /action=process only/);
-  for (const text of [
-    description,
-    fields.palette.description,
+  assert.match(
     fields.canvas.description,
-  ])
+    /action=refs without a sheet.*action=generate for a static image/,
+  );
+  for (const text of [description, fields.palette.description])
     assert.match(text, /action=generate for static images/);
   assert.match(fields.name.description, /action=process for static images/);
   assert.match(
     fields.mask.description,
-    /action=generate and action=process for static images.*recolor/,
+    /static images.*nonzero mask alpha selects cells.*action=generate or action=process.*recolor, nonzero alpha selects pixels/,
   );
 });
 test("registered offline processing delivers inline PNG and encoded relative links", async (t) => {
@@ -260,7 +260,7 @@ test("static generate delivers checked art and recovers offline from a mismatche
   assert.equal(duplicate.details.raw, details.raw);
   assert.match(
     duplicate.content[0].text,
-    /^PARTIAL.*\nNEXT: .*previous job.*Do not regenerate/,
+    /^PARTIAL.*\nNEXT: .*previous job.*Do not regenerate.*action=process.*original\.png as reference.*raw PNG path as source/,
   );
   assert.equal(post.mock.callCount(), 1);
   const partial = await generate("second");

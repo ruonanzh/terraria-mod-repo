@@ -19,7 +19,7 @@ Replace the placeholder with the actual directory name. Check the installed pack
 
 Before removal, have the player disable the package and close the game. When the player requests removal, run `install_mod` with the same `modDir` and `action="uninstall"`. The workspace source stays available for reinstallation.
 
-If the tool reports changed or unrecorded files, tell the player which copy needs review. If the receipt or installed files disagree, preserve both. Do not delete player saves or change unrelated packages.
+If the tool reports changed or unrecorded files, tell the player which copy needs review. If the receipt disagrees with the installed files, preserve both. Do not delete player saves or change unrelated packages.
 
 ## 3. Restart
 

@@ -133,7 +133,7 @@ export async function validate(path: string, signal?: AbortSignal) {
     if (kind === "pack" && !gameAssembly)
       return {
         ok: false,
-        text: "PARTIAL: Game path unknown.\nNEXT: Run try_set_game_dir before validation.",
+        text: "PARTIAL: The workspace has no recorded path to the Terraria assembly.\nNEXT: Run try_set_game_dir before validation.",
         warnings,
         errors: ["Missing game assembly"],
       };
@@ -187,7 +187,7 @@ export async function validate(path: string, signal?: AbortSignal) {
       if (!tmlDir)
         return {
           ok: false,
-          text: "PARTIAL: No tModLoader build.\nNEXT: Run try_set_game_dir and check_runtime.",
+          text: "PARTIAL: The tool could not build the mod because the tModLoader directory is missing.\nNEXT: Run try_set_game_dir. Run check_runtime with target=tml. If the check passes, run validate_mod again.",
           warnings,
           errors: ["Build skipped"],
         };
@@ -246,7 +246,7 @@ export async function validate(path: string, signal?: AbortSignal) {
       text:
         "FAIL: " +
         message +
-        "\nNEXT: Correct the input and run validate_mod again.",
+        "\nNEXT: Correct the reported problem. Then run validate_mod again.",
       errors: [message],
       warnings,
     };

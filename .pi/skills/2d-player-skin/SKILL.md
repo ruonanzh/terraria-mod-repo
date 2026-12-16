@@ -21,7 +21,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<original_outerwear_png>` | The extracted 360 by 224 `Player_0_13` sheet for the outerwear reference check. |
 
 Confirm that the player wants a base appearance change. Route removable clothing to [equipment](../2d-equipment/SKILL.md).
-Trace PlayerTextureID and PlayerDataInitializer. List each variant, inherited file, part and other users.
+Trace PlayerTextureID and PlayerDataInitializer. For each variant, list the inherited files and parts. Identify which other variants or characters use the same files.
 For outerwear, inspect parts 6 and 13 and verify inheritance from variant 0 or 4.
 Choose the smallest region that contains the approved detail. Preserve the surrounding silhouette and transparent pixels.
 

@@ -30,5 +30,5 @@ At stride 56, the hair template samples 54 rows by default. If the draw call sam
 {"action":"check","type":"hair","modDir":"your_mods/<mod_directory_name>","reference":"<original_hat_hair_png>","source":"<candidate_hat_hair_png>","sheet":{"template":"hair","layers":[{"source":"<body_layer_png>","crop":[0,0,40,56]},{"frame":0,"tint":"<hair_tint>"},{"source":"<hat_layer_png>","crop":[0,0,40,56]}]}}
 ```
 
-Repeat with actual hat textures and uncovered hair. Compare light and dark dyes, revealing and hiding hats, then remove the hat.
+Repeat the check with actual hat textures and uncovered hair. Compare light and dark dyes. Compare hats that reveal hair with hats that hide hair. Then remove the hat.
 If a strand clips, repair the affected silhouette and check every body frame that uses the cell.

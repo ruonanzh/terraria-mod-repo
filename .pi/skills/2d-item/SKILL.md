@@ -11,7 +11,7 @@ For a specification question, give the texture key, dimensions and sampled frame
 ## Which views change?
 
 Trace the requested views in the draw calls. Check inventory in `UI/ItemSlot.cs`, drops in `Main.DrawItem_GetBasics` and held art in `Player.GetItemDrawFrame` and `PlayerDrawLayers.cs`.
-Record the texture and source rectangle for each view. If they share pixels, edit them once and review every affected view.
+Record the texture and source rectangle for each view. If multiple views share pixels, edit the shared pixels once. Review every affected view.
 If the player wants only one shared view changed, explain the other effects before replacing the texture.
 
 For example, compare a bow's inventory icon with its held sprite. Check whether they use the same item texture.

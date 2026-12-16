@@ -1,6 +1,6 @@
 ---
 name: 2d-projectile
-description: Create following pet poses or check rotating projectile frames.
+description: Create poses for pets that follow the player or check frames for rotating projectiles.
 ---
 
 # Create following pet poses or check rotating projectile frames
@@ -19,7 +19,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<bunny_pose_page_png>` | The four-column PNG of approved poses with the rising pose in the first 48 by 40 cell of row two. |
 
 Trace Projectile.cs and Main.cs to confirm the drawing owner. For a town pet, use [town NPCs](../2d-town-npc/SKILL.md).
-For Projectile_111, approve poses 0, 4, 6 and 7 before filling the transitions.
+For Projectile_111, obtain the player's approval for poses 0, 4, 6 and 7 before drawing transitions.
 For generation, use pose with the corresponding original and approved design. Describe a single action such as a rabbit rising with tucked feet.
 Keep the same facing direction and pixel scale across the page.
 

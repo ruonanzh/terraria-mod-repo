@@ -10,9 +10,9 @@ export default function register(pi: ExtensionAPI) {
     description:
       "Read an assembly directly. Search names, list members, decompile C#, read IL or find string literals without building a full cache.",
     promptSnippet:
-      "Look up type and member names in Terraria or tModLoader before writing code",
+      "Search Terraria or tModLoader for type and member names before writing code",
     promptGuidelines: [
-      "Call inspect_game_api before using an unfamiliar type or member. Use search for a short substring, then members for the declaring type.",
+      "Call inspect_game_api before using an unfamiliar type or member. Use search with a short substring. Then use members with the declaring type as target.",
       "Use inspect_game_api for IL, string literals or a known type without building a full cache.",
     ],
     parameters: Type.Object({
@@ -62,7 +62,7 @@ export default function register(pi: ExtensionAPI) {
               text:
                 "FAIL: Missing " +
                 q.source +
-                " assembly.\nNEXT: Run setup-workspace to locate the installation.",
+                " assembly.\nNEXT: Follow the setup-workspace skill to locate the installation.",
             },
           ],
           details: {},
@@ -90,7 +90,7 @@ export default function register(pi: ExtensionAPI) {
                 text: [
                   `FAIL: nothing matched "${target}" in ${e.label}.`,
                   ...suggestions.map((s) => `Did you mean: ${s}`),
-                  "NEXT: try a shorter search or check the spelling.",
+                  "NEXT: Check the spelling of target. For a search, try a shorter substring.",
                 ].join("\n"),
               },
             ],

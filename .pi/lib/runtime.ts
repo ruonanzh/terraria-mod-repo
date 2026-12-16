@@ -110,7 +110,7 @@ export function assess(
   if (target === "tml" && !tml) {
     missing.push("tModLoader");
     steps.push(
-      "Record tmlDir with set_game_dir or install tModLoader from https://store.steampowered.com/app/1281930/ .",
+      "If necessary, install tModLoader from https://store.steampowered.com/app/1281930/ . Then run set_game_dir with tmlDir set to the installation directory.",
     );
   }
   if (target !== "pack") {
@@ -145,7 +145,7 @@ export function assess(
         (guide
           ? "\nNEXT: " +
             steps.join(" ") +
-            " Run check_runtime again. Nothing installed."
+            " Run check_runtime with target=" + target + " after setup. This tool did not install software."
           : "\nNEXT: Use install_runtime with target " +
             target +
             " for guidance."),

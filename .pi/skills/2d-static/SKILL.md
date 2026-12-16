@@ -36,7 +36,7 @@ The tool adds framing, shading, pixel scale, margins and numbered references. Do
 - With `pose=true` and playerRef, the approved design is image 2. The palette is image 3, followed by any mask.
 - Use a native-size PNG mask with nontransparent blocks only where changes are allowed.
 
-Use `action=generate` with a new preview name, prompt and palette. Wait for the paid request confirmation.
+For `action=generate`, supply a new preview name, prompt and palette. Wait for confirmation before the tool sends the paid request.
 On refusal or cancellation, stop the request. Keep any job ID and check the outcome before another submission.
 Keep approved inputs, attachment order, prompt, request settings, job ID and raw PNG under the bound project's `.preview/`.
 Never save credentials. If generation is unavailable, use an approved local image or report the missing input.

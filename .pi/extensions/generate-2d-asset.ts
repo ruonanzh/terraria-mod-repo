@@ -46,7 +46,7 @@ export default function register(pi: ExtensionAPI) {
     name: "generate_2d_asset",
     label: "Create Terraria art",
     description:
-      "Measure a Terraria PNG with refs. After paid confirmation, action=generate for static images saves the raw PNG, processes it and checks the result. It returns a comparison preview and review card under the bound modDir. Use process for offline adjustments, check to inspect a PNG or recolor to edit the reference offline. Use assemble with a verified sheet layout for frame mapping.",
+      "Measure a Terraria PNG with refs. After paid confirmation, action=generate for static images saves the raw PNG, processes it and checks the result. It returns a comparison preview and review card under the bound modDir. Use process for offline adjustments. Use check to inspect a PNG. Use recolor to edit the reference offline. Use assemble with a verified sheet layout for frame mapping.",
     promptSnippet: "Measure, recolor, generate and verify Terraria PNG art.",
     promptGuidelines: [
       "Use generate_2d_asset refs before processing. Use generate_2d_asset generate only for requested new art. Review the returned preview. For adjustments use process with the cached raw PNG.",
@@ -80,7 +80,7 @@ export default function register(pi: ExtensionAPI) {
       mask: Type.Optional(
         Type.String({
           description:
-            "Use a project PNG the same size as the reference. When using action=generate and action=process for static images, nonzero alpha selects cells. For recolor, nonzero alpha selects pixels.",
+            "Use a project PNG the same size as the reference. For static images, nonzero mask alpha selects cells with either action=generate or action=process. For recolor, nonzero alpha selects pixels.",
         }),
       ),
       mode: Type.Optional(
@@ -225,20 +225,20 @@ export default function register(pi: ExtensionAPI) {
           details.next ??
           (cachedStatic
             ? code === "OUTPUT_EXISTS"
-              ? "This raw PNG belongs to a previous job. Verify its original.png before using process with that reference and raw path. Omit name or choose a fresh name. Do not regenerate."
+              ? "This raw PNG belongs to a previous job. Do not regenerate it. 1. Check that job's original.png. 2. Use action=process with original.png as reference and the raw PNG path as source. 3. Omit name or specify a new name."
               : status === "WARN"
                 ? "Review the comparison and check results. For offline changes use process with the raw path as source and the matching reference. Do not regenerate."
                 : "Use process offline with the raw path as source and the matching reference to reuse saved settings. Omit name or choose a fresh name. Verify crop if the canvas differs. Do not regenerate."
             : undefined) ??
           (code === "VERIFY_GRID"
-            ? "Check the drawing code and set block to the verified integer size before generation."
+            ? "Check the drawing code for the pixel size. Before generation, set block to the verified integer size."
             : /CANCEL|NOT_CONFIRMED/.test(code)
               ? "Stop. Do not retry without a new player request."
               : code === "VIDEO_SUBMIT_UNCERTAIN"
                 ? "Check provider task history. Do not submit again."
                 : code === "VIDEO_TASK_PENDING" ||
                     code === "VIDEO_RESUME_REQUIRED"
-                  ? "Resume video with the same name. Do not submit again."
+                  ? "Set video=resume. Keep the same job name. Do not submit the job again."
                   : details.raw
                     ? "Use process with the saved raw PNG after checking the actual crop. Do not regenerate."
                     : code === "NO_BOUND_MOD" || code === "HELPER_READ_ONLY"

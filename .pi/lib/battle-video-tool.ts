@@ -347,7 +347,7 @@ export async function runBattleVideoTool(
         taskId,
         request,
         preview: relative("first_frame.png"),
-        next: "Use video resume with the same name.",
+        next: "Set video=resume. Keep the same job name. Do not submit the job again.",
       };
     } finally {
       if (!durable)
@@ -406,7 +406,7 @@ export async function runBattleVideoTool(
       raw,
       request,
       taskId,
-      next: "Use video process to select source frames.",
+      next: "Set video=process. Specify the source frame indices in frames.",
     };
   const decoded = await decodeBattleVideo(
     await findVideoDecoder(signal),

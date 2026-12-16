@@ -67,6 +67,9 @@ test('Art overview delegates examples to specialized pages', () => {
 })
 test('Art overview covers design approval, integration and review', () => {
   const text = read('2d-art').toLowerCase()
+  assert.match(text, /player's confirmation before implementation or paid generation/)
+  assert.match(read('2d-projectile'), /player's approval for poses 0, 4, 6 and 7/)
+  assert.match(read('2d-town-npc'), /player's approval for one representative pose/)
   for (const term of ['request', 'design', 'confirm', 'paid', 'cancel', 'resource pack', 'tmodloader',
     'native size', 'silhouette', 'shading', 'pixel scale', 'transparency', 'animation', 'restore', 'validate_mod']) {
     assert.ok(text.includes(term), term)

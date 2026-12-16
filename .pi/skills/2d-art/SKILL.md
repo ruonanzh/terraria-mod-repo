@@ -30,7 +30,7 @@ Use [sprite sheets](../2d-sheet/SKILL.md) when the game samples multiple cells f
 
 For a mod change, follow the proposal and confirmation rules in mod-creator.
 Keep drafts in the bound project's `.preview/` directory. Use only extracted originals and offline tools for proposal images.
-When a proposal is required, show it and wait for confirmation before implementation or paid generation.
+If the change requires a proposal, show the proposal to the player. Wait for the player's confirmation before implementation or paid generation.
 
 Reuse the player's approved artwork and palette. If the intended image is unclear, ask which image to use.
 Record the reference, silhouette, identifying colors and facing in `.preview/`.

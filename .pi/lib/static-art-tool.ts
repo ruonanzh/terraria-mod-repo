@@ -289,7 +289,7 @@ export async function finishStaticArt(
     warning: grid.uncertain
       ? "Verify the original grid before scaling. Use block=1 only after confirming native pixels."
       : !check.styleOk
-        ? "Review visible blocks and alpha."
+        ? "Check the visible pixel blocks. Check the transparency of the pixels."
         : undefined,
     check,
     scale: result?.scale,

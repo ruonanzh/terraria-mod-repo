@@ -245,7 +245,7 @@ export function paths(
     if (explicit) return explicit;
     if (arg) {
       if (!discover) return;
-      warnings.push("Invalid supplied path for " + id + ". Using fallback.");
+      warnings.push("The supplied path for " + (id === "105600" ? "Terraria" : "tModLoader") + " is invalid. The tool will check other paths.");
     }
     const saved = inspect(cached, id);
     if (saved) return saved;
@@ -268,7 +268,7 @@ export function paths(
       text:
         "FAIL: Missing " +
         (!a ? "Terraria.exe" : "tModLoader.dll") +
-        ".\nNEXT: Check the installation using setup-workspace.",
+        ".\nNEXT: Follow the setup-workspace skill to check the installation.",
     };
   const save = options.save ?? saveRoot();
   const next: Paths = {
@@ -319,7 +319,7 @@ export function paths(
   )
     return {
       ok: false,
-      text: "FAIL: Recorded paths are incomplete or outdated.\nNEXT: Run try_set_game_dir to refresh the recorded paths, then run check_game_paths again.",
+      text: "FAIL: Recorded paths are incomplete or outdated.\nNEXT: Run try_set_game_dir to update the recorded paths. Then run check_game_paths again.",
     };
   if (discover && changed) savePaths(cwd, next);
   const action = !discover

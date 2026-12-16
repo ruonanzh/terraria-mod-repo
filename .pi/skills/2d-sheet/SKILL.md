@@ -47,7 +47,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 ## Check the result
 
 For cumulative changes, include all approved mappings or start from the previous result.
-For an existing sheet, use action=check with the complete output as source, original reference and no mapping. Compare affected states and untouched gaps.
+For an existing sheet, use `action=check`. Set `source` to the complete output. Set `reference` to the original sheet. Omit `mapping`. Compare affected states and untouched gaps.
 Custom states replace defaults. Add fps for animated previews of equal-size frames. Check real timing in the client.
 For try-on, list layers from back to front. Use frame for the current sheet or source for a separate PNG.
 Crop and offset must fit one step. Tint multiplies RGB for preview. Check actual dyes in the client.

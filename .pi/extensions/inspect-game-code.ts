@@ -8,11 +8,11 @@ export default function register(pi: ExtensionAPI) {
     name: "inspect_game_code",
     label: "Inspect game code",
     description:
-      "Check coverage with status, rebuild with dump, search file paths and lines for literal text, or read a type or method body. Queries rebuild missing or stale local caches.",
+      "Use status to check cache coverage. Use dump to rebuild the cache. Use search to find literal text in file paths and lines. Use type to read a type. Use body to read a method body. Queries rebuild missing or stale local caches.",
     promptSnippet:
       "Search local Terraria or tModLoader code and read a type or member",
     promptGuidelines: [
-      "Use inspect_game_code search to find callers and body to verify them. Check status for coverage before interpreting empty results.",
+      "Use inspect_game_code with action=search to find possible callers. Use action=body to check each candidate method. Check action=status for coverage before you interpret empty results.",
       "Use inspect_game_code with the qualified type name if a short name is ambiguous. The tool rebuilds stale caches automatically.",
     ],
     parameters: Type.Object({
@@ -36,7 +36,7 @@ export default function register(pi: ExtensionAPI) {
         Type.Integer({
           minimum: 1,
           maximum: 500,
-          description: "Result limit, default 50",
+          description: "Maximum search hits. The default is 50. The body action has a separate limit of 20 matching blocks.",
         }),
       ),
       offset: Type.Optional(
@@ -64,7 +64,7 @@ export default function register(pi: ExtensionAPI) {
               text:
                 "FAIL: Missing " +
                 q.source +
-                " assembly.\nNEXT: Run setup-workspace to locate the installation.",
+                " assembly.\nNEXT: Follow the setup-workspace skill to locate the installation.",
             },
           ],
           details: {},

@@ -33,5 +33,5 @@ Check for a glow layer before treating a 448-row texture as one coat.
 
 This example patches an eight-pixel square. Verify the actual sleeve bounds and draw order first.
 Review the torso, shoulders and arms alone and together. Preserve empty cells.
-Check seams on both body types, walking, jumping, sitting and raising arms. Compare both directions, dyes, vanity overrides and removal.
+Check seams on both body types while the character walks, jumps, sits and raises the arms. Compare both facing directions. Check dyes, vanity overrides and removal.
 If a sleeve crosses the wrong shoulder, check the layer and cell mapping before redrawing.

@@ -82,18 +82,20 @@ test("setup checks paths before the selected runtime and rechecks after guidance
     /try_set_game_dir[\s\S]*set_game_dir[\s\S]*check_game_paths[\s\S]*check_runtime[\s\S]*install_runtime[\s\S]*check_runtime/,
   );
   assert.match(text, /wait for its result/i);
+  assert.match(text, /Repeat the affected checks after a change or a failed lookup/i);
   assert.match(text, /pack[\s\S]*tml[\s\S]*code/);
 });
 
 test("creation separates questions, proposals, implementation and game evidence", () => {
   const text = skill("mod-creator");
   assert.match(text, /which cause remains unconfirmed/i);
-  assert.match(text, /only authored deliverable before confirmation/i);
-  assert.match(text, /disposable local proposal images under `\.preview\/`/i);
+  assert.match(text, /Before confirmation, the proposal page is the only authored deliverable/i);
+  assert.match(text, /disposable proposal images locally under the bound project's `\.preview\/`/i);
   assert.match(
     text,
-    /no paid generation, implementation, writes to `pack\/` or `src\/`, or installation/i,
+    /Until confirmation, prohibit paid generation, implementation, writes to `pack\/` or `src\/`, and installation/i,
   );
+  assert.match(text, /Run `validate_mod` again\. Repeat the failed probe/i);
   assert.match(text, /save and load paths/i);
   assert.match(text, /recipe 7[\s\S]*world/);
   assert.match(text, /never start tModLoader to test a vanilla pack/i);

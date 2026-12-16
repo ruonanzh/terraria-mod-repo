@@ -20,7 +20,7 @@ export default function register(pi: ExtensionAPI) {
     name: "install_mod",
     label: "install mod",
     description:
-      "Install the last validated artifact or uninstall its unchanged copy by receipt. Does not enable mods.",
+      "Use action=install to install the validated artifact. Use action=uninstall to remove the installed copy only if it matches the installation receipt. This tool does not enable mods.",
     promptSnippet:
       "Install a validated project or remove its recorded game copy",
     promptGuidelines: [
@@ -62,7 +62,7 @@ export default function register(pi: ExtensionAPI) {
           "INSTALL_CONFLICT",
           String(e),
           e instanceof InternalNameConflict
-            ? "Compare the installed mod and the project to check whether they are the same mod. For a new mod, choose a unique internal name, rebuild and run validate_mod before retrying. Renaming the .tmod file does not change its internal name."
+            ? "Compare the installed mod and the project to check whether they are the same mod. For a new mod, follow these steps. 1. Choose a unique internal name. 2. Run validate_mod to rebuild the mod. 3. Retry installation only if validation passes. Renaming the .tmod file does not change its internal name."
             : "Check the installation receipt and the installed copy before retrying.",
         );
       }

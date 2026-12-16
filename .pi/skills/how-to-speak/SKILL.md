@@ -64,7 +64,7 @@ Avoid implementation details unless the player asks for them or needs them to re
 ## Pages and fallbacks
 
 Use `mod-page` for design choices, comparisons and longer explanations.
-When you deliver a finished mod from a writable bound mod directory, create a summary page and link it in the final reply.
+When you deliver a finished mod from a writable bound mod directory, create a summary page. Link the summary page in the final reply.
 
 A Game Helper session has no bound mod directory. Answer in text there. An installer session without a writable bound mod directory also summarizes in text.
 

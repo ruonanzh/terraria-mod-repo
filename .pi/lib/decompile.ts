@@ -244,7 +244,7 @@ export async function inspect(
     );
   }
   const path = findTypeFile(dir, target);
-  if (!path) throw Error("Type missing or ambiguous. Use search.");
+  if (!path) throw Error("The tool could not identify a unique type. Run inspect_game_code with action=search.");
   const code = await readFile(join(dir, path), "utf8");
   let title = path,
     body = code;
@@ -253,7 +253,7 @@ export async function inspect(
     if (!hits.length) {
       const listed = takeCapped(listMembers(code, 61), 60);
       throw Error(
-        "Member missing. Check type.\n" +
+        "The tool found no matching method in this type. Check the type and member names.\n" +
           memberListHeader(listed.hits.length, listed.capped) +
           "\n" +
           listed.hits.join("\n"),
