@@ -15,7 +15,7 @@ Replacing that texture can change how the item looks in all three places.
 
 ## Find a reference
 
-For a replacement, use the original texture.
+When the player wants to change the appearance of an existing item, use that item's original texture as the visual reference for the new artwork.
 
 For a new item, search for similar vanilla items with `find_game_asset`.
 If there is no exact match, try related names, shapes, materials or uses.

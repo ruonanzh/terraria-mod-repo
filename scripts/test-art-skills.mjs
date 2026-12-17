@@ -77,7 +77,7 @@ test('Item art explains shared textures', () => {
 test('Item art distinguishes replacements from searches for new references', () => {
   const reference = read('2d-item').split('## Find a reference')[1]?.split('\n## ')[0]
   assert.ok(reference)
-  assert.match(reference, /replacement, use the original texture/)
+  assert.match(reference, /change the appearance of an existing item, use that item's original texture as the visual reference/)
   assert.match(reference, /new item, search for similar vanilla items with `find_game_asset`/)
   assert.match(reference, /no exact match, try related names, shapes, materials or uses/)
   assert.match(reference, /Preview candidates together/)
