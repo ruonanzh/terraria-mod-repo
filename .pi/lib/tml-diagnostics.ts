@@ -80,7 +80,7 @@ async function prepare(tmlDir: string) {
   const src = fileURLToPath(
     new URL("../../tools/tml-diagnostics/", import.meta.url),
   );
-  for (const f of ["check.csproj", "Program.cs"])
+  for (const f of ["check.csproj", "Program.cs", "LocalizationChecks.cs"])
     await copyFile(join(src, f), join(dir, f));
   await copyFile(
     join(tmlDir, "Libraries", pkg.toLowerCase(), dll),

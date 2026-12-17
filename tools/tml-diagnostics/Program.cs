@@ -59,7 +59,7 @@ void ItemBinding(ClassDeclarationSyntax cls, string key)
         itemBindings.Add(new { key, kind = "animation", ticksPerFrame, frames, world });
 }
 var errors = new List<string>();
-var locales = new Dictionary<string, Dictionary<string,string>>();
+var localization = new LocalizationChecks(mod, errors, warnings);
 var textures = files.Where(f => Regex.IsMatch(f, @"\.(png|rawimg|xnb)$", RegexOptions.IgnoreCase))
     .Select(f => mod + "/" + f[..f.LastIndexOf('.')]).ToHashSet();
 
@@ -71,41 +71,22 @@ void Texture(string key, string at)
         warnings.Add($"{at} {(textures.Contains(key, StringComparer.OrdinalIgnoreCase) ? "texture case mismatch" : "missing texture")} {key}");
 }
 
-void Flatten(JsonElement node, string prefix, Dictionary<string,string> keys)
-{
-    if (node.ValueKind == JsonValueKind.Object)
-        foreach (var child in node.EnumerateObject())
-            Flatten(child.Value, prefix.Length == 0 ? child.Name : prefix + "." + child.Name, keys);
-    if (node.ValueKind == JsonValueKind.String)
-        keys[prefix] = string.Join(",", Regex.Matches(node.GetString(), @"(?<!\{)\{(\d+)(?:[,}:])")
-            .Select(m => m.Groups[1].Value).Order());
-}
-
 foreach (var path in files)
 {
     string At(SyntaxNode node) => $"{path}:{node.GetLocation().GetLineSpan().StartLinePosition.Line + 1}";
     if (path.EndsWith(".hjson", StringComparison.OrdinalIgnoreCase))
     {
-        try
-        {
-            var parsed = Hjson.HjsonValue.Parse(File.ReadAllText(Path.Combine(root, path)));
-            using var doc = JsonDocument.Parse(parsed.ToString());
-            var keys = new Dictionary<string,string>();
-            Flatten(doc.RootElement, "", keys);
-            locales[path] = keys;
-        }
-        catch (Exception e)
-        {
-            var localized = Regex.IsMatch(path, @"(^|/)[a-z]{2}-[A-Za-z]{2,4}([_/]|\.hjson$)");
-            (localized ? errors : warnings).Add($"{path} HJSON: {e.Message}");
-        }
+        localization.Read(path, File.ReadAllText(Path.Combine(root, path)));
         continue;
     }
     if (!path.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)) continue;
     var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(Path.Combine(root, path))).GetRoot();
+    localization.AddSource(tree.SyntaxTree);
     foreach (var cls in tree.DescendantNodes().OfType<ClassDeclarationSyntax>())
     {
-        if (cls.BaseList?.Types.FirstOrDefault()?.Type.ToString().Split('.').Last() != "ModItem") continue;
+        var type = cls.BaseList?.Types.FirstOrDefault()?.Type.ToString().Split('.').Last();
+        localization.Content(cls, type, At(cls));
+        if (type != "ModItem") continue;
         var props = cls.Members.OfType<PropertyDeclarationSyntax>();
         var texture = props.FirstOrDefault(p => p.Identifier.ValueText == "Texture");
         var excluded = cls.AttributeLists.Count > 0 || cls.TypeParameterList != null ||
@@ -131,6 +112,7 @@ foreach (var path in files)
     foreach (var call in tree.DescendantNodes().OfType<InvocationExpressionSyntax>())
     {
         if (call.Expression is not MemberAccessExpressionSyntax expr) continue;
+        localization.Call(expr, call, At(call));
         if (expr.Name.Identifier.ValueText == "SetDefault" && expr.Expression.ToString() is "DisplayName" or "Tooltip")
             warnings.Add($"{At(call)} legacy SetDefault call");
         if (expr.Name.Identifier.ValueText == "Request" && expr.Expression.ToString().EndsWith("ModContent") &&
@@ -138,14 +120,5 @@ foreach (var path in files)
             Texture(literal.Token.ValueText, At(call));
     }
 }
-foreach (var (path, keys) in locales)
-{
-    if (!path.Contains("en-US") || !locales.TryGetValue(path.Replace("en-US", "zh-Hans"), out var zh)) continue;
-    foreach (var (key, signature) in keys)
-    {
-        var target = path.Replace("en-US", "zh-Hans");
-        if (!zh.TryGetValue(key, out var value)) warnings.Add($"{target} missing key {key}");
-        else if (value != signature) warnings.Add($"{target} placeholder mismatch {key}");
-    }
-}
+localization.Finish();
 Console.WriteLine(JsonSerializer.Serialize(new { warnings, errors, itemBindings }));
