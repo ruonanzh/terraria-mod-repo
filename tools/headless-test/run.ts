@@ -115,7 +115,7 @@ async function freePort() {
   return addr.port;
 }
 
-function listeners(pid: number, port: number) {
+export function listeners(pid: number, port: number) {
   if (process.platform === "win32") {
     return execFileSync("netstat.exe", ["-ano", "-p", "TCP"], {
       encoding: "ascii",
@@ -133,7 +133,8 @@ function listeners(pid: number, port: number) {
   }
   return execFileSync(
     "/usr/sbin/lsof",
-    ["-a", "-p", String(pid), "-iTCP:" + port, "-sTCP:LISTEN", "-Fn"],
+    // Keep the address and port numeric for the exact loopback check.
+    ["-nP", "-a", "-p", String(pid), "-iTCP:" + port, "-sTCP:LISTEN", "-Fn"],
     { encoding: "utf8" },
   )
     .split("\n")

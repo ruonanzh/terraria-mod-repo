@@ -1,8 +1,19 @@
 import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkRecipe, checkEvent } from "../tools/headless-test/run.ts";
+import { createServer } from "node:net";
+import { once } from "node:events";
+import { checkRecipe, checkEvent, listeners } from "../tools/headless-test/run.ts";
 import { managed, prepare } from "../.pi/lib/tml-build.ts";
+
+test("world probe reports the exact numeric loopback listener", async (t) => {
+  const server = createServer();
+  t.after(() => server.close());
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const { port } = server.address();
+  assert.deepEqual(listeners(process.pid, port), ["127.0.0.1:" + port]);
+});
 
 const expected = { run: "fresh", name: "LabClay", count: 7 };
 const hit = {
