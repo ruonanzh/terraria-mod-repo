@@ -66,16 +66,6 @@ async function probe(
   );
   return stdout;
 }
-export class ApiNoMatch extends Error {
-  readonly label: string;
-  readonly output: string;
-  constructor(label: string, output: string) {
-    super(output);
-    this.label = label;
-    this.output = output;
-  }
-}
-
 export interface Query {
   source: "vanilla" | "tml";
   action: string;
@@ -151,16 +141,21 @@ export async function inspect(
       }
     };
     let output = await query();
-    if (output.startsWith("# ERROR: no result for target=")) {
+    const missingTarget = output.startsWith("# ERROR: no result for target=");
+    const emptySearch = /^# (search|strings): 0 match\(es\)/.test(output);
+    if (missingTarget || emptySearch) {
       // The probe prints the spelling hint on line four, even for a one-line query.
-      if (limit < 4) {
+      if (missingTarget && limit < 4) {
         args[3] = "4";
         output = await query();
       }
-      throw new ApiNoMatch(label, output);
+      const suggestions = output
+        .split("\n")
+        .filter((line) => line.startsWith("#   did you mean:"))
+        .map((line) => line.replace("#   did you mean:", "").trim())
+        .slice(0, 2);
+      return { label, suggestions, emptyList: emptySearch || action === "members" };
     }
-    if (/^# (search|strings): 0 match\(es\)/.test(output))
-      throw new ApiNoMatch(label, output);
     if (output.includes("# ERROR:")) throw Error(output);
     return label + "\n" + output;
   }

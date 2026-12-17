@@ -178,22 +178,42 @@ test("upgrades and invalid assemblies preserve the other source", async (t) => {
           undefined,
           { cwd: root },
         );
-      for (const action of ["search", "members"])
+      for (const action of ["search", "strings", "members"])
         await t.test(action, async () => {
           const result = await query(action, "ApiProbz", 1);
-          assert.equal(result.details.reason, "NO_MATCH");
+          assert.deepEqual(result.details, {
+            ok: true,
+            matches: 0,
+            target: "ApiProbz",
+            source: "vanilla",
+            build: "fixture",
+          });
           assert.match(
             result.content[0].text,
-            /FAIL:.*Fixture\.exe[\s\S]*NEXT:/,
+            /^PASS: vanilla fixture Fixture\.exe .*\nMatches: 0\nTarget: ApiProbz/,
           );
+          assert.doesNotMatch(result.content[0].text, /FAIL:|NEXT:|# ERROR/);
           if (action === "members")
             assert.match(result.content[0].text, /Did you mean: .*ApiProbe/);
         });
+      for (const action of ["decompile", "il"]) {
+        const result = await query(action, "ApiProbz", 1);
+        assert.equal(result.details.ok, false);
+        assert.equal(result.details.reason, "NO_MATCH");
+        assert.match(result.content[0].text, /^FAIL:.*Fixture\.exe[\s\S]*NEXT:/);
+      }
       await assert.rejects(query("members", ""), /CODE_QUERY/);
       assert.match(
         (await query("members", "ApiProbe", 1)).content[0].text,
         /PASS:[\s\S]*more lines truncated/,
       );
+      const damaged = join(root, "Damaged.dll");
+      await writeFile(damaged, "invalid");
+      await writeFile(
+        join(root, ".gamer-agent.local.json"),
+        JSON.stringify({ gameAssembly: damaged, gameBuild: "fixture" }),
+      );
+      await assert.rejects(query("search", "ApiProbz"), /CODE_QUERY/);
     },
   );
   await run("vanilla", "search");

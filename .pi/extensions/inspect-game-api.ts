@@ -1,7 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { readPaths } from "../lib/game-paths.ts";
-import { ApiNoMatch, inspect, truncate } from "../lib/decompile.ts";
+import { inspect, truncate } from "../lib/decompile.ts";
 
 export default function register(pi: ExtensionAPI) {
   pi.registerTool({
@@ -69,40 +69,31 @@ export default function register(pi: ExtensionAPI) {
         };
       try {
         const result = await inspect(ctx.cwd, file, build, q, false, signal);
-        return {
-          content: [
-            { type: "text" as const, text: truncate("PASS: " + result) },
-          ],
-          details: { source: q.source, build },
-        };
-      } catch (e) {
-        if (e instanceof ApiNoMatch) {
-          const target = q.target ?? "";
-          const suggestions = e.output
-            .split("\n")
-            .filter((l) => l.startsWith("#   did you mean:"))
-            .map((l) => l.replace("#   did you mean:", "").trim())
-            .slice(0, 2);
+        const details = { source: q.source, build };
+        if (typeof result === "string") {
           return {
             content: [
-              {
-                type: "text" as const,
-                text: [
-                  `FAIL: nothing matched "${target}" in ${e.label}.`,
-                  ...suggestions.map((s) => `Did you mean: ${s}`),
-                  "NEXT: Check the spelling of target. For a search, try a shorter substring.",
-                ].join("\n"),
-              },
+              { type: "text" as const, text: truncate("PASS: " + result) },
             ],
-            details: {
-              ok: false,
-              reason: "NO_MATCH",
-              target,
-              source: q.source,
-              build,
-            },
+            details,
           };
         }
+        const target = q.target ?? "";
+        const hints = result.suggestions.map((s) => `Did you mean: ${s}`);
+        const lines = result.emptyList
+          ? [`PASS: ${result.label}`, "Matches: 0", `Target: ${target}`, ...hints]
+          : [
+              `FAIL: nothing matched "${target}" in ${result.label}.`,
+              ...hints,
+              "NEXT: Check the spelling of target. For a search, try a shorter substring.",
+            ];
+        return {
+          content: [{ type: "text" as const, text: truncate(lines.join("\n")) }],
+          details: result.emptyList
+            ? { ...details, target, ok: true, matches: 0 }
+            : { ...details, target, ok: false, reason: "NO_MATCH" },
+        };
+      } catch (e) {
         throw Error(
           "CODE_QUERY: Check the target, assembly and .NET SDK. " +
             truncate(String(e), 12),
