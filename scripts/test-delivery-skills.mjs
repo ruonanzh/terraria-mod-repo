@@ -69,10 +69,11 @@ test("the item skill connects vanilla extraction, food and bound cards", () => {
   const art = skill("2d-item");
   assert.match(art, /Direct reuse of an unchanged vanilla texture requires no Art Card/);
   assert.match(art, /Check the finished icon and Art Card against the player's requested design/);
-  assert.match(
-    section("2d-item", "Food states"),
-    /inventory icon, held food and plated food/,
-  );
+  const food = section("2d-item", "Item as food in the game");
+  assert.match(food, /rows do not play in sequence/);
+  assert.match(food, /Top .*Inventory and world drops.*bottom two pixel rows/);
+  assert.match(food, /Middle .*player's hand.*Full row/);
+  assert.match(food, /Bottom .*food platter.*Full row/);
 });
 
 test("item art delegates local effects and uses actual frame timing", () => {

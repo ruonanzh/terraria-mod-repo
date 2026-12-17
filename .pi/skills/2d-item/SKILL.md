@@ -23,9 +23,12 @@ Preview candidates together and choose the closest visual reference.
 
 For example, for a roast duck wrap, search for roast duck and burritos.
 
-## Static item
+## Item with a static icon
 
-Use [static images](../2d-static/SKILL.md) for new artwork. Use `process_2d_asset` for recoloring.
+Use a single PNG for an item whose icon stays the same, such as a sword or pendant.
+If the reference contains several frames, select the frame you want to use as the icon.
+
+Use `process_2d_asset` for recoloring.
 For a single icon from a sheet, crop the verified frame before changing its hue.
 Replace the example paths with files in the bound project.
 
@@ -37,19 +40,15 @@ Replace the example paths with files in the bound project.
 {"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#9933FF","out":"your_mods/star/.preview/star_v2.png"}
 ```
 
-For new artwork, call `generate_2d_asset` after paid confirmation.
+## Item with an animated icon
 
-```json
-{"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
-```
+An animated icon cycles through frames stacked vertically in one PNG.
 
-To finish the saved image offline, use the returned raw PNG and matching reference.
+For simple effects, animate a single approved icon.
+For distinct poses, use [sprite sheets](../2d-sheet/SKILL.md).
 
-```json
-{"action":"finish","type":"image","preview":"item","source":"<raw_png>","reference":"<reference_png>","out":"your_mods/star/.preview/star_v2.png"}
-```
-
-## Animated item
+For a new vertical item animation, add two transparent pixel rows after each frame.
+For a Resource Pack, preserve the original layout and playback.
 
 Use `process_2d_asset` to animate one approved PNG offline.
 
@@ -64,16 +63,38 @@ Use `process_2d_asset` to animate one approved PNG offline.
 | `pulse` | Quick beat | 6 | 0.6 |
 | `shine` | Moving highlight | 8 | 2 |
 
-Use the returned frame count and ticks per frame in `Main.RegisterItemAnimation(Type, new DrawAnimationVertical(ticksPerFrame, frames))`.
+For a tModLoader item, register the animation with
+`Main.RegisterItemAnimation(Type, new DrawAnimationVertical(ticksPerFrame, frames))`.
+
+Use the frame count and ticks per frame returned by the animation tool.
 For a moving world drop, set `ItemID.Sets.AnimatesAsSoul[Type] = true`.
-For distinct poses, use [sprite sheets](../2d-sheet/SKILL.md). Add two transparent rows after each frame in a new vertical item animation.
-For a Resource Pack, preserve the existing layout and playback.
 
-## Food states
+## Item as food in the game
 
-The three equal rows represent the inventory icon, held food and plated food.
-Inventory and drops skip the bottom two pixel rows of the first cell. Held art uses the full middle row.
-`TileDrawing.cs` uses the full bottom row on a food platter. Verify all three views.
+A three-state food texture contains three equal rows in one PNG.
+The game selects a row based on where the food appears.
+The rows do not play in sequence.
+
+| Row | Where the food appears | Pixels used |
+| --- | --- | --- |
+| Top | Inventory and world drops | All except the bottom two pixel rows |
+| Middle | In the player's hand | Full row |
+| Bottom | On a food platter | Full row |
+
+## Item art generation
+
+Follow [static images](../2d-static/SKILL.md) for AI-generated artwork.
+Call `generate_2d_asset` after paid confirmation.
+
+```json
+{"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
+```
+
+To finish the saved image offline, use the returned raw PNG and matching reference.
+
+```json
+{"action":"finish","type":"image","preview":"item","source":"<raw_png>","reference":"<reference_png>","out":"your_mods/star/.preview/star_v2.png"}
+```
 
 ## Deliver the design card
 

@@ -95,7 +95,17 @@ for (const name of ['mod-creator', '2d-art']) {
   })
 }
 test('Static edits reuse the selected file',()=>assert.match(read('2d-art'),/same selected PNG/))
-test('Food sprites retain their three distinct uses',()=>assert.match(read('2d-item'),/inventory icon, held food and plated food/))
+test('Item generation separates paid artwork and finishing from local effects', () => {
+  const sections = read('2d-item').split(/^## /m).slice(-5)
+  assert.deepEqual(sections.map(s => s.split('\n')[0].trim()), [
+    'Item with a static icon', 'Item with an animated icon', 'Item as food in the game',
+    'Item art generation', 'Deliver the design card'
+  ])
+  assert.deepEqual(sections.map(s => examples(s).map(p => p.action)), [
+    ['recolor', 'recolor'], ['animate'], [], ['generate', 'finish'], ['preview']
+  ])
+  assert.doesNotMatch(sections[3], /process_2d_asset/)
+})
 test('Only item examples explicitly request a card',()=>{
   assert.match(read('2d-item'), /"preview":"item"/)
   for (const p of examples(read('2d-item'))) assert.equal(p.preview,'item')
