@@ -54,7 +54,7 @@ export default function register(pi: ExtensionAPI) {
       "Measure image dimensions, pixel grids and colors. Recolor existing images offline with exact color replacement, hue changes, gradients or masks. " +
       "Check candidate images against their references. Generate new artwork with player approval. Process cached images offline. " +
       "Assemble sprite sheets and create supported animations. " +
-      "Image operations can produce finished PNGs, comparison previews and review cards under the bound modDir. Paid generation requires separate confirmation.",
+      "Image operations can produce finished PNGs and previews under the bound modDir. Paid generation requires separate confirmation.",
     promptSnippet:
       "Create, edit, recolor, inspect and preview Terraria PNG textures and sprite sheets.",
     promptGuidelines: [
@@ -351,7 +351,7 @@ export default function register(pi: ExtensionAPI) {
             ? code === "OUTPUT_EXISTS"
               ? "This raw PNG belongs to a previous job. Do not regenerate it. 1. Check that job's original.png. 2. Use action=process with original.png as reference and the raw PNG path as source. 3. Omit name or specify a new name."
               : status === "WARN"
-                ? "Review the comparison and check results. For offline changes use process with the raw path as source and the matching reference. Do not regenerate."
+                ? "Review the preview and check results. For offline changes use process with the raw path as source and the matching reference. Do not regenerate."
                 : "Use process offline with the raw path as source and the matching reference to reuse saved settings. Omit name or choose a fresh name. Verify crop if the canvas differs. Do not regenerate."
             : undefined) ??
           (code === "VERIFY_GRID"

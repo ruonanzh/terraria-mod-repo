@@ -82,7 +82,7 @@ For a redraw, replace the example subject and palette with the approved design.
 {"action":"generate","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<item_name>","prompt":"Draw a green firefly bottle with a white glint. Use a few large shapes, broad shadows and sparse highlights.","palette":["#183644","#86e5ae","#ffffff"]}
 ```
 
-If you have only a generic image card, run `action=check` on the finished PNG to get the item card.
+If the item card is missing, run `action=check` on the finished PNG to get it.
 
 ```json
 {"action":"check","type":"item","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","source":"<finished_png>"}

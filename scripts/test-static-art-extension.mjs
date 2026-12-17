@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import register from "../.pi/extensions/generate-2d-asset.ts";
 import {
   existsSync,
+  readdirSync,
   readFileSync,
   mkdtempSync,
   writeFileSync,
@@ -10,7 +11,7 @@ import {
   rmSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { encodePng } from "../.pi/lib/art-png.ts";
 import {
   arkPngResponse,
@@ -104,7 +105,7 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
     /action=refs without a sheet.*action=generate for a static image/,
   );
   assert.match(description, /Recolor existing images offline/);
-  assert.match(description, /comparison previews and review cards/);
+  assert.match(description, /finished PNGs and previews/);
   assert.match(description, /Paid generation requires separate confirmation/);
   assert.match(fields.palette.description, /action=generate for static images/);
   assert.match(fields.name.description, /action=process for static images/);
@@ -206,7 +207,20 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   assert.equal(mismatch.details.check.dimensions, false);
   assert.ok(existsSync(join(cwd, mismatch.details.comparison)));
   assert.doesNotMatch(card(mismatch), /Game textures unavailable|Item preview/);
-  assert.doesNotMatch(card(result), /Game textures unavailable|Item preview/);
+  function assertStaticPreview({ details, content }) {
+    assert.ok(!Object.hasOwn(details, "card"));
+    assert.ok(!Object.hasOwn(details, "comparison"));
+    assert.doesNotMatch(content[0].text, /Review and annotate|comparison\.png|design-card/);
+    const preview = join(cwd, details.preview);
+    assert.equal(content[1].data, readFileSync(preview).toString("base64"));
+    const files = ["original.png", "preview.png"];
+    if (dirname(details.path) === dirname(details.preview)) files.push("result.png");
+    assert.deepEqual(readdirSync(dirname(preview)).sort(), files);
+  }
+  assertStaticPreview(result);
+  assertStaticPreview(original);
+  assertStaticPreview(revision);
+  assertStaticPreview(await call({ action: "check", source: small }));
   assertDelivery(mismatch);
   const itemRefs = await call({ type: "item", action: "refs" });
   assert.equal(itemRefs.details.card, undefined);
@@ -242,7 +256,7 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   ]) {
     const painted = await call(options);
     assert.equal(painted.details.ok, true);
-    assert.match(painted.content[0].text, /Review and annotate/);
+    assertStaticPreview(painted);
     assert.equal(painted.content[1].mimeType, "image/png");
   }
   for (const extra of [
@@ -279,7 +293,6 @@ test("registered offline processing delivers inline PNG and encoded relative lin
     call({ action: "refs", reference: "your_mods/B/other.png" }),
     /INVALID_PATH/,
   );
-  assert.match(result.content[0].text, /Review and annotate/);
   const assembled = await tool.execute(
     "sheet",
     {

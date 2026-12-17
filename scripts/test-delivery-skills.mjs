@@ -87,7 +87,7 @@ test("Static item recolors and fallback checks produce item cards", () => {
     },
   );
   assert.match(text, /Keep `type=item`.*color settings/);
-  assert.match(text, /generic image card.*action=check.*finished PNG/);
+  assert.match(text, /item card is missing.*action=check.*finished PNG/);
   const check = calls.find((c) => c.action === "check");
   assert.equal(check.type, "item");
   assert.equal(check.source, "<finished_png>");

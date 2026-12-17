@@ -44,7 +44,7 @@ Never save credentials. If generation is unavailable, use an approved local imag
 
 ## Process and review
 
-For static images, `action=generate` automatically prepares the reference, generates the artwork, restores the original pixel scale and returns a comparison preview.
+For static images, `action=generate` automatically prepares the reference, generates the artwork, restores the original pixel scale and returns a preview.
 
 Use `action=process` to reprocess a cached source without another paid generation.
 For a matching cached job, omit `geometry`. The tool reuses the saved settings. If the canvas differs, verify the crop in raw PNG pixels.
@@ -71,7 +71,7 @@ Use workspace-relative paths for files in the bound mod directory. For extracted
 | `<source_color>` | A visible `#RRGGBB` color from the `palette` returned by refs. |
 | `<target_color>` | The approved replacement color in `#RRGGBB` format. |
 | `<mask_png>` | A native-size mask prepared for the selected region of the original. |
-| `<check_name>` | A fresh name for the comparison. |
+| `<check_name>` | A fresh name for the check. |
 | `<finished_png>` | The recolor call's `path` or the finished candidate PNG to check. |
 | `<retry_name>` | A fresh name for the retry. Keep the first result. |
 | `<raw_png>` | The `raw` PNG path returned by the call that generated the static image. |
@@ -103,5 +103,3 @@ Process the cached PNG offline with the same reference and the raw PNG returned 
 ```json
 {"action":"process","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<retry_name>","source":"<raw_png>"}
 ```
-
-Keep the comparison and card separate from the game PNG.

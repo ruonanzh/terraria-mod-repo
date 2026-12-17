@@ -31,13 +31,13 @@ test('Recolor examples keep two versions of the same reference', () => {
     assert.notDeepEqual(versions[0].map ?? versions[0].targetColor, versions[1].map ?? versions[1].targetColor)
   }
 })
-test('Generated static images include a comparison and visual review', () => {
+test('Generated static images include a preview and visual review', () => {
   const text = read('2d-static').toLowerCase()
   assert.match(text, /original[^.]*image 1/)
   assert.match(text, /palette[^.]*image 2/)
   assert.match(text, /pose=true[^\n]*image 2[^\n]*palette[^\n]*image 3/)
   for (const term of ['mask', 'playerref', 'automatically prepares',
-    'comparison preview', 'pixel scale', 'manually edited', 'unselected', 'restore', 'next']) {
+    'returns a preview', 'pixel scale', 'manually edited', 'unselected', 'restore', 'next']) {
     assert.ok(text.includes(term), term)
   }
 })

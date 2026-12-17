@@ -289,9 +289,9 @@ export async function finishStaticArt(
   const pixels = (width + grid.width + 2) * Math.max(height, grid.height);
   const zoom = Math.min(4, Math.floor(Math.sqrt(MAX_IMAGE_PIXELS / pixels)));
   if (!zoom) throw Error("COMPARISON_TOO_LARGE");
-  const comparison = padComparison(reference, png);
+  const includeCard = p.type !== "static" || p.itemPreview !== undefined;
   const preview = padComparison(reference, png, zoom);
-  const scenes = check.dimensions
+  const scenes = includeCard && check.dimensions
     ? await itemCardScenes(workspace, mod, p, reference, png, signal)
     : undefined;
   signal?.throwIfAborted();
@@ -304,22 +304,27 @@ export async function finishStaticArt(
     publish(workspace, file, data);
     return portablePath(workspace, file);
   };
-  const card = save(
-    "design-card.modpage.html",
-    Buffer.from(
-      renderArtCard(
-        p.name ?? "Terraria art",
-        reference,
-        png,
-        zoom,
-        undefined,
-        scenes,
-      ),
-    ),
-  );
+  const review = includeCard
+    ? {
+        card: save(
+          "design-card.modpage.html",
+          Buffer.from(
+            renderArtCard(
+              p.name ?? "Terraria art",
+              reference,
+              png,
+              zoom,
+              undefined,
+              scenes,
+            ),
+          ),
+        ),
+        comparison: save("comparison.png", padComparison(reference, png)),
+      }
+    : {};
   return {
     ok: check.dimensions,
-    card,
+    ...review,
     warning: grid.uncertain
       ? "Verify the original grid before scaling. Use block=1 only after confirming native pixels."
       : !check.styleOk
@@ -333,7 +338,6 @@ export async function finishStaticArt(
       ? portablePath(workspace, join(job, "original.png"))
       : save("original.png", reference),
     source: p.source ?? p.reference,
-    comparison: save("comparison.png", comparison),
     preview: save("preview.png", preview),
     zoom,
     palettePath: palette && save("colors.gpl", Buffer.from(writeGpl(palette))),

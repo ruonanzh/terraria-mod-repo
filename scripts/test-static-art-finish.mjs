@@ -69,13 +69,13 @@ test("finish a masked pose in one job and restore the native recipe offline", as
     );
   const result = await generate("pose");
   assert.ok(result.ok, JSON.stringify(result));
+  assert.ok(!Object.hasOwn(result, "comparison"));
+  assert.ok(!Object.hasOwn(result, "card"));
   for (const key of [
     "reference",
     "request",
     "path",
     "preview",
-    "comparison",
-    "card",
   ]) {
     assert.equal(dirname(result[key]), dirname(result.raw), key);
     assert.ok(read(result[key]).length);
