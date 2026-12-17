@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { readdirSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
+import { renderArtCard } from "../../tools/art-card/render.mjs";
+import { decodePng } from "./art-png.ts";
+import { itemCardScenes } from "./art-item-preview.ts";
+import { markdownPath } from "./asset-worker.ts";
 import { runArtGeneration } from "./art-generation.ts";
 import { runArtSheet } from "./art-sheet.ts";
 import { runStaticArtTool, type ArtParams } from "./static-art-tool.ts";
@@ -11,6 +15,8 @@ import {
   findBoundMod,
   modFile,
   portablePath,
+  publishArtOutput,
+  readRequired,
   readChecked,
   type ArtSettingsSource,
   type ArtToolContext,
@@ -29,7 +35,7 @@ export async function processArtwork(
   input: {
     action: string;
     source: string;
-    out: string;
+    out?: string;
     preview?: "item";
     crop?: number[];
     mode?: ArtParams["mode"];
@@ -45,7 +51,7 @@ export async function processArtwork(
   ctx: ArtToolContext,
   signal?: AbortSignal,
 ): Promise<Result> {
-  const { modDir } = binding(ctx);
+  const { root, mod, modDir } = binding(ctx);
   const {
     action,
     source,
@@ -61,6 +67,43 @@ export async function processArtwork(
     duration,
     strength,
   } = input;
+  if (action === "preview") {
+    if (input.preview !== "item") throw Error("INVALID_PREVIEW");
+    if (
+      Object.entries(input).some(
+        ([key, value]) =>
+          value !== undefined && !["action", "source", "preview"].includes(key),
+      )
+    )
+      throw Error("INVALID_ACTION");
+    signal?.throwIfAborted();
+    const path = modFile(root, mod, source, ".png");
+    const bytes = readRequired(root, path);
+    const image = decodePng(bytes);
+    const scenes = await itemCardScenes(
+      root,
+      mod,
+      {
+        action,
+        modDir,
+        reference: source,
+        type: "static",
+        itemPreview: {},
+      },
+      image,
+      image,
+      signal,
+    );
+    signal?.throwIfAborted();
+    const name = basename(path, extname(path));
+    const html = renderArtCard(name, undefined, bytes, 4, undefined, scenes);
+    const card = publishArtOutput(
+      root,
+      join(mod, ".preview", name + ".modpage.html"),
+      Buffer.from(html),
+    );
+    return { ok: true, path: portablePath(root, path), card };
+  }
   if (!source || !out) throw Error("INVALID_PATH");
   if (crop && crop.length !== 4) throw Error("INVALID_CROP");
   const base: ArtParams = {
@@ -286,8 +329,15 @@ export async function artReply(
     details.ok && typeof output === "string" && /\.png$/i.test(output);
   const lines = [status];
   if (png) {
-    lines.push("PNG: " + output);
-    if (details.card) lines.push("Art Card: " + details.card);
+    if (typeof details.card === "string") {
+      lines.push(
+        "[Art Card](" + markdownPath(details.card) + ")",
+        "",
+        "[Finished PNG](" + markdownPath(output) + ")",
+      );
+    } else {
+      lines.push("PNG: " + output);
+    }
     if (details.raw) lines.push("Raw PNG: " + details.raw);
     if (details.animation) {
       const { frames, ticksPerFrame } = details.animation as {

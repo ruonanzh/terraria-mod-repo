@@ -10,7 +10,11 @@ For a specification question, give the texture key, dimensions and sampled frame
 
 Set `"preview":"item"` when generating, finishing, recoloring or animating item icons.
 Share the finished PNG and Art Card returned by the art tool.
-Direct reuse of a vanilla texture requires no Art Card. For script-only artwork, choose a suitable presentation.
+Direct reuse of a vanilla texture requires no Art Card. For an existing custom icon without a card, call `process_2d_asset` on the finished PNG.
+
+```json
+{"action":"preview","source":"your_mods/star/.preview/star_v1.png","preview":"item"}
+```
 
 ## Which views change?
 

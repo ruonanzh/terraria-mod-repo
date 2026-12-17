@@ -7,21 +7,23 @@ const escape = (text) =>
     .replaceAll('"', "&quot;");
 const img = (bytes, w, h, alt) =>
   `<img src="data:image/png;base64,${bytes.toString("base64")}" width="${w}" height="${h}" alt="${escape(alt)}">`;
-function itemViews(item) {
+function itemViews(item, compare) {
   if (item === undefined) return "";
   if (!item)
-    return '<p class="notice">Game textures unavailable. Only the sprite comparison is shown.</p>';
+    return compare
+      ? '<p class="notice">Game textures unavailable. Only the sprite comparison is shown.</p>'
+      : '<p class="notice">Game textures unavailable.</p>';
 
   function row(pair, title, scale = 2) {
     const { width, height } = readPngSize(pair.original);
     const cell = (bytes, label) =>
       `<td>${img(bytes, width * scale, height * scale, title + " · " + label)}</td>`;
-    return `<tr><th scope="row">${title}</th>${cell(pair.original, "Original")}${cell(pair.finished, "Proposal")}</tr>`;
+    return `<tr><th scope="row">${title}</th>${compare ? cell(pair.original, "Original") : ""}${cell(pair.finished, compare ? "Proposal" : "Finished")}</tr>`;
   }
   const shown = item.held === "shown" && item.right && item.left;
   return `<section class="scenes">
 <h2>Item preview</h2><p>Offline simulation. Appearance in Terraria may differ.</p>
-<table><thead><tr><td></td><th scope="col">Original</th><th scope="col">Proposal</th></tr></thead>
+<table><thead><tr><td></td>${compare ? '<th scope="col">Original</th><th scope="col">Proposal</th>' : '<th scope="col">Finished</th>'}</tr></thead>
 <tbody>${row(item.slot, "Inventory slot", 3)}${row(item.world, "World drop")}
 ${shown ? row(item.right, "Held item · Facing right") + row(item.left, "Held item · Facing left") : ""}
 </tbody></table>
@@ -102,13 +104,13 @@ ${
 .art-card td img{margin:auto}
 .art-card p.notice,.art-card .scenes p.notice{padding:10px;background:#362d26;color:#ffda93;border-left:3px solid #ffc863}
 @container(max-width:710px){
-.art-card tr{display:grid;grid-template-columns:1fr 1fr}.art-card thead td{display:none}
-.art-card tbody th{grid-column:span 2;text-align:center;font-size:14px}
+.art-card tr{display:grid;grid-template-columns:${original ? "1fr 1fr" : "1fr"}}.art-card thead td{display:none}
+.art-card tbody th{grid-column:1/-1;text-align:center;font-size:14px}
 .art-card td{padding:6px 0;display:grid;place-items:center}
 }
 @container(max-width:500px){.art-card td img{width:112px;height:auto;max-width:100%}.art-card td img[width="156"]{width:104px}}
 `
 }
-</style><body class="art-document"><div class="art-card"><h1>${escape(name)}</h1>${facts}${itemViews(item)}${review}${item !== undefined ? "<h2>Sprite comparison</h2>" : sheet ? "<h2>Complete sheets</h2>" : ""}<main>${iconViews(original, "Original")}${iconViews(asset, "Proposal")}</main>
+</style><body class="art-document"><div class="art-card"><h1>${escape(name)}</h1>${facts}${itemViews(item, Boolean(original))}${review}${original && item !== undefined ? "<h2>Sprite comparison</h2>" : sheet ? "<h2>Complete sheets</h2>" : ""}<main>${original ? iconViews(original, "Original") : ""}${iconViews(asset, original ? "Proposal" : "Finished")}</main>
 <label>What should change?<textarea name="feedback" rows="4"></textarea></label></div></body></html>`;
 }

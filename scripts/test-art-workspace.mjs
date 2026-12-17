@@ -65,9 +65,9 @@ test("the trusted workspace exposes direct art tools without loading project art
     ).parameters;
     assert.deepEqual(
       local.properties.action.anyOf.map((v) => v.const),
-      ["recolor", "animate"],
+      ["recolor", "animate", "preview"],
     );
-    assert.deepEqual(local.required, ["action", "source", "out"]);
+    assert.deepEqual(local.required, ["action", "source"]);
     assert.equal(Object.keys(local.properties).length, 14);
     assert.equal(local.properties.preview.const, "item");
     const registered = definitions.map((tool) => tool.name);

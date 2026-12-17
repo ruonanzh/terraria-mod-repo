@@ -185,23 +185,29 @@ export function artOutput(
   return path;
 }
 
-export function publishArtOutput(workspace: string, path: string, png: Buffer) {
+export function publishArtOutput(
+  workspace: string,
+  path: string,
+  bytes: Buffer,
+) {
   const parent = dirname(path);
   if (!checkedPath(workspace, parent, "directory"))
     mkdirSync(parent, { recursive: true });
   try {
-    publish(workspace, path, png, true);
+    publish(workspace, path, bytes, true);
     return portablePath(workspace, path);
   } catch (error) {
     if (!(error instanceof Error) || error.message !== "OUTPUT_CONFLICT")
       throw error;
     checkedPath(workspace, path, "file");
-    const extension = path.slice(-4);
+    const extension = path.endsWith(".modpage.html")
+      ? ".modpage.html"
+      : extname(path);
     const renamed = join(
       parent,
       basename(path, extension) + "_" + randomUUID() + extension,
     );
-    publish(workspace, renamed, png, true);
+    publish(workspace, renamed, bytes, true);
     return portablePath(workspace, renamed);
   }
 }

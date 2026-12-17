@@ -2,7 +2,7 @@ import type { ItemScenes } from "../../.pi/lib/item-scenes.ts";
 
 export function renderArtCard(
   name: string,
-  original: Buffer,
+  original: Buffer | undefined,
   asset: Buffer,
   zoom: number,
   sheet?: {

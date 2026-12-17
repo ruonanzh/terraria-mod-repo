@@ -88,7 +88,10 @@ for (const action of ["recolor", "animate"]) {
     assert.deepEqual(bytes(png), bytes(request.out));
     assert.equal(item.details.card, png.replace(/\.png$/, ".modpage.html"));
     assert.equal(item.content.length, 1);
-    assert.ok(item.content[0].text.includes("Art Card: " + item.details.card));
+    assert.ok(
+      item.content[0].text.includes("[Art Card](" + item.details.card + ")"),
+    );
+    assert.ok(item.content[0].text.includes("[Finished PNG](" + png + ")"));
     assert.doesNotMatch(
       item.content[0].text,
       /Send |Show |preview\.png|comparison\.png/,
@@ -124,6 +127,57 @@ test("an existing card stays intact and a packaged PNG keeps its card outside th
     readdirSync(join(cwd, "your_mods/Star/pack/Content/Images")),
     ["Item_75.png"],
   );
+});
+
+test("preview publishes only the card and links the existing PNG", async (t) => {
+  const { cwd, ctx, file, run, bytes, png } = await fixture(t, "process");
+  t.mock.method(globalThis, "fetch", () => assert.fail("network"));
+  const source = "your_mods/Star/src/Star/Red (A)#1.png";
+  const original = png(22, 30);
+  mkdirSync(join(cwd, "your_mods/Star/src/Star"), { recursive: true });
+  writeFileSync(join(cwd, source), original);
+  const input = { action: "preview", source, preview: "item" };
+  const { details, content } = await run(input);
+  assert.equal(details.path, source);
+  assert.equal(details.card, file("Red (A)#1.modpage.html"));
+  assert.deepEqual(content, [
+    {
+      type: "text",
+      text: "PASS\n[Art Card](your_mods/Star/.preview/Red%20%28A%29%231.modpage.html)\n\n[Finished PNG](your_mods/Star/src/Star/Red%20%28A%29%231.png)",
+    },
+  ]);
+  const html = bytes(details.card).toString();
+  assert.ok(html.includes(original.toString("base64")));
+  assert.doesNotMatch(html, />Original</);
+  assert.deepEqual(readdirSync(join(cwd, file(""))).sort(), [
+    "Red (A)#1.modpage.html",
+    "ref.png",
+  ]);
+  const again = await run(input);
+  assert.notEqual(again.details.card, details.card);
+  assert.deepEqual(bytes(source), original);
+  assert.equal(bytes(details.card).toString(), html);
+  await assert.rejects(
+    run({ ...input, out: file("unused.png") }),
+    /INVALID_ACTION/,
+  );
+  writeFileSync(join(cwd, file("bad.png")), "broken");
+  await assert.rejects(run({ ...input, source: file("bad.png") }), /PNG/i);
+  assert.equal(
+    readdirSync(join(cwd, file(""))).some((f) => f.startsWith("bad.modpage")),
+    false,
+  );
+  assert.equal(ctx.ui.confirm.mock.callCount(), 0);
+  await assert.rejects(
+    run({ ...input, source: "your_mods/Other/icon.png" }),
+    /INVALID_PATH/,
+  );
+  await assert.rejects(
+    run({ ...input, preview: undefined }),
+    /INVALID_PREVIEW/,
+  );
+  for (const action of ["recolor", "animate"])
+    await assert.rejects(run({ action, source }), /INVALID_PATH/);
 });
 
 test("offline edits chain by output path in the bound project", async (t) => {

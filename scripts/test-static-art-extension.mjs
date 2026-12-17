@@ -55,7 +55,7 @@ test("desktop TypeBox exposes only the generation and offline editing schemas", 
   const gen = schemas.generate.properties,
     local = schemas.process.properties;
   assert.deepEqual(schemas.generate.required, ["action", "type"]);
-  assert.deepEqual(schemas.process.required, ["action", "source", "out"]);
+  assert.deepEqual(schemas.process.required, ["action", "source"]);
   assert.deepEqual(Object.keys(gen), [
     "action",
     "type",

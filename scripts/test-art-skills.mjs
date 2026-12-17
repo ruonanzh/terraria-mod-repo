@@ -128,9 +128,14 @@ test('All examples use public tool parameters',()=>{
   const fields=tools[call.type?'generate_2d_asset':'process_2d_asset']
   for(const key of Object.keys(call))assert.ok(Object.hasOwn(fields,key),key)
   if(call.action==='generate')assert.ok(call.reference&&call.prompt&&call.out)
-  if(!call.type)assert.ok(call.source&&call.out)
+  if(!call.type)assert.ok(call.source && (call.action==='preview' || call.out))
   assert.doesNotMatch(call.prompt??'',/Match the framing|Maintain the character design|Keep the baseline/)
  }
+})
+
+test('Existing item icons have a card-only example',()=>{
+  const p=examples(read('2d-item')).find(p=>p.action==='preview')
+  assert.deepEqual(p,{action:'preview',source:'your_mods/star/.preview/star_v1.png',preview:'item'})
 })
 
 test('Vendor instructions match cached video selection and sheet previews', async () => {

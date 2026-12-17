@@ -16,7 +16,11 @@ export default function register(pi: ExtensionAPI) {
       "Use process_2d_asset for local recoloring and item animation. Reuse the returned PNG for packaging.",
     ],
     parameters: Type.Object({
-      action: Type.Union([Type.Literal("recolor"), Type.Literal("animate")]),
+      action: Type.Union([
+        Type.Literal("recolor"),
+        Type.Literal("animate"),
+        Type.Literal("preview"),
+      ]),
       preview: Type.Optional(
         Type.Literal("item", {
           description:
@@ -27,10 +31,12 @@ export default function register(pi: ExtensionAPI) {
         description:
           "Project PNG or the extracted PNG returned by find_game_asset.",
       }),
-      out: Type.String({
-        description:
-          "Workspace-relative PNG in the bound project. If the file exists, the tool appends a UUID. Use the returned path.",
-      }),
+      out: Type.Optional(
+        Type.String({
+          description:
+            "Workspace-relative PNG in the bound project. If the file exists, the tool appends a UUID. Use the returned path.",
+        }),
+      ),
       crop: Type.Optional(
         Type.Array(Type.Integer({ minimum: 0 }), {
           minItems: 4,
