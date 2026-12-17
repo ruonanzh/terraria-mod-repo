@@ -12,6 +12,10 @@ test("code inspection distinguishes search and method limits", async () => {
   });
   const fields = tool.parameters.properties ?? tool.parameters;
   assert.match((fields.limit.inner ?? fields.limit).description, /search hits.*50.*body.*20/);
+  assert.ok(fields.context);
+  const context = fields.context.inner ?? fields.context;
+  assert.equal(context.minimum, 0);
+  assert.match(context.description, /before and after/i);
 });
 
 test("source, build, coverage and binary must match", () => {
@@ -314,4 +318,35 @@ test("extractMethod reports one block past the limit, so the caller can tell", (
 
   const few = takeCapped(extractMethod(src, "Foo", 21).slice(0, 3), 20);
   assert.equal(few.capped, false);
+});
+
+test("code search returns readable absolute paths and merges overlapping context", async (t) => {
+  const { searchCode } = await import("../.pi/lib/decompile.ts");
+  const dir = await mkdtemp(join(tmpdir(), "game code "));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = join(dir, "Player.cs");
+  await writeFile(file, "hit first\r\n  shared\r\n  hit again\r\ncontext\r\nskip\r\nbefore\r\nhit last\r\n");
+  const plain = await searchCode(dir, "hit", 50);
+  assert.ok(plain.includes("Path: " + file + "\n"));
+  assert.equal(plain, await searchCode(dir, "hit", 50, 0));
+  assert.doesNotMatch(plain, /shared|context|skip|before/);
+  assert.match(plain, /3 match\(es\) in 1 file/);
+  const nearby = await searchCode(dir, "hit", 50, 1);
+  assert.deepEqual(nearby.split("\n").slice(1), [
+    "Path: " + file,
+    "1: hit first", "2-   shared", "3:   hit again", "4- context",
+    "6- before", "7: hit last",
+  ]);
+  assert.equal(await searchCode(dir, "missing", 50, 2),
+    '# search "missing": 0 match(es) in 0 file(s)\n0 matches');
+  const byPath = await searchCode(dir, "Player.cs", 50, 2);
+  assert.ok(byPath.endsWith("Path: " + file));
+  assert.equal(await readFile(byPath.split("Path: ")[1], "utf8"), await readFile(file, "utf8"));
+  await writeFile(join(dir, "Z.cs"), "other\nhit second file");
+  const both = await searchCode(dir, "hit", 50, 1);
+  assert.ok(both.includes("Path: " + join(dir, "Z.cs") + "\n1- other\n2: hit second file"));
+  const capped = await searchCode(dir, "hit", 1, 1);
+  assert.match(capped, /capped at 1 hits/);
+  assert.equal(capped.match(/^\d+:/gm).length, 1);
+  assert.doesNotMatch(capped, /second file/);
 });

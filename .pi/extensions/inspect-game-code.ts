@@ -39,6 +39,14 @@ export default function register(pi: ExtensionAPI) {
           description: "Maximum search hits. The default is 50. The body action has a separate limit of 20 matching blocks.",
         }),
       ),
+      context: Type.Optional(
+        Type.Integer({
+          minimum: 0,
+          maximum: 50,
+          description:
+            "For search, include this many lines before and after each matching line (default 0). Results include absolute file paths.",
+        }),
+      ),
       offset: Type.Optional(
         Type.Integer({
           minimum: 0,

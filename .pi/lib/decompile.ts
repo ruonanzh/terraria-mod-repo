@@ -11,7 +11,7 @@ import {
   rm,
   writeFile,
 } from "node:fs/promises";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 import { dotnetToolPathEnv, dotnetPath } from "./runtime.ts";
@@ -71,6 +71,7 @@ export interface Query {
   action: string;
   target?: string;
   member?: string;
+  context?: number;
   offset?: number;
   limit?: number;
 }
@@ -225,24 +226,7 @@ export async function inspect(
   if (action === "dump") return JSON.stringify(manifest);
   const header = label + " files=" + manifest.summary.files + "\n";
   if (action === "search") {
-    const { hits, capped } = takeCapped(
-      await searchTree(dir, target, limit + 1, signal),
-      limit,
-    );
-    return (
-      header +
-      searchHeader(
-        target,
-        hits.length,
-        new Set(hits.map((h) => h.file)).size,
-        capped,
-        limit,
-      ) +
-      "\n" +
-      (hits
-        .map((h) => (h.line ? h.file + ":" + h.line + " " + h.text : h.file))
-        .join("\n") || "0 matches")
-    );
+    return header + (await searchCode(dir, target, limit, q.context, signal));
   }
   const path = findTypeFile(dir, target);
   if (!path) throw Error("The tool could not identify a unique type. Run inspect_game_code with action=search.");
@@ -376,6 +360,7 @@ export interface TreeHit {
   file: string;
   line: number;
   text: string;
+  nearby?: { first: number; lines: string[] };
 }
 
 /** Search the tree for a name: file paths first, then lines. */
@@ -384,6 +369,7 @@ export async function searchTree(
   query: string,
   limit = 50,
   signal?: AbortSignal,
+  context = 0,
 ): Promise<TreeHit[]> {
   const needle = query.toLowerCase();
   const hits: TreeHit[] = [];
@@ -397,14 +383,64 @@ export async function searchTree(
   }
   for (const rel of files) {
     signal?.throwIfAborted();
-    const lines = (await readFile(join(dir, rel), "utf8")).split("\n");
+    const lines = (await readFile(join(dir, rel), "utf8")).split(/\r?\n/);
+    if (lines.at(-1) === "") lines.pop();
     for (let i = 0; i < lines.length; i++) {
       if (!lines[i].toLowerCase().includes(needle)) continue;
-      hits.push({ file: rel, line: i + 1, text: lines[i].trim() });
+      const hit: TreeHit = {
+        file: rel,
+        line: i + 1,
+        text: context > 0 ? lines[i] : lines[i].trim(),
+      };
+      if (context > 0) {
+        const start = Math.max(0, i - context);
+        hit.nearby = {
+          first: start + 1,
+          lines: lines.slice(start, i + context + 1),
+        };
+      }
+      hits.push(hit);
       if (hits.length >= limit) return hits;
     }
   }
   return hits;
+}
+
+/** Group by absolute path. Context never consumes a hit or repeats overlapping lines. */
+export async function searchCode(
+  dir: string,
+  target: string,
+  limit: number,
+  context = 0,
+  signal?: AbortSignal,
+): Promise<string> {
+  const { hits, capped } = takeCapped(
+    await searchTree(dir, target, limit + 1, signal, context),
+    limit,
+  );
+  const files = new Map<string, Map<number, string>>();
+  for (const hit of hits) {
+    let rows = files.get(hit.file);
+    if (!rows) {
+      rows = new Map();
+      files.set(hit.file, rows);
+    }
+    if (!hit.line) continue;
+    if (hit.nearby) {
+      const { first, lines } = hit.nearby;
+      for (let i = 0; i < lines.length; i++) {
+        const n = first + i;
+        if (!rows.has(n)) rows.set(n, n + "- " + lines[i]);
+      }
+    }
+    rows.set(hit.line, hit.line + ": " + hit.text);
+  }
+  const output = [searchHeader(target, hits.length, files.size, capped, limit)];
+  if (!hits.length) output.push("0 matches");
+  for (const [file, rows] of files) {
+    output.push("Path: " + resolve(dir, file), ...rows.values());
+  }
+  return output.join("\n");
 }
 
 /**
