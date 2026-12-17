@@ -30,7 +30,12 @@ For gameplay, use the [inventory and Void Bag example](../../../docs/tml.md) to 
 For a Void Bag question, distinguish closing the storage window from toggling the item. Verify both item IDs and the stored item's eligibility.
 
 1. Use the recorded installation. If its path is missing, follow `setup-workspace`.
-2. For a localized or ambiguous item, use `find_game_asset` to match names and IDs. For a mod-created name, read its reference or bound source.
+2. Use the [documentation index](../../../docs/INDEX.md) to choose a table or wiki entry.
+   - For IDs, stats and recipes, search the [game tables](../../../docs/game-data/INDEX.md) by name, key or ID. Read the header and matching rows.
+   - For example, search `recipes.tsv` for `SwiftnessPotion`. Check the output column to distinguish recipes that produce it from recipes that use it.
+   - For hooks, examples and in-game checks, read the matching row in the [tModLoader task map](../../../reference/tmodloader-wiki/INDEX.md).
+   - For textures, use `find_game_asset`. For mod-created content, read the bound source.
+   - If the build differs or the tables leave a question open, check the installed game with the tools below.
 3. For a known type, use `inspect_game_api` with `source=vanilla` for Terraria or `source=tml` for tModLoader. Check the relevant build and method.
 4. If ownership or behavior remains unclear, use `inspect_game_code` to find callers and read the relevant method. Record the build and relevant paths.
 
