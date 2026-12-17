@@ -99,12 +99,6 @@ Call `generate_2d_asset` after paid confirmation.
 {"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
 ```
 
-To finish the saved image offline, use the returned raw PNG and matching reference.
-
-```json
-{"action":"finish","type":"image","preview":"item","source":"<raw_png>","reference":"<reference_png>","out":"your_mods/star/.preview/star_v2.png"}
-```
-
 ## Deliver the design card
 
 Before delivery, check the finished icon against the player's requested item and design.

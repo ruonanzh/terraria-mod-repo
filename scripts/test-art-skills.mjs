@@ -17,14 +17,6 @@ test('Versioned recolors use a common source and different destinations',()=>{
   assert.notDeepEqual(colors[0].map??colors[0].targetColor,colors[1].map??colors[1].targetColor)
  }
 })
-test('Finish uses cached image and avoids resubmission',()=>{
- const [generate,finish]=examples(read('2d-item')).filter(p=>p.type==='image')
- assert.equal(generate.action,'generate')
- assert.equal(finish.action,'finish')
- assert.equal(finish.source,'<raw_png>')
- assert.notEqual(finish.out,generate.out)
-})
-
 import register from '../.pi/extensions/generate-2d-asset.ts'
 import findAsset from '../.pi/extensions/find-game-asset.ts'
 import processArt from '../.pi/extensions/process-2d-asset.ts'
@@ -101,18 +93,18 @@ for (const name of ['mod-creator', '2d-art']) {
   })
 }
 test('Static edits reuse the selected file',()=>assert.match(read('2d-art'),/same selected PNG/))
-test('Item generation separates paid artwork and finishing from local effects', () => {
+test('Item generation shows only the paid generation step', () => {
   const sections = read('2d-item').split(/^## /m).slice(-5)
   assert.deepEqual(sections.map(s => s.split('\n')[0].trim()), [
     'Item with a static icon', 'Item with an animated icon', 'Item as food in the game',
     'Item art generation', 'Deliver the design card'
   ])
   assert.deepEqual(sections.map(s => examples(s).map(p => p.action)), [
-    ['recolor', 'recolor'], ['animate'], [], ['generate', 'finish'], ['preview']
+    ['recolor', 'recolor'], ['animate'], [], ['generate'], ['preview']
   ])
   assert.match(sections[3], /^Item art generation\s+Use AI-generated artwork only when the player explicitly requests AI image generation\./)
   assert.match(sections[3], /Call `generate_2d_asset` after paid confirmation/)
-  assert.doesNotMatch(sections[3], /process_2d_asset/)
+  assert.doesNotMatch(sections[3], /process_2d_asset|\bfinish\b/i)
 })
 test('Only item examples explicitly request a card',()=>{
   assert.match(read('2d-item'), /"preview":"item"/)
