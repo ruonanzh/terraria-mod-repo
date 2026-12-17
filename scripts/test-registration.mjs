@@ -49,6 +49,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "2d-static",
     "2d-tile",
     "2d-town-npc",
+    "buff",
     "how-to-speak",
     "item",
     "mod-creator",
