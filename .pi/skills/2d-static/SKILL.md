@@ -1,6 +1,6 @@
 ---
 name: 2d-static
-description: Recolor, generate, process or check a single Terraria PNG against its original.
+description: Recolor an existing PNG or create and finish a new static image.
 ---
 
 # Terraria static images
@@ -15,91 +15,34 @@ Use `inspect_game_api` and `inspect_game_code` to verify the installed build, lo
 Record the canvas, sampled rectangles, grid origin, pixel block size, anchor, flips, layers and related files.
 If the grid is mixed or uncertain, verify the pixel size in the drawing code. Set `block` to the verified integer before generation or resampling.
 
-Use `generate_2d_asset` with the bound `modDir`, `type=static` and the same-slot `reference` for one image.
-Use `type=item` for a static item.
-Use `action=refs` to inspect the reference before choosing the composition and palette.
-For color changes, use `action=recolor` on the original PNG.
-Use `mode=map` for exact color replacements.
-Use `mode=hue` to change colors while preserving shading.
-Use `mode=gradient` to apply a new color ramp.
-Use a mask to restrict the edit to selected areas.
-For an existing candidate, go directly to `action=check`.
+## Recolor offline
 
-## Generate only on request
-
-Use the player's palette or the approved design palette. Confirm a representative pose before making variations.
-If the intended image is unclear, ask which image to use.
-Send a short English prompt to Ark. Describe the subject, direction and action.
-The tool adds framing, shading, pixel scale, margins and numbered references. Do not repeat these clauses.
-
-- Image generation uses the enlarged full original as image 1. For static art the palette is image 2.
-- The optional mask comes next. The optional playerRef follows the mask, or becomes image 3 without a mask.
-- With `pose=true` and playerRef, the approved design is image 2. The palette is image 3, followed by any mask.
-- Use a native-size PNG mask with nontransparent blocks only where changes are allowed.
-
-For `action=generate`, supply a new preview name, prompt and palette. Wait for confirmation before the tool sends the paid request.
-On refusal or cancellation, stop the request. Keep any job ID and check the outcome before another submission.
-Keep approved inputs, attachment order, prompt, request settings, job ID and raw PNG under the bound project's `.preview/`.
-Never save credentials. If generation is unavailable, use an approved local image or report the missing input.
-
-## Process and review
-
-For static images, `action=generate` automatically prepares the reference, generates the artwork, restores the original pixel scale and returns a preview.
-
-Use `action=process` to reprocess a cached source without another paid generation.
-For a matching cached job, omit `geometry`. The tool reuses the saved settings. If the canvas differs, verify the crop in raw PNG pixels.
-
-Review the result against the original at native size. Check the silhouette, shading, pixel scale, transparency and animation consistency.
-Check that unselected pixels and empty cells remain unchanged.
-
-If the result needs correction, reuse the cached source. Follow the reported NEXT when processing is blocked.
-
-Use `action=check` for an existing or manually edited PNG.
-
-## Local examples
-
-Use fresh names of 1 to 100 letters, digits, underscores or hyphens.
-
-Replace every value in angle brackets before calling `generate_2d_asset`.
-Use workspace-relative paths for files in the bound mod directory. For extracted originals, use the PNG path returned by `find_game_asset`.
-
-| Placeholder | Value |
-| --- | --- |
-| `your_mods/<mod_directory_name>` | The bound mod directory. |
-| `<reference_png>` | The extracted original for the selected slot. Reuse it for recolor and check. To process the cached PNG offline, use the exact original from the generation call. |
-| `<recolor_name>` | A fresh name for the recolor. |
-| `<source_color>` | A visible `#RRGGBB` color from the `palette` returned by refs. |
-| `<target_color>` | The approved replacement color in `#RRGGBB` format. |
-| `<mask_png>` | A native-size mask prepared for the selected region of the original. |
-| `<check_name>` | A fresh name for the check. |
-| `<finished_png>` | The recolor call's `path` or the finished candidate PNG to check. |
-| `<retry_name>` | A fresh name for the retry. Keep the first result. |
-| `<raw_png>` | The `raw` PNG path returned by the call that generated the static image. |
+Use `process_2d_asset`. Use `map` for exact colors, `hue` to preserve shading or `gradient` for a new color ramp.
+Use a same-size PNG mask to select pixels. Use `crop` for a single rectangle.
+Replace the example paths and colors with the bound project and the selected original.
 
 ```json
-{"action":"refs","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>"}
+{"action":"recolor","source":"your_mods/mint/.preview/original.png","mode":"map","map":{"#3F4197":"#7BE7BE"},"out":"your_mods/mint/.preview/slot_v1.png"}
 ```
 
 ```json
-{"action":"recolor","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<recolor_name>","mode":"map","map":{"<source_color>":"<target_color>"},"mask":"<mask_png>"}
+{"action":"recolor","source":"your_mods/mint/.preview/original.png","mode":"map","map":{"#3F4197":"#45C99A"},"out":"your_mods/mint/.preview/slot_v2.png"}
 ```
+
+## Generate a new static image
+
+Use `generate_2d_asset` after design approval. Confirm each paid request separately.
+Describe the subject and pose. Use `reference` for style and `playerRef` for the player's design.
+Keep the approved inputs, raw PNG and request record. Use the actual returned output path.
 
 ```json
-{"action":"recolor","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","out":"your_mods/<mod_directory_name>/.preview/slot_v1.png","mode":"map","map":{"#3F4197":"#7BE7BE"}}
+{"action":"generate","type":"image","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
 ```
+
+To process the cached PNG offline, use the returned raw path as `source`. Keep the matching reference.
 
 ```json
-{"action":"recolor","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","out":"your_mods/<mod_directory_name>/.preview/slot_v2.png","mode":"map","map":{"#3F4197":"#45C99A"}}
+{"action":"finish","type":"image","source":"<raw_png>","reference":"<reference_png>","out":"your_mods/star/.preview/star_v2.png"}
 ```
 
-```json
-{"action":"check","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<check_name>","source":"<finished_png>"}
-```
-
-To generate a new static image, adapt the [item example](../2d-item/SKILL.md) to the confirmed request and palette.
-
-Process the cached PNG offline with the same reference and the raw PNG returned by `action=generate`.
-
-```json
-{"action":"process","type":"static","modDir":"your_mods/<mod_directory_name>","reference":"<reference_png>","name":"<retry_name>","source":"<raw_png>"}
-```
+Review the result at native size. Check shading, silhouette, transparency, pixel scale and unchanged regions.

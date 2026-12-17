@@ -8,7 +8,12 @@ import { artCanvas } from "./art-generation.ts";
 import { renderArtCard } from "../../tools/art-card/render.mjs";
 import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import type { ItemPreview } from "./item-scenes.ts";
-import { MAX_IMAGE_PIXELS, decodePng, encodePng, readPngSize } from "./art-png.ts";
+import {
+  MAX_IMAGE_PIXELS,
+  decodePng,
+  encodePng,
+  readPngSize,
+} from "./art-png.ts";
 import { cut } from "./battle-art.ts";
 import {
   artOutput,
@@ -27,6 +32,7 @@ import {
 } from "./art-tool-files.ts";
 import {
   measureGrid,
+  fitReference,
   processStatic,
   recolorStatic,
   checkStatic,
@@ -43,6 +49,9 @@ export type ArtParams = {
   reference: string;
   name?: string;
   out?: string;
+  size?: number[];
+  taskId?: string;
+  videoOut?: string;
   source?: string;
   sources?: string[];
   frames?: number | number[];
@@ -196,10 +205,28 @@ export async function runStaticArtTool(
   const workspace = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, workspace, p);
   const out = artOutput(workspace, mod, p);
-  const original = readArtReference(workspace, mod, p.reference);
-  const crop = !p.source && (p.action === "process" || p.action === "recolor")
-    ? p.crop
-    : undefined;
+  let original = readArtReference(workspace, mod, p.reference);
+  if (p.action === "process" && p.source) {
+    let size = p.size;
+    if (
+      !size &&
+      /(?:^|[\\/])art-[a-zA-Z0-9_-]+[\\/]raw\.png$/i.test(p.source)
+    ) {
+      const saved = join(
+        dirname(modFile(workspace, mod, p.source)),
+        "original.png",
+      );
+      if (checkedPath(workspace, saved, "file")) {
+        const { width, height } = readPngSize(readRequired(workspace, saved));
+        size = [width, height];
+      }
+    }
+    original = fitReference(original, size);
+  }
+  const crop =
+    !p.source && (p.action === "process" || p.action === "recolor")
+      ? p.crop
+      : undefined;
   const reference = crop ? encodePng(cut(decodePng(original), crop)) : original;
   if (p.itemPreview !== undefined) {
     const { width, height } = readPngSize(reference);
@@ -283,7 +310,8 @@ export async function finishStaticArt(
   const cropped = !p.source && p.crop;
   const fit = cropped ? { ...p, crop: undefined, geometry: undefined } : p;
   const result =
-    p.action === "process" && (!cropped || palette || mask || p.chromaKey || p.recolor)
+    p.action === "process" &&
+    (!cropped || palette || mask || p.chromaKey || p.recolor)
       ? await processStatic(reference, raw, { ...fit, palette, mask }, signal)
       : undefined;
   const png =
@@ -307,9 +335,10 @@ export async function finishStaticArt(
   if (!zoom) throw Error("COMPARISON_TOO_LARGE");
   const includeCard = p.type !== "static" || p.itemPreview !== undefined;
   const preview = padComparison(reference, png, zoom);
-  const scenes = includeCard && check.dimensions
-    ? await itemCardScenes(workspace, mod, p, reference, png, signal)
-    : undefined;
+  const scenes =
+    includeCard && check.dimensions
+      ? await itemCardScenes(workspace, mod, p, reference, png, signal)
+      : undefined;
   signal?.throwIfAborted();
   const job =
     reservedJob ?? jobPath(workspace, mod, "art-", p.name ?? randomUUID());
@@ -357,8 +386,9 @@ export async function finishStaticArt(
     preview: save("preview.png", preview),
     zoom,
     palettePath: palette && save("colors.gpl", Buffer.from(writeGpl(palette))),
-    path: out && check.dimensions
-      ? publishArtOutput(workspace, out, png)
-      : save("result.png", png),
+    path:
+      out && check.dimensions
+        ? publishArtOutput(workspace, out, png)
+        : save("result.png", png),
   };
 }

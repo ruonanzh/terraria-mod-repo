@@ -170,6 +170,32 @@ export function newImage(width: number, height: number): PngImage {
   return { width, height, rgba: Buffer.alloc(4 * width * height) };
 }
 
+export function fitReference(png: Buffer, size?: number[]) {
+  if (!size) return png;
+  const [width, height] = size;
+  const source = decodePng(png);
+  if (source.width === width && source.height === height) return png;
+  const target = newImage(width, height);
+  const scale = Math.min(width / source.width, height / source.height);
+  const w = Math.max(1, Math.round(source.width * scale));
+  const h = Math.max(1, Math.round(source.height * scale));
+  const dx = Math.floor((width - w) / 2);
+  const dy = Math.floor((height - h) / 2);
+  for (let y = 0; y < h; y++) {
+    const row = Math.floor((y * source.height) / h) * source.width;
+    for (let x = 0; x < w; x++) {
+      const from = 4 * (row + Math.floor((x * source.width) / w));
+      source.rgba.copy(
+        target.rgba,
+        4 * ((dy + y) * width + dx + x),
+        from,
+        from + 4,
+      );
+    }
+  }
+  return encodePng(target);
+}
+
 export function blitNearest(
   target: PngImage,
   source: PngImage,

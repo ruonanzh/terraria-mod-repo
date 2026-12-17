@@ -1,7 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { join } from "node:path";
-import { runArtGeneration, generationFields } from "../lib/art-generation.ts";
+import { runArtGeneration } from "../lib/art-generation.ts";
 import {
   hasRecolorInput,
   runStaticArtTool,
@@ -17,265 +17,101 @@ import {
 } from "../lib/icon-chat-delivery.ts";
 
 import { normalizeItemParams } from "../lib/art-item-preview.ts";
-import { sheetFields, runArtSheet } from "../lib/art-sheet.ts";
-const actions = [
-  "refs",
-  "generate",
-  "process",
-  "recolor",
-  "check",
-  "assemble",
-  "animate",
-] as const;
-const colorPattern = "^#[0-9A-Fa-f]{6}$";
-const color = Type.String({ pattern: colorPattern });
-const artTypes = [
-  "static",
-  "item",
-  "item_sheet",
-  "food",
-  "npc",
-  "town_npc",
-  "projectile",
-  "equipment",
-  "hair",
-  "player_skin",
-] as const;
-const text = Type.Optional(Type.String());
-const vector = (n: number) =>
-  Type.Array(Type.Integer(), { minItems: n, maxItems: n });
+import { runArtSheet } from "../lib/art-sheet.ts";
+import { generateArtwork, artReply } from "../lib/art-commands.ts";
+
 export default function register(pi: ExtensionAPI) {
   const deliver = registerIconChatDelivery(pi);
   pi.registerTool({
     name: "generate_2d_asset",
-    label: "Create Terraria art",
+    label: "Generate Terraria artwork",
     description:
-      "Create, edit, inspect and preview Terraria PNG artwork, including UI textures, backgrounds, inventory icons, characters, equipment, tiles and sprite sheets. " +
-      "Measure image dimensions, pixel grids and colors. Recolor existing images offline with exact color replacement, hue changes, gradients or masks. " +
-      "Check candidate images against their references. Generate new artwork with player approval. Process cached images offline. " +
-      "Assemble sprite sheets and create supported animations. " +
-      "Image operations can produce finished PNGs and previews under the bound modDir. Paid generation requires separate confirmation.",
+      "Generate an image or video with Ark after paid confirmation. Finish a saved job offline or resume a submitted video. Returns output paths and task information.",
     promptSnippet:
-      "Create, edit, recolor, inspect and preview Terraria PNG textures and sprite sheets.",
+      "Generate Terraria images and videos or finish saved artwork.",
     promptGuidelines: [
-      "Use generate_2d_asset for Terraria image analysis, editing, recoloring, generation, processing, checks and previews. This includes existing game textures and UI artwork.",
-      "Use generate_2d_asset recolor for color changes to existing PNGs. Use check for finished images, including images created or edited with scripts.",
-      "Before using generate_2d_asset, follow 2d-art to select the relevant skill. For item, item_sheet or food, follow 2d-item.",
-      "Use generate_2d_asset generate only when the player requests new artwork. Obtain separate confirmation for paid generation.",
+      "Use generate_2d_asset for requested new artwork. Confirm each paid request separately.",
+      "Use generate_2d_asset resume for a pending video and finish for offline processing. Never resubmit an uncertain job.",
     ],
     parameters: Type.Object({
-      action: Type.Union(
-        actions.map((v) => Type.Literal(v)),
-        {
+      action: Type.Union([
+        Type.Literal("generate"),
+        Type.Literal("finish"),
+        Type.Literal("resume"),
+      ]),
+      type: Type.Union([Type.Literal("image"), Type.Literal("video")]),
+      prompt: Type.Optional(
+        Type.String({
           description:
-            "Use refs to inspect dimensions, pixel grids, colors or frame layouts. " +
-            "Use recolor to change existing colors offline. " +
-            "Use check to compare a candidate PNG with its reference. " +
-            "Use generate for new artwork. " +
-            "Use process to process a raw or cached PNG offline. " +
-            "Use assemble to combine or map frames. " +
-            "Use animate to create an item animation from one approved image.",
-        },
+            "Describe the requested artwork or motion for generation.",
+        }),
       ),
-      type: Type.Union(
-        artTypes.map((v) => Type.Literal(v)),
-        {
+      reference: Type.Optional(
+        Type.String({
           description:
-            "Choose the type by how Terraria uses the texture. " +
-            "Use static for general PNG artwork, including UI textures, backgrounds and other images without a dedicated type. " +
-            "Use item for a static inventory icon, item_sheet for animated items and food for one PNG with inventory, held and plated food sprites. " +
-            "Use npc for enemies and critters. Use town_npc for town residents. Use projectile for projectiles and projectile-based pets. " +
-            "Use equipment for sprites displayed on the player when equipped. Use hair for hairstyles and player_skin for player body parts. " +
-            "Supply the sheet parameter when the relevant skill requires a frame layout or mapping.",
-        },
+            "Style PNG for an image or approved first frame for a video. Use a project path or an extracted PNG.",
+        }),
       ),
-      itemPreview: Type.Optional(
-        Type.Object(
-          {
-            held: Type.Optional(Type.Boolean()),
-            grip: Type.Optional(
-              Type.Array(Type.Integer({ minimum: 0 }), {
-                minItems: 2,
-                maxItems: 2,
-              }),
-            ),
-          },
-          {
-            additionalProperties: false,
-            description:
-              "Item views are automatic. Set held to true or false when known. Use grip for the hand position [x,y] in frame pixels.",
-          },
-        ),
+      playerRef: Type.Optional(
+        Type.String({
+          description: "Optional player reference image for image generation.",
+        }),
       ),
-      modDir: Type.String(),
       out: Type.Optional(
         Type.String({
           description:
-            "Workspace-relative output PNG path under the bound mod directory. If the file exists, the tool appends a UUID to the filename. Use the returned path.",
+            "Workspace-relative PNG or MP4 in the bound project. Use the returned path.",
         }),
       ),
-      reference: Type.String({
-        description:
-          "Workspace-relative original PNG or the PNG path from find_game_asset. Reuse the saved original or an identical reference for offline processing.",
-      }),
       source: Type.Optional(
-        Type.String({
-          description:
-            "For process, use the saved raw PNG path to reuse the matching job settings offline. Explicit settings override saved values. For check, supply the candidate PNG.",
-        }),
+        Type.String({ description: "Saved raw PNG for offline finishing." }),
       ),
-      name: Type.Optional(
-        Type.String({
-          description:
-            "Required for generate. Use a fresh job name of 1 to 100 ASCII letters, digits, underscores or hyphens. Omit for automatic naming with action=process for static images.",
-        }),
-      ),
-      prompt: Type.Optional(
-        Type.String({
-          description: "Describe the requested change for paid generation.",
-        }),
-      ),
-      playerRef: text,
-      mask: Type.Optional(
-        Type.String({
-          description:
-            "Use a project PNG the same size as the reference. For static images, nonzero mask alpha selects cells with either action=generate or action=process. For recolor, nonzero alpha selects pixels.",
-        }),
-      ),
-      mode: Type.Optional(
-        Type.Union(
-          [Type.Literal("map"), Type.Literal("hue"), Type.Literal("gradient")],
-          {
-            description:
-              "Required for action=recolor. Use map to replace exact colors and preserve unlisted colors. " +
-              "Use hue to change hue while preserving saturation and lightness. Use gradient to remap shading from dark to light. " +
-              "Supply a mask to restrict changes to selected pixels.",
-          },
-        ),
-      ),
-      map: Type.Optional(
-        Type.Object(
-          {},
-          {
-            additionalProperties: color,
-            description:
-              "Required for mode=map. Map exact #RRGGBB keys to #RRGGBB values. Unlisted colors stay unchanged.",
-          },
-        ),
-      ),
-      targetColor: Type.Optional(
-        Type.String({
-          pattern: colorPattern,
-          description:
-            "Required for mode=hue. Set chromatic pixels to the hue of this non-gray #RRGGBB color. Preserve HSL saturation and lightness.",
-        }),
-      ),
-      gradient: Type.Optional(
-        Type.Array(color, {
+      size: Type.Optional(
+        Type.Array(Type.Integer({ minimum: 1 }), {
           minItems: 2,
+          maxItems: 2,
           description:
-            "Required for mode=gradient. Supply at least two #RRGGBB colors from dark to light.",
+            "Target image width and height in pixels. Defaults to the reference size.",
         }),
-      ),
-      chromaKey: text,
-      palette: Type.Optional(
-        Type.Union(
-          [Type.String(), Type.Array(Type.String(), { maxItems: 256 })],
-          {
-            description:
-              "Required when using action=generate for static images. Use up to 256 #RRGGBB colors or a project file in GPL or one-color-per-line format.",
-          },
-        ),
       ),
       block: Type.Optional(
         Type.Integer({
           minimum: 1,
-          description:
-            "Verified logical pixel size in reference pixels. Omit for grid detection or reuse the saved job value.",
+          description: "Pixel block size. Omit for automatic detection.",
         }),
       ),
-      crop: Type.Optional(
-        Type.Array(Type.Integer(), {
-          minItems: 4,
-          maxItems: 4,
-          description:
-            "Use [x,y,width,height] in PNG pixels. For process without source or for recolor, crop the reference. For process with source, crop the raw PNG.",
+      palette: Type.Optional(
+        Type.Union(
+          [Type.String(), Type.Array(Type.String(), { maxItems: 256 })],
+          { description: "Optional color list or project palette file." },
+        ),
+      ),
+      chromaKey: Type.Optional(
+        Type.String({
+          description: "Background color to remove when finishing an image.",
         }),
       ),
-      geometry: Type.Optional(
-        Type.Object(
-          {
-            size: vector(2),
-            canvas: vector(2),
-            crop: vector(4),
-            scale: Type.Integer({ minimum: 1 }),
-          },
-          {
-            description:
-              "For process, use the geometry returned by refs or generate to remove canvas padding. Omit for a matching cached job.",
-          },
-        ),
+      taskId: Type.Optional(
+        Type.String({
+          description: "Saved video task ID for resume or finish.",
+        }),
       ),
-      recolor: Type.Optional(
-        Type.Object(
-          {},
-          {
-            additionalProperties: Type.String(),
-            description:
-              "Legacy #RRGGBB mapping for action=process only. Use map for action=recolor with mode=map.",
-          },
-        ),
-      ),
-      ...generationFields,
-      ...sheetFields,
       frames: Type.Optional(
-        Type.Union(
-          [Type.Integer({ minimum: 2, maximum: 64 }), generationFields.frames],
-          {
-            description:
-              "For item_sheet, use an integer frame count. For video processing, use an array of source frame indices.",
-          },
-        ),
-      ),
-      animation: Type.Optional(
-        Type.Union(
-          ["glow", "twinkle", "pulse", "shine"].map((v) => Type.Literal(v)),
-          {
-            description:
-              "For animate, choose an offline effect for the approved single PNG in reference.",
-          },
-        ),
-      ),
-      sources: Type.Optional(
-        Type.Array(Type.String(), {
-          minItems: 2,
-          maxItems: 64,
+        Type.Array(Type.Integer({ minimum: 0 }), {
+          minItems: 1,
+          maxItems: 32,
           description:
-            "For item_sheet assemble, supply equal-size frame PNG paths in playback order.",
-        }),
-      ),
-      duration: Type.Optional(
-        Type.Number({
-          exclusiveMinimum: 0,
-          description:
-            "Seconds per item animation loop. For check without saved settings, supply frames and duration.",
-        }),
-      ),
-      strength: Type.Optional(
-        Type.Number({
-          exclusiveMinimum: 0,
-          maximum: 1,
-          description: "Effect strength for animate.",
-        }),
-      ),
-      world: Type.Optional(
-        Type.Boolean({
-          description:
-            "Animate the world drop. Defaults to true for new animations.",
+            "Up to 32 increasing zero-based frame indices for offline video extraction.",
         }),
       ),
     }),
     async execute(_id, params, signal, _update, ctx) {
+      if (params.type === "image" || params.type === "video") {
+        return artReply(ctx, params.out, () =>
+          generateArtwork(params, ctx, pi, signal),
+        );
+      }
+      // Older callers can still use their original job names and receipts.
       let p = params as unknown as ArtParams;
       let details: Record<string, unknown>;
       try {

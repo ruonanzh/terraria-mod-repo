@@ -6,7 +6,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { ItemBinding } from "./tml-diagnostics.ts";
-import type { ArtParams } from "./static-art-tool.ts";
+import { runStaticArtTool, type ArtParams } from "./static-art-tool.ts";
+import { readPngSize } from "./art-png.ts";
+import { runArtSheet } from "./art-sheet.ts";
 import type { ItemAnimation } from "./item-animation.ts";
 import { sha, verified, project } from "./mod-artifacts.ts";
 import {
@@ -115,7 +117,9 @@ type Candidate = {
 };
 type Session = {
   cards: Map<string, Candidate>;
-  extracted: Map<string, string>;
+  extracted: Map<string, { png: string; sha256: string }>;
+  reviewed?: string;
+  originals: Map<string, string>;
   validated?: string;
   mod?: string;
 };
@@ -128,20 +132,53 @@ function fingerprint(root: string, links: string[]) {
   );
 }
 
+function currentCards(root: string, cards: Candidate[]) {
+  return cards.filter((c) => {
+    try {
+      return fingerprint(root, c.links).every((h, i) => h === c.hashes[i]);
+    } catch {
+      return false;
+    }
+  });
+}
+
+function itemLink(path: string, index: number) {
+  const label = ["![Item preview]", "[Art Card]", "[Finished PNG]"][index];
+  return label + "(" + markdownPath(path) + ")";
+}
+
 // Match the texture belonging to a ModItem, never a sibling buff or an unused PNG.
+type Build = Awaited<ReturnType<typeof verified>>;
+function itemTextures(build: Build) {
+  const textures: { file: string; binding?: ItemBinding; vanilla?: string }[] =
+    [];
+  if (build.kind === "pack") {
+    for (const file of build.list)
+      if (/^Content\/Images\/Item_\d+\.png$/.test(file))
+        textures.push({ file });
+  } else {
+    for (const binding of (build.itemBindings ?? []) as ItemBinding[]) {
+      if (binding.key.startsWith("Terraria/"))
+        textures.push({ file: "", binding, vanilla: binding.key.slice(9) });
+      else if (binding.key.startsWith(build.name + "/")) {
+        const file = binding.key.slice(build.name.length + 1) + ".png";
+        if (build.list.includes(file)) textures.push({ file, binding });
+      }
+    }
+  }
+  return textures;
+}
+
 function usedCards(
-  build: Awaited<ReturnType<typeof verified>>,
+  build: Build,
   cards: Candidate[],
-  extracted: Map<string, string>,
+  extracted: Session["extracted"],
 ) {
-  const { root, list, name } = build;
   const used = new Map<Candidate, string[]>();
-  function match(file: string, binding?: ItemBinding, vanilla?: string) {
+  for (const { file, binding, vanilla } of itemTextures(build)) {
     const digest = vanilla
-      ? extracted.get(vanilla)
-      : list.includes(file)
-        ? sha(join(root, file))
-        : undefined;
+      ? extracted.get(vanilla)?.sha256
+      : sha(join(build.root, file));
     const candidate = cards.find((c) => {
       if (c.hashes[2] !== digest) return false;
       if (!binding) return !c.animation;
@@ -160,18 +197,82 @@ function usedCards(
     });
     if (candidate) used.set(candidate, [...(used.get(candidate) ?? []), file]);
   }
-  if (build.kind === "pack") {
-    for (const file of list)
-      if (/^Content\/Images\/Item_\d+\.png$/.test(file)) match(file);
-  } else {
-    for (const binding of (build.itemBindings ?? []) as ItemBinding[]) {
-      if (binding.key.startsWith("Terraria/"))
-        match("", binding, binding.key.slice(9));
-      else if (binding.key.startsWith(name + "/"))
-        match(binding.key.slice(name.length + 1) + ".png", binding);
+  return used;
+}
+
+// Local edits and script-created PNGs may have no card until their binding is known.
+async function reviewBoundItems(
+  ctx: ExtensionContext,
+  s: Session,
+  mod: string,
+) {
+  if (findBoundMod(ctx, ctx.cwd, {}) !== mod) return;
+  const build = await verified(mod);
+  if (s.reviewed === build.inputHash && s.mod === mod) return build;
+  const modDir = portablePath(ctx.cwd, mod);
+  if (s.mod !== mod) s.cards.clear();
+  s.mod = mod;
+  for (const { file, binding, vanilla } of itemTextures(build)) {
+    const source = vanilla
+      ? s.extracted.get(vanilla)?.png
+      : portablePath(ctx.cwd, join(build.root, file));
+    if (!source) continue;
+    try {
+      const bytes = readArtReference(ctx.cwd, mod, source);
+      const digest = createHash("sha256").update(bytes).digest("hex");
+      if (vanilla && digest !== s.extracted.get(vanilla)?.sha256) continue;
+      if ([...s.cards.values()].some((c) => c.hashes[2] === digest)) continue;
+      const original = s.originals.get(digest);
+      let reference = source;
+      if (original && checkedPath(ctx.cwd, join(ctx.cwd, original), "file")) {
+        const a = readPngSize(bytes);
+        const b = readPngSize(readArtReference(ctx.cwd, mod, original));
+        if (a.width === b.width && a.height === b.height) reference = original;
+      }
+      const base = { action: "check", modDir, reference, source };
+      const food = binding?.kind === "food";
+      const result =
+        binding?.kind === "animation"
+          ? await runArtSheet(
+              {
+                ...base,
+                type: "item_sheet",
+                frames: binding.frames,
+                duration: (binding.frames * binding.ticksPerFrame) / 60,
+                world: binding.world,
+              },
+              ctx,
+            )
+          : food
+            ? await runArtSheet(
+                { ...base, type: "item_sheet", sheet: { template: "food" } },
+                ctx,
+              )
+            : await runStaticArtTool(
+                { ...base, type: "static", itemPreview: {} },
+                ctx,
+              );
+      const d: Record<string, unknown> = result;
+      if (!d.ok || typeof d.card !== "string" || typeof d.preview !== "string")
+        continue;
+      const png = vanilla ? (d.output ?? d.path) : source;
+      if (typeof png !== "string") continue;
+      const links = [d.preview, d.card, png];
+      const hashes = fingerprint(ctx.cwd, links);
+      if (hashes[2] !== digest) continue;
+      s.cards.set(d.card, {
+        links,
+        hashes,
+        source,
+        food,
+        animation: d.animation as ItemAnimation | undefined,
+      });
+    } catch {
+      // An unavailable preview must not invalidate a successful build.
     }
   }
-  return used;
+  s.reviewed = build.inputHash;
+  return build;
 }
 
 function registerItems(pi: ExtensionAPI) {
@@ -180,7 +281,7 @@ function registerItems(pi: ExtensionAPI) {
     const id = ctx.sessionManager.getSessionId();
     let s = sessions.get(id);
     if (!s) {
-      s = { cards: new Map(), extracted: new Map() };
+      s = { cards: new Map(), extracted: new Map(), originals: new Map() };
       sessions.set(id, s);
     }
     return s;
@@ -194,7 +295,22 @@ function registerItems(pi: ExtensionAPI) {
   pi.on?.("agent_start", (_e, ctx) => {
     state(ctx).validated = undefined;
   });
-  pi.on?.("tool_result", (e, ctx) => {
+  pi.on?.("tool_result", async (e, ctx) => {
+    if (
+      !e.isError &&
+      (e.toolName === "process_2d_asset" || e.toolName === "generate_2d_asset")
+    ) {
+      const art = e.details as Record<string, unknown> | undefined;
+      if (!art?.ok) return;
+      if (typeof art.path === "string" && typeof art.reference === "string") {
+        const [digest] = fingerprint(ctx.cwd, [art.path]);
+        state(ctx).originals.set(digest, art.reference);
+      }
+      if (e.toolName === "process_2d_asset" && art.animation) {
+        track(ctx, { action: "animate" }, art);
+      }
+      return;
+    }
     if (e.toolName === "find_game_asset" && !e.isError) {
       const items = (
         e.details as {
@@ -213,7 +329,7 @@ function registerItems(pi: ExtensionAPI) {
           /^Images\/Item_\d+$/.test(item.key) &&
           item.sha256
         )
-          state(ctx).extracted.set(item.key, item.sha256);
+          state(ctx).extracted.set(item.key, item);
     }
     if (e.toolName !== "validate_mod") return;
     const s = state(ctx);
@@ -225,6 +341,24 @@ function registerItems(pi: ExtensionAPI) {
     ) {
       try {
         s.validated = project(ctx.cwd, e.input.modDir);
+        const build = await reviewBoundItems(ctx, s, s.validated);
+        if (!build || !s.cards.size) return;
+        const candidates = currentCards(
+          ctx.cwd,
+          [...s.cards.values()].reverse(),
+        );
+        const matched = usedCards(build, candidates, s.extracted);
+        const links = [...matched.keys()].flatMap((card) =>
+          card.links.map(itemLink),
+        );
+        if (links.length) {
+          return {
+            content: [
+              ...e.content,
+              { type: "text" as const, text: links.join("\n\n") },
+            ],
+          };
+        }
       } catch {
         return;
       }
@@ -266,15 +400,7 @@ function registerItems(pi: ExtensionAPI) {
       if (findBoundMod(ctx, ctx.cwd, {}) !== mod) return;
       const build = await verified(mod);
       const lines = new Set<string>();
-      const current = cards.filter((c) => {
-        try {
-          return fingerprint(ctx.cwd, c.links).every(
-            (h, i) => h === c.hashes[i],
-          );
-        } catch {
-          return false;
-        }
-      });
+      const current = currentCards(ctx.cwd, cards);
       for (const [c, files] of usedCards(build, current, s.extracted)) {
         let linked = files.some(
           (file) =>
@@ -295,14 +421,8 @@ function registerItems(pi: ExtensionAPI) {
           }
         }
         c.links.forEach((path, i) => {
-          const url = markdownPath(path);
           if (included(path, i) || (i === 2 && linked)) return;
-          lines.add(
-            ["![Item preview]", "[Art Card]", "[Finished PNG]"][i] +
-              "(" +
-              url +
-              ")",
-          );
+          lines.add(itemLink(path, i));
         });
       }
       if (lines.size)
@@ -320,7 +440,11 @@ function registerItems(pi: ExtensionAPI) {
       // A superseded validation or deleted proposal is no longer safe to display.
     }
   });
-  return (ctx: ExtensionContext, p: ArtParams, d: Record<string, unknown>) => {
+  function track(
+    ctx: ExtensionContext,
+    p: Partial<ArtParams>,
+    d: Record<string, unknown>,
+  ) {
     const output = d.output ?? d.path;
     if (
       typeof output !== "string" ||
@@ -343,5 +467,6 @@ function registerItems(pi: ExtensionAPI) {
       animation: d.animation as ItemAnimation | undefined,
       source: p.action === "check" ? p.source : undefined,
     });
-  };
+  }
+  return track;
 }

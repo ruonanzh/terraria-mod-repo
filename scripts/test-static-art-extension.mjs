@@ -32,7 +32,7 @@ function assertDelivery({ content, details }) {
   );
 }
 
-test("static schema identifies required inputs with desktop TypeBox", async (t) => {
+test("desktop TypeBox exposes only the generation and offline editing schemas", async (t) => {
   const deps = new URL("../../pi-desktop/node_modules/", import.meta.url);
   const loader = new URL("jiti/lib/jiti.mjs", deps);
   if (!existsSync(loader))
@@ -43,80 +43,66 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
     tryNative: false,
     alias: { typebox: fileURLToPath(new URL("typebox/build/index.mjs", deps)) },
   });
-  const extension = await jiti.import("../.pi/extensions/generate-2d-asset.ts");
-  let fields;
-  let description;
-  extension.default({
-    registerTool(tool) {
-      description = tool.description;
-      assert.match(tool.promptSnippet, /edit.*recolor.*preview.*sprite sheets/);
-      const guidance = tool.promptGuidelines.join("\n");
-      assert.match(guidance, /existing game textures and UI artwork/);
-      assert.match(guidance, /recolor for color changes to existing PNGs/);
-      assert.match(guidance, /check for finished images.*edited with scripts/);
-      assert.match(guidance, /2d-art.*item_sheet.*2d-item/);
-      assert.match(guidance, /player requests new artwork.*confirmation for paid generation/);
-      fields = tool.parameters.properties;
-    },
-  });
-  for (const key of [
-    "source",
+  const schemas = {};
+  for (const name of ["generate", "process"]) {
+    const extension = await jiti.import(
+      "../.pi/extensions/" + name + "-2d-asset.ts",
+    );
+    extension.default({
+      registerTool(tool) {
+        schemas[name] = tool.parameters;
+      },
+    });
+  }
+  const gen = schemas.generate.properties,
+    local = schemas.process.properties;
+  assert.deepEqual(schemas.generate.required, ["action", "type"]);
+  assert.deepEqual(schemas.process.required, ["action", "source", "out"]);
+  assert.deepEqual(Object.keys(gen), [
+    "action",
+    "type",
+    "prompt",
     "reference",
-    "name",
-    "geometry",
-    "crop",
+    "playerRef",
+    "out",
+    "source",
+    "size",
     "block",
     "palette",
+    "chromaKey",
+    "taskId",
+    "frames",
+  ]);
+  assert.deepEqual(Object.keys(local), [
+    "action",
+    "source",
+    "out",
+    "crop",
     "mask",
-    "canvas",
-  ])
-    assert.ok(fields[key].description, key);
-  assert.match(fields.source.description, /raw/);
-  assert.match(fields.out.description, /appends a UUID/);
-  for (const key of ["action", "type"]) {
-    const field = fields[key];
-    for (const option of field.anyOf) {
-      assert.match(field.description, new RegExp("\\b" + option.const + "\\b"));
-    }
-  }
-  assert.match(fields.type.description, /static for general PNG artwork.*UI textures/);
-  assert.match(
-    fields.type.description,
-    /food for one PNG with inventory, held and plated food sprites/,
-  );
-  for (const type of ["item", "food"])
-    assert.ok(fields.type.anyOf.some((entry) => entry.const === type));
-  assert.ok(!fields.sheet.required?.includes("template"));
-  assert.match(fields.itemPreview.description, /automatic/);
-  assert.equal(fields.itemPreview.properties.held.type, "boolean");
-  assert.equal(fields.itemPreview.properties.grip.minItems, 2);
-  assert.equal(fields.itemPreview.properties.grip.maxItems, 2);
-  assert.match(fields.mode.description, /Required for action=recolor/);
-  assert.match(fields.mode.description, /map.*exact colors.*hue.*lightness.*gradient.*mask/);
-  assert.match(fields.map.description, /Required for mode=map/);
-  assert.match(
-    fields.targetColor.description,
-    /Required for mode=hue.*non-gray/,
-  );
-  assert.match(fields.gradient.description, /Required for mode=gradient/);
-  assert.match(fields.recolor.description, /action=process only/);
-  assert.match(
-    fields.canvas.description,
-    /action=refs without a sheet.*action=generate for a static image/,
-  );
-  assert.match(description, /Recolor existing images offline/);
-  assert.match(description, /finished PNGs and previews/);
-  assert.match(description, /Paid generation requires separate confirmation/);
-  assert.match(fields.palette.description, /action=generate for static images/);
-  assert.match(fields.name.description, /action=process for static images/);
-  assert.match(
-    fields.mask.description,
-    /static images.*nonzero mask alpha selects cells.*action=generate or action=process.*recolor, nonzero alpha selects pixels/,
-  );
+    "mode",
+    "map",
+    "targetColor",
+    "gradient",
+    "animation",
+    "frames",
+    "duration",
+    "strength",
+  ]);
+  assert.equal(local.frames.maximum, 64);
+  assert.equal(gen.frames.maxItems, 32);
+  assert.equal(local.crop.minItems, 4);
+  assert.match(local.out.description, /UUID/);
+  assert.equal(local.map.additionalProperties.pattern, "^#[0-9A-Fa-f]{6}$");
+  for (const schema of Object.values(schemas))
+    assert.ok(Object.hasOwn(schema.properties, "action"));
 });
 test("a regular sheet needs only row and column counts, and a frame needs only a crop", async (t) => {
   let tool;
-  register({ registerTool(value) { tool = value; } });
+  register({
+    registerTool(value) {
+      tool = value;
+    },
+  });
   const cwd = mkdtempSync(join(tmpdir(), "frame-crop-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const modDir = "your_mods/Frames";
@@ -125,45 +111,90 @@ test("a regular sheet needs only row and column counts, and a frame needs only a
   const rgba = Buffer.alloc(22 * 208 * 4, 255);
   const frame = rgba.subarray(22 * 26 * 4, 22 * 52 * 4);
   frame.fill(Buffer.from([10, 20, 30, 128]));
-  writeFileSync(join(cwd, reference), encodePng({ width: 22, height: 208, rgba }));
+  writeFileSync(
+    join(cwd, reference),
+    encodePng({ width: 22, height: 208, rgba }),
+  );
   const ctx = {
     cwd,
-    sessionManager: { getEntries: () => [
-      { type: "custom", customType: "mod", data: { modPath: modDir } },
-    ] },
+    sessionManager: {
+      getEntries: () => [
+        { type: "custom", customType: "mod", data: { modPath: modDir } },
+      ],
+    },
   };
-  const call = async (params) => (await tool.execute(
-    "frame", { modDir, reference, type: "item", ...params }, undefined, undefined, ctx,
-  )).details;
+  const call = async (params) =>
+    (
+      await tool.execute(
+        "frame",
+        { modDir, reference, type: "item", ...params },
+        undefined,
+        undefined,
+        ctx,
+      )
+    ).details;
   const crop = [0, 26, 22, 26];
   const read = (file) => decodePng(readFileSync(join(cwd, file)));
-  const cut = await call({ action: "process", crop, out: modDir + "/frame.png" });
+  const cut = await call({
+    action: "process",
+    crop,
+    out: modDir + "/frame.png",
+  });
   assert.deepEqual(cut.check.actual, [22, 26]);
   assert.deepEqual(read(cut.path).rgba, frame);
-  const fitted = await call({ action: "process", source: reference, reference: cut.path, crop, block: 1 });
+  const fitted = await call({
+    action: "process",
+    source: reference,
+    reference: cut.path,
+    crop,
+    block: 1,
+  });
   assert.deepEqual(fitted.check.actual, [22, 26]);
   const painted = await call({
-    action: "recolor", crop, mode: "map", map: { "#0A141E": "#334455" },
+    action: "recolor",
+    crop,
+    mode: "map",
+    map: { "#0A141E": "#334455" },
   });
   assert.deepEqual(read(painted.reference).rgba, frame);
-  assert.deepEqual(read(painted.path).rgba, Buffer.alloc(frame.length, Buffer.from([51, 68, 85, 128])));
+  assert.deepEqual(
+    read(painted.path).rgba,
+    Buffer.alloc(frame.length, Buffer.from([51, 68, 85, 128])),
+  );
   const mask = modDir + "/mask.png";
   const selection = Buffer.alloc(rgba.length);
   selection[22 * 26 * 4 + 3] = 255;
-  writeFileSync(join(cwd, mask), encodePng({ width: 22, height: 208, rgba: selection }));
+  writeFileSync(
+    join(cwd, mask),
+    encodePng({ width: 22, height: 208, rgba: selection }),
+  );
   const masked = await call({
-    action: "recolor", crop, mask, mode: "map", map: { "#0A141E": "#334455" },
+    action: "recolor",
+    crop,
+    mask,
+    mode: "map",
+    map: { "#0A141E": "#334455" },
   });
   const expected = Buffer.from(frame);
   expected.write("334455", "hex");
   assert.deepEqual(read(masked.path).rgba, expected);
   assert.deepEqual(read(reference).rgba, rgba);
-  await assert.rejects(call({ action: "process", crop: [0, 183, 22, 26] }), /INVALID_CROP/);
-  const grid = { action: "refs", type: "item_sheet", sheet: { rows: 8, columns: 1 } };
+  await assert.rejects(
+    call({ action: "process", crop: [0, 183, 22, 26] }),
+    /INVALID_CROP/,
+  );
+  const grid = {
+    action: "refs",
+    type: "item_sheet",
+    sheet: { rows: 8, columns: 1 },
+  };
   const result = await call(grid);
   const report = JSON.parse(readFileSync(join(cwd, result.report), "utf8"));
   assert.deepEqual(report.table.cells[1], crop);
-  await assert.rejects(call({ ...grid, sheet: { rows: 7, columns: 1 } }), /INVALID_LAYOUT/);
+  await assert.rejects(
+    call({ ...grid, sheet: { rows: 7, columns: 1 } }),
+    /INVALID_LAYOUT/,
+  );
 });
 
 test("registered offline processing delivers inline PNG and encoded relative links", async (t) => {
@@ -233,9 +264,11 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   assert.doesNotMatch(original.content[0].text, /OUTPUT_CONFLICT/);
   assert.match(revision.content[0].text, /^PASS /);
   assert.match(revision.details.path, /mint_mid_[0-9a-f-]{36}\.png$/);
-  assert.ok(revision.content[0].text.includes(
-    "NOTE: OUTPUT_CONFLICT. Renamed to " + revision.details.path + ".",
-  ));
+  assert.ok(
+    revision.content[0].text.includes(
+      "NOTE: OUTPUT_CONFLICT. Renamed to " + revision.details.path + ".",
+    ),
+  );
   assert.notDeepEqual(
     readFileSync(join(cwd, slot.out)),
     readFileSync(join(cwd, revision.details.path)),
@@ -262,11 +295,15 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   function assertStaticPreview({ details, content }) {
     assert.ok(!Object.hasOwn(details, "card"));
     assert.ok(!Object.hasOwn(details, "comparison"));
-    assert.doesNotMatch(content[0].text, /Review and annotate|comparison\.png|design-card/);
+    assert.doesNotMatch(
+      content[0].text,
+      /Review and annotate|comparison\.png|design-card/,
+    );
     const preview = join(cwd, details.preview);
     assert.equal(content[1].data, readFileSync(preview).toString("base64"));
     const files = ["original.png", "preview.png"];
-    if (dirname(details.path) === dirname(details.preview)) files.push("result.png");
+    if (dirname(details.path) === dirname(details.preview))
+      files.push("result.png");
     assert.deepEqual(readdirSync(dirname(preview)).sort(), files);
   }
   assertStaticPreview(result);
@@ -437,7 +474,11 @@ test("static generate delivers checked art and recovers offline from a mismatche
   const { details, content } = first;
   assert.match(details.path, /star_v1_[0-9a-f-]{36}\.png$/);
   assert.equal(readFileSync(join(cwd, out), "utf8"), "prior version");
-  assert.ok(content[0].text.includes("NOTE: OUTPUT_CONFLICT. Renamed to " + details.path + "."));
+  assert.ok(
+    content[0].text.includes(
+      "NOTE: OUTPUT_CONFLICT. Renamed to " + details.path + ".",
+    ),
+  );
   assert.equal(post.mock.callCount(), 1);
   assert.equal(details.check?.dimensions, true, JSON.stringify(details));
   const read = (file) => readFileSync(join(cwd, file));
@@ -448,12 +489,24 @@ test("static generate delivers checked art and recovers offline from a mismatche
   assertDelivery({ details, content });
   assert.match(read(details.card).toString(), /Game textures unavailable/);
   const revised = modDir + "/.preview/star_v2.png";
-  const again = await call({ action: "process", source: details.raw, out: revised });
+  const again = await call({
+    action: "process",
+    source: details.raw,
+    out: revised,
+  });
   assert.equal(again.details.path, revised);
   assert.doesNotMatch(again.content[0].text, /OUTPUT_CONFLICT/);
-  const renamed = await call({ action: "process", source: details.raw, out: revised });
+  const renamed = await call({
+    action: "process",
+    source: details.raw,
+    out: revised,
+  });
   assert.match(renamed.content[0].text, /^PASS /);
-  assert.ok(renamed.content[0].text.includes("NOTE: OUTPUT_CONFLICT. Renamed to " + renamed.details.path + "."));
+  assert.ok(
+    renamed.content[0].text.includes(
+      "NOTE: OUTPUT_CONFLICT. Renamed to " + renamed.details.path + ".",
+    ),
+  );
   assert.deepEqual(read(renamed.details.path), read(revised));
   assert.deepEqual(read(again.details.path), read(details.path));
   assert.deepEqual(again.details.crop, details.geometry.crop);

@@ -31,6 +31,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "inspect_game_code",
     "install_mod",
     "install_runtime",
+    "process_2d_asset",
     "set_game_dir",
     "try_set_game_dir",
     "validate_mod",

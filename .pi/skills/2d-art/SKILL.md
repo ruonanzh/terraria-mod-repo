@@ -26,6 +26,13 @@ Choose by what the player sees. Check the drawing code if ownership is unclear.
 For other artwork, use [static images](../2d-static/SKILL.md) to recolor, generate or check a single image.
 Use [sprite sheets](../2d-sheet/SKILL.md) when the game samples multiple cells from one PNG.
 
+## Choose a tool
+
+Use `find_game_asset` to extract originals. Use `process_2d_asset` for offline recoloring and item animation.
+Use `generate_2d_asset` for requested AI artwork, offline finishing of generated files and video recovery.
+For custom layouts, use local scripts with the PNG helpers in [sprite sheets](../2d-sheet/SKILL.md).
+Use the same selected PNG for scene previews and packaging.
+
 ## Agree on the design
 
 For a mod change, follow the proposal and confirmation rules in mod-creator.

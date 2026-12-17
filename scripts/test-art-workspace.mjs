@@ -50,9 +50,24 @@ test("the trusted workspace exposes direct art tools without loading project art
     ).parameters.properties;
     assert.equal(referenceParams.playerRef.type, "string");
     assert.equal(Object.hasOwn(referenceParams, "identity"), false);
-    assert(
-      referenceParams.type.anyOf.some((value) => value.const === "static"),
+    assert.deepEqual(
+      referenceParams.type.anyOf.map((v) => v.const),
+      ["image", "video"],
     );
+    assert.deepEqual(
+      referenceParams.action.anyOf.map((v) => v.const),
+      ["generate", "finish", "resume"],
+    );
+    assert.equal(Object.keys(referenceParams).length, 13);
+    const local = definitions.find(
+      (t) => t.name === "process_2d_asset",
+    ).parameters;
+    assert.deepEqual(
+      local.properties.action.anyOf.map((v) => v.const),
+      ["recolor", "animate"],
+    );
+    assert.deepEqual(local.required, ["action", "source", "out"]);
+    assert.equal(Object.keys(local.properties).length, 13);
     const registered = definitions.map((tool) => tool.name);
     assert.equal(registered.includes("subagent"), false);
     assert.deepEqual(
@@ -62,11 +77,12 @@ test("the trusted workspace exposes direct art tools without loading project art
     const art = session.agent.state.tools.find(
       (tool) => tool.name === "generate_2d_asset",
     );
-    for (const type of ["static", "npc"]) {
+    for (const type of ["image", "video"]) {
       const result = await art.execute("refs-" + type, {
-        action: "refs",
+        action: "generate",
         type,
-        modDir: "your_mods/Test",
+        prompt: "Test",
+        out: "your_mods/Test/asset." + (type === "image" ? "png" : "mp4"),
         reference: "your_mods/Test/ref.png",
       });
       assert.equal(result.details.ok, false);

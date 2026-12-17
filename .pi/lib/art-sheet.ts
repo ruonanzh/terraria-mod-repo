@@ -1,7 +1,6 @@
 import { prepareAnimation, sheetDigest } from "./item-animation.ts";
 import { renderArtCard } from "../../tools/art-card/render.mjs";
 import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
-import { Type } from "typebox";
 import { realpathSync } from "node:fs";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -28,53 +27,10 @@ import {
 } from "./art-png.ts";
 import { newImage, blitNearest, checkStatic } from "./static-art.ts";
 import { assemble } from "./battle-art-tool.ts";
+import { cut } from "./battle-art.ts";
 import type { Sheet } from "./art-layout.ts";
 import { overlay } from "./art-wear.ts";
 import { compareDesign } from "./concept-art-tool.ts";
-const i = Type.Integer({ minimum: 0 }),
-  point = Type.Array(i, { minItems: 2, maxItems: 2 }),
-  opt = Type.Optional;
-const piece = {
-  source: opt(Type.String()),
-  crop: opt(Type.Array(i, { minItems: 4, maxItems: 4 })),
-  offset: opt(point),
-  flip: opt(Type.Boolean()),
-};
-export const sheetFields = {
-  sheet: opt(
-    Type.Object({
-      template: opt(Type.String()),
-      columns: opt(i),
-      rows: opt(i),
-      step: opt(point),
-      sample: opt(point),
-      rowHeights: opt(Type.Array(i)),
-      region: opt(Type.Array(i, { minItems: 4, maxItems: 4 })),
-      states: opt(
-        Type.Array(
-          Type.Object({
-            name: Type.String(),
-            frames: Type.Array(i),
-            fps: opt(i),
-          }),
-        ),
-      ),
-      mapping: opt(
-        Type.Array(
-          Type.Object({ ...piece, to: i, from: opt(i), anchor: opt(point) }),
-        ),
-      ),
-      layers: opt(
-        Type.Array(
-          Type.Object({ ...piece, frame: opt(i), tint: opt(Type.String()) }),
-        ),
-      ),
-    }, {
-      description:
-        "For a regular grid, supply rows and columns. For a known layout, supply its template.",
-    }),
-  ),
-};
 export async function runArtSheet(
   p: ArtParams,
   ctx: ArtToolContext,
@@ -106,7 +62,8 @@ export async function runArtSheet(
     cache.set(path, image);
     return image;
   };
-  const ref = load(p.reference);
+  const input = load(p.reference);
+  const ref = p.action === "animate" && p.crop ? cut(input, p.crop) : input;
   const source = p.source !== undefined ? load(p.source) : undefined;
   const prepared = simple
     ? prepareAnimation(

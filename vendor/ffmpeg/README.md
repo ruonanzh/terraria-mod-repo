@@ -39,9 +39,9 @@ After replacing a bundled pair, record its new hashes and file sizes.
 node --test scripts/test-battle-video-decoder.mjs scripts/test-battle-video-tool.mjs
 ```
 
-On each platform, use `generate_2d_asset` with `type=town_npc`, `action=process` and `video=process` for a cached walk video.
+On each platform, use `generate_2d_asset` with `type=video` and `action=finish` for a cached walk video.
 Confirm that the tool runs the bundled pair with system FFmpeg absent.
-Reuse the bound project, original reference and video job name. Omit `frames` to check the default selection.
+Reuse the bound project and saved `taskId`. Omit `frames` to check the default selection.
 In `.pi/lib/battle-video-decode.ts`, the decoder selects 8 frames by default and reads the final frame separately.
 In `.pi/lib/battle-video-tool.ts`, check the selected PNGs and compare `tail-check.png` with the first frame and approved pose.
-Use `action=assemble` without `video` to map the selected poses into a sheet. Review the APNG for a multi-frame state with a playback rate.
+Map the selected poses into a sheet locally. Review the APNG for a multi-frame state with a playback rate.

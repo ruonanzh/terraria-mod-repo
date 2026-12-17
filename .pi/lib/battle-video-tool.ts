@@ -13,6 +13,7 @@ import {
   modFile,
   portablePath,
   publish,
+  publishArtOutput,
   readChecked,
   readRequired,
   readArtReference,
@@ -218,10 +219,7 @@ export async function runBattleVideoTool(
     const { isBackground } = validateChromaKey("#ff00ff", palette);
     const frame = (input: unknown, role: string) => {
       if (typeof input !== "string") throw Error("APPROVED_FRAME_REQUIRED");
-      const bytes = readRequired(
-        workspace,
-        modFile(workspace, mod, input, ".png"),
-      );
+      const bytes = readArtReference(workspace, mod, input);
       const check = checkStatic(
         reference,
         bytes,
@@ -280,6 +278,7 @@ export async function runBattleVideoTool(
       JSON.stringify(
         {
           referenceSha256: digest(reference),
+          out: params.videoOut && portablePath(workspace, params.videoOut),
           approvedSha256: digest(frames[0].approved),
           version: 1,
           endpoint,
@@ -347,7 +346,7 @@ export async function runBattleVideoTool(
         taskId,
         request,
         preview: relative("first_frame.png"),
-        next: "Set video=resume. Keep the same job name. Do not submit the job again.",
+        next: "Use action=resume with the saved task ID. Do not submit the job again.",
       };
     } finally {
       if (!durable)
@@ -366,7 +365,8 @@ export async function runBattleVideoTool(
     MAX_METADATA_BYTES,
   );
   const taskId = readRequired(workspace, path("task-id.txt"), 160).toString();
-  if (!validTaskId(taskId)) throw Error("INVALID_TASK");
+  if (!validTaskId(taskId) || (params.taskId && taskId !== params.taskId))
+    throw Error("INVALID_TASK");
   const binding = { taskId, requestSha256: digest(requestBytes) };
   verify("task.json", binding);
   const receipt = JSON.parse(requestBytes.toString());
@@ -400,14 +400,26 @@ export async function runBattleVideoTool(
     save("download.json", { ...binding, sha256: digest(bytes) });
     write("source.mp4", bytes);
   } else verify("download.json", { ...binding, sha256: digest(bytes) });
-  if (params.video === "resume")
+  if (params.video === "resume") {
+    let output = raw;
+    const target =
+      params.videoOut ??
+      (receipt.out && modFile(workspace, mod, receipt.out, ".mp4"));
+    if (target) {
+      const existing = readChecked(workspace, target, MAX_DOWNLOAD_BYTES);
+      output = existing?.equals(bytes)
+        ? portablePath(workspace, target)
+        : publishArtOutput(workspace, target, bytes);
+    }
     return {
       ok: true,
       raw,
+      path: output,
       request,
       taskId,
-      next: "Set video=process. Specify the source frame indices in frames.",
+      next: "Use action=finish with the saved task ID and frame indices.",
     };
+  }
   const decoded = await decodeBattleVideo(
     await findVideoDecoder(signal),
     path("source.mp4"),
@@ -516,7 +528,9 @@ export async function runBattleVideoTool(
     samples,
     approved,
     receipt.palette,
-    /\b(?:walk(?:s|ing|ed)?|strid(?:e|es|ing))\b/i.test(receipt.text?.text ?? ""),
+    /\b(?:walk(?:s|ing|ed)?|strid(?:e|es|ing))\b/i.test(
+      receipt.text?.text ?? "",
+    ),
     target.block,
     target.origin,
   );

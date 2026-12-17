@@ -2,12 +2,13 @@ import { realpathSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { toolFailure } from "./mod-artifacts.ts";
-import { Type } from "typebox";
 import type { ArtParams } from "./static-art-tool.ts";
 import { validateItemPreview } from "./art-item-preview.ts";
 import { decodePng } from "./art-png.ts";
+import { unfakeVisiblePalette } from "./art-unfake.ts";
 import {
   createPaletteSwatch,
+  fitReference,
   prepareStaticReference,
   measureGrid,
 } from "./static-art.ts";
@@ -61,29 +62,6 @@ export function artCanvas(
   return [canvas[0], canvas[1]];
 }
 
-export const generationFields = {
-  pose: Type.Optional(Type.Boolean()),
-  canvas: Type.Optional(
-    Type.Array(Type.Integer(), {
-      minItems: 2,
-      maxItems: 2,
-      description:
-        "Use canvas with action=refs without a sheet or with action=generate for a static image. Specify [width,height] in pixels. Omit canvas to fit the reference automatically.",
-    }),
-  ),
-  video: Type.Optional(
-    Type.Union([
-      Type.Literal("submit"),
-      Type.Literal("resume"),
-      Type.Literal("process"),
-    ]),
-  ),
-  frames: Type.Optional(
-    Type.Array(Type.Integer({ minimum: 0 }), { minItems: 1, maxItems: 32 }),
-  ),
-  lastFrame: Type.Optional(Type.String()),
-};
-
 export async function runArtGeneration(
   params: ArtParams,
   ctx: ArtToolContext,
@@ -122,14 +100,23 @@ export async function runArtGeneration(
       params.name ?? (out && createHash("sha256").update(out).digest("hex"));
     const job = jobPath(workspace, mod, "art-", name);
 
-    const source = readArtReference(workspace, mod, params.reference);
-    const grid = measureGrid(source, params.block);
+    const source = fitReference(
+      readArtReference(workspace, mod, params.reference),
+      params.size,
+    );
+    let grid = measureGrid(source, params.block);
+    if (params.type === "image" && grid.uncertain)
+      grid = measureGrid(source, 1);
     validateItemPreview(params, grid.width, grid.height);
     if (!grid.visible) throw Error("EMPTY_REFERENCE");
     if (grid.uncertain) throw Error("VERIFY_GRID");
     const canvas = artCanvas(grid.width, grid.height, params.canvas);
     const { png, geometry } = prepareStaticReference(source, canvas);
-    const palette = getPalette(workspace, mod, params.palette);
+    const palette =
+      getPalette(workspace, mod, params.palette) ??
+      (params.type === "image"
+        ? await unfakeVisiblePalette(decodePng(source), signal)
+        : undefined);
     if (!palette || palette.length > 256) throw new Error("PALETTE_REQUIRED");
     const references = [{ name: "style.png", bytes: png }];
     const identity = readPlayerReference(workspace, mod, params.playerRef);
@@ -238,7 +225,7 @@ export async function runArtGeneration(
           mod,
           {
             modDir: params.modDir,
-            type: params.type,
+            type: params.type === "image" ? "static" : params.type,
             reference: params.reference,
             name: params.name,
             action: "process",

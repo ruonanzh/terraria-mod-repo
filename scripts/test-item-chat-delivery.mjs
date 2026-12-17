@@ -171,11 +171,12 @@ async function fixture(t) {
       itemBindings = [{ key: "Coast/Cake", kind: "static" }],
     ) => {
       await validate(cwd, mod, src, itemBindings);
-      await hooks.get("tool_result")?.(
+      return hooks.get("tool_result")?.(
         {
           parentToolCallId: "codemode",
           toolName: "validate_mod",
           input: { modDir },
+          content: [{ type: "text", text: "PASS: fixture" }],
           details: { ok: true },
           isError: false,
         },
@@ -188,6 +189,31 @@ async function fixture(t) {
     },
   };
 }
+test("validation creates a card from a finished item without a legacy art call", async (t) => {
+  const f = await fixture(t);
+  f.switchSession();
+  await f.start();
+  const result = await f.validate();
+  assert.equal(result.content[0].text, "PASS: fixture");
+  assert.match(
+    result.content[1].text,
+    /!\[Item preview\].*\[Art Card\].*\[Finished PNG\].*Cake\.png/s,
+  );
+  const [message] = await f.settle();
+  assert.match(message.content, /Art Card/);
+  assert.match(message.content, /Item preview/);
+  assert.doesNotMatch(message.content, /Joy/);
+});
+
+test("validation links can be sent directly without an extra card", async (t) => {
+  const f = await fixture(t);
+  const result = await f.validate();
+  const links = result.content[1].text;
+  assert.ok(links.includes(markdownPath(f.chosen.card)));
+  assert.ok(!links.includes(markdownPath(f.other.card)));
+  assert.deepEqual(await f.settle(links), []);
+});
+
 test("nested validation delivers only the confirmed item after proposal, once", async (t) => {
   const f = await fixture(t);
   await f.validate();
@@ -360,12 +386,15 @@ for (const mode of ["cache", "copy", "changed copy", "wrong key"])
     },
   );
 
-test("an abort that bypasses the boundary clears proposals", async (t) => {
+test("an abort clears proposals and a fresh validation reviews only the bound PNG", async (t) => {
   const f = await fixture(t);
   await f.abort();
   await f.start();
   await f.validate();
-  assert.deepEqual(await f.settle(), []);
+  const [message] = await f.settle();
+  assert.match(message.content, /Cake\.png/);
+  assert.ok(!message.content.includes(markdownPath(f.chosen.card)));
+  assert.ok(!message.content.includes(markdownPath(f.other.card)));
 });
 test("a preview link is not an inline preview", async (t) => {
   const f = await fixture(t);

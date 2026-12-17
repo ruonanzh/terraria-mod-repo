@@ -45,50 +45,22 @@ test("Delivery traces final textures and excludes unused alternatives", () => {
   assert.match(page, /In chat.*Art Card.*finished PNG.*separately/);
 });
 
-test("A C# vanilla key alone gets a full food check and card", () => {
-  const reuse = section("2d-item", "Reuse a vanilla texture");
-  assert.match(reuse, /omit the `Terraria\/` prefix/i);
-  assert.match(reuse, /action=check.*type for that game view/);
-  const key = reuse.match(/`Terraria\/(Images\/Item_4015)`/)[1];
-  assert.deepEqual(JSON.parse(reuse.match(/`({.*})`/)[1]), {
-    action: "extract",
-    source: "vanilla",
-    key,
-  });
+test("the item skill connects vanilla extraction, food and bound cards", () => {
+  const art = skill("2d-item");
+  assert.match(art, /For a vanilla binding, extract the matching PNG first/);
   assert.match(
-    reuse,
-    /full PNG.*`items\[0\].png` for both `reference` and `source`/,
+    art,
+    /After validation, use the Art Card for the bound item texture/,
   );
-  assert.match(reuse, /three rows.*type=food/);
-  const call = JSON.parse(
-    section("2d-item", "Food states").match(/```json\s+({.*})/)[1],
+  assert.match(
+    section("2d-item", "Food states"),
+    /inventory icon, held food and plated food/,
   );
-  assert.equal(call.type, "food");
-  assert.equal(call.action, "check");
-  for (const path of [call.reference, call.source])
-    assert.ok(skill("2d-item").includes("| `" + path + "` |"));
 });
 
-test("Static item recolors and fallback checks produce item cards", () => {
-  const text = section("2d-item", "Static item");
-  const calls = [...text.matchAll(/```json\s+({.*})/g)].map((m) =>
-    JSON.parse(m[1]),
-  );
-  assert.deepEqual(
-    calls.find((c) => c.action === "recolor"),
-    {
-      action: "recolor",
-      type: "item",
-      modDir: "your_mods/<mod_directory_name>",
-      reference: "<reference_png>",
-      name: "<item_name>",
-      mode: "hue",
-      targetColor: "#3366ff",
-    },
-  );
-  assert.match(text, /Keep `type=item`.*color settings/);
-  assert.match(text, /item card is missing.*action=check.*finished PNG/);
-  const check = calls.find((c) => c.action === "check");
-  assert.equal(check.type, "item");
-  assert.equal(check.source, "<finished_png>");
+test("item art delegates local effects and uses actual frame timing", () => {
+  const art = skill("2d-item");
+  assert.match(art, /process_2d_asset/);
+  assert.match(art, /DrawAnimationVertical\(ticksPerFrame, frames\)/);
+  assert.match(art, /Send the preview and item card link/);
 });
