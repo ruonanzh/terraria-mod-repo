@@ -53,6 +53,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "mod-creator",
     "mod-installer",
     "mod-page",
+    "recipe",
     "setup-workspace",
   ]);
   for (const name of skills)
