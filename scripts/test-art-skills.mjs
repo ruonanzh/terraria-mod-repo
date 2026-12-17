@@ -67,15 +67,20 @@ test('Art overview covers design approval, integration and review', () => {
     assert.ok(text.includes(term), term)
   }
 })
-test('Item art explains shared textures and vanilla extraction', () => {
+test('Item art explains shared textures', () => {
   const text = read('2d-item')
-  const shared = text.split('## Shared textures')[1].split('## Select the original')[0].trim()
+  const shared = text.split('## Shared textures')[1].split('\n## ')[0].trim()
   assert.match(shared, /Inventory icons, world drops and held items may share the same texture/)
   assert.match(shared, /all three places/)
   assert.doesNotMatch(shared, /SKILL[.]md|[.]cs\b/)
-  for (const term of ['find_game_asset', 'vanilla', 'extract', 'Images/Item_75']) {
-    assert.ok(text.includes(term), term)
-  }
+})
+test('Item art distinguishes replacements from searches for new references', () => {
+  const reference = read('2d-item').split('## Find a reference')[1]?.split('\n## ')[0]
+  assert.ok(reference)
+  assert.match(reference, /replacement, use the original texture/)
+  assert.match(reference, /new item, search for similar vanilla items with `find_game_asset`/)
+  assert.match(reference, /no exact match, try related names, shapes, materials or uses/)
+  assert.match(reference, /Preview candidates together/)
 })
 test('Item review covers in-game visuals and stays within art scope', () => {
   const text = read('2d-item').toLowerCase()

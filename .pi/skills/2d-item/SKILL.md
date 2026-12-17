@@ -13,13 +13,15 @@ For a specification question, give the texture key, dimensions and sampled frame
 Inventory icons, world drops and held items may share the same texture.
 Replacing that texture can change how the item looks in all three places.
 
-## Select the original
+## Find a reference
 
-For a replacement, extract the exact target. For a new item, choose an original with a similar use, silhouette and material.
-For example, call `find_game_asset` with `{"action":"extract","source":"vanilla","key":"Images/Item_75"}`.
-Use the full-size PNG path from `items[0].png` for the original sheet.
-The 75 in the key is a game item number. For extraction by `id`, copy the search result ID.
-For a replacement that preserves the existing sheet layout, keep the complete sheet as the reference.
+For a replacement, use the original texture.
+
+For a new item, search for similar vanilla items with `find_game_asset`.
+If there is no exact match, try related names, shapes, materials or uses.
+Preview candidates together and choose the closest visual reference.
+
+For example, for a roast duck wrap, search for roast duck and burritos.
 
 ## Static item
 
