@@ -79,6 +79,22 @@ test("the item skill connects vanilla extraction, food and bound cards", () => {
 test("item art delegates local effects and uses actual frame timing", () => {
   const art = skill("2d-item");
   assert.match(art, /process_2d_asset/);
-  assert.match(art, /DrawAnimationVertical\(ticksPerFrame, frames\)/);
-  assert.match(art, /Set `"preview":"item"`/);
+  assert.match(art, /"preview"\s*:\s*"item"/);
+  const blocks = [...art.matchAll(/```csharp\r?\n([\s\S]*?)```/g)];
+  const animation = blocks.map((match) => match[1]).find((code) =>
+    /ItemID\.Sets\.AnimatesAsSoul\[Type\]\s*=\s*true/.test(code),
+  );
+  assert.ok(animation, "Missing dropped item animation example");
+  assert.match(animation, /SetStaticDefaults\s*\(\s*\)/);
+  const registration = animation.match(
+    /Main\.RegisterItemAnimation\(\s*Type,\s*new\s+DrawAnimationVertical\(([^)]+)\)\s*\)/,
+  );
+  assert.ok(registration, "Missing vertical animation registration");
+  const [ticks, frames] = registration[1].split(",").map((arg) => arg.trim());
+  for (const value of [ticks, frames]) {
+    assert.ok(value, "Expected both frame timing and frame count");
+    assert.match(value, /^(?:[1-9]\d*|[a-z_]\w*)$/i);
+  }
+  assert.match(art, /frame count/i);
+  assert.match(art, /ticks per frame/i);
 });

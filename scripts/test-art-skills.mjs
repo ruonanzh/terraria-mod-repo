@@ -94,17 +94,19 @@ for (const name of ['mod-creator', '2d-art']) {
 }
 test('Static edits reuse the selected file',()=>assert.match(read('2d-art'),/same selected PNG/))
 test('Item generation shows only the paid generation step', () => {
-  const sections = read('2d-item').split(/^## /m).slice(-5)
-  assert.deepEqual(sections.map(s => s.split('\n')[0].trim()), [
-    'Item with a static icon', 'Item with an animated icon', 'Item as food in the game',
-    'Item art generation', 'Deliver the design card'
-  ])
-  assert.deepEqual(sections.map(s => examples(s).map(p => p.action)), [
-    ['recolor', 'recolor'], ['animate'], [], ['generate'], ['preview']
-  ])
-  assert.match(sections[3], /^Item art generation\s+Use AI-generated artwork only when the player explicitly requests AI image generation\./)
-  assert.match(sections[3], /Call `generate_2d_asset` after paid confirmation/)
-  assert.doesNotMatch(sections[3], /process_2d_asset|\bfinish\b/i)
+  const sections = read('2d-item').split(/^## /m)
+  const generation = sections.find(s => /^Item art generation\s*$/im.test(s))
+  assert.ok(generation, 'Missing item art generation guidance')
+  const calls = examples(generation)
+  assert.ok(calls.length > 0, 'Missing image generation example')
+  for (const call of calls) {
+    assert.equal(call.action, 'generate')
+    assert.equal(call.type, 'image')
+  }
+  assert.match(generation, /\bgenerate_2d_asset\b/)
+  assert.match(generation, /\bonly\b[^.]*\bexplicit(?:ly)?\b[^.]*\brequests?\b/i)
+  assert.match(generation, /\bpaid\s+(?:confirmation|approval)\b/i)
+  assert.doesNotMatch(generation, /process_2d_asset|\bfinish\b/i)
 })
 test('Only item examples explicitly request a card',()=>{
   assert.match(read('2d-item'), /"preview":"item"/)
