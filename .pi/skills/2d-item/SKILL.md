@@ -18,10 +18,17 @@ Replacing that texture can change how the item looks in all three places.
 When the player wants to change the appearance of an existing item, use that item's original texture as the visual reference for the new artwork.
 
 For a new item, search for similar vanilla items with `find_game_asset`.
-If there is no exact match, try related names, shapes, materials or uses.
-Preview candidates together and choose the closest visual reference.
+Search returns up to 10 candidates ranked by name relevance.
+A higher `score` means a closer name match.
 
-For example, for a roast duck wrap, search for roast duck and burritos.
+For example, to find a reference for a roast duck wrap:
+
+```json
+{"action":"search","source":"vanilla","type":"Item","query":"roast duck wrap"}
+```
+
+Preview promising candidates together and choose the closest visual reference.
+If none are suitable, try related names, shapes, materials or uses.
 
 ## Item with a static icon
 

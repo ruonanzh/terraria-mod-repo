@@ -26,6 +26,7 @@ test('Finish uses cached image and avoids resubmission',()=>{
 })
 
 import register from '../.pi/extensions/generate-2d-asset.ts'
+import findAsset from '../.pi/extensions/find-game-asset.ts'
 import processArt from '../.pi/extensions/process-2d-asset.ts'
 import { layout } from '../.pi/lib/art-layout.ts'
 const routes = {
@@ -79,8 +80,13 @@ test('Item art distinguishes replacements from searches for new references', () 
   assert.ok(reference)
   assert.match(reference, /change the appearance of an existing item, use that item's original texture as the visual reference/)
   assert.match(reference, /new item, search for similar vanilla items with `find_game_asset`/)
-  assert.match(reference, /no exact match, try related names, shapes, materials or uses/)
-  assert.match(reference, /Preview candidates together/)
+  assert.match(reference, /up to 10 candidates ranked by name relevance/)
+  assert.match(reference, /higher `score` means a closer name match/)
+  assert.deepEqual(examples(reference), [
+    {action: 'search', source: 'vanilla', type: 'Item', query: 'roast duck wrap'}
+  ])
+  assert.match(reference, /Preview promising candidates together/)
+  assert.match(reference, /none are suitable, try related names, shapes, materials or uses/)
 })
 test('Item review covers in-game visuals and stays within art scope', () => {
   const text = read('2d-item').toLowerCase()
@@ -108,7 +114,7 @@ test('Item generation separates paid artwork and finishing from local effects', 
 })
 test('Only item examples explicitly request a card',()=>{
   assert.match(read('2d-item'), /"preview":"item"/)
-  for (const p of examples(read('2d-item'))) assert.equal(p.preview,'item')
+  for (const p of examples(read('2d-item'))) assert.equal(p.preview, p.action === 'search' ? undefined : 'item')
   for (const p of examples(read('2d-static'))) assert.equal(p.preview,undefined)
 })
 test('Item cards distinguish simulation from client checks',()=>{
@@ -140,9 +146,9 @@ for(const [name,[type,template,width,height]] of Object.entries(routes)){
 }
 test('All examples use public tool parameters',()=>{
  const tools={}
- for(const load of [register,processArt])load({registerTool(t){tools[t.name]=t.parameters.properties??t.parameters}})
+ for(const load of [register,processArt,findAsset])load({registerTool(t){tools[t.name]=t.parameters.properties??t.parameters}})
  for(const call of pages.flatMap(name=>examples(read('2d-'+name)))){
-  const fields=tools[call.type?'generate_2d_asset':'process_2d_asset']
+  const fields=tools[call.action==='search'?'find_game_asset':call.type?'generate_2d_asset':'process_2d_asset']
   for(const key of Object.keys(call))assert.ok(Object.hasOwn(fields,key),key)
   if(call.action==='generate')assert.ok(call.reference&&call.prompt&&call.out)
   if(!call.type)assert.ok(call.source && (call.action==='preview' || call.out))
