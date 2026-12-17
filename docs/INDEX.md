@@ -1,5 +1,7 @@
 # Terraria references
 
+- [Game data tables](game-data/INDEX.md) for item and NPC IDs, equipment, bosses, recipes, ingredients and crafting stations in tModLoader.
+
 - [tModLoader hooks](tml.md) for inventory effects, recipes, stack limits, dialogue, shops, UI and music. Includes offline lookup.
 
 - [Vanilla pack](../reference/example_mod/resource_pack/pack/) for an English menu label. Compare UI.ResourcePacks with UI.Workshop in the current build.

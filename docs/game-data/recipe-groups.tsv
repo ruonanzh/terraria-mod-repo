@@ -1,0 +1,25 @@
+id	key	representative	members
+0	Birds	2015:Bird	2015:Bird|2016:BlueJay|2017:Cardinal
+1	Scorpions	2157:Scorpion	2156:BlackScorpion|2157:Scorpion
+2	Squirrels	2018:Squirrel	2018:Squirrel|3563:SquirrelRed
+3	Bugs	3194:Buggy	3192:Grubby|3193:Sluggy|3194:Buggy
+4	Ducks	2123:Duck	2122:MallardDuck|2123:Duck
+5	Butterflies	1998:SulphurButterfly	1994:MonarchButterfly|1995:PurpleEmperorButterfly|1996:RedAdmiralButterfly|1997:UlyssesButterfly|1998:SulphurButterfly|1999:TreeNymphButterfly|2000:ZebraSwallowtailButterfly|2001:JuliaButterfly
+6	Fireflies	1992:Firefly	1992:Firefly|2004:LightningBug
+7	Snails	2006:Snail	2006:Snail|2007:GlowingSnail
+8	Dragonflies	4334:BlackDragonfly	4334:BlackDragonfly|4335:BlueDragonfly|4336:GreenDragonfly|4337:OrangeDragonfly|4338:RedDragonfly|4339:YellowDragonfly
+9	Turtles	4464:Turtle	4464:Turtle|4465:TurtleJungle
+10	Macaws	5212:ScarletMacaw	5212:ScarletMacaw|5300:BlueMacaw
+11	Cockatiels	5312:YellowCockatiel	5312:YellowCockatiel|5313:GrayCockatiel
+12	Cloud Balloons	399:CloudinaBalloon	399:CloudinaBalloon|1250:BlueHorseshoeBalloon
+13	Blizzard Balloons	1163:BlizzardinaBalloon	1163:BlizzardinaBalloon|1251:WhiteHorseshoeBalloon
+14	Sandstorm Balloons	983:SandstorminaBalloon	983:SandstorminaBalloon|1252:YellowHorseshoeBalloon
+15	Guide to Critter Companionship	4767:DontHurtCrittersBook	4767:DontHurtCrittersBook|5453:DontHurtCrittersBookInactive
+16	Guide to Nature Preservation	5309:DontHurtNatureBook	5309:DontHurtNatureBook|5454:DontHurtNatureBookInactive
+17	Fruit	4009:Apple	4009:Apple|4282:Apricot|4283:Banana|4284:BlackCurrant|4285:BloodOrange|4286:Cherry|4287:Coconut|4288:Dragonfruit|4289:Elderberry|4290:Grapefruit|4291:Lemon|4292:Mango|4293:Peach|4294:Pineapple|4295:Plum|4296:Rambutan|4297:Starfruit|5277:SpicyPepper|5278:Pomegranate
+18	Balloons	3738:SillyBalloonGreen	3736:SillyBalloonPink|3737:SillyBalloonPurple|3738:SillyBalloonGreen
+19	Wood	9:Wood	9:Wood|619:Ebonwood|620:RichMahogany|621:Pearlwood|911:Shadewood|1729:SpookyWood|2503:BorealWood|2504:PalmWood|5215:AshWood
+20	Sand	169:SandBlock	169:SandBlock|370:EbonsandBlock|408:PearlsandBlock|1246:CrimsandBlock|3272:HardenedSand|3274:CorruptHardenedSand|3275:CrimsonHardenedSand|3338:HallowHardenedSand
+21	IronBar	22:IronBar	22:IronBar|704:LeadBar
+22	Fragment	3458:FragmentSolar	3456:FragmentVortex|3457:FragmentNebula|3458:FragmentSolar|3459:FragmentStardust
+23	PressurePlate	852:BluePressurePlate	529:RedPressurePlate|541:GreenPressurePlate|542:GrayPressurePlate|543:BrownPressurePlate|852:BluePressurePlate|853:YellowPressurePlate|1151:LihzahrdPressurePlate|4261:OrangePressurePlate

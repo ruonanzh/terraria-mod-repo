@@ -1,0 +1,54 @@
+{
+  "game": "v1.4.4.9",
+  "loader": "2026.10.3.1",
+  "tables": {
+    "items": {
+      "rows": 5455,
+      "sha256": "7ca6e96e2741d9ea5854119cddb4ee9f2f50bc331088c1e3522b1624c269c247"
+    },
+    "equipment": {
+      "rows": 1104,
+      "sha256": "a4f479fdb8d533b14eb2ec22e17c2e7b7fc7beb8b5cdac2d18d6aa19f3731689"
+    },
+    "foods": {
+      "rows": 84,
+      "sha256": "ef59493b9e987b1207031baedb01d43ab7163f508d6ec13dc73b3b263b051a10"
+    },
+    "npcs": {
+      "rows": 752,
+      "sha256": "95866e0b503c61063cd00cffaa278ca7c2bedea9a4ea6f0bf8c187be549a1687"
+    },
+    "enemies": {
+      "rows": 598,
+      "sha256": "ccf6f7c2451d9f8e64228b0a9a275ef41c155a4c5e6268cfd60019a25ad94145"
+    },
+    "bosses": {
+      "rows": 27,
+      "sha256": "866672aa123e57c273f9f326c14ed897fdcd297cb033fb4d062f1017c0c7534b"
+    },
+    "projectiles": {
+      "rows": 1021,
+      "sha256": "9fc8a337ebc50e4285b4056821adddbe2959f1b8565edbbba835f32c228ba528"
+    },
+    "buffs": {
+      "rows": 354,
+      "sha256": "baf922601e0599efcdfbad7cbeeb527946a1eef0005b2827096ee76e1f4c0382"
+    },
+    "tiles": {
+      "rows": 693,
+      "sha256": "ca26566930eae122f0c879d5b75715eaf3d0e7556e7785d235eb075578425fef"
+    },
+    "walls": {
+      "rows": 346,
+      "sha256": "d93ea4880a7e669aabcbe2a764115c515cd867197767b07ea57d5c013dd1aac3"
+    },
+    "recipe-groups": {
+      "rows": 24,
+      "sha256": "951a303236c6003e6520992834b0d6cbbf06414feb8a28edb0a900ebccef12df"
+    },
+    "recipes": {
+      "rows": 2940,
+      "sha256": "a9acb9621f4f23c062ece025e5b676290842660f6ed90c77b3702c086f063e44"
+    }
+  }
+}

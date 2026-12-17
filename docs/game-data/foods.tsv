@@ -1,0 +1,85 @@
+id	key	en	zh	maxStack	value	rare	width	height	material	pickup	food	consumable	healLife	healMana	buffType	buffTime	damage	damageClass	defense	useStyle	useTime	useAnimation	mana	shoot	ammo	useAmmo	pick	axe	hammer	createTile	createWall	accessory	vanity	headSlot	bodySlot	legSlot	wingSlot	mountType	dye	hairDye
+353	Ale	Ale	麦芽酒	9999	100	0	22	22	true	false	true	true	0	0	25	7200	-1	DefaultDamageClass	0	9	17	17	0	0	353	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+357	BowlofSoup	Bowl of Soup	鱼菇汤	9999	10000	2	22	22	false	false	true	true	0	0	206	28800	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+967	Marshmallow	Marshmallow	棉花糖	9999	100	0	12	12	true	false	true	true	0	0	26	3600	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+969	CookedMarshmallow	Cooked Marshmallow	熟棉花糖	9999	200	1	12	12	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+1787	PumpkinPie	Pumpkin Pie	南瓜饼	9999	1000	2	22	22	false	false	true	true	0	0	206	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+1911	ChristmasPudding	Christmas Pudding	圣诞布丁	9999	1000	3	22	22	false	false	true	true	0	0	207	14400	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+1912	Eggnog	Eggnog	蛋酒	9999	40	0	22	22	false	false	true	true	80	0	0	0	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+1919	SugarCookie	Sugar Cookie	蜜糖饼干	9999	2500	3	22	22	false	false	true	true	0	0	207	14400	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+1920	GingerbreadCookie	Gingerbread Cookie	姜饼	9999	2500	3	22	22	false	false	true	true	0	0	207	14400	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+2266	Sake	Sake	清酒	9999	500	1	22	22	false	false	true	true	0	0	25	14400	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+2267	PadThai	Pad Thai	泰式炒面	9999	5500	2	22	22	false	false	true	true	0	0	206	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+2268	Pho	Pho	越南河粉	9999	7500	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+2425	CookedFish	Cooked Fish	熟鱼	9999	2500	1	22	22	false	false	true	true	0	0	26	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+2426	CookedShrimp	Cooked Shrimp	熟虾	9999	7500	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+2427	Sashimi	Sashimi	生鱼片	9999	2500	2	22	22	false	false	true	true	0	0	206	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+3195	GrubSoup	Grub Soup	蛆虫汤	9999	10000	2	22	22	false	false	true	true	0	0	206	50400	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+3532	Bacon	Bacon	培根	9999	50000	4	22	22	false	false	true	true	0	0	207	86400	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4009	Apple	Apple	苹果	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4010	ApplePieSlice	Apple Pie Slice	苹果派切片	1	0	0	0	0	false	false	true	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4011	ApplePie	Apple Pie	苹果派	9999	30000	4	22	22	false	false	true	true	0	0	207	57600	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4012	BananaSplit	Banana Split	香蕉船	9999	10000	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4013	BBQRibs	BBQ Ribs	烧烤排骨	9999	50000	4	22	22	false	false	true	true	0	0	207	86400	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4014	BunnyStew	Bunny Stew	炖兔兔	9999	10000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4015	Burger	Burger	汉堡	9999	20000	3	22	22	false	false	true	true	0	0	207	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4016	ChickenNugget	Chicken Nugget	鸡块	9999	20000	2	22	22	false	false	true	true	0	0	206	50400	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4017	ChocolateChipCookie	Chocolate Chip Cookie	巧克力曲奇饼干	9999	30000	3	22	22	false	false	true	true	0	0	206	72000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4018	CreamSoda	Cream Soda	奶油苏打	9999	20000	3	22	22	false	false	true	true	0	0	206	57600	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4019	Escargot	Escargot	食用蜗牛	9999	10000	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4020	FriedEgg	Fried Egg	煎蛋	9999	20000	2	22	22	false	false	true	true	0	0	206	50400	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4021	Fries	Fries	炸薯条	9999	10000	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4022	GoldenDelight	Golden Delight	金怡口	9999	500000	6	22	22	false	false	true	true	0	0	207	172800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4023	Grapes	Grapes	葡萄	9999	20000	3	22	22	true	false	true	true	0	0	206	57600	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4024	GrilledSquirrel	Grilled Squirrel	烤松鼠	9999	10000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4025	Hotdog	Hotdog	热狗	9999	30000	3	22	22	false	false	true	true	0	0	207	43200	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4026	IceCream	Ice Cream	冰淇淋	9999	20000	2	22	22	false	false	true	true	0	0	206	50400	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4027	Milkshake	Milkshake	奶昔	9999	30000	4	22	22	false	false	true	true	0	0	207	57600	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4028	Nachos	Nachos	玉米片	9999	20000	3	22	22	false	false	true	true	0	0	206	57600	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4029	Pizza	Pizza	披萨	9999	20000	3	22	22	false	false	true	true	0	0	207	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4030	PotatoChips	Potato Chips	薯片	9999	15000	2	22	22	false	false	true	true	0	0	26	90000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4031	RoastedBird	Roasted Bird	烤鸟	9999	10000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4032	RoastedDuck	Roasted Duck	烤鸭	9999	10000	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4033	SauteedFrogLegs	Sauteed Frog Legs	炒蛙腿	9999	5000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4034	SeafoodDinner	Seafood Dinner	海鲜大餐	9999	5000	2	22	22	false	false	true	true	0	0	206	50400	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4035	ShrimpPoBoy	Shrimp Po' Boy	鲜虾三明治	9999	25000	3	22	22	false	false	true	true	0	0	206	64800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4036	Spaghetti	Spaghetti	意大利面	9999	20000	3	22	22	false	false	true	true	0	0	207	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4037	Steak	Steak	牛排	9999	30000	4	22	22	false	false	true	true	0	0	207	57600	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4282	Apricot	Apricot	杏	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4283	Banana	Banana	香蕉	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4284	BlackCurrant	Blackcurrant	黑醋栗	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4285	BloodOrange	Blood Orange	血橙	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4286	Cherry	Cherry	樱桃	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4287	Coconut	Coconut	椰子	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4288	Dragonfruit	Dragon Fruit	火龙果	9999	10000	2	22	22	true	false	true	true	0	0	206	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4289	Elderberry	Elderberry	接骨木果	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4290	Grapefruit	Grapefruit	葡萄柚	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4291	Lemon	Lemon	柠檬	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4292	Mango	Mango	芒果	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4293	Peach	Peach	桃子	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4294	Pineapple	Pineapple	菠萝	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4295	Plum	Plum	李子	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4296	Rambutan	Rambutan	红毛丹	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4297	Starfruit	Star Fruit	杨桃	9999	10000	2	22	22	true	false	true	true	0	0	206	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4403	LobsterTail	Lobster Tail	龙虾尾	9999	10000	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4411	ShuckedOyster	Shucked Oyster	去壳牡蛎	9999	10000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4614	AppleJuice	Apple Juice	苹果汁	9999	10000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4615	GrapeJuice	Grape Juice	葡萄汁	9999	40000	4	22	22	false	false	true	true	0	0	207	57600	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4616	Lemonade	Lemonade	柠檬水	9999	10000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4617	BananaDaiquiri	Frozen Banana Daiquiri	冰冻香蕉代基里	9999	10000	1	22	22	false	false	true	true	0	0	26	54000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4618	PeachSangria	Peach Sangria	桃子果酒	9999	10000	1	22	22	false	false	true	true	0	0	26	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4619	PinaColada	Piña Colada	椰林飘香	9999	20000	2	22	22	false	false	true	true	0	0	26	72000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4620	TropicalSmoothie	Tropical Smoothie	热带奶昔	9999	20000	2	22	22	false	false	true	true	0	0	26	72000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4621	BloodyMoscato	Bloody Moscato	血腥麝香葡萄	9999	20000	2	22	22	false	false	true	true	0	0	26	72000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4622	SmoothieofDarkness	Smoothie of Darkness	暗黑奶昔	9999	20000	2	22	22	false	false	true	true	0	0	26	72000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4623	PrismaticPunch	Prismatic Punch	七彩潘趣酒	9999	20000	3	22	22	false	false	true	true	0	0	206	72000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4624	FruitJuice	Fruit Juice	果汁	9999	20000	1	22	22	false	false	true	true	0	0	26	54000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+4625	FruitSalad	Fruit Salad	水果沙拉	9999	30000	2	22	22	false	false	true	true	0	0	26	90000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5009	Teacup	Teacup	茶杯	9999	20	1	22	22	false	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5041	MilkCarton	Carton of Milk	盒装牛奶	9999	10000	2	22	22	false	false	true	true	0	0	26	72000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5042	CoffeeCup	Coffee	咖啡	9999	10000	2	22	22	false	false	true	true	0	0	206	36000	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5092	MonsterLasagna	Monster Lasagna	怪物千层面	9999	5000	2	22	22	false	false	true	true	0	0	206	28800	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5093	FroggleBunwich	Froggle Bunwich	蛙腿三明治	9999	10000	2	22	22	false	false	true	true	0	0	206	21600	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5275	JojaCola	Joja Cola	可咂可乐	9999	125	0	22	22	false	false	true	true	0	0	26	7200	-1	DefaultDamageClass	0	9	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5277	SpicyPepper	Spicy Pepper	辣椒	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1
+5278	Pomegranate	Pomegranate	石榴	9999	10000	1	22	22	true	false	true	true	0	0	26	18000	-1	DefaultDamageClass	0	2	17	17	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	-1	0	-1

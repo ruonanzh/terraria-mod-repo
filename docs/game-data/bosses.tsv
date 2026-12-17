@@ -1,0 +1,28 @@
+id	key	en	zh	type	friendly	townNPC	critter	boss	countsAsBoss	lifeMax	damage	defense	aiStyle	width	height	knockBackResist	catchItem
+4	EyeofCthulhu	Eye of Cthulhu	克苏鲁之眼	4	false	false	false	true	false	2800	15	12	4	100	110	0	0
+13	EaterofWorldsHead	Eater of Worlds	世界吞噬怪	13	false	false	false	false	true	150	22	2	6	38	38	0	0
+35	SkeletronHead	Skeletron	骷髅王	35	false	false	false	true	false	4400	32	10	11	80	102	0	0
+50	KingSlime	King Slime	史莱姆王	50	false	false	false	true	false	2000	40	10	15	122	115	0	0
+113	WallofFlesh	Wall of Flesh	血肉墙	113	false	false	false	true	false	8000	50	12	27	120	120	0	0
+125	Retinazer	Retinazer	激光眼	125	false	false	false	true	false	20000	45	10	30	100	110	0	0
+126	Spazmatism	Spazmatism	魔焰眼	126	false	false	false	true	false	23000	50	10	31	100	110	0	0
+127	SkeletronPrime	Skeletron Prime	机械骷髅王	127	false	false	false	true	false	28000	47	24	32	80	102	0	0
+134	TheDestroyer	The Destroyer	毁灭者	134	false	false	false	true	false	80000	70	0	37	47	47	0	0
+222	QueenBee	Queen Bee	蜂王	222	false	false	false	true	false	3400	30	8	43	66	66	0	0
+245	Golem	Golem	石巨人	245	false	false	false	true	false	15000	72	26	45	140	140	0	0
+262	Plantera	Plantera	世纪之花	262	false	false	false	true	false	30000	50	14	51	86	86	0	0
+266	BrainofCthulhu	Brain of Cthulhu	克苏鲁之脑	266	false	false	false	true	false	1250	30	14	54	160	110	0.45	0
+370	DukeFishron	Duke Fishron	猪龙鱼公爵	370	false	false	false	true	false	60000	100	50	69	150	100	0	0
+395	MartianSaucerCore	Martian Saucer	火星飞碟	395	false	false	false	true	false	10000	80	0	76	120	90	0	0
+396	MoonLordHead	Moon Lord	月亮领主	396	false	false	false	true	false	45000	0	50	79	38	56	0	0
+397	MoonLordHand	Moon Lord's Hand	月亮领主手	397	false	false	false	true	false	25000	0	40	78	46	66	0	0
+398	MoonLordCore	Moon Lord's Core	月亮领主心脏	398	false	false	false	true	false	50000	0	70	77	46	66	0	0
+422	LunarTowerVortex	Vortex Pillar	星旋柱	422	false	false	false	false	true	20000	0	20	94	130	270	0	0
+439	CultistBoss	Lunatic Cultist	拜月教邪教徒	439	false	false	false	true	false	32000	50	42	84	24	50	0	0
+493	LunarTowerStardust	Stardust Pillar	星尘柱	493	false	false	false	false	true	20000	0	20	94	130	270	0	0
+507	LunarTowerNebula	Nebula Pillar	星云柱	507	false	false	false	false	true	20000	0	20	94	130	270	0	0
+517	LunarTowerSolar	Solar Pillar	日耀柱	517	false	false	false	false	true	20000	0	20	94	130	270	0	0
+636	HallowBoss	Empress of Light	光之女皇	636	false	false	false	true	false	70000	80	50	120	100	100	0	0
+657	QueenSlimeBoss	Queen Slime	史莱姆皇后	657	false	false	false	true	false	18000	60	26	121	114	100	0	0
+664	TorchGod	The Torch God	火把神	664	false	false	false	true	true	20	0	0	0	0	0	1	0
+668	Deerclops	Deerclops	鹿角怪	668	false	false	false	true	false	7000	20	10	123	60	154	0	0

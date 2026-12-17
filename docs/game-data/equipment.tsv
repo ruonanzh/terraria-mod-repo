@@ -1,0 +1,1105 @@
+id	key	en	zh	maxStack	value	rare	width	height	material	pickup	food	consumable	healLife	healMana	buffType	buffTime	damage	damageClass	defense	useStyle	useTime	useAnimation	mana	shoot	ammo	useAmmo	pick	axe	hammer	createTile	createWall	accessory	vanity	headSlot	bodySlot	legSlot	wingSlot	mountType	dye	hairDye
+15	CopperWatch	Copper Watch	铜表	1	1000	0	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+16	SilverWatch	Silver Watch	银表	1	5000	0	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+17	GoldWatch	Gold Watch	金表	1	10000	1	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+18	DepthMeter	Depth Meter	深度计	1	12500	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+37	Goggles	Goggles	护目镜	1	1000	0	28	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	10	-1	-1	-1	-1	0	-1
+49	BandofRegeneration	Band of Regeneration	再生手环	1	50000	1	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+53	CloudinaBottle	Cloud in a Bottle	云朵瓶	1	50000	1	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+54	HermesBoots	Hermes Boots	赫尔墨斯靴	1	50000	1	28	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+76	CopperGreaves	Copper Greaves	铜护胫	1	1000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	1	-1	-1	0	-1
+77	IronGreaves	Iron Greaves	铁护胫	1	4000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	2	-1	-1	0	-1
+78	SilverGreaves	Silver Greaves	银护胫	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	3	-1	-1	0	-1
+79	GoldGreaves	Gold Greaves	金护胫	1	20000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	4	-1	-1	0	-1
+80	CopperChainmail	Copper Chainmail	铜链甲	1	1250	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	1	-1	-1	-1	0	-1
+81	IronChainmail	Iron Chainmail	铁链甲	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	2	-1	-1	-1	0	-1
+82	SilverChainmail	Silver Chainmail	银链甲	1	12500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	3	-1	-1	-1	0	-1
+83	GoldChainmail	Gold Chainmail	金链甲	1	25000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	4	-1	-1	-1	0	-1
+88	MiningHelmet	Mining Helmet	挖矿头盔	1	40000	1	22	16	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	11	-1	-1	-1	-1	0	-1
+89	CopperHelmet	Copper Helmet	铜头盔	1	750	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	1	-1	-1	-1	-1	0	-1
+90	IronHelmet	Iron Helmet	铁头盔	1	3000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	2	-1	-1	-1	-1	0	-1
+91	SilverHelmet	Silver Helmet	银头盔	1	7500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	3	-1	-1	-1	-1	0	-1
+92	GoldHelmet	Gold Helmet	金头盔	1	15000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	4	-1	-1	-1	-1	0	-1
+100	ShadowGreaves	Shadow Greaves	暗影护胫	1	22500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	5	-1	-1	0	-1
+101	ShadowScalemail	Shadow Scalemail	暗影鳞甲	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	5	-1	-1	-1	0	-1
+102	ShadowHelmet	Shadow Helmet	暗影头盔	1	37500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	5	-1	-1	-1	-1	0	-1
+111	BandofStarpower	Band of Starpower	星力手环	1	75000	1	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+123	MeteorHelmet	Meteor Helmet	流星头盔	1	45000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	6	-1	-1	-1	-1	0	-1
+124	MeteorSuit	Meteor Suit	流星护甲	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	6	-1	-1	-1	0	-1
+125	MeteorLeggings	Meteor Leggings	流星护腿	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	6	-1	-1	0	-1
+128	RocketBoots	Rocket Boots	火箭靴	1	50000	3	28	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+151	NecroHelmet	Necro Helmet	死灵头盔	1	45000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	7	-1	-1	-1	-1	0	-1
+152	NecroBreastplate	Necro Breastplate	死灵胸甲	1	30000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	7	-1	-1	-1	0	-1
+153	NecroGreaves	Necro Greaves	死灵护胫	1	30000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	7	-1	-1	0	-1
+156	CobaltShield	Cobalt Shield	钴护盾	1	87500	2	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+158	LuckyHorseshoe	Lucky Horseshoe	幸运马掌	1	27000	1	20	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+159	ShinyRedBalloon	Shiny Red Balloon	闪亮红气球	1	75000	1	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+187	Flipper	Flipper	脚蹼	1	10000	1	28	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+193	ObsidianSkull	Obsidian Skull	黑曜石骷髅头	1	27000	2	20	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+205	EmptyBucket	Empty Bucket	空桶	9999	0	0	20	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	1	10	14	0	0	0	0	0	0	0	-1	-1	false	false	13	-1	-1	-1	-1	0	-1
+208	JungleRose	Jungle Rose	丛林玫瑰	1	100	0	20	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+211	FeralClaws	Feral Claws	猛爪手套	1	50000	3	20	20	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+212	AnkletoftheWind	Anklet of the Wind	疾风脚镯	1	50000	3	20	20	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+216	Shackle	Shackle	脚镣	1	10000	1	20	20	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+223	NaturesGift	Nature's Gift	大自然的恩赐	1	27000	3	20	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+228	JungleHat	Jungle Hat	丛林帽	1	45000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	8	-1	-1	-1	-1	0	-1
+229	JungleShirt	Jungle Shirt	丛林衣	1	30000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	8	-1	-1	-1	0	-1
+230	JunglePants	Jungle Pants	丛林裤	1	30000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	8	-1	-1	0	-1
+231	MoltenHelmet	Molten Helmet	熔岩头盔	1	45000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	9	-1	-1	-1	-1	0	-1
+232	MoltenBreastplate	Molten Breastplate	熔岩胸甲	1	30000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	9	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	9	-1	-1	-1	0	-1
+233	MoltenGreaves	Molten Greaves	熔岩护胫	1	30000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	9	-1	-1	0	-1
+237	Sunglasses	Sunglasses	墨镜	1	10000	2	28	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	12	-1	-1	-1	-1	0	-1
+238	WizardHat	Wizard Hat	巫师帽	1	10000	2	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	14	-1	-1	-1	-1	0	-1
+239	TopHat	Top Hat	高顶礼帽	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	15	-1	-1	-1	-1	0	-1
+240	TuxedoShirt	Tuxedo Shirt	西装衣	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	10	-1	-1	-1	0	-1
+241	TuxedoPants	Tuxedo Pants	西装裤	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	10	-1	-1	0	-1
+242	SummerHat	Summer Hat	夏日草帽	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	16	-1	-1	-1	-1	0	-1
+243	BunnyHood	Bunny Hood	兔兔兜帽	1	20000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	17	-1	-1	-1	-1	0	-1
+244	PlumbersHat	Plumber's Hat	管道工帽	1	10000	0	18	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	18	-1	-1	-1	-1	0	-1
+245	PlumbersShirt	Plumber's Shirt	管道工衣	1	250000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	11	-1	-1	-1	0	-1
+246	PlumbersPants	Plumber's Pants	管道工背带裤	1	250000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	11	-1	-1	0	-1
+247	HerosHat	Hero's Hat	英雄帽	1	10000	0	18	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	19	-1	-1	-1	-1	0	-1
+248	HerosShirt	Hero's Shirt	英雄衣	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	12	-1	-1	-1	0	-1
+249	HerosPants	Hero's Pants	英雄裤	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	12	-1	-1	0	-1
+250	FishBowl	Fish Bowl	鱼缸	9999	10000	0	12	12	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	282	-1	false	true	20	-1	-1	-1	-1	0	-1
+251	ArchaeologistsHat	Archaeologist's Hat	考古帽	1	10000	0	18	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	21	-1	-1	-1	-1	0	-1
+252	ArchaeologistsJacket	Archaeologist's Jacket	考古夹克	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	13	-1	-1	-1	0	-1
+253	ArchaeologistsPants	Archaeologist's Pants	考古裤	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	13	-1	-1	0	-1
+256	NinjaHood	Ninja Hood	忍者兜帽	1	10000	1	18	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	22	-1	-1	-1	-1	0	-1
+257	NinjaShirt	Ninja Shirt	忍者衣	1	5000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	14	-1	-1	-1	0	-1
+258	NinjaPants	Ninja Pants	忍者裤	1	5000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	14	-1	-1	0	-1
+260	RedHat	Red Hat	红帽	1	1000	0	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	24	-1	-1	-1	-1	0	-1
+262	Robe	Robe	长袍	1	2000	0	18	14	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	15	-1	-1	-1	0	-1
+263	RobotHat	Robot Hat	机器人帽	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	25	-1	-1	-1	-1	0	-1
+264	GoldCrown	Gold Crown	金冠	1	10000	0	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	26	-1	-1	-1	-1	0	-1
+267	GuideVoodooDoll	Guide Voodoo Doll	向导巫毒娃娃	9999	1000	0	14	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+268	DivingHelmet	Diving Helmet	潜水头盔	1	1000	2	20	20	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	27	-1	-1	-1	-1	0	-1
+269	FamiliarShirt	Familiar Shirt	便装衣	1	10000	0	20	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	0	-1	-1	-1	0	-1
+270	FamiliarPants	Familiar Pants	便装裤	1	10000	0	20	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	0	-1	-1	0	-1
+271	FamiliarWig	Familiar Wig	便装假发	1	10000	0	20	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	0	-1	-1	-1	-1	0	-1
+285	Aglet	Aglet	金属带扣	1	25000	1	24	8	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+322	MimeMask	Mime Mask	丑角面具	1	20000	0	20	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	28	-1	-1	-1	-1	0	-1
+325	TheDoctorsShirt	The Doctor's Shirt	博士衣	1	200000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	16	-1	-1	-1	0	-1
+326	TheDoctorsPants	The Doctor's Pants	博士裤	1	200000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	15	-1	-1	0	-1
+371	CobaltHat	Cobalt Hat	钴帽	1	75000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	29	-1	-1	-1	-1	0	-1
+372	CobaltHelmet	Cobalt Helmet	钴头盔	1	75000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	30	-1	-1	-1	-1	0	-1
+373	CobaltMask	Cobalt Mask	钴面具	1	75000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	31	-1	-1	-1	-1	0	-1
+374	CobaltBreastplate	Cobalt Breastplate	钴胸甲	1	60000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	17	-1	-1	-1	0	-1
+375	CobaltLeggings	Cobalt Leggings	钴护腿	1	45000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	16	-1	-1	0	-1
+376	MythrilHood	Mythril Hood	秘银兜帽	1	112500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	32	-1	-1	-1	-1	0	-1
+377	MythrilHelmet	Mythril Helmet	秘银头盔	1	112500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	16	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	33	-1	-1	-1	-1	0	-1
+378	MythrilHat	Mythril Hat	秘银帽	1	112500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	34	-1	-1	-1	-1	0	-1
+379	MythrilChainmail	Mythril Chainmail	秘银链甲	1	90000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	12	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	18	-1	-1	-1	0	-1
+380	MythrilGreaves	Mythril Greaves	秘银护胫	1	67500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	9	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	17	-1	-1	0	-1
+393	Compass	Compass	罗盘	1	12500	1	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+394	DivingGear	Diving Gear	潜水装备	1	100000	4	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+395	GPS	GPS	全球定位系统	1	150000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+396	ObsidianHorseshoe	Obsidian Horseshoe	黑曜石马掌	1	60000	4	24	28	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+397	ObsidianShield	Obsidian Shield	黑曜石护盾	1	100000	4	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+399	CloudinaBalloon	Cloud in a Balloon	云朵气球	1	150000	4	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+400	AdamantiteHeadgear	Adamantite Headgear	精金头饰	1	150000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	35	-1	-1	-1	-1	0	-1
+401	AdamantiteHelmet	Adamantite Helmet	精金头盔	1	150000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	22	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	36	-1	-1	-1	-1	0	-1
+402	AdamantiteMask	Adamantite Mask	精金面具	1	150000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	37	-1	-1	-1	-1	0	-1
+403	AdamantiteBreastplate	Adamantite Breastplate	精金胸甲	1	120000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	16	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	19	-1	-1	-1	0	-1
+404	AdamantiteLeggings	Adamantite Leggings	精金护腿	1	90000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	12	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	18	-1	-1	0	-1
+405	SpectreBoots	Spectre Boots	幽灵靴	1	100000	4	28	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+407	Toolbelt	Toolbelt	工具腰带	1	100000	3	28	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+410	MiningShirt	Mining Shirt	挖矿衣	1	5000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	20	-1	-1	-1	0	-1
+411	MiningPants	Mining Pants	挖矿裤	1	5000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	19	-1	-1	0	-1
+485	MoonCharm	Moon Charm	月光护身符	1	150000	4	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+489	SorcererEmblem	Sorcerer Emblem	巫士徽章	1	100000	4	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+490	WarriorEmblem	Warrior Emblem	战士徽章	1	100000	4	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+491	RangerEmblem	Ranger Emblem	游侠徽章	1	100000	4	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+492	DemonWings	Demon Wings	恶魔之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	1	-1	0	-1
+493	AngelWings	Angel Wings	天使之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	2	-1	0	-1
+497	NeptunesShell	Neptune's Shell	海神贝壳	1	375000	5	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+503	ClownHat	Clown Hat	小丑帽	1	20000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	40	-1	-1	-1	-1	0	-1
+504	ClownShirt	Clown Shirt	小丑衣	1	10000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	23	-1	-1	-1	0	-1
+505	ClownPants	Clown Pants	小丑裤	1	10000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	22	-1	-1	0	-1
+532	StarCloak	Star Cloak	星星斗篷	1	100000	4	20	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+535	PhilosophersStone	Philosopher's Stone	点金石	1	100000	4	12	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+536	TitanGlove	Titan Glove	泰坦手套	1	100000	4	12	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+551	HallowedPlateMail	Hallowed Plate Mail	神圣板甲	1	200000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	15	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	24	-1	-1	-1	0	-1
+552	HallowedGreaves	Hallowed Greaves	神圣护胫	1	150000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	11	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	23	-1	-1	0	-1
+553	HallowedHelmet	Hallowed Helmet	神圣头盔	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	9	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	41	-1	-1	-1	-1	0	-1
+554	CrossNecklace	Cross Necklace	十字项链	1	100000	4	20	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+555	ManaFlower	Mana Flower	魔力花	1	50000	4	20	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+558	HallowedHeadgear	Hallowed Headgear	神圣头饰	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	42	-1	-1	-1	-1	0	-1
+559	HallowedMask	Hallowed Mask	神圣面具	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	24	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	43	-1	-1	-1	-1	0	-1
+562	MusicBoxOverworldDay	Music Box (Overworld Day)	八音盒（人间日）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+563	MusicBoxEerie	Music Box (Eerie)	八音盒（恐惧）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+564	MusicBoxNight	Music Box (Night)	八音盒（暗夜）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+565	MusicBoxTitle	Music Box (Title)	八音盒（标题）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+566	MusicBoxUnderground	Music Box (Underground)	八音盒（地下）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+567	MusicBoxBoss1	Music Box (Boss 1)	八音盒(Boss 1)	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+568	MusicBoxJungle	Music Box (Jungle)	八音盒（丛林）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+569	MusicBoxCorruption	Music Box (Corruption)	八音盒（腐化之地）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+570	MusicBoxUndergroundCorruption	Music Box (Underground Corruption)	八音盒（地下腐化之地）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+571	MusicBoxTheHallow	Music Box (The Hallow)	八音盒（神圣之地）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+572	MusicBoxBoss2	Music Box (Boss 2)	八音盒(Boss 2(	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+573	MusicBoxUndergroundHallow	Music Box (Underground Hallow)	八音盒（地下神圣之地）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+574	MusicBoxBoss3	Music Box (Boss 3)	八音盒(Boss 3)	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+576	MusicBox	Music Box	八音盒	1	100000	3	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+588	SantaHat	Santa Hat	圣诞帽	1	150000	0	18	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	44	-1	-1	-1	-1	0	-1
+589	SantaShirt	Santa Shirt	圣诞衣	1	150000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	25	-1	-1	-1	0	-1
+590	SantaPants	Santa Pants	圣诞裤	1	150000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	24	-1	-1	0	-1
+665	RedsWings	Red's Wings	Red的翅膀	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	3	-1	0	-1
+666	RedsHelmet	Red's Helmet	Red的头盔	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	45	-1	-1	-1	-1	0	-1
+667	RedsBreastplate	Red's Breastplate	Red的胸甲	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	26	-1	-1	-1	0	-1
+668	RedsLeggings	Red's Leggings	Red的护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	25	-1	-1	0	-1
+684	FrostHelmet	Frost Helmet	寒霜头盔	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	46	-1	-1	-1	-1	0	-1
+685	FrostBreastplate	Frost Breastplate	寒霜胸甲	1	200000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	20	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	27	-1	-1	-1	0	-1
+686	FrostLeggings	Frost Leggings	寒霜护腿	1	150000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	13	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	26	-1	-1	0	-1
+687	TinHelmet	Tin Helmet	锡头盔	1	1125	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	47	-1	-1	-1	-1	0	-1
+688	TinChainmail	Tin Chainmail	锡链甲	1	1875	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	28	-1	-1	-1	0	-1
+689	TinGreaves	Tin Greaves	锡护胫	1	1500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	27	-1	-1	0	-1
+690	LeadHelmet	Lead Helmet	铅头盔	1	4500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	48	-1	-1	-1	-1	0	-1
+691	LeadChainmail	Lead Chainmail	铅链甲	1	7500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	29	-1	-1	-1	0	-1
+692	LeadGreaves	Lead Greaves	铅护胫	1	6000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	28	-1	-1	0	-1
+693	TungstenHelmet	Tungsten Helmet	钨头盔	1	11250	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	49	-1	-1	-1	-1	0	-1
+694	TungstenChainmail	Tungsten Chainmail	钨链甲	1	18750	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	30	-1	-1	-1	0	-1
+695	TungstenGreaves	Tungsten Greaves	钨护胫	1	15000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	29	-1	-1	0	-1
+696	PlatinumHelmet	Platinum Helmet	铂金头盔	1	22500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	50	-1	-1	-1	-1	0	-1
+697	PlatinumChainmail	Platinum Chainmail	铂金链甲	1	37500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	31	-1	-1	-1	0	-1
+698	PlatinumGreaves	Platinum Greaves	铂金护胫	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	30	-1	-1	0	-1
+707	TinWatch	Tin Watch	锡表	1	1500	0	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+708	TungstenWatch	Tungsten Watch	钨表	1	7500	0	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+709	PlatinumWatch	Platinum Watch	铂金表	1	15000	1	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+715	PlatinumCrown	Platinum Crown	铂金冠	1	15000	0	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	51	-1	-1	-1	-1	0	-1
+727	WoodHelmet	Wood Helmet	木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	52	-1	-1	-1	-1	0	-1
+728	WoodBreastplate	Wood Breastplate	木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	32	-1	-1	-1	0	-1
+729	WoodGreaves	Wood Greaves	木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	31	-1	-1	0	-1
+730	EbonwoodHelmet	Ebonwood Helmet	乌木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	53	-1	-1	-1	-1	0	-1
+731	EbonwoodBreastplate	Ebonwood Breastplate	乌木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	33	-1	-1	-1	0	-1
+732	EbonwoodGreaves	Ebonwood Greaves	乌木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	32	-1	-1	0	-1
+733	RichMahoganyHelmet	Rich Mahogany Helmet	红木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	54	-1	-1	-1	-1	0	-1
+734	RichMahoganyBreastplate	Rich Mahogany Breastplate	红木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	34	-1	-1	-1	0	-1
+735	RichMahoganyGreaves	Rich Mahogany Greaves	红木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	33	-1	-1	0	-1
+736	PearlwoodHelmet	Pearlwood Helmet	珍珠木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	55	-1	-1	-1	-1	0	-1
+737	PearlwoodBreastplate	Pearlwood Breastplate	珍珠木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	35	-1	-1	-1	0	-1
+738	PearlwoodGreaves	Pearlwood Greaves	珍珠木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	34	-1	-1	0	-1
+748	Jetpack	Jetpack	喷气背包	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	4	-1	0	-1
+749	ButterflyWings	Butterfly Wings	蝴蝶之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	5	-1	0	-1
+754	RuneHat	Rune Hat	符文帽	1	50000	5	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	56	-1	-1	-1	-1	0	-1
+755	RuneRobe	Rune Robe	符文长袍	1	50000	5	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	36	-1	-1	-1	0	-1
+761	FairyWings	Fairy Wings	仙灵之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	6	-1	0	-1
+785	HarpyWings	Harpy Wings	鸟妖之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	7	-1	0	-1
+786	BoneWings	Bone Wings	骨之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	8	-1	0	-1
+792	CrimsonHelmet	Crimson Helmet	猩红头盔	1	50000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	57	-1	-1	-1	-1	0	-1
+793	CrimsonScalemail	Crimson Scalemail	猩红鳞甲	1	40000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	37	-1	-1	-1	0	-1
+794	CrimsonGreaves	Crimson Greaves	猩红护胫	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	35	-1	-1	0	-1
+803	EskimoHood	Snow Hood	防雪兜帽	1	50000	0	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	58	-1	-1	-1	-1	0	-1
+804	EskimoCoat	Snow Coat	防雪大衣	1	40000	0	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	38	-1	-1	-1	0	-1
+805	EskimoPants	Snow Pants	防雪裤	1	30000	0	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	36	-1	-1	0	-1
+821	FlameWings	Flame Wings	烈焰之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	9	-1	0	-1
+822	FrozenWings	Frozen Wings	冰冻之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	10	-1	0	-1
+823	GhostWings	Spectre Wings	幽灵之翼	1	400000	8	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	11	-1	0	-1
+839	SteampunkHat	Steampunk Hat	蒸汽朋克帽	1	15000	2	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	59	-1	-1	-1	-1	0	-1
+840	SteampunkShirt	Steampunk Shirt	蒸汽朋克衣	1	15000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	39	-1	-1	-1	0	-1
+841	SteampunkPants	Steampunk Pants	蒸汽朋克裤	1	15000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	37	-1	-1	0	-1
+842	BeeHat	Bee Hat	蜜蜂帽	1	25000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	60	-1	-1	-1	-1	0	-1
+843	BeeShirt	Bee Shirt	蜜蜂衣	1	25000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	40	-1	-1	-1	0	-1
+844	BeePants	Bee Pants	蜜蜂裤	1	25000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	38	-1	-1	0	-1
+848	PharaohsMask	Pharaoh's Mask	法老面具	1	20000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	61	-1	-1	-1	-1	0	-1
+854	DiscountCard	Discount Card	优惠卡	1	50000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+855	LuckyCoin	Lucky Coin	幸运币	1	50000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+857	SandstorminaBottle	Sandstorm in a Bottle	沙暴瓶	1	50000	2	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+860	CharmofMyths	Charm of Myths	神话护身符	1	200000	6	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+861	MoonShell	Moon Shell	月亮贝壳	1	400000	6	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+862	StarVeil	Star Veil	星星面纱	1	100000	6	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+863	WaterWalkingBoots	Water Walking Boots	水上漂靴	1	200000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+864	Tiara	Tiara	头冠	1	250000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	62	-1	-1	-1	-1	0	-1
+865	PrincessDress	Princess Dress	公主裙	1	100000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	41	-1	-1	-1	0	-1
+866	PharaohsRobe	Pharaoh's Robe	法老长袍	1	20000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	42	-1	-1	-1	0	-1
+867	GreenCap	Green Cap	绿帽	1	25000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	63	-1	-1	-1	-1	0	-1
+868	MushroomCap	Mushroom Cap	蘑菇帽	1	20000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	64	-1	-1	-1	-1	0	-1
+869	TamOShanter	Tam O' Shanter	苏格兰便帽	1	25000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	65	-1	-1	-1	-1	0	-1
+870	MummyMask	Mummy Mask	木乃伊面具	1	20000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	66	-1	-1	-1	-1	0	-1
+871	MummyShirt	Mummy Shirt	木乃伊衣	1	20000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	43	-1	-1	-1	0	-1
+872	MummyPants	Mummy Pants	木乃伊裤	1	20000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	39	-1	-1	0	-1
+873	CowboyHat	Cowboy Hat	牛仔帽	1	50000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	67	-1	-1	-1	-1	0	-1
+874	CowboyJacket	Cowboy Jacket	牛仔夹克	1	50000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	44	-1	-1	-1	0	-1
+875	CowboyPants	Cowboy Pants	牛仔裤	1	50000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	40	-1	-1	0	-1
+876	PirateHat	Pirate Hat	海盗帽	1	50000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	68	-1	-1	-1	-1	0	-1
+877	PirateShirt	Pirate Shirt	海盗衣	1	50000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	45	-1	-1	-1	0	-1
+878	PiratePants	Pirate Pants	海盗裤	1	50000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	41	-1	-1	0	-1
+879	VikingHelmet	Viking Helmet	维京海盗头盔	1	25000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	69	-1	-1	-1	-1	0	-1
+885	AdhesiveBandage	Adhesive Bandage	粘性绷带	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+886	ArmorPolish	Armor Polish	盔甲抛光剂	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+887	Bezoar	Bezoar	牛黄	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+888	Blindfold	Blindfold	蒙眼布	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+889	FastClock	Fast Clock	快走时钟	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+890	Megaphone	Megaphone	扩音器	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+891	Nazar	Nazar	邪眼	1	100000	2	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+892	Vitamins	Vitamins	维生素	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+893	TrifoldMap	Trifold Map	三折地图	1	100000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+894	CactusHelmet	Cactus Helmet	仙人掌头盔	1	200	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	70	-1	-1	-1	-1	0	-1
+895	CactusBreastplate	Cactus Breastplate	仙人掌胸甲	1	300	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	46	-1	-1	-1	0	-1
+896	CactusLeggings	Cactus Leggings	仙人掌护腿	1	250	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	42	-1	-1	0	-1
+897	PowerGlove	Power Glove	强力手套	1	200000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+898	LightningBoots	Lightning Boots	闪电靴	1	300000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+899	SunStone	Sun Stone	太阳石	1	300000	7	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+900	MoonStone	Moon Stone	月亮石	1	375000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+901	ArmorBracing	Armor Bracing	盔甲背带	1	100000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+902	MedicatedBandage	Medicated Bandage	药用绷带	1	100000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+903	ThePlan	The Plan	计划书	1	100000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+904	CountercurseMantra	Countercurse Mantra	反诅咒咒语	1	100000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+906	LavaCharm	Lava Charm	熔岩护身符	1	300000	3	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+907	ObsidianWaterWalkingBoots	Obsidian Water Walking Boots	黑曜石水上漂靴	1	300000	4	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+908	LavaWaders	Lava Waders	熔岩靴	1	500000	7	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+924	ShadewoodHelmet	Shadewood Helmet	暗影木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	71	-1	-1	-1	-1	0	-1
+925	ShadewoodBreastplate	Shadewood Breastplate	暗影木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	47	-1	-1	-1	0	-1
+926	ShadewoodGreaves	Shadewood Greaves	暗影木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	43	-1	-1	0	-1
+934	FlyingCarpet	Flying Carpet	飞毯	1	50000	2	34	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+935	AvengerEmblem	Avenger Emblem	复仇者徽章	1	300000	5	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+936	MechanicalGlove	Mechanical Glove	机械手套	1	250000	6	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+938	PaladinsShield	Paladin's Shield	圣骑士护盾	1	300000	8	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+948	SteampunkWings	Steampunk Wings	蒸汽朋克之翼	1	3000000	8	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	12	-1	0	-1
+950	IceSkates	Ice Skates	溜冰鞋	1	50000	1	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+953	ClimbingClaws	Climbing Claws	攀爬爪	1	25000	1	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+954	AncientIronHelmet	Ancient Iron Helmet	远古铁头盔	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	72	-1	-1	-1	-1	0	-1
+955	AncientGoldHelmet	Ancient Gold Helmet	远古金头盔	1	25000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	73	-1	-1	-1	-1	0	-1
+956	AncientShadowHelmet	Ancient Shadow Helmet	远古暗影头盔	1	37500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	74	-1	-1	-1	-1	0	-1
+957	AncientShadowScalemail	Ancient Shadow Scalemail	远古暗影鳞甲	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	48	-1	-1	-1	0	-1
+958	AncientShadowGreaves	Ancient Shadow Greaves	远古暗影护胫	1	22500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	44	-1	-1	0	-1
+959	AncientNecroHelmet	Ancient Necro Helmet	远古死灵头盔	1	45000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	75	-1	-1	-1	-1	0	-1
+960	AncientCobaltHelmet	Ancient Cobalt Helmet	远古钴头盔	1	45000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	76	-1	-1	-1	-1	0	-1
+961	AncientCobaltBreastplate	Ancient Cobalt Breastplate	远古钴胸甲	1	30000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	49	-1	-1	-1	0	-1
+962	AncientCobaltLeggings	Ancient Cobalt Leggings	远古钴护腿	1	30000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	45	-1	-1	0	-1
+963	BlackBelt	Black Belt	黑腰带	1	150000	7	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+975	ShoeSpikes	Shoe Spikes	鞋钉	1	50000	1	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+976	TigerClimbingGear	Tiger Climbing Gear	猛虎攀爬装备	1	50000	2	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+977	Tabi	Tabi	分趾厚底袜	1	150000	7	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+978	PinkEskimoHood	Pink Snow Hood	粉色防雪兜帽	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	77	-1	-1	-1	-1	0	-1
+979	PinkEskimoCoat	Pink Snow Coat	粉色防雪大衣	1	40000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	50	-1	-1	-1	0	-1
+980	PinkEskimoPants	Pink Snow Pants	粉色防雪裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	46	-1	-1	0	-1
+982	ManaRegenerationBand	Mana Regeneration Band	魔力再生手环	1	50000	1	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+983	SandstorminaBalloon	Sandstorm in a Balloon	沙暴气球	1	150000	4	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+984	MasterNinjaGear	Master Ninja Gear	忍者大师装备	1	500000	8	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+987	BlizzardinaBottle	Blizzard in a Bottle	暴雪瓶	1	50000	1	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1001	ChlorophyteMask	Chlorophyte Mask	叶绿面具	1	300000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	20	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	78	-1	-1	-1	-1	0	-1
+1002	ChlorophyteHelmet	Chlorophyte Helmet	叶绿头盔	1	300000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	13	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	79	-1	-1	-1	-1	0	-1
+1003	ChlorophyteHeadgear	Chlorophyte Headgear	叶绿头饰	1	300000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	80	-1	-1	-1	-1	0	-1
+1004	ChlorophytePlateMail	Chlorophyte Plate Mail	叶绿板甲	1	240000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	18	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	51	-1	-1	-1	0	-1
+1005	ChlorophyteGreaves	Chlorophyte Greaves	叶绿护胫	1	180000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	13	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	47	-1	-1	0	-1
+1131	GravityGlobe	Gravity Globe	重力球	1	2000000	8	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1132	HoneyComb	Honey Comb	蜂窝	1	100000	2	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1135	RainHat	Rain Hat	雨帽	1	1000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	81	-1	-1	-1	-1	0	-1
+1136	RainCoat	Rain Coat	雨衣	1	1000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	52	-1	-1	-1	0	-1
+1158	PygmyNecklace	Pygmy Necklace	矮人项链	1	200000	7	24	28	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1159	TikiMask	Tiki Mask	提基面具	1	500000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	82	-1	-1	-1	-1	0	-1
+1160	TikiShirt	Tiki Shirt	提基衣	1	500000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	17	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	53	-1	-1	-1	0	-1
+1161	TikiPants	Tiki Pants	提基裤	1	500000	7	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	12	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	48	-1	-1	0	-1
+1162	LeafWings	Leaf Wings	叶之翼	1	1500000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	13	-1	0	-1
+1163	BlizzardinaBalloon	Blizzard in a Balloon	暴雪气球	1	150000	4	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1164	BundleofBalloons	Bundle of Balloons	气球束	1	150000	8	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1165	BatWings	Bat Wings	蝙蝠之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	14	-1	0	-1
+1167	HerculesBeetle	Hercules Beetle	大力士甲虫	1	400000	7	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1205	PalladiumMask	Palladium Mask	钯金面具	1	75000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	83	-1	-1	-1	-1	0	-1
+1206	PalladiumHelmet	Palladium Helmet	钯金头盔	1	75000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	84	-1	-1	-1	-1	0	-1
+1207	PalladiumHeadgear	Palladium Headgear	钯金头饰	1	75000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	85	-1	-1	-1	-1	0	-1
+1208	PalladiumBreastplate	Palladium Breastplate	钯金胸甲	1	60000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	54	-1	-1	-1	0	-1
+1209	PalladiumLeggings	Palladium Leggings	钯金护腿	1	45000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	49	-1	-1	0	-1
+1210	OrichalcumMask	Orichalcum Mask	山铜面具	1	112500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	19	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	86	-1	-1	-1	-1	0	-1
+1211	OrichalcumHelmet	Orichalcum Helmet	山铜头盔	1	112500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	87	-1	-1	-1	-1	0	-1
+1212	OrichalcumHeadgear	Orichalcum Headgear	山铜头饰	1	112500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	88	-1	-1	-1	-1	0	-1
+1213	OrichalcumBreastplate	Orichalcum Breastplate	山铜胸甲	1	90000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	13	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	55	-1	-1	-1	0	-1
+1214	OrichalcumLeggings	Orichalcum Leggings	山铜护腿	1	67500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	50	-1	-1	0	-1
+1215	TitaniumMask	Titanium Mask	钛金面具	1	150000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	23	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	89	-1	-1	-1	-1	0	-1
+1216	TitaniumHelmet	Titanium Helmet	钛金头盔	1	150000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	90	-1	-1	-1	-1	0	-1
+1217	TitaniumHeadgear	Titanium Headgear	钛金头饰	1	150000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	91	-1	-1	-1	-1	0	-1
+1218	TitaniumBreastplate	Titanium Breastplate	钛金胸甲	1	120000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	15	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	56	-1	-1	-1	0	-1
+1219	TitaniumLeggings	Titanium Leggings	钛金护腿	1	90000	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	11	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	51	-1	-1	0	-1
+1243	UmbrellaHat	Umbrella Hat	伞帽	1	0	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	92	-1	-1	-1	-1	0	-1
+1247	BeeCloak	Bee Cloak	蜜蜂斗篷	1	150000	4	20	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1248	EyeoftheGolem	Eye of the Golem	石巨人之眼	1	250000	7	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1249	HoneyBalloon	Honey Balloon	蜂蜜气球	1	100000	2	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1250	BlueHorseshoeBalloon	Blue Horseshoe Balloon	蓝马掌气球	1	150000	4	20	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1251	WhiteHorseshoeBalloon	White Horseshoe Balloon	白马掌气球	1	150000	4	20	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1252	YellowHorseshoeBalloon	Yellow Horseshoe Balloon	黄马掌气球	1	150000	4	20	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1253	FrozenTurtleShell	Frozen Turtle Shell	冰冻海龟壳	1	225000	5	20	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1274	Skull	Skull	骷髅头	1	0	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	93	-1	-1	-1	-1	0	-1
+1275	BallaHat	Balla Hat	巴拉帽	1	10000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	94	-1	-1	-1	-1	0	-1
+1276	GangstaHat	Gangsta Hat	黑帮帽	1	10000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	95	-1	-1	-1	-1	0	-1
+1277	SailorHat	Sailor Hat	水手帽	1	30000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	96	-1	-1	-1	-1	0	-1
+1278	EyePatch	Eye Patch	眼罩	1	30000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	97	-1	-1	-1	-1	0	-1
+1279	SailorShirt	Sailor Shirt	水手衣	1	30000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	57	-1	-1	-1	0	-1
+1280	SailorPants	Sailor Pants	水手裤	1	30000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	52	-1	-1	0	-1
+1281	SkeletronMask	Skeletron Mask	骷髅王面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	98	-1	-1	-1	-1	0	-1
+1282	AmethystRobe	Amethyst Robe	紫晶长袍	1	25000	0	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	58	-1	-1	-1	0	-1
+1283	TopazRobe	Topaz Robe	黄玉长袍	1	50000	0	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	59	-1	-1	-1	0	-1
+1284	SapphireRobe	Sapphire Robe	蓝玉长袍	1	75000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	60	-1	-1	-1	0	-1
+1285	EmeraldRobe	Emerald Robe	翡翠长袍	1	100000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	61	-1	-1	-1	0	-1
+1286	RubyRobe	Ruby Robe	红玉长袍	1	125000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	62	-1	-1	-1	0	-1
+1287	DiamondRobe	Diamond Robe	钻石长袍	1	150000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	63	-1	-1	-1	0	-1
+1288	WhiteTuxedoShirt	White Tuxedo Shirt	白西装衣	1	250000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	64	-1	-1	-1	0	-1
+1289	WhiteTuxedoPants	White Tuxedo Pants	白西装裤	1	250000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	53	-1	-1	0	-1
+1290	PanicNecklace	Panic Necklace	恐慌项链	1	75000	1	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1300	RifleScope	Rifle Scope	步枪瞄准镜	1	150000	4	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1301	DestroyerEmblem	Destroyer Emblem	毁灭者徽章	1	300000	7	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1303	JellyfishNecklace	Jellyfish Necklace	水母项链	1	50000	2	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1307	ClothierVoodooDoll	Clothier Voodoo Doll	服装商巫毒娃娃	1	1000	1	14	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1316	TurtleHelmet	Turtle Helmet	海龟头盔	1	300000	8	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	21	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	99	-1	-1	-1	-1	0	-1
+1317	TurtleScaleMail	Turtle Scale Mail	海龟铠甲	1	240000	8	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	27	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	65	-1	-1	-1	0	-1
+1318	TurtleLeggings	Turtle Leggings	海龟护腿	1	180000	8	18	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	17	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	54	-1	-1	0	-1
+1321	MagicQuiver	Magic Quiver	魔法箭袋	1	250000	4	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1322	MagmaStone	Magma Stone	岩浆石	1	100000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1323	ObsidianRose	Obsidian Rose	黑曜石玫瑰	1	100000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1343	FireGauntlet	Fire Gauntlet	烈火手套	1	300000	7	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1429	Beanie	Beanie	小便帽	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	100	-1	-1	-1	-1	0	-1
+1503	SpectreHood	Spectre Hood	幽灵兜帽	1	375000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	101	-1	-1	-1	-1	0	-1
+1504	SpectreRobe	Spectre Robe	幽灵长袍	1	300000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	66	-1	-1	-1	0	-1
+1505	SpectrePants	Spectre Pants	幽灵裤	1	225000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	55	-1	-1	0	-1
+1514	SWATHelmet	SWAT Helmet	特战头盔	1	50000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	102	-1	-1	-1	-1	0	-1
+1515	BeeWings	Bee Wings	蜜蜂之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	15	-1	0	-1
+1546	ShroomiteHeadgear	Shroomite Headgear	蘑菇矿头饰	1	375000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	11	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	103	-1	-1	-1	-1	0	-1
+1547	ShroomiteMask	Shroomite Mask	蘑菇矿面具	1	375000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	11	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	104	-1	-1	-1	-1	0	-1
+1548	ShroomiteHelmet	Shroomite Helmet	蘑菇矿头盔	1	375000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	11	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	105	-1	-1	-1	-1	0	-1
+1549	ShroomiteBreastplate	Shroomite Breastplate	蘑菇矿胸甲	1	300000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	24	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	67	-1	-1	-1	0	-1
+1550	ShroomiteLeggings	Shroomite Leggings	蘑菇矿护腿	1	225000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	16	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	56	-1	-1	0	-1
+1554	CenxsTiara	Cenx's Tiara	Cenx的头冠	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	106	-1	-1	-1	-1	0	-1
+1555	CenxsBreastplate	Cenx's Breastplate	Cenx的胸甲	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	68	-1	-1	-1	0	-1
+1556	CenxsLeggings	Cenx's Leggings	Cenx的护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	57	-1	-1	0	-1
+1557	CrownosMask	Crowno's Mask	Crowno的面具	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	107	-1	-1	-1	-1	0	-1
+1558	CrownosBreastplate	Crowno's Breastplate	Crowno的胸甲	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	69	-1	-1	-1	0	-1
+1559	CrownosLeggings	Crowno's Leggings	Crowno的护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	58	-1	-1	0	-1
+1560	WillsHelmet	Will's Helmet	Will的头盔	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	108	-1	-1	-1	-1	0	-1
+1561	WillsBreastplate	Will's Breastplate	Will的胸甲	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	70	-1	-1	-1	0	-1
+1562	WillsLeggings	Will's Leggings	Will的护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	59	-1	-1	0	-1
+1563	JimsHelmet	Jim's Helmet	Jim的头盔	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	109	-1	-1	-1	-1	0	-1
+1564	JimsBreastplate	Jim's Breastplate	Jim的胸甲	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	71	-1	-1	-1	0	-1
+1565	JimsLeggings	Jim's Leggings	Jim的护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	60	-1	-1	0	-1
+1566	AaronsHelmet	Aaron's Helmet	Aaron的头盔	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	110	-1	-1	-1	-1	0	-1
+1567	AaronsBreastplate	Aaron's Breastplate	Aaron的胸甲	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	72	-1	-1	-1	0	-1
+1568	AaronsLeggings	Aaron's Leggings	Aaron的护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	61	-1	-1	0	-1
+1578	SweetheartNecklace	Sweetheart Necklace	甜心项链	1	100000	3	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1579	FlurryBoots	Flurry Boots	疾风雪靴	1	50000	1	28	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1580	DTownsHelmet	D-Town's Helmet	D-Town的头盔	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	111	-1	-1	-1	-1	0	-1
+1581	DTownsBreastplate	D-Town's Breastplate	D-Town的胸甲	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	73	-1	-1	-1	0	-1
+1582	DTownsLeggings	D-Town's Leggings	D-Town的护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	62	-1	-1	0	-1
+1583	DTownsWings	D-Town's Wings	D-Town的翅膀	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	16	-1	0	-1
+1584	WillsWings	Will's Wings	Will的翅膀	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	17	-1	0	-1
+1585	CrownosWings	Crowno's Wings	Crowno的翅膀	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	18	-1	0	-1
+1586	CenxsWings	Cenx's Wings	Cenx的翅膀	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	19	-1	0	-1
+1587	CenxsDress	Cenx's Dress	Cenx的上衣	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	74	-1	-1	-1	0	-1
+1588	CenxsDressPants	Cenx's Dress Pants	Cenx的裤装	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	63	-1	-1	0	-1
+1595	MagicCuffs	Magic Cuffs	魔法手铐	1	100000	2	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1596	MusicBoxSnow	Music Box (Snow)	八音盒（雪原）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1597	MusicBoxSpace	Music Box (Space Night)	八音盒（夜间太空）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1598	MusicBoxCrimson	Music Box (Crimson)	八音盒（猩红之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1599	MusicBoxBoss4	Music Box (Boss 4)	八音盒(Boss 4)	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1600	MusicBoxAltOverworldDay	Music Box (Alt Overworld Day)	八音盒（人间日备选曲）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1601	MusicBoxRain	Music Box (Rain)	八音盒（雨）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1602	MusicBoxIce	Music Box (Ice)	八音盒（冰雪）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1603	MusicBoxDesert	Music Box (Desert)	八音盒（沙漠）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1604	MusicBoxOcean	Music Box (Ocean Day)	八音盒（日间海洋）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1605	MusicBoxDungeon	Music Box (Dungeon)	八音盒（地牢）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1606	MusicBoxPlantera	Music Box (Plantera)	八音盒（世纪之花）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1607	MusicBoxBoss5	Music Box (Boss 5)	八音盒(Boss 5)	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1608	MusicBoxTemple	Music Box (Temple)	八音盒（神庙）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1609	MusicBoxEclipse	Music Box (Eclipse)	八音盒（日食）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1610	MusicBoxMushrooms	Music Box (Mushrooms)	八音盒（蘑菇）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1612	AnkhCharm	Ankh Charm	十字章护身符	1	150000	6	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1613	AnkhShield	Ankh Shield	十字章护盾	1	250000	7	24	28	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1724	FartinaJar	Fart in a Jar	罐中臭屁	1	50000	2	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1731	PumpkinHelmet	Pumpkin Helmet	南瓜头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	112	-1	-1	-1	-1	0	-1
+1732	PumpkinBreastplate	Pumpkin Breastplate	南瓜胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	75	-1	-1	-1	0	-1
+1733	PumpkinLeggings	Pumpkin Leggings	南瓜护腿	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	64	-1	-1	0	-1
+1736	NurseHat	Nurse Hat	护士帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	113	-1	-1	-1	-1	0	-1
+1737	NurseShirt	Nurse Shirt	护士衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	76	-1	-1	-1	0	-1
+1738	NursePants	Nurse Pants	护士裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	65	-1	-1	0	-1
+1739	WizardsHat	Wizard's Hat	巫师帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	114	-1	-1	-1	-1	0	-1
+1740	GuyFawkesMask	Guy Fawkes Mask	盖伊·福克斯面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	115	-1	-1	-1	-1	0	-1
+1741	DyeTraderRobe	Dye Trader Robe	染料商长袍	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	77	-1	-1	-1	0	-1
+1742	SteampunkGoggles	Steampunk Goggles	蒸汽朋克护目镜	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	116	-1	-1	-1	-1	0	-1
+1743	CyborgHelmet	Cyborg Helmet	机器侠头盔	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	117	-1	-1	-1	-1	0	-1
+1744	CyborgShirt	Cyborg Shirt	机器侠衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	78	-1	-1	-1	0	-1
+1745	CyborgPants	Cyborg Pants	机器侠裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	66	-1	-1	0	-1
+1746	CreeperMask	Creeper Mask	苦力怕面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	118	-1	-1	-1	-1	0	-1
+1747	CreeperShirt	Creeper Shirt	苦力怕衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	79	-1	-1	-1	0	-1
+1748	CreeperPants	Creeper Pants	苦力怕裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	67	-1	-1	0	-1
+1749	CatMask	Cat Mask	猫咪面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	119	-1	-1	-1	-1	0	-1
+1750	CatShirt	Cat Shirt	猫咪衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	80	-1	-1	-1	0	-1
+1751	CatPants	Cat Pants	猫咪裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	68	-1	-1	0	-1
+1752	GhostMask	Ghost Mask	鬼魂面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	120	-1	-1	-1	-1	0	-1
+1753	GhostShirt	Ghost Shirt	鬼魂衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	81	-1	-1	-1	0	-1
+1754	PumpkinMask	Pumpkin Mask	南瓜面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	121	-1	-1	-1	-1	0	-1
+1755	PumpkinShirt	Pumpkin Shirt	南瓜衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	82	-1	-1	-1	0	-1
+1756	PumpkinPants	Pumpkin Pants	南瓜裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	69	-1	-1	0	-1
+1757	RobotMask	Robot Mask	机器人面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	122	-1	-1	-1	-1	0	-1
+1758	RobotShirt	Robot Shirt	机器人衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	83	-1	-1	-1	0	-1
+1759	RobotPants	Robot Pants	机器人裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	70	-1	-1	0	-1
+1760	UnicornMask	Unicorn Mask	独角兽面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	123	-1	-1	-1	-1	0	-1
+1761	UnicornShirt	Unicorn Shirt	独角兽衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	84	-1	-1	-1	0	-1
+1762	UnicornPants	Unicorn Pants	独角兽裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	71	-1	-1	0	-1
+1763	VampireMask	Vampire Mask	吸血鬼面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	124	-1	-1	-1	-1	0	-1
+1764	VampireShirt	Vampire Shirt	吸血鬼衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	85	-1	-1	-1	0	-1
+1765	VampirePants	Vampire Pants	吸血鬼裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	72	-1	-1	0	-1
+1766	WitchHat	Witch Hat	女巫帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	125	-1	-1	-1	-1	0	-1
+1767	LeprechaunHat	Leprechaun Hat	矮妖帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	126	-1	-1	-1	-1	0	-1
+1768	LeprechaunShirt	Leprechaun Shirt	矮妖衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	86	-1	-1	-1	0	-1
+1769	LeprechaunPants	Leprechaun Pants	矮妖裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	73	-1	-1	0	-1
+1770	PixieShirt	Pixie Shirt	妖精衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	87	-1	-1	-1	0	-1
+1771	PixiePants	Pixie Pants	妖精裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	74	-1	-1	0	-1
+1772	PrincessHat	Princess Hat	公主帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	127	-1	-1	-1	-1	0	-1
+1773	PrincessDressNew	Princess Dress	公主裙	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	88	-1	-1	-1	0	-1
+1775	WitchDress	Witch Dress	女巫服	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	89	-1	-1	-1	0	-1
+1776	WitchBoots	Witch Boots	女巫靴	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	75	-1	-1	0	-1
+1777	BrideofFrankensteinMask	Bride of Frankenstein Mask	科学怪人新娘面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	128	-1	-1	-1	-1	0	-1
+1778	BrideofFrankensteinDress	Bride of Frankenstein Dress	科学怪人新娘服	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	90	-1	-1	-1	0	-1
+1779	KarateTortoiseMask	Karate Tortoise Mask	空手道陆龟面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	129	-1	-1	-1	-1	0	-1
+1780	KarateTortoiseShirt	Karate Tortoise Shirt	空手道陆龟衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	91	-1	-1	-1	0	-1
+1781	KarateTortoisePants	Karate Tortoise Pants	空手道陆龟裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	76	-1	-1	0	-1
+1788	ScarecrowHat	Scarecrow Hat	稻草人帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	130	-1	-1	-1	-1	0	-1
+1789	ScarecrowShirt	Scarecrow Shirt	稻草人衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	92	-1	-1	-1	0	-1
+1790	ScarecrowPants	Scarecrow Pants	稻草人裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	77	-1	-1	0	-1
+1797	TatteredFairyWings	Tattered Fairy Wings	褴褛仙灵之翼	1	400000	7	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	20	-1	0	-1
+1819	ReaperHood	Reaper Hood	死神兜帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	131	-1	-1	-1	-1	0	-1
+1820	ReaperRobe	Reaper Robe	死神长袍	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	93	-1	-1	-1	0	-1
+1821	FoxMask	Fox Mask	狐狸面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	132	-1	-1	-1	-1	0	-1
+1822	FoxShirt	Fox Shirt	狐狸衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	94	-1	-1	-1	0	-1
+1823	FoxPants	Fox Pants	狐狸裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	78	-1	-1	0	-1
+1824	CatEars	Cat Ears	猫耳	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	133	-1	-1	-1	-1	0	-1
+1830	SpookyWings	Spooky Wings	阴森之翼	1	400000	7	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	21	-1	0	-1
+1832	SpookyHelmet	Spooky Helmet	阴森头盔	1	50000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	9	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	134	-1	-1	-1	-1	0	-1
+1833	SpookyBreastplate	Spooky Breastplate	阴森胸甲	1	50000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	11	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	95	-1	-1	-1	0	-1
+1834	SpookyLeggings	Spooky Leggings	阴森护腿	1	50000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	79	-1	-1	0	-1
+1838	SpaceCreatureMask	Space Creature Mask	太空生物面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	135	-1	-1	-1	-1	0	-1
+1839	SpaceCreatureShirt	Space Creature Shirt	太空生物衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	96	-1	-1	-1	0	-1
+1840	SpaceCreaturePants	Space Creature Pants	太空生物裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	80	-1	-1	0	-1
+1841	WolfMask	Wolf Mask	狼面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	136	-1	-1	-1	-1	0	-1
+1842	WolfShirt	Wolf Shirt	狼衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	97	-1	-1	-1	0	-1
+1843	WolfPants	Wolf Pants	狼裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	81	-1	-1	0	-1
+1845	NecromanticScroll	Necromantic Scroll	死灵卷轴	1	200000	8	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1851	TreasureHunterShirt	Treasure Hunter Shirt	寻宝人衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	98	-1	-1	-1	0	-1
+1852	TreasureHunterPants	Treasure Hunter Pants	寻宝人裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	82	-1	-1	0	-1
+1853	DryadCoverings	Dryad Coverings	树妖遮体服	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	99	-1	-1	-1	0	-1
+1854	DryadLoincloth	Dryad Loincloth	树妖腰布	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	83	-1	-1	0	-1
+1857	JackOLanternMask	Jack 'O Lantern Mask	杰克南瓜灯面具	1	250000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	137	-1	-1	-1	-1	0	-1
+1858	SniperScope	Sniper Scope	狙击镜	1	300000	7	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1860	JellyfishDivingGear	Jellyfish Diving Gear	水母潜水装备	1	150000	5	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1861	ArcticDivingGear	Arctic Diving Gear	北极潜水装备	1	250000	6	24	28	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1862	FrostsparkBoots	Frostspark Boots	霜花靴	1	350000	7	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1863	FartInABalloon	Fart in a Balloon	臭屁气球	1	150000	4	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1864	PapyrusScarab	Papyrus Scarab	甲虫莎草纸	1	250000	8	24	28	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1865	CelestialStone	Celestial Stone	天界石	1	400000	7	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1866	Hoverboard	Hoverboard	悬浮板	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	22	-1	0	-1
+1871	FestiveWings	Festive Wings	喜庆之翼	1	400000	5	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	23	-1	0	-1
+1906	GiantBow	Giant Bow	巨型蝴蝶结	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	138	-1	-1	-1	-1	0	-1
+1907	ReindeerAntlers	Reindeer Antlers	驯鹿角	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	139	-1	-1	-1	-1	0	-1
+1914	ReindeerBells	Reindeer Bells	驯鹿铃铛	1	250000	8	16	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	0	0	-1
+1921	HandWarmer	Hand Warmer	暖手宝	1	50000	2	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1923	Toolbox	Toolbox	工具箱	1	50000	2	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1932	MrsClauseHat	Mrs. Claus Hat	圣诞夫人帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	140	-1	-1	-1	-1	0	-1
+1933	MrsClauseShirt	Mrs. Claus Shirt	圣诞夫人衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	100	-1	-1	-1	0	-1
+1934	MrsClauseHeels	Mrs. Claus Heels	圣诞夫人高跟鞋	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	84	-1	-1	0	-1
+1935	ParkaHood	Parka Hood	派克兜帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	142	-1	-1	-1	-1	0	-1
+1936	ParkaCoat	Parka Coat	派克大衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	102	-1	-1	-1	0	-1
+1937	ParkaPants	Parka Pants	派克裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	86	-1	-1	0	-1
+1938	SnowHat	Snow Hat	雪帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	143	-1	-1	-1	-1	0	-1
+1939	UglySweater	Ugly Sweater	丑毛衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	103	-1	-1	-1	0	-1
+1940	TreeMask	Tree Mask	树面具	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	141	-1	-1	-1	-1	0	-1
+1941	TreeShirt	Tree Shirt	树衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	101	-1	-1	-1	0	-1
+1942	TreeTrunks	Tree Trunks	树干	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	85	-1	-1	0	-1
+1943	ElfHat	Elf Hat	精灵帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	144	-1	-1	-1	-1	0	-1
+1944	ElfShirt	Elf Shirt	精灵衣	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	104	-1	-1	-1	0	-1
+1945	ElfPants	Elf Pants	精灵裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	87	-1	-1	0	-1
+1963	MusicBoxPumpkinMoon	Music Box (Pumpkin Moon)	八音盒（南瓜月）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1964	MusicBoxAltUnderground	Music Box (Alt Underground)	八音盒（地下备选曲）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1965	MusicBoxFrostMoon	Music Box (Frost Moon)	八音盒（霜月）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+1987	AngelHalo	Angel Halo	天使光环	1	400000	5	18	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+1988	Fez	Fez	菲斯帽	1	35000	0	20	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	145	-1	-1	-1	-1	0	-1
+2104	BrainMask	Brain of Cthulhu Mask	克苏鲁之脑面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	146	-1	-1	-1	-1	0	-1
+2105	FleshMask	Wall of Flesh Mask	血肉墙面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	147	-1	-1	-1	-1	0	-1
+2106	TwinMask	Twin Mask	双子魔眼面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	148	-1	-1	-1	-1	0	-1
+2107	SkeletronPrimeMask	Skeletron Prime Mask	机械骷髅王面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	149	-1	-1	-1	-1	0	-1
+2108	BeeMask	Queen Bee Mask	蜂王面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	150	-1	-1	-1	-1	0	-1
+2109	PlanteraMask	Plantera Mask	世纪之花面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	151	-1	-1	-1	-1	0	-1
+2110	GolemMask	Golem Mask	石巨人面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	152	-1	-1	-1	-1	0	-1
+2111	EaterMask	Eater of Worlds Mask	世界吞噬怪面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	153	-1	-1	-1	-1	0	-1
+2112	EyeMask	Eye of Cthulhu Mask	克苏鲁之眼面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	154	-1	-1	-1	-1	0	-1
+2113	DestroyerMask	Destroyer Mask	毁灭者面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	155	-1	-1	-1	-1	0	-1
+2189	SpectreMask	Spectre Mask	幽灵面具	1	375000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	18	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	156	-1	-1	-1	-1	0	-1
+2199	BeetleHelmet	Beetle Helmet	甲虫头盔	1	300000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	23	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	157	-1	-1	-1	-1	0	-1
+2200	BeetleScaleMail	Beetle Scale Mail	甲虫铠甲	1	240000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	20	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	105	-1	-1	-1	0	-1
+2201	BeetleShell	Beetle Shell	甲虫壳	1	240000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	32	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	106	-1	-1	-1	0	-1
+2202	BeetleLeggings	Beetle Leggings	甲虫护腿	1	180000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	18	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	98	-1	-1	0	-1
+2214	BrickLayer	Brick Layer	砖层	1	100000	3	30	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2215	ExtendoGrip	Extendo Grip	加长握爪	1	100000	3	30	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2216	PaintSprayer	Paint Sprayer	喷漆器	1	100000	3	30	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2217	PortableCementMixer	Portable Cement Mixer	便携式水泥搅拌机	1	100000	3	30	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2219	CelestialMagnet	Celestial Magnet	天界磁石	1	150000	4	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2220	CelestialEmblem	Celestial Emblem	天界徽章	1	160000	5	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2221	CelestialCuffs	Celestial Cuffs	天界手铐	1	160000	5	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2222	PeddlersHat	Peddler's Hat	商贩帽	1	12500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	158	-1	-1	-1	-1	0	-1
+2275	MagicHat	Magic Hat	魔法帽	1	30000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	159	-1	-1	-1	-1	0	-1
+2276	DiamondRing	Diamond Ring	钻石戒指	1	2000000	8	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+2277	Gi	Gi	稽古衣	1	20000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	165	-1	-1	-1	0	-1
+2278	Kimono	Kimono	和服	1	10000	0	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	166	-1	-1	-1	0	-1
+2279	GypsyRobe	Mystic Robe	神秘长袍	1	35000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	167	-1	-1	-1	0	-1
+2280	BeetleWings	Beetle Wings	甲虫之翼	1	400000	7	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	24	-1	0	-1
+2284	CrimsonCloak	Crimson Cloak	猩红斗篷	1	50000	5	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+2285	MysteriousCape	Mysterious Cape	神秘披风	1	50000	5	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+2286	RedCape	Red Cape	红披风	1	50000	5	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+2287	WinterCape	Winter Cape	冬季披风	1	50000	5	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+2343	Minecart	Minecart	矿车	1	1000	1	48	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	6	0	-1
+2361	BeeHeadgear	Bee Headgear	蜜蜂头饰	1	20000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	160	-1	-1	-1	-1	0	-1
+2362	BeeBreastplate	Bee Breastplate	蜜蜂胸甲	1	30000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	168	-1	-1	-1	0	-1
+2363	BeeGreaves	Bee Greaves	蜜蜂护胫	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	103	-1	-1	0	-1
+2367	AnglerHat	Angler Hat	渔夫帽	1	50000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	161	-1	-1	-1	-1	0	-1
+2368	AnglerVest	Angler Vest	渔夫背心	1	50000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	169	-1	-1	-1	0	-1
+2369	AnglerPants	Angler Pants	渔夫裤	1	50000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	104	-1	-1	0	-1
+2370	SpiderMask	Spider Mask	蜘蛛面具	1	37500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	162	-1	-1	-1	-1	0	-1
+2371	SpiderBreastplate	Spider Breastplate	蜘蛛胸甲	1	37500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	170	-1	-1	-1	0	-1
+2372	SpiderGreaves	Spider Greaves	蜘蛛护胫	1	37500	4	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	105	-1	-1	0	-1
+2373	HighTestFishingLine	High Test Fishing Line	优质钓鱼线	1	50000	1	26	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2374	AnglerEarring	Angler Earring	渔夫耳环	1	50000	1	26	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2375	TackleBox	Tackle Box	钓具箱	1	50000	1	26	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2417	SeashellHairpin	Seashell Hairpin	贝壳发夹	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	163	-1	-1	-1	-1	0	-1
+2418	MermaidAdornment	Mermaid Adornment	美人鱼饰品	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	171	-1	-1	-1	0	-1
+2419	MermaidTail	Mermaid Tail	美人鱼鱼尾裤	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	106	-1	-1	0	-1
+2423	FrogLeg	Frog Leg	蛙腿	1	50000	1	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2428	FuzzyCarrot	Fuzzy Carrot	绒毛胡萝卜	1	250000	8	16	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	1	0	-1
+2429	ScalyTruffle	Scaly Truffle	带鳞松露	1	250000	8	16	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	2	0	-1
+2430	SlimySaddle	Slimy Saddle	粘鞍	1	250000	8	16	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	3	0	-1
+2491	HardySaddle	Hardy Saddle	海龟鞍	1	250000	8	16	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	4	0	-1
+2493	KingSlimeMask	King Slime Mask	史莱姆王面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	164	-1	-1	-1	-1	0	-1
+2494	FinWings	Fin Wings	鳍翼	1	400000	4	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	25	-1	0	-1
+2498	FishCostumeMask	Fish Costume Mask	鱼装面具	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	165	-1	-1	-1	-1	0	-1
+2499	FishCostumeShirt	Fish Costume Shirt	鱼装衣	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	172	-1	-1	-1	0	-1
+2500	FishCostumeFinskirt	Fish Costume Finskirt	鱼装鳍裙	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	107	-1	-1	0	-1
+2501	GingerBeard	Ginger Beard	姜须	1	50000	5	18	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+2502	HoneyedGoggles	Honeyed Goggles	涂蜜护目镜	1	250000	8	16	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	5	0	-1
+2509	BorealWoodHelmet	Boreal Wood Helmet	针叶木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	166	-1	-1	-1	-1	0	-1
+2510	BorealWoodBreastplate	Boreal Wood Breastplate	针叶木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	173	-1	-1	-1	0	-1
+2511	BorealWoodGreaves	Boreal Wood Greaves	针叶木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	108	-1	-1	0	-1
+2512	PalmWoodHelmet	Palm Wood Helmet	棕榈木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	167	-1	-1	-1	-1	0	-1
+2513	PalmWoodBreastplate	Palm Wood Breastplate	棕榈木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	174	-1	-1	-1	0	-1
+2514	PalmWoodGreaves	Palm Wood Greaves	棕榈木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	109	-1	-1	0	-1
+2588	DukeFishronMask	Duke Fishron Mask	猪龙鱼公爵面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	168	-1	-1	-1	-1	0	-1
+2609	FishronWings	Fishron Wings	猪龙鱼之翼	1	400000	8	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	26	-1	0	-1
+2742	MusicBoxUndergroundCrimson	Music Box (Underground Crimson)	八音盒（地下猩红之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2757	VortexHelmet	Vortex Helmet	星旋头盔	1	350000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	169	-1	-1	-1	-1	0	-1
+2758	VortexBreastplate	Vortex Breastplate	星旋胸甲	1	700000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	28	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	175	-1	-1	-1	0	-1
+2759	VortexLeggings	Vortex Leggings	星旋护腿	1	525000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	20	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	110	-1	-1	0	-1
+2760	NebulaHelmet	Nebula Helmet	星云头盔	1	350000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	170	-1	-1	-1	-1	0	-1
+2761	NebulaBreastplate	Nebula Breastplate	星云胸甲	1	700000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	18	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	176	-1	-1	-1	0	-1
+2762	NebulaLeggings	Nebula Leggings	星云护腿	1	525000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	111	-1	-1	0	-1
+2763	SolarFlareHelmet	Solar Flare Helmet	耀斑头盔	1	350000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	24	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	171	-1	-1	-1	-1	0	-1
+2764	SolarFlareBreastplate	Solar Flare Breastplate	耀斑胸甲	1	700000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	34	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	177	-1	-1	-1	0	-1
+2765	SolarFlareLeggings	Solar Flare Leggings	耀斑护腿	1	525000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	20	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	112	-1	-1	0	-1
+2768	DrillContainmentUnit	Drill Containment Unit	钻头控制装置	1	250000	8	32	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	8	0	-1
+2769	CosmicCarKey	Cosmic Car Key	宇宙车钥匙	1	250000	8	32	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	7	0	-1
+2770	MothronWings	Mothron Wings	蛾怪之翼	1	625000	8	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	27	-1	0	-1
+2771	BrainScrambler	Brain Scrambler	扰脑怪	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	9	0	-1
+2799	LaserRuler	Mechanical Ruler	机械标尺	1	10000	1	10	26	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+2801	MoonMask	Moon Mask	月亮面具	1	0	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	172	-1	-1	-1	-1	0	-1
+2802	SunMask	Sun Mask	太阳面具	1	0	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	173	-1	-1	-1	-1	0	-1
+2803	MartianCostumeMask	Martian Costume Mask	火星制服面具	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	174	-1	-1	-1	-1	0	-1
+2804	MartianCostumeShirt	Martian Costume Shirt	火星制服衣	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	178	-1	-1	-1	0	-1
+2805	MartianCostumePants	Martian Costume Pants	火星时装裤	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	113	-1	-1	0	-1
+2806	MartianUniformHelmet	Martian Uniform Helmet	火星制服头盔	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	175	-1	-1	-1	-1	0	-1
+2807	MartianUniformTorso	Martian Uniform Torso	火星制服上衣	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	179	-1	-1	-1	0	-1
+2808	MartianUniformPants	Martian Uniform Pants	火星制服裤	1	50000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	114	-1	-1	0	-1
+2856	WhiteLunaticHood	Solar Cultist Hood	日耀邪教徒兜帽	1	100000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	176	-1	-1	-1	-1	0	-1
+2857	BlueLunaticHood	Lunar Cultist Hood	月亮邪教徒兜帽	1	100000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	177	-1	-1	-1	-1	0	-1
+2858	WhiteLunaticRobe	Solar Cultist Robe	日耀邪教徒长袍	1	100000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	180	-1	-1	-1	0	-1
+2859	BlueLunaticRobe	Lunar Cultist Robe	月亮邪教徒长袍	1	100000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	181	-1	-1	-1	0	-1
+2862	HiTekSunglasses	HiTek Sunglasses	高科技墨镜	1	50000	3	28	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	178	-1	-1	-1	-1	0	-1
+2998	SummonerEmblem	Summoner Emblem	召唤师徽章	1	100000	4	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3015	PutridScent	Putrid Scent	腐香囊	1	400000	6	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3016	FleshKnuckles	Flesh Knuckles	血肉指关节	1	400000	5	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3017	FlowerBoots	Flower Boots	花靴	1	300000	7	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3033	GoldRing	Gold Ring	金戒指	1	50000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3034	CoinRing	Coin Ring	钱币戒指	1	100000	5	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3035	GreedyRing	Greedy Ring	贪婪戒指	1	150000	6	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3036	FishFinder	Fish Finder	探鱼器	1	150000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3037	WeatherRadio	Weather Radio	天气收音机	1	50000	1	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3044	MusicBoxLunarBoss	Music Box (Lunar Boss)	八音盒（月亮Boss）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3061	ArchitectGizmoPack	Architect Gizmo Pack	建筑师发明背包	1	200000	5	30	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3068	CordageGuide	Guide to Plant Fiber Cordage	植物纤维绳索宝典	1	25000	1	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3084	Radar	Radar	雷达	1	25000	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3090	RoyalGel	Royal Gel	皇家凝胶	1	100000	2	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3095	TallyCounter	Tally Counter	杀怪计数器	1	50000	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3096	Sextant	Sextant	六分仪	1	50000	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3097	EoCShield	Shield of Cthulhu	克苏鲁护盾	1	100000	1	24	28	false	false	false	false	0	0	0	0	30	MeleeDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3099	Stopwatch	Stopwatch	秒表	1	50000	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3102	MetalDetector	Metal Detector	金属探测器	1	50000	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3109	NightVisionHelmet	Night Vision Helmet	夜视头盔	1	50000	2	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	179	-1	-1	-1	-1	0	-1
+3110	CelestialShell	Celestial Shell	天界壳	1	700000	8	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3118	LifeformAnalyzer	Lifeform Analyzer	生命体分析机	1	50000	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3119	DPSMeter	DPS Meter	每秒伤害计数器	1	50000	1	24	18	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3120	FishermansGuide	Fisherman's Pocket Guide	渔民袖珍宝典	1	50000	1	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3121	GoblinTech	Goblin Tech	哥布林数据仪	1	150000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3122	REK	R.E.K. 3000	R.E.K.3000	1	150000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3123	PDA	PDA	个人数字助手	1	250000	5	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3187	GladiatorHelmet	Gladiator Helmet	勇士头盔	1	17500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	180	-1	-1	-1	-1	0	-1
+3188	GladiatorBreastplate	Gladiator Breastplate	勇士胸甲	1	14000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	182	-1	-1	-1	0	-1
+3189	GladiatorLeggings	Gladiator Leggings	勇士护腿	1	10500	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	122	-1	-1	0	-1
+3200	SailfishBoots	Sailfish Boots	航鱼靴	1	50000	1	28	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3201	TsunamiInABottle	Tsunami in a Bottle	海啸瓶	1	50000	1	16	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3212	SharkToothNecklace	Shark Tooth Necklace	鲨牙项链	1	50000	1	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3223	BrainOfConfusion	Brain of Confusion	混乱之脑	1	100000	1	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3224	WormScarf	Worm Scarf	蠕虫围巾	1	100000	1	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3225	BalloonPufferfish	Balloon Pufferfish	气球河豚鱼	1	125000	1	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3226	BejeweledValkyrieHead	Lazure's Valkyrie Circlet	Lazure的女武神头环	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	181	-1	-1	-1	-1	0	-1
+3227	BejeweledValkyrieBody	Lazure's Valkyrie Cloak	Lazure的女武神斗蓬	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	183	-1	-1	-1	0	-1
+3228	BejeweledValkyrieWing	Lazure's Barrier Platform	Lazure的屏障台	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	28	-1	0	-1
+3235	MusicBoxMartians	Music Box (Martian Madness)	八音盒（火星暴乱）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3236	MusicBoxPirates	Music Box (Pirate Invasion)	八音盒（海盗入侵）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3237	MusicBoxHell	Music Box (Hell)	八音盒（地狱）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3241	SharkronBalloon	Sharkron Balloon	鲨鱼龙气球	1	150000	1	14	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3242	TaxCollectorHat	Tax Collector's Hat	税收官帽	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	182	-1	-1	-1	-1	0	-1
+3243	TaxCollectorSuit	Tax Collector's Suit	税收官套装	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	184	-1	-1	-1	0	-1
+3244	TaxCollectorPants	Tax Collector's Pants	税收官裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	124	-1	-1	0	-1
+3245	BoneGlove	Bone Glove	骨头手套	1	100000	2	16	16	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3246	ClothierJacket	Clothier's Jacket	服装商夹克	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	185	-1	-1	-1	0	-1
+3247	ClothierPants	Clothier's Pants	服装商裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	125	-1	-1	0	-1
+3248	DyeTraderTurban	Dye Trader's Turban	染料商头巾	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	183	-1	-1	-1	-1	0	-1
+3250	BalloonHorseshoeFart	Green Horseshoe Balloon	绿马蹄气球	1	150000	4	20	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3251	BalloonHorseshoeHoney	Amber Horseshoe Balloon	琥珀马掌气球	1	150000	4	20	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3252	BalloonHorseshoeSharkron	Pink Horseshoe Balloon	粉马蹄气球	1	150000	4	20	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3260	BlessedApple	Blessed Apple	恩赐苹果	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	10	0	-1
+3263	BuccaneerBandana	Buccaneer Bandana	西域海盗头巾	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	184	-1	-1	-1	-1	0	-1
+3264	BuccaneerShirt	Buccaneer Tunic	西域海盗上装	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	186	-1	-1	-1	0	-1
+3265	BuccaneerPants	Buccaneer Pantaloons	西域海盗马裤	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	126	-1	-1	0	-1
+3266	ObsidianHelm	Obsidian Outlaw Hat	黑曜石逃犯帽	1	4500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	185	-1	-1	-1	-1	0	-1
+3267	ObsidianShirt	Obsidian Longcoat	黑曜石风衣	1	4500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	187	-1	-1	-1	0	-1
+3268	ObsidianPants	Obsidian Pants	黑曜石裤	1	4500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	127	-1	-1	0	-1
+3293	RedString	Red String	红绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3294	OrangeString	Orange String	橙绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3295	YellowString	Yellow String	黄绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3296	LimeString	Lime String	绿黄绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3297	GreenString	Green String	绿绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3298	TealString	Teal String	青绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3299	CyanString	Cyan String	蓝绿绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3300	SkyBlueString	Sky Blue String	天蓝绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3301	BlueString	Blue String	蓝绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3302	PurpleString	Purple String	紫绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3303	VioletString	Violet String	紫罗兰绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3304	PinkString	Pink String	粉绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3305	BrownString	Brown String	棕绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3306	WhiteString	White String	白绳	1	1500	1	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3307	RainbowString	Rainbow String	彩虹绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3308	BlackString	Black String	黑绳	1	1500	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3309	BlackCounterweight	Black Counterweight	黑平衡锤	1	50000	2	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3310	BlueCounterweight	Blue Counterweight	蓝平衡锤	1	50000	2	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3311	GreenCounterweight	Green Counterweight	绿平衡锤	1	50000	2	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3312	PurpleCounterweight	Purple Counterweight	紫平衡锤	1	50000	2	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3313	RedCounterweight	Red Counterweight	红平衡锤	1	50000	2	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3314	YellowCounterweight	Yellow Counterweight	黄平衡锤	1	50000	2	24	24	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3333	HiveBackpack	Hive Pack	蜂巢背包	1	100000	3	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3334	YoYoGlove	Yoyo Glove	悠悠球手套	1	500000	4	22	22	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3336	SporeSac	Spore Sac	孢子囊	1	200000	8	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3337	ShinyStone	Shiny Stone	闪亮石	1	250000	8	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3353	MinecartMech	Mechanical Cart	机械货车	1	50000	6	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	11	0	-1
+3362	FallenTuxedoShirt	Fallen Tuxedo Shirt	堕落西装衣	1	250000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	188	-1	-1	-1	0	-1
+3363	FallenTuxedoPants	Fallen Tuxedo Pants	堕落西装裤	1	250000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	128	-1	-1	0	-1
+3366	YoyoBag	Yoyo Bag	悠悠球袋	1	500000	4	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3367	ShrimpyTruffle	Shrimpy Truffle	虾松露	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	12	0	-1
+3370	MusicBoxTowers	Music Box (The Towers)	八音盒（神塔）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3371	MusicBoxGoblins	Music Box (Goblin Invasion)	八音盒（哥布林入侵）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3372	BossMaskCultist	Lunatic Cultist Mask	拜月教邪教徒面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	186	-1	-1	-1	-1	0	-1
+3373	BossMaskMoonlord	Moon Lord Mask	月亮领主面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	187	-1	-1	-1	-1	0	-1
+3374	FossilHelm	Fossil Helmet	化石头盔	1	15000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	188	-1	-1	-1	-1	0	-1
+3375	FossilShirt	Fossil Plate	化石板甲	1	25000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	189	-1	-1	-1	0	-1
+3376	FossilPants	Fossil Greaves	化石护胫	1	20000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	129	-1	-1	0	-1
+3381	StardustHelmet	Stardust Helmet	星尘头盔	1	350000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	189	-1	-1	-1	-1	0	-1
+3382	StardustBreastplate	Stardust Plate	星尘板甲	1	700000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	16	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	190	-1	-1	-1	0	-1
+3383	StardustLeggings	Stardust Leggings	星尘护腿	1	525000	10	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	12	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	130	-1	-1	0	-1
+3468	WingsSolar	Solar Wings	日耀之翼	1	400000	10	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	29	-1	0	-1
+3469	WingsVortex	Vortex Booster	星旋强化翼	1	400000	10	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	30	-1	0	-1
+3470	WingsNebula	Nebula Mantle	星云斗篷	1	400000	10	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	31	-1	0	-1
+3471	WingsStardust	Stardust Wings	星尘之翼	1	400000	10	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	32	-1	0	-1
+3478	TheBrideHat	Wedding Veil	面纱	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	190	-1	-1	-1	-1	0	-1
+3479	TheBrideDress	Wedding Dress	婚裙	1	5000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	191	-1	-1	-1	0	-1
+3536	VortexMonolith	Vortex Monolith	星旋天塔柱	9999	1000000	9	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	410	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3537	NebulaMonolith	Nebula Monolith	星云天塔柱	9999	1000000	9	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	410	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3538	StardustMonolith	Stardust Monolith	星尘天塔柱	9999	1000000	9	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	410	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3539	SolarMonolith	Solar Monolith	日耀天塔柱	9999	1000000	9	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	410	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3578	Yoraiz0rShirt	Yoraiz0r's Uniform	Yoraiz0r的制服	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	192	-1	-1	-1	0	-1
+3579	Yoraiz0rPants	Yoraiz0r's Skirt	Yoraiz0r的裙	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	132	-1	-1	0	-1
+3580	Yoraiz0rWings	Yoraiz0r's Spell	Yoraiz0r的魔法	1	400000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	33	-1	0	-1
+3581	Yoraiz0rDarkness	Yoraiz0r's Scowl	Yoraiz0r的怒容	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3582	JimsWings	Jim's Wings	Jim的翅膀	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	34	-1	0	-1
+3583	Yoraiz0rHead	Yoraiz0r's Recolored Goggles	Yoraiz0r的染色护目镜	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	191	-1	-1	-1	-1	0	-1
+3585	SkiphsHelm	Skiphs' Mask	Skiphs的面具	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	192	-1	-1	-1	-1	0	-1
+3586	SkiphsShirt	Skiphs' Skin	Skiphs的皮肤	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	193	-1	-1	-1	0	-1
+3587	SkiphsPants	Skiphs' Bear Butt	Skiphs的熊裤	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	133	-1	-1	0	-1
+3588	SkiphsWings	Skiphs' Paws	Skiphs的爪子	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	35	-1	0	-1
+3589	LokisHelm	Loki's Helmet	Loki的头盔	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	193	-1	-1	-1	-1	0	-1
+3590	LokisShirt	Loki's Breastplate	Loki的胸甲	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	194	-1	-1	-1	0	-1
+3591	LokisPants	Loki's Greaves	Loki的护胫	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	134	-1	-1	0	-1
+3592	LokisWings	Loki's Wings	Loki的翅膀	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	36	-1	0	-1
+3619	MechanicalLens	Mechanical Lens	机械晶状体	1	10000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3624	ActuationAccessory	Presserator	自动安放器	1	100000	3	30	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3627	EngineeringHelmet	Engineering Helmet	工程头盔	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	194	-1	-1	-1	-1	0	-1
+3721	AnglerTackleBag	Angler Tackle Bag	渔夫渔具袋	1	150000	3	26	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3730	PartyBundleOfBalloonsAccessory	Bundled Party Balloons	派对气球束	1	20000	1	20	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3731	PartyBalloonAnimal	Balloon Animal	气球兔兔	1	20000	1	20	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3732	PartyHat	Party Hat	派对帽	1	10000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	195	-1	-1	-1	-1	0	-1
+3733	FlowerBoyHat	Silly Sunflower Petals	呆萌向日葵花瓣头盔	1	30000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	196	-1	-1	-1	-1	0	-1
+3734	FlowerBoyShirt	Silly Sunflower Tops	呆萌向日葵上衣	1	30000	0	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	195	-1	-1	-1	0	-1
+3735	FlowerBoyPants	Silly Sunflower Bottoms	呆萌向日葵裤装	1	30000	0	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	138	-1	-1	0	-1
+3757	PedguinHat	Pedguin's Hood	企鹅兜帽	1	15000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	197	-1	-1	-1	-1	0	-1
+3758	PedguinShirt	Pedguin's Jacket	企鹅夹克	1	15000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	196	-1	-1	-1	0	-1
+3759	PedguinPants	Pedguin's Trousers	企鹅裤	1	15000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	139	-1	-1	0	-1
+3763	AviatorSunglasses	0x33's Aviators	0x33飞行员	1	50000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	198	-1	-1	-1	-1	0	-1
+3770	DjinnsCurse	Djinn's Curse	神灵诅咒	1	50000	4	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	140	-1	-1	0	-1
+3771	AncientHorn	Ancient Horn	远古号角	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	14	0	-1
+3773	AncientArmorHat	Ancient Headdress	远古头饰	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	199	-1	-1	-1	-1	0	-1
+3774	AncientArmorShirt	Ancient Garments	远古上衣	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	197	-1	-1	-1	0	-1
+3775	AncientArmorPants	Ancient Slacks	远古裤	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	141	-1	-1	0	-1
+3776	AncientBattleArmorHat	Forbidden Mask	禁戒面具	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	200	-1	-1	-1	-1	0	-1
+3777	AncientBattleArmorShirt	Forbidden Robes	禁戒长袍	1	200000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	12	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	198	-1	-1	-1	0	-1
+3778	AncientBattleArmorPants	Forbidden Treads	禁戒裤	1	150000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	142	-1	-1	0	-1
+3781	PocketMirror	Pocket Mirror	袖珍镜	1	100000	3	24	28	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3784	LamiaPants	Lamia Tail	拉弥亚蛇尾裤	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	143	-1	-1	0	-1
+3785	LamiaShirt	Lamia Wraps	拉弥亚披肩	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	199	-1	-1	-1	0	-1
+3786	LamiaHat	Lamia Mask	拉弥亚面具	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	201	-1	-1	-1	-1	0	-1
+3796	MusicBoxSandstorm	Music Box (Sandstorm)	八音盒（沙尘暴）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3797	ApprenticeHat	Apprentice's Hat	学徒帽	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	203	-1	-1	-1	-1	0	-1
+3798	ApprenticeRobe	Apprentice's Robe	学徒长袍	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	15	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	200	-1	-1	-1	0	-1
+3799	ApprenticeTrousers	Apprentice's Trousers	学徒裤	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	144	-1	-1	0	-1
+3800	SquireGreatHelm	Squire's Great Helm	侍卫大头盔	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	13	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	204	-1	-1	-1	-1	0	-1
+3801	SquirePlating	Squire's Plating	侍卫板甲	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	27	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	201	-1	-1	-1	0	-1
+3802	SquireGreaves	Squire's Greaves	侍卫护胫	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	18	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	145	-1	-1	0	-1
+3803	HuntressWig	Huntress's Wig	女猎人假发	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	205	-1	-1	-1	-1	0	-1
+3804	HuntressJerkin	Huntress's Jerkin	女猎人上衣	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	17	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	202	-1	-1	-1	0	-1
+3805	HuntressPants	Huntress's Pants	女猎人裤	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	12	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	146	-1	-1	0	-1
+3806	MonkBrows	Monk's Bushy Brow Bald Cap	和尚浓眉秃头帽	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	206	-1	-1	-1	-1	0	-1
+3807	MonkShirt	Monk's Shirt	和尚衣	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	22	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	203	-1	-1	-1	0	-1
+3808	MonkPants	Monk's Pants	和尚裤	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	16	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	148	-1	-1	0	-1
+3809	ApprenticeScarf	Apprentice's Scarf	学徒围巾	1	150000	5	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3810	SquireShield	Squire's Shield	侍卫护盾	1	150000	5	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3811	HuntressBuckler	Huntress's Buckler	女猎人圆盾	1	150000	5	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3812	MonkBelt	Monk's Belt	和尚腰带	1	150000	5	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3863	BossMaskBetsy	Betsy Mask	双足翼龙面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	207	-1	-1	-1	-1	0	-1
+3864	BossMaskDarkMage	Dark Mage Mask	暗黑魔法师面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	208	-1	-1	-1	-1	0	-1
+3865	BossMaskOgre	Ogre Mask	食人魔面具	1	37500	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	209	-1	-1	-1	-1	0	-1
+3869	MusicBoxDD2	Music Box (Old One's Army)	音乐盒（撒旦军队）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3871	SquireAltHead	Valhalla Knight's Helm	英灵殿骑士头盔	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	20	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	210	-1	-1	-1	-1	0	-1
+3872	SquireAltShirt	Valhalla Knight's Breastplate	英灵殿骑士胸甲	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	24	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	204	-1	-1	-1	0	-1
+3873	SquireAltPants	Valhalla Knight's Greaves	英灵殿骑士护胫	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	24	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	152	-1	-1	0	-1
+3874	ApprenticeAltHead	Dark Artist's Hat	暗黑艺术家帽子	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	7	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	211	-1	-1	-1	-1	0	-1
+3875	ApprenticeAltShirt	Dark Artist's Robes	暗黑艺术家长袍	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	21	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	205	-1	-1	-1	0	-1
+3876	ApprenticeAltPants	Dark Artist's Leggings	暗黑艺术家护腿	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	153	-1	-1	0	-1
+3877	HuntressAltHead	Red Riding Hood	红色骑术兜帽	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	212	-1	-1	-1	-1	0	-1
+3878	HuntressAltShirt	Red Riding Dress	红色骑术服	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	24	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	206	-1	-1	-1	0	-1
+3879	HuntressAltPants	Red Riding Leggings	红色骑术护腿	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	16	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	154	-1	-1	0	-1
+3880	MonkAltHead	Shinobi Infiltrator's Helmet	渗透忍者头盔	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	213	-1	-1	-1	-1	0	-1
+3881	MonkAltShirt	Shinobi Infiltrator's Torso	渗透忍者上衣	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	26	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	207	-1	-1	-1	0	-1
+3882	MonkAltPants	Shinobi Infiltrator's Pants	渗透忍者裤装	1	150000	8	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	18	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	156	-1	-1	0	-1
+3883	BetsyWings	Betsy's Wings	双足翼龙之翼	1	400000	8	22	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	37	-1	0	-1
+3921	ArkhalisHat	Arkhalis' Hood	Arkhalis的兜帽	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	214	-1	-1	-1	-1	0	-1
+3922	ArkhalisShirt	Arkhalis' Bodice	Arkhalis的紧身衣	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	208	-1	-1	-1	0	-1
+3923	ArkhalisPants	Arkhalis' Tights	Arkhalis的紧身服	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	158	-1	-1	0	-1
+3924	ArkhalisWings	Arkhalis' Lightwings	Arkhalis的飞翼	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	38	-1	0	-1
+3925	LeinforsHat	Leinfors' Hair Protector	Leinfors的护发器	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	215	-1	-1	-1	-1	0	-1
+3926	LeinforsShirt	Leinfors' Excessive Style	Leinfors的奇异风	1	250000	9	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	209	-1	-1	-1	0	-1
+3927	LeinforsPants	Leinfors' Fancypants	Leinfors的潮裤	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	159	-1	-1	0	-1
+3928	LeinforsWings	Leinfors' Prehensile Cloak	Leinfors的卷缠斗篷	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	39	-1	0	-1
+3929	LeinforsAccessory	Leinfors' Luxury Shampoo	Leinfors的奢华洗发液	1	250000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+3989	GolfBall	Golf Ball	高尔夫球	1	10000	2	18	20	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	721	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3990	AmphibianBoots	Amphibian Boots	水陆两用靴	1	100000	5	36	28	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3991	ArcaneFlower	Arcane Flower	奥秘花	1	500000	5	30	42	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3992	BerserkerGlove	Berserker's Glove	狂战士手套	1	500000	5	20	40	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	8	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3993	FairyBoots	Fairy Boots	仙灵靴	1	400000	5	34	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3994	FrogFlipper	Frog Flipper	青蛙脚蹼	1	100000	5	24	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3995	FrogGear	Frog Gear	青蛙装备	1	250000	5	34	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3996	FrogWebbing	Frog Webbing	青蛙带	1	100000	5	28	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3997	FrozenShield	Frozen Shield	冰冻护盾	1	400000	5	36	38	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	6	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3998	HeroShield	Hero Shield	英雄护盾	1	500000	5	36	40	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+3999	LavaSkull	Magma Skull	岩浆骷髅头	1	125000	5	22	32	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4000	MagnetFlower	Magnet Flower	磁花	1	200000	5	28	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4001	ManaCloak	Mana Cloak	魔力斗篷	1	150000	5	26	36	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4002	MoltenQuiver	Molten Quiver	熔火箭袋	1	375000	5	34	36	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4003	MoltenSkullRose	Molten Skull Rose	熔火骷髅头玫瑰	1	250000	6	30	34	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4004	ObsidianSkullRose	Obsidian Skull Rose	黑曜石骷髅头玫瑰	1	150000	5	30	32	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4005	ReconScope	Recon Scope	侦察镜	1	500000	5	30	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4006	StalkersQuiver	Stalker's Quiver	潜行者箭袋	1	500000	5	36	38	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4007	StingerNecklace	Stinger Necklace	毒刺项链	1	150000	5	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4008	UltrabrightHelmet	Ultrabright Helmet	超亮头盔	1	100000	5	24	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	4	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	216	-1	-1	-1	-1	0	-1
+4038	MoltenCharm	Molten Charm	熔火护身符	1	375000	5	28	34	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4054	BloodMoonMonolith	Blood Moon Monolith	血月天塔柱	9999	50000	3	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	480	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4055	SandBoots	Dunerider Boots	沙丘行者靴	1	50000	1	34	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4056	AncientChisel	Ancient Chisel	远古凿子	1	50000	1	30	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4066	DesertMinecart	Desert Minecart	沙漠矿车	1	25000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	15	0	-1
+4067	FishMinecart	Minecarp	鲤鱼矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	16	0	-1
+4077	MusicBoxOceanAlt	Music Box (Ocean Night)	八音盒（夜间海洋）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4078	MusicBoxSlimeRain	Music Box (Slime Rain)	八音盒（史莱姆雨）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4079	MusicBoxSpaceAlt	Music Box (Space Day)	八音盒（日间太空）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4080	MusicBoxTownDay	Music Box (Town Day)	八音盒（日间小镇）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4081	MusicBoxTownNight	Music Box (Town Night)	八音盒（夜间小镇）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4082	MusicBoxWindyDay	Music Box (Windy Day)	八音盒（有风的日子）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4128	MaidHead	Maid Bonnet	女仆帽	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	217	-1	-1	-1	-1	0	-1
+4129	MaidShirt	Maid Dress	女仆裙	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	210	-1	-1	-1	0	-1
+4130	MaidPants	Maid Shoes	女仆鞋	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	180	-1	-1	0	-1
+4132	MaidHead2	Pink Maid Bonnet	粉女仆帽	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	218	-1	-1	-1	-1	0	-1
+4133	MaidShirt2	Pink Maid Dress	粉女仆裙	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	211	-1	-1	-1	0	-1
+4134	MaidPants2	Pink Maid Shoes	粉女仆鞋	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	184	-1	-1	0	-1
+4135	GolfHat	Country Club Cap	乡村俱乐部帽	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	219	-1	-1	-1	-1	0	-1
+4136	GolfShirt	Country Club Vest	乡村俱乐部背心	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	212	-1	-1	-1	0	-1
+4137	GolfPants	Country Club Trousers	乡村俱乐部裤	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	185	-1	-1	0	-1
+4138	GolfVisor	Country Club Visor	乡村俱乐部面罩	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	220	-1	-1	-1	-1	0	-1
+4237	MusicBoxDayRemix	Music Box (Day Remix)	八音盒（日间混合曲）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4242	GolfBallDyedBlack	Black Golf Ball	黑高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	739	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4243	GolfBallDyedBlue	Blue Golf Ball	蓝高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	740	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4244	GolfBallDyedBrown	Brown Golf Ball	棕高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	741	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4245	GolfBallDyedCyan	Cyan Golf Ball	青高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	742	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4246	GolfBallDyedGreen	Green Golf Ball	绿高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	743	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4247	GolfBallDyedLimeGreen	Lime Golf Ball	橙绿高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	744	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4248	GolfBallDyedOrange	Orange Golf Ball	橙高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	745	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4249	GolfBallDyedPink	Pink Golf Ball	粉高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	746	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4250	GolfBallDyedPurple	Purple Golf Ball	紫高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	747	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4251	GolfBallDyedRed	Red Golf Ball	红高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	748	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4252	GolfBallDyedSkyBlue	Sky Blue Golf Ball	天蓝高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	749	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4253	GolfBallDyedTeal	Teal Golf Ball	青绿高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	750	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4254	GolfBallDyedViolet	Violet Golf Ball	蓝紫高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	751	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4255	GolfBallDyedYellow	Yellow Golf Ball	黄高尔夫球	1	10000	2	18	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	1	15	15	0	752	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4256	AmberRobe	Amber Robe	琥珀长袍	1	150000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	213	-1	-1	-1	0	-1
+4264	GolfCart	Golf Cart Keys	高尔夫球车钥匙	1	500000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	17	0	-1
+4275	GoldGoldfishBowl	Gold Fish Bowl	金鱼缸	9999	500000	3	12	12	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	505	-1	false	true	221	-1	-1	-1	-1	0	-1
+4318	VoidMonolith	Void Monolith	虚空巨石	9999	1250000	9	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	509	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4321	GameMasterShirt	Master Gamer's Jacket	大师级玩家夹克	1	50000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	214	-1	-1	-1	0	-1
+4322	GameMasterPants	Master Gamer's Pants	大师级玩家裤	1	50000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	188	-1	-1	0	-1
+4323	StarPrincessCrown	Star Princess Crown	星星公主王冠	1	500000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	222	-1	-1	-1	-1	0	-1
+4324	StarPrincessDress	Star Princess Dress	星星公主裙	1	500000	3	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	215	-1	-1	-1	0	-1
+4341	PortableStool	Step Stool	梯凳	1	25000	1	30	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4356	MusicBoxTitleAlt	Music Box (Journey's Beginning)	八音盒（旅程开始）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4357	MusicBoxStorm	Music Box (Storm)	八音盒（暴风雨）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4358	MusicBoxGraveyard	Music Box (Graveyard)	八音盒（墓地）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4404	FloatingTube	Inner Tube	浮游圈	1	10000	0	20	12	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4409	SpectreGoggles	Spectre Goggles	幽灵护目镜	1	100000	5	28	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4421	MusicBoxUndergroundJungle	Music Box (Underground Jungle)	八音盒（地下丛林）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4426	BeeMinecart	Bee Minecart	蜜蜂矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	18	0	-1
+4427	LadybugMinecart	Ladybug Minecart	瓢虫矿车	1	25000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	19	0	-1
+4428	PigronMinecart	Pigron Minecart	猪龙矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	20	0	-1
+4429	SunflowerMinecart	Sunflower Minecart	向日葵矿车	1	25000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	21	0	-1
+4443	HellMinecart	Demonic Hellcart	恶魔地狱车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	22	0	-1
+4444	WitchBroom	Witch's Broom	女巫扫帚	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	23	0	-1
+4450	ShroomMinecart	Shroom Minecart	蘑菇矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	24	0	-1
+4451	AmethystMinecart	Amethyst Minecart	紫晶矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	25	0	-1
+4452	TopazMinecart	Topaz Minecart	黄玉矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	26	0	-1
+4453	SapphireMinecart	Sapphire Minecart	蓝玉矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	27	0	-1
+4454	EmeraldMinecart	Emerald Minecart	翡翠矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	28	0	-1
+4455	RubyMinecart	Ruby Minecart	红玉矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	29	0	-1
+4456	DiamondMinecart	Diamond Minecart	钻石矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	30	0	-1
+4467	AmberMinecart	Amber Minecart	琥珀矿车	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	31	0	-1
+4468	BeetleMinecart	Beetle Minecart	甲虫矿车	1	200000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	32	0	-1
+4469	MeowmereMinecart	Meowmere Minecart	彩虹猫之刃矿车	1	500000	10	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	33	0	-1
+4470	PartyMinecart	Party Wagon	派对手推车	1	100000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	34	0	-1
+4471	PirateMinecart	The Dutchman	荷兰人	1	50000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	35	0	-1
+4472	SteampunkMinecart	Steampunk Minecart	蒸汽朋克矿车	1	100000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	36	0	-1
+4549	DemonHorns	Demon Horns	恶魔角	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	223	-1	-1	-1	-1	0	-1
+4555	ChefHat	Chef Hat	厨师帽	1	25000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	227	-1	-1	-1	-1	0	-1
+4556	ChefShirt	Chef Uniform	厨师服	1	25000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	216	-1	-1	-1	0	-1
+4557	ChefPants	Chef Pants	厨师裤	1	25000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	190	-1	-1	0	-1
+4558	StarHairpin	Star Hairpin	星星发夹	1	20000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	228	-1	-1	-1	-1	0	-1
+4559	HeartHairpin	Heart Hairpin	心形发夹	1	20000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	229	-1	-1	-1	-1	0	-1
+4560	BunnyEars	Bunny Ears	兔耳朵	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	224	-1	-1	-1	-1	0	-1
+4561	DevilHorns	Devil Horns	魔鬼角	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	225	-1	-1	-1	-1	0	-1
+4562	Fedora	Fedora	软呢帽	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	226	-1	-1	-1	-1	0	-1
+4563	UnicornHornHat	Fake Unicorn Horn	假独角兽角	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4606	MusicBoxJungleNight	Music Box (Jungle Night)	八音盒（夜间丛林）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4652	SuperHeroMask	Superhero Mask	超级英雄面具	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	230	-1	-1	-1	-1	0	-1
+4653	SuperHeroCostume	Superhero Costume	超级英雄服装	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	217	-1	-1	-1	0	-1
+4654	SuperHeroTights	Superhero Tights	超级英雄紧身裤	1	25000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	191	-1	-1	0	-1
+4664	PrettyPinkDressSkirt	Pretty Pink Dress	漂亮粉连衣裙	1	200000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	218	-1	-1	-1	0	-1
+4665	PrettyPinkDressPants	Pretty Pink Stockings	漂亮粉长袜	1	200000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	193	-1	-1	0	-1
+4666	PrettyPinkRibbon	Pretty Pink Ribbon	漂亮粉丝带	1	150000	3	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	232	-1	-1	-1	-1	0	-1
+4685	UndertakerHat	Gravedigger Hat	掘墓者帽	1	100000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	231	-1	-1	-1	-1	0	-1
+4686	UndertakerCoat	Gravedigger Coat	掘墓者外套	1	100000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	219	-1	-1	-1	0	-1
+4704	FuneralHat	Funeral Hat	葬礼帽	1	100000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	233	-1	-1	-1	-1	0	-1
+4705	FuneralCoat	Funeral Coat	葬礼外套	1	100000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	220	-1	-1	-1	0	-1
+4706	FuneralPants	Funeral Pants	葬礼裤	1	100000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	197	-1	-1	0	-1
+4708	VictorianGothHat	Victorian Goth Hat	维多利亚哥特帽	1	100000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	234	-1	-1	-1	-1	0	-1
+4709	VictorianGothDress	Victorian Goth Dress	维多利亚哥特裙	1	100000	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	221	-1	-1	-1	0	-1
+4716	MolluskWhistle	Mollusk Whistle	软体动物口哨	1	200000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	37	0	-1
+4730	GhostarsWings	Ghostar's Infinity Eight	幽灵之星无极翼	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	40	-1	0	-1
+4732	GhostarSkullPin	Ghostar's Soul Jar	幽灵之星灵魂罐	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	235	-1	-1	-1	-1	0	-1
+4733	GhostarShirt	Ghostar's Garb	幽灵之星上衣	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	222	-1	-1	-1	0	-1
+4734	GhostarPants	Ghostar's Tights	幽灵之星紧身裤	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	203	-1	-1	0	-1
+4738	DrManFlyMask	Dr. Man Fly Mask	飞人博士面具	1	25000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	236	-1	-1	-1	-1	0	-1
+4739	DrManFlyLabCoat	Dr. Man Fly's Lab Coat	飞人博士实验服	1	25000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	223	-1	-1	-1	0	-1
+4740	ButcherMask	Butcher Mask	屠夫面具	1	25000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	237	-1	-1	-1	-1	0	-1
+4741	ButcherApron	Butcher's Bloodstained Apron	屠夫的染血围裙	1	25000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	224	-1	-1	-1	0	-1
+4742	ButcherPants	Butcher's Bloodstained Pants	屠夫的染血裤	1	25000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	205	-1	-1	0	-1
+4744	HunterCloak	Hunter Cloak	猎人斗篷	1	150000	5	26	36	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4745	CoffinMinecart	Coffin Minecart	棺材矿车	1	10000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	38	0	-1
+4746	SafemanWings	Safeman's Blanket Cape	萨菲曼的毛毯披肩	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	41	-1	0	-1
+4747	SafemanSunHair	Safeman's Sunny Day	萨菲曼的晴天	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	238	-1	-1	-1	-1	0	-1
+4748	SafemanSunDress	Safeman's Sun Dress	萨菲曼的太阳裙	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	225	-1	-1	-1	0	-1
+4749	SafemanDressLeggings	Safeman's Pink Leggings	萨菲曼的粉色护腿	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	208	-1	-1	0	-1
+4750	FoodBarbarianWings	FoodBarbarian's Tattered Dragon Wings	FoodBarbarian的褴褛龙之翼	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	42	-1	0	-1
+4751	FoodBarbarianHelm	FoodBarbarian's Horned Helm	FoodBarbarian的角盔	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	239	-1	-1	-1	-1	0	-1
+4752	FoodBarbarianArmor	FoodBarbarian's Wild Wolf Spaulders	FoodBarbarian的野狼护肩	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	226	-1	-1	-1	0	-1
+4753	FoodBarbarianGreaves	FoodBarbarian's Savage Greaves	FoodBarbarian的野猪护胫	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	209	-1	-1	0	-1
+4754	GroxTheGreatWings	Grox The Great's Wings	了不起的格洛西翅翼	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	43	-1	0	-1
+4755	GroxTheGreatHelm	Grox The Great's Horned Cowl	了不起的格洛西角形风帽	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	240	-1	-1	-1	-1	0	-1
+4756	GroxTheGreatArmor	Grox The Great's Chestplate	了不起的格洛西护胸	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	227	-1	-1	-1	0	-1
+4757	GroxTheGreatGreaves	Grox The Great's Greaves	了不起的格洛西护胫	1	250000	9	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	210	-1	-1	0	-1
+4761	RockGolemHead	Rock Golem Head	岩石巨人头	9999	0	3	12	12	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	579	-1	false	true	241	-1	-1	-1	-1	0	-1
+4762	CritterShampoo	Critter Shampoo	小动物香波	1	100000	1	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4763	DiggingMoleMinecart	Digging Molecart	挖掘鼹鼠矿车	1	500000	1	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	39	0	-1
+4768	DogEars	Dog Ears	狗耳朵	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	242	-1	-1	-1	-1	0	-1
+4769	DogTail	Dog Tail	狗尾巴	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4770	FoxEars	Fox Ears	狐狸耳朵	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	243	-1	-1	-1	-1	0	-1
+4771	FoxTail	Fox Tail	狐狸尾巴	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4772	LizardEars	Lizard Ears	蜥蜴耳朵	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	244	-1	-1	-1	-1	0	-1
+4773	LizardTail	Lizard Tail	蜥蜴尾巴	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4774	PandaEars	Panda Ears	熊猫耳朵	1	25000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	245	-1	-1	-1	-1	0	-1
+4775	BunnyTail	Bunny Tail	兔尾巴	1	30000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4779	MushroomHat	Mushroom Hat	蘑菇礼帽	1	0	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	250	-1	-1	-1	-1	0	-1
+4780	MushroomVest	Mushroom Vest	蘑菇背心	1	0	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	228	-1	-1	-1	0	-1
+4781	MushroomPants	Mushroom Pants	蘑菇裤	1	0	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	211	-1	-1	0	-1
+4784	FairyQueenMask	Empress of Light Mask	光之女皇面具	1	37500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	251	-1	-1	-1	-1	0	-1
+4785	PaintedHorseSaddle	Dusty Rawhide Saddle	布满灰尘的牛皮鞍	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	40	0	-1
+4786	MajesticHorseSaddle	Royal Gilded Saddle	皇家镀金鞍	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	41	0	-1
+4787	DarkHorseSaddle	Black Studded Saddle	黑镶嵌鞍	1	250000	8	34	34	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	42	0	-1
+4791	PogoStick	Pogo Stick	蹦蹦跷	1	250000	8	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	43	0	-1
+4792	PirateShipMountItem	The Black Spot	黑斑	1	250000	-13	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	44	0	-1
+4793	SpookyWoodMountItem	Hexxed Branch	魔法树枝	1	250000	-13	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	45	0	-1
+4794	SantankMountItem	Toy Tank	玩具坦克	1	250000	-13	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	46	0	-1
+4795	WallOfFleshGoatMountItem	Goat Skull	山羊骷髅头	1	250000	-13	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	47	0	-1
+4796	DarkMageBookMountItem	Dark Mage's Tome	暗黑魔法师巨著	1	250000	-13	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	48	0	-1
+4822	FlameWakerBoots	Flame Waker Boots	烈焰靴	1	100000	3	34	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+4823	RainbowWings	Empress Wings	女皇翅翼	1	400000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	44	-1	0	-1
+4828	SuperheatedBlood	Superheated Blood	过热的血	1	250000	8	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	49	0	-1
+4873	HallowedHood	Hallowed Hood	神圣兜帽	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	254	-1	-1	-1	-1	0	-1
+4874	HellfireTreads	Hellfire Treads	狱炎花纹	1	200000	7	34	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4881	LavaFishingHook	Lavaproof Fishing Hook	防熔岩钓钩	1	100000	7	34	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4896	AncientHallowedMask	Ancient Hallowed Mask	远古神圣面具	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	24	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	255	-1	-1	-1	-1	0	-1
+4897	AncientHallowedHelmet	Ancient Hallowed Helmet	远古神圣头盔	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	9	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	256	-1	-1	-1	-1	0	-1
+4898	AncientHallowedHeadgear	Ancient Hallowed Headgear	远古神圣头饰	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	5	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	257	-1	-1	-1	-1	0	-1
+4899	AncientHallowedHood	Ancient Hallowed Hood	远古神圣兜帽	1	250000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	258	-1	-1	-1	-1	0	-1
+4900	AncientHallowedPlateMail	Ancient Hallowed Plate Mail	远古神圣板甲	1	200000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	15	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	229	-1	-1	-1	0	-1
+4901	AncientHallowedGreaves	Ancient Hallowed Greaves	远古神圣护胫	1	150000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	11	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	212	-1	-1	0	-1
+4954	LongRainbowTrailWings	Celestial Starboard	天界星盘	1	500000	9	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	45	-1	0	-1
+4955	RabbitOrder	Rabbit Perch	兔子头盔	1	150000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	259	-1	-1	-1	-1	0	-1
+4959	QueenSlimeMask	Queen Slime Mask	史莱姆皇后面具	1	37500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	260	-1	-1	-1	-1	0	-1
+4978	CreativeWings	Fledgling Wings	雏翼	1	2000	0	24	8	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	46	-1	0	-1
+4979	MusicBoxQueenSlime	Music Box (Queen Slime)	八音盒（史莱姆皇后）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4981	QueenSlimeMountSaddle	Gelatinous Pillion	明胶后座	1	250000	8	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	50	0	-1
+4982	CrystalNinjaHelmet	Crystal Assassin Hood	水晶刺客兜帽	1	100000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	12	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	261	-1	-1	-1	-1	0	-1
+4983	CrystalNinjaChestplate	Crystal Assassin Shirt	水晶刺客上衣	1	100000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	14	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	230	-1	-1	-1	0	-1
+4984	CrystalNinjaLeggings	Crystal Assassin Pants	水晶刺客裤	1	100000	5	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	10	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	213	-1	-1	0	-1
+4985	MusicBoxEmpressOfLight	Music Box (Empress Of Light)	八音盒（光之女皇）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4987	VolatileGelatin	Volatile Gelatin	挥发明胶	1	250000	6	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4989	EmpressFlightBooster	Soaring Insignia	飞升之证	1	500000	1	22	22	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4990	MusicBoxDukeFishron	Music Box (Duke Fishron)	八音盒（猪龙鱼公爵）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4991	MusicBoxMorningRain	Music Box (Morning Rain)	八音盒（晨雨）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4992	MusicBoxConsoleTitle	Music Box (Alt Title)	八音盒（标题备选曲）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+4994	GraduationCapBlue	Blue Graduation Cap	蓝毕业帽	1	100000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	262	-1	-1	-1	-1	0	-1
+4995	GraduationCapMaroon	Maroon Graduation Cap	褐红毕业帽	1	100000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	263	-1	-1	-1	-1	0	-1
+4996	GraduationCapBlack	Black Graduation Cap	黑毕业帽	1	100000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	264	-1	-1	-1	-1	0	-1
+4997	GraduationGownBlue	Blue Graduation Gown	蓝毕业礼服	1	100000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	231	-1	-1	-1	0	-1
+4998	GraduationGownMaroon	Maroon Graduation Gown	褐红毕业礼服	1	100000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	232	-1	-1	-1	0	-1
+4999	GraduationGownBlack	Black Graduation Gown	黑毕业礼服	1	100000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	233	-1	-1	-1	0	-1
+5000	TerrasparkBoots	Terraspark Boots	泰拉闪耀靴	1	750000	7	34	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5001	MoonLordLegs	Moon Lord Legs	月亮领主腿	1	100000	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	217	-1	-1	0	-1
+5004	BadgersHat	Badger's Hat	獾皮帽	1	15000	9	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	265	-1	-1	-1	-1	0	-1
+5006	MusicBoxUndergroundDesert	Music Box (Underground Desert)	八音盒（地下沙漠）	1	100000	4	24	24	true	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5007	DeadMansSweater	Dead Man's Sweater	死人毛衣	1	10000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	234	-1	-1	-1	0	-1
+5010	TreasureMagnet	Treasure Magnet	宝藏磁石	1	150000	1	34	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5014	MusicBoxOWRain	Otherworldly Music Box (Rain)	异界八音盒（雨）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5015	MusicBoxOWDay	Otherworldly Music Box (Overworld Day)	异界八音盒（人间日）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5016	MusicBoxOWNight	Otherworldly Music Box (Night)	异界八音盒（暗夜）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5017	MusicBoxOWUnderground	Otherworldly Music Box (Underground)	异界八音盒（地下）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5018	MusicBoxOWDesert	Otherworldly Music Box (Desert)	异界八音盒（沙漠）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5019	MusicBoxOWOcean	Otherworldly Music Box (Ocean)	异界八音盒（海洋）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5020	MusicBoxOWMushroom	Otherworldly Music Box (Mushrooms)	异界八音盒（蘑菇）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5021	MusicBoxOWDungeon	Otherworldly Music Box (Dungeon)	异界八音盒（地牢）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5022	MusicBoxOWSpace	Otherworldly Music Box (Space)	异界八音盒（太空）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5023	MusicBoxOWUnderworld	Otherworldly Music Box (Underworld)	异界八音盒（地狱）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5024	MusicBoxOWSnow	Otherworldly Music Box (Snow)	异界八音盒（雪）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5025	MusicBoxOWCorruption	Otherworldly Music Box (Corruption)	异界八音盒（腐化之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5026	MusicBoxOWUndergroundCorruption	Otherworldly Music Box (Underground Corruption)	异界八音盒（地下腐化之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5027	MusicBoxOWCrimson	Otherworldly Music Box (Crimson)	异界八音盒（猩红之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5028	MusicBoxOWUndergroundCrimson	Otherworldly Music Box (Underground Crimson)	异界八音盒（地下猩红之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5029	MusicBoxOWUndergroundSnow	Otherworldly Music Box (Ice)	异界八音盒（冰雪）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5030	MusicBoxOWUndergroundHallow	Otherworldly Music Box (Underground Hallow)	异界八音盒（地下神圣之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5031	MusicBoxOWBloodMoon	Otherworldly Music Box (Eerie)	异界八音盒（恐惧）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5032	MusicBoxOWBoss2	Otherworldly Music Box (Boss 2)	异界八音盒(Boss 2)	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5033	MusicBoxOWBoss1	Otherworldly Music Box (Boss 1)	异界八音盒(Boss 1)	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5034	MusicBoxOWInvasion	Otherworldly Music Box (Invasion)	异界八音盒（入侵）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5035	MusicBoxOWTowers	Otherworldly Music Box (The Towers)	异界八音盒（神塔）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5036	MusicBoxOWMoonLord	Otherworldly Music Box (Lunar Boss)	异界八音盒（月亮Boss）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5037	MusicBoxOWPlantera	Otherworldly Music Box (Plantera)	异界八音盒（世纪之花）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5038	MusicBoxOWJungle	Otherworldly Music Box (Jungle)	异界八音盒（丛林）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5039	MusicBoxOWWallOfFlesh	Otherworldly Music Box (Wall of Flesh)	异界八音盒（血肉墙）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5040	MusicBoxOWHallow	Otherworldly Music Box (Hallow)	异界八音盒（神圣之地）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5044	MusicBoxCredits	Music Box (Journey's End)	八音盒（旅程结束）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5045	PlaguebringerHelmet	Plaguebringer's Skull	瘟疫使者骷髅头	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	266	-1	-1	-1	-1	0	-1
+5046	PlaguebringerChestplate	Plaguebringer's Cloak	瘟疫使者斗篷	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	235	-1	-1	-1	0	-1
+5047	PlaguebringerGreaves	Plaguebringer's Treads	瘟疫使者便鞋	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	218	-1	-1	0	-1
+5048	RoninHat	Wandering Jingasa	浪人阵伞	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	267	-1	-1	-1	-1	0	-1
+5049	RoninShirt	Wandering Yukata	浪人浴衣	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	236	-1	-1	-1	0	-1
+5050	RoninPants	Wandering Geta	浪人木屐	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	219	-1	-1	0	-1
+5051	TimelessTravelerHood	Timeless Traveler's Hood	永恒旅人兜帽	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	268	-1	-1	-1	-1	0	-1
+5052	TimelessTravelerRobe	Timeless Traveler's Cloak	永恒旅人斗篷	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	237	-1	-1	-1	0	-1
+5053	TimelessTravelerBottom	Timeless Traveler's Footwear	永恒旅人鞋履	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	222	-1	-1	0	-1
+5054	FloretProtectorHelmet	Floret Protector Helmet	护花者头盔	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	269	-1	-1	-1	-1	0	-1
+5055	FloretProtectorChestplate	Floret Protector Shirt	护花者衬衫	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	238	-1	-1	-1	0	-1
+5056	FloretProtectorLegs	Floret Protector Pants	护花者裤子	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	224	-1	-1	0	-1
+5057	CapricornMask	Capricorn Helmet	摩羯座头盔	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	270	-1	-1	-1	-1	0	-1
+5058	CapricornChestplate	Capricorn Chestplate	摩羯座护胸	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	239	-1	-1	-1	0	-1
+5059	CapricornLegs	Capricorn Hooves	摩羯座兽蹄	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	225	-1	-1	0	-1
+5060	CapricornTail	Capricorn Tail	摩羯座尾巴	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	226	-1	-1	0	-1
+5061	TVHeadMask	Video Visage	视频脸	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	271	-1	-1	-1	-1	0	-1
+5062	TVHeadSuit	Lazer Blazer	激光外套	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	240	-1	-1	-1	0	-1
+5063	TVHeadPants	Pinstripe Pants	细条纹裤	1	500	2	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	227	-1	-1	0	-1
+5064	LavaproofTackleBag	Lavaproof Tackle Bag	防熔岩渔具袋	1	200000	8	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5068	FlinxFurCoat	Flinx Fur Coat	小雪怪皮毛外套	1	125000	2	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	1	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	241	-1	-1	-1	0	-1
+5071	RoyalTiara	Royal Tiara	皇家头冠	1	500000	5	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	272	-1	-1	-1	-1	0	-1
+5072	RoyalDressTop	Royal Blouse	皇家女衫	1	500000	5	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	242	-1	-1	-1	0	-1
+5073	RoyalDressBottom	Royal Dress	皇家礼服裙	1	500000	5	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	228	-1	-1	0	-1
+5075	RainbowCursor	Rainbow Cursor	彩虹色光标	1	50000	5	24	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5076	RoyalScepter	Royal Scepter	皇家权杖	1	1000000	5	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5077	GlassSlipper	Glass Slipper	玻璃拖鞋	1	1000000	5	16	16	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5078	PrinceUniform	Prince Uniform	王子制服	1	500000	5	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	243	-1	-1	-1	0	-1
+5079	PrincePants	Prince Pants	王子裤子	1	500000	5	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	230	-1	-1	0	-1
+5080	PrinceCape	Prince Cape	王子披风	1	500000	5	16	16	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5099	GarlandHat	Garland	花冠	1	500	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	273	-1	-1	-1	-1	0	-1
+5100	BoneHelm	Bone Helm	骸骨头盔	1	100000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5101	Eyebrella	Eyebrella	眼球伞	1	25000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	275	-1	-1	-1	-1	0	-1
+5102	WilsonShirt	Gentleman's Vest	绅士马甲	1	20000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	244	-1	-1	-1	0	-1
+5103	WilsonPants	Gentleman's Trousers	绅士裤子	1	20000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	231	-1	-1	0	-1
+5104	WilsonBeardShort	Gentleman's Beard	绅士胡子	1	50000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5105	WilsonBeardLong	Gentleman's Long Beard	绅士长胡子	1	50000	1	18	14	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5106	WilsonBeardMagnificent	Gentleman's Magnificent Beard	绅士大胡子	1	50000	1	18	14	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5107	Magiluminescence	Magiluminescence	魔光护符	1	50000	1	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5109	DeerclopsMask	Deerclops Mask	鹿角怪面具	1	37500	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	276	-1	-1	-1	-1	0	-1
+5112	MusicBoxDeerclops	Music Box (Deerclops)	八音盒（鹿角怪）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5113	DontStarveShaderItem	Radio Thing	收音机零件	1	50000	1	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5115	WillowShirt	Firestarter's Sweater	纵火者毛衣	1	20000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	245	-1	-1	-1	0	-1
+5116	WillowSkirt	Firestarter's Skirt	纵火者短裙	1	20000	1	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	232	-1	-1	0	-1
+5125	FartMinecart	Fart Kart	放屁车	1	25000	2	36	26	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	51	0	-1
+5126	HandOfCreation	Hand Of Creation	创造之手	1	400000	6	26	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5130	WolfMountItem	Lilith's Necklace	莉莉丝的项链	1	250000	8	10	32	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	4	20	20	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	52	0	-1
+5136	VulkelfEar	Vulkelf Ears	瓦尔精灵耳朵	1	25000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	274	-1	-1	-1	-1	0	-1
+5139	FishingBobber	Fishing Bobber	钓鱼浮标	1	25000	1	14	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5140	FishingBobberGlowingStar	Glowing Fishing Bobber	发光钓鱼浮标	1	50000	1	14	30	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5141	FishingBobberGlowingLava	Lava Moss Fishing Bobber	熔岩苔藓钓鱼浮标	1	50000	1	14	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5142	FishingBobberGlowingKrypton	Krypton Moss Fishing Bobber	氪苔藓钓鱼浮标	1	50000	1	14	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5143	FishingBobberGlowingXenon	Xenon Moss Fishing Bobber	氙苔藓钓鱼浮标	1	50000	1	14	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5144	FishingBobberGlowingArgon	Argon Moss Fishing Bobber	氩苔藓钓鱼浮标	1	50000	1	14	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5145	FishingBobberGlowingViolet	Neon Moss Fishing Bobber	氖苔藓钓鱼浮标	1	50000	1	14	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5146	FishingBobberGlowingRainbow	Helium Moss Fishing Bobber	氦苔藓钓鱼浮标	1	50000	1	14	30	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5279	AshWoodHelmet	Ash Wood Helmet	白蜡木头盔	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	278	-1	-1	-1	-1	0	-1
+5280	AshWoodBreastplate	Ash Wood Breastplate	白蜡木胸甲	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	3	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	246	-1	-1	-1	0	-1
+5281	AshWoodGreaves	Ash Wood Greaves	白蜡木护胫	1	0	0	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	2	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	234	-1	-1	0	-1
+5288	TerraFartMinecart	Terra Fart Kart	泰拉放屁车	1	50000	8	36	26	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	false	-1	-1	-1	-1	53	0	-1
+5290	JimsCap	Jim's Cap	吉姆的帽子	1	25000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	279	-1	-1	-1	-1	0	-1
+5305	GoblorcEar	Goblorc Ears	哥布魔耳朵	1	25000	1	18	18	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	277	-1	-1	-1	-1	0	-1
+5331	HorseshoeBundle	Bundle of Horseshoe Balloons	马掌气球束	1	200000	8	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5345	EchoMonolith	Echo Chamber	回声室	9999	50000	9	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	657	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5347	ShimmerMonolith	Aether Monolith	伊瑟尔天塔柱	9999	50000	9	22	32	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	658	-1	true	true	-1	-1	-1	-1	-1	0	-1
+5354	ReflectiveShades	Reflective Shades	反光墨镜	1	100000	5	28	32	true	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5355	ShimmerCloak	Chromatic Cloak	多彩斗篷	1	100000	5	26	36	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5362	MusicBoxShimmer	Music Box (Aether)	八音盒（伊瑟尔）	1	100000	4	24	24	false	false	false	true	0	0	0	0	-1	DefaultDamageClass	0	1	10	14	0	0	0	0	0	0	0	139	-1	true	false	-1	-1	-1	-1	-1	0	-1
+5385	DizzyHat	Dizzy's Rare Gecko Chester	Dizzy的稀有壁虎帽	1	25000	1	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	280	-1	-1	-1	-1	0	-1
+5386	LincolnsHoodie	Raynebro's Hoodie	雷尼布罗连帽衫	1	10000	3	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	247	-1	-1	-1	0	-1
+5387	LincolnsPants	Raynebro's Pants	雷尼布罗裤	1	10000	3	18	14	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	-1	-1	235	-1	-1	0	-1
+5390	LincolnsHood	Raynebro's Hood	雷尼布罗兜帽	1	10000	3	28	20	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	false	true	281	-1	-1	-1	-1	0	-1
+5452	JimsDroneVisor	FPV Goggles	第一人称视角护目镜	1	100000	3	16	24	false	false	false	false	0	0	0	0	-1	DefaultDamageClass	0	0	100	100	0	0	0	0	0	0	0	-1	-1	true	false	-1	-1	-1	-1	-1	0	-1
