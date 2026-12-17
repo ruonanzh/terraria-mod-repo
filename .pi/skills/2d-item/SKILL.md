@@ -70,12 +70,6 @@ Use `process_2d_asset` to animate one approved PNG offline.
 | `pulse` | Quick beat | 6 | 0.6 |
 | `shine` | Moving highlight | 8 | 2 |
 
-For a tModLoader item, register the animation with
-`Main.RegisterItemAnimation(Type, new DrawAnimationVertical(ticksPerFrame, frames))`.
-
-Use the frame count and ticks per frame returned by the animation tool.
-For a moving world drop, set `ItemID.Sets.AnimatesAsSoul[Type] = true`.
-
 ## Item as food in the game
 
 A three-state food texture contains three equal rows in one PNG.
@@ -98,6 +92,51 @@ Call `generate_2d_asset` after paid confirmation.
 ```json
 {"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
 ```
+
+## Integrate item art into tModLoader
+
+Use the finished PNG as the item's texture.
+By default, place the PNG beside the ModItem class with the same name.
+
+### Static icon
+
+A single static icon needs no animation registration.
+
+### Animated icon
+
+Register the animation in `SetStaticDefaults()`.
+Use the frame count and ticks per frame from the finished animation.
+
+For example, for an eight-frame animation with 15 ticks per frame:
+
+```csharp
+public override void SetStaticDefaults()
+{
+    Main.RegisterItemAnimation(Type, new DrawAnimationVertical(15, 8));
+    ItemID.Sets.AnimatesAsSoul[Type] = true;
+}
+```
+
+The first line animates the inventory icon.
+The second line also plays the animation when the item is on the ground.
+Omit the second line if the player wants a static ground sprite.
+
+### Food
+
+For a three-row food texture, register the three states in `SetStaticDefaults()`.
+
+```csharp
+public override void SetStaticDefaults()
+{
+    ItemID.Sets.IsFood[Type] = true;
+    Main.RegisterItemAnimation(Type, new DrawAnimationVertical(int.MaxValue, 3));
+}
+```
+
+The three rows represent the inventory icon, held food and plated food.
+`int.MaxValue` keeps the inventory icon on the first frame.
+
+Use `Item.DefaultToFood()` in `SetDefaults()` to configure the eating behavior and buff.
 
 ## Deliver the design card
 
@@ -127,7 +166,5 @@ Show the current version and explain any suggested changes. Wait for approval be
 Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise.
 Keep the previous version. Use a new output path and repeat the checks and delivery for each revision.
 
-For integration, bind the approved PNG to the intended Resource Pack key or tModLoader item texture.
-For animated items, verify inventory registration and world animation separately.
 Run in-game checks for loading, each affected view, an unchanged item and restoration after disabling the change.
 Report client observations separately from simulations and compilation results. If a view differs, check the binding and sampled rectangle.
