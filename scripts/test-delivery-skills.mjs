@@ -27,7 +27,7 @@ test("General delivery links the PNG and summary", () => {
     assert.ok(reply.includes("| `" + path + "` |"));
   assert.match(
     reply,
-    /If the art tool returns an Art Card, share it with the finished PNG in your next assistant message/,
+    /If the art tool returns an Art Card, share it with the finished PNG\./,
   );
   assert.doesNotMatch(skill("how-to-speak"), /design_card_path|"preview":"item"/i);
   assert.match(reply, /Omit missing entries/);
@@ -55,7 +55,12 @@ test("Item card instructions close the item skill", () => {
   assert.equal(art.match(/^## .+$/gm).at(-1), "## " + title);
   assert.doesNotMatch(art.split("## " + title)[0], /Art Card|"action":"preview"/i);
   const delivery = section("2d-item", title);
-  assert.match(delivery, /next assistant message before making further tool calls/);
+  assert.match(delivery, /Share the returned Art Card and finished PNG links with the player/);
+  for (const name of ["2d-item", "how-to-speak"])
+    assert.doesNotMatch(
+      skill(name),
+      /next assistant message|before making further tool calls|before starting the next item/i,
+    );
   const stem = "your_mods/star/.preview/star_v1";
   assert.ok(delivery.includes(`[Art Card](${stem}.modpage.html)\n\n[Finished PNG](${stem}.png)`));
 });
@@ -63,7 +68,7 @@ test("Item card instructions close the item skill", () => {
 test("the item skill connects vanilla extraction, food and bound cards", () => {
   const art = skill("2d-item");
   assert.match(art, /Direct reuse of an unchanged vanilla texture requires no Art Card/);
-  assert.match(art, /Open the returned Art Card/);
+  assert.match(art, /Check the finished icon and Art Card against the player's requested design/);
   assert.match(
     section("2d-item", "Food states"),
     /inventory icon, held food and plated food/,

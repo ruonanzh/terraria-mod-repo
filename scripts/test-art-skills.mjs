@@ -97,7 +97,7 @@ test('Only item examples explicitly request a card',()=>{
 })
 test('Item cards distinguish simulation from client checks',()=>{
  const text=read('2d-item')
- for(const term of ['offline simulations','Slot.','Drop.','Held.','Plated food.','pending','Animation.']) assert.ok(text.includes(term))
+ assert.match(text,/Report client observations separately from simulations/)
 })
 test('Sheet scripts preserve gaps and check real sampling',()=>{
  const text=read('2d-sheet')

@@ -95,16 +95,9 @@ For an existing custom icon without a card, call `process_2d_asset` on the finis
 {"action":"preview","source":"your_mods/star/.preview/star_v1.png","preview":"item"}
 ```
 
-Open the returned Art Card. Check native size, silhouette, colors, transparent margins and each available view.
-These views are offline simulations. Mark missing views as pending.
+Check the finished icon and Art Card against the player's requested design.
 
-- Slot. Check apparent size and transparent padding.
-- Drop. Check contrast against the world background.
-- Held. Check alignment with the hand and facing in both directions. Omit this scene if the game hides the held sprite.
-- Plated food. Check that the bottom row appears on the platter.
-- Animation. Check frame alignment, playback speed and loop continuity.
-
-Include both returned Markdown links in your next assistant message before making further tool calls.
+Share the returned Art Card and finished PNG links with the player.
 Use the actual returned paths and translate the labels into the player's language.
 
 ```md
@@ -113,7 +106,6 @@ Use the actual returned paths and translate the labels into the player's languag
 [Finished PNG](your_mods/star/.preview/star_v1.png)
 ```
 
-Deliver each icon and card before starting the next item.
 Show the current version and explain any suggested changes. Wait for approval before revising the artwork.
 Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise.
 Keep the previous version. Use a new output path and repeat the checks and delivery for each revision.
