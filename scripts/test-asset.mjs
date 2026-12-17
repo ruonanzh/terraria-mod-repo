@@ -2,6 +2,66 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { encodePng, decodePng } from "../.pi/lib/art-png.ts";
 import { straightAlpha } from "../tools/asset-image.ts";
+import { searchAssets } from "../.pi/lib/asset-search.ts";
+
+test("name search ranks all candidates before taking ten without pagination", async () => {
+  const { default: register } =
+    await import("../.pi/extensions/find-game-asset.ts");
+  register({
+    registerTool({ parameters }) {
+      const schema = parameters.properties ?? parameters;
+      assert("query" in schema);
+      assert(!("page" in schema || "pageSize" in schema));
+    },
+  });
+  const duck = "Images/Item_4032";
+  const catacomb = "Images/Item_1417";
+  const aliases = {
+    [catacomb]: ["Catacomb"],
+    ...Object.fromEntries(
+      Array.from({ length: 12 }, (_, i) => [
+        "Images/Item_" + i,
+        ["Tackle Box " + i],
+      ]),
+    ),
+    "Images/Item_4031": ["Roasted Bird"],
+    "Images/Item_2123": ["Duck"],
+    "Images/NPC_2123": ["Duck"],
+    [duck]: ["RoastedDuck", "Roasted Duck", "\u70e4\u9e2d"],
+  };
+  const rows = Object.keys(aliases).map((key) => ({ key }));
+  const search = (q, type) =>
+    searchAssets(rows, aliases, q, type).map((r) => r.key);
+  for (const query of [
+    "roast duck",
+    "roast duck wrap",
+    "RoastedDuck",
+    "ROASTED DUCK",
+    "\u70e4\u9e2d",
+  ]) {
+    const results = search(query);
+    assert.equal(results[0], duck);
+    assert.equal(new Set(results).size, 10);
+  }
+  assert.equal(search("burritos").length, 10);
+  assert(!search("Taco").includes(catacomb));
+  assert.deepEqual(search("ducks", "npc"), ["Images/NPC_2123"]);
+  assert.deepEqual(search("2123"), ["Images/Item_2123", "Images/NPC_2123"]);
+  assert.deepEqual(search("Item_1"), ["Images/Item_1"]);
+  assert.deepEqual(search("Images/Item_99999"), []);
+  assert.deepEqual(search("99999"), []);
+});
+
+test("whole words and inflections outrank compound words and spelling guesses", () => {
+  const rows = ["Iron Broadsword", "Swords", "Sword", "Sward"].map((key) => ({
+    key,
+  }));
+  const names = Object.fromEntries(rows.map(({ key }) => [key, [key]]));
+  assert.deepEqual(
+    searchAssets(rows, names, "sword").map((r) => r.key),
+    ["Sword", "Swords", "Iron Broadsword", "Sward"],
+  );
+});
 test("Glow_1, zero alpha and unrecoverable channels", () => {
   const rgba = Buffer.from([13, 21, 65, 127, 0, 0, 0, 0, 190, 111, 10, 100]);
   assert.equal(straightAlpha(rgba), 1);

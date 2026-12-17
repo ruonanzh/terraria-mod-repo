@@ -29,8 +29,6 @@ export default function register(pi: ExtensionAPI) {
       source: Type.Optional(
         Type.String({ description: "vanilla or a Workshop item ID as text" }),
       ),
-      page: Type.Optional(id),
-      pageSize: Type.Optional(Type.Integer({ minimum: 1, maximum: 25 })),
       id: Type.Optional(id),
       ids: Type.Optional(Type.Array(id, { minItems: 1, maxItems: 12 })),
       key: Type.Optional(Type.String()),

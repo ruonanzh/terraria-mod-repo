@@ -26,6 +26,7 @@ for (const [name, assemblyPath, contentPath] of [
     for (const file of [
       "tools/find-game-asset-worker.ts",
       "tools/asset-image.ts",
+      ".pi/lib/asset-search.ts",
       ".pi/lib/game-paths.ts",
       ".pi/lib/runtime.ts",
       ".pi/lib/art-png.ts",
@@ -50,6 +51,8 @@ for (const [name, assemblyPath, contentPath] of [
     });
     assert.equal(result.status, "PASS", JSON.stringify(result));
     assert.equal(result.total, 1);
+    assert.equal("page" in result, false);
+    assert.deepEqual(result.items[0].names, ["Dirt Block"]);
     assert.equal(result.items[0].path, image);
     assert.deepEqual(result.items[0].size, { width: 16, height: 16 });
   });

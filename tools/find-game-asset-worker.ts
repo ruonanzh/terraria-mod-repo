@@ -18,6 +18,7 @@ import { createInterface } from "node:readline";
 import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { dotnetToolPathEnv, dotnetPath } from "../.pi/lib/runtime.ts";
 import { catalog, reader } from "../.pi/lib/asset-table.ts";
+import { searchAssets } from "../.pi/lib/asset-search.ts";
 import { decodePng, encodePng, readPngSize } from "../.pi/lib/art-png.ts";
 import { sheet, straightAlpha } from "./asset-image.ts";
 
@@ -118,35 +119,12 @@ async function run() {
   const byId = (id: number) => selected.find((r) => r.id === id);
   const byKey = (key: string) => selected.find((r) => r.key === key);
   if (p.action === "search") {
-    const q = String(p.query || p.type || "")
-      .trim()
-      .toLowerCase();
-    const matches = selected.filter(
-      ({ key }) =>
-        (!p.type ||
-          basename(key).split("_")[0].toLowerCase() === p.type.toLowerCase()) &&
-        (/^\d+$/.test(q)
-          ? key.endsWith("_" + q)
-          : key.toLowerCase().includes(q) ||
-            aliases[key]?.some((n) => n?.toLowerCase().includes(q))),
-    );
-    const rank = (r: Row) =>
-      r.key === "Images/Item_" + q
-        ? -1
-        : [r.key, basename(r.key), ...(aliases[r.key] ?? [])].some(
-              (s) => s?.toLowerCase() === q,
-            )
-          ? 0
-          : 1;
-    matches.sort((a, b) => rank(a) - rank(b) || a.key.localeCompare(b.key));
-    const page = p.page ?? 1,
-      limit = p.pageSize ?? 10;
+    const matches = searchAssets(selected, aliases, p.query ?? "", p.type);
     return {
       status: "PASS",
       gameBuild,
       total: matches.length,
-      page,
-      items: matches.slice((page - 1) * limit, page * limit).map(describe),
+      items: matches.map((r) => ({ ...describe(r), names: aliases[r.key] })),
       message: matches.length
         ? undefined
         : "No file found in this build and source selection.",

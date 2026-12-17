@@ -61,8 +61,7 @@ test(
       readPaths(cwd).gameAssembly,
     );
     assert.equal(dimensions.size, 15145);
-    const search = async (query) =>
-      (await call("search", { query, pageSize: 4 })).items;
+    const search = async (query) => (await call("search", { query })).items;
 
     const localized = aliases["Images/Item_2"].find((name) =>
       /\p{Script=Han}/u.test(name),
