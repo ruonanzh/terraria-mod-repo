@@ -1,32 +1,25 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
-import { join } from "node:path";
 import { runArtGeneration } from "../lib/art-generation.ts";
 import {
   hasRecolorInput,
   runStaticArtTool,
   type ArtParams,
 } from "../lib/static-art-tool.ts";
-import { readRequired } from "../lib/art-tool-files.ts";
-import { previewMarkdown } from "../lib/asset-worker.ts";
 import { truncate } from "../lib/tool-output.ts";
 import { toolFailure } from "../lib/mod-artifacts.ts";
-import {
-  registerIconChatDelivery,
-  markdownPath,
-} from "../lib/icon-chat-delivery.ts";
+import { markdownPath } from "../lib/asset-worker.ts";
 
 import { normalizeItemParams } from "../lib/art-item-preview.ts";
 import { runArtSheet } from "../lib/art-sheet.ts";
 import { generateArtwork, artReply } from "../lib/art-commands.ts";
 
 export default function register(pi: ExtensionAPI) {
-  const deliver = registerIconChatDelivery(pi);
   pi.registerTool({
     name: "generate_2d_asset",
     label: "Generate Terraria artwork",
     description:
-      "Generate an image or video with Ark after paid confirmation. Finish a saved job offline or resume a submitted video. Returns output paths and task information.",
+      "Generate an image or video with Ark after paid confirmation. Finish a saved job offline or resume a submitted video. Returns file paths and task information. Set preview=item for an item icon and its Art Card.",
     promptSnippet:
       "Generate Terraria images and videos or finish saved artwork.",
     promptGuidelines: [
@@ -40,6 +33,12 @@ export default function register(pi: ExtensionAPI) {
         Type.Literal("resume"),
       ]),
       type: Type.Union([Type.Literal("image"), Type.Literal("video")]),
+      preview: Type.Optional(
+        Type.Literal("item", {
+          description:
+            "Set item to generate an HTML Art Card for an inventory icon.",
+        }),
+      ),
       prompt: Type.Optional(
         Type.String({
           description:
@@ -107,7 +106,7 @@ export default function register(pi: ExtensionAPI) {
     }),
     async execute(_id, params, signal, _update, ctx) {
       if (params.type === "image" || params.type === "video") {
-        return artReply(ctx, params.out, () =>
+        return artReply(params.out, () =>
           generateArtwork(params, ctx, pi, signal),
         );
       }
@@ -238,16 +237,7 @@ export default function register(pi: ExtensionAPI) {
             body +=
               " Set ItemID.Sets.AnimatesAsSoul[Type] = true for world drops.";
           else body += " The world drop stays static.";
-          body +=
-            "\nSend the animation preview, Art Card and [finished PNG](" +
-            markdownPath(details.output) +
-            ") to the player.";
-        } else if (
-          !details.animation &&
-          (p.type === "item_sheet" || p.itemPreview !== undefined)
-        )
-          body +=
-            "\nSend the item card link and preview below to the player in your next reply.";
+        }
         body += "\n[Review and annotate](" + markdownPath(details.card) + ")";
       }
       if (typeof details.wear === "string")
@@ -257,9 +247,6 @@ export default function register(pi: ExtensionAPI) {
           "\n[First frame check](" + markdownPath(details.firstCheck) + ")";
       if (typeof details.tailCheck === "string")
         body += "\n[Tail frame check](" + markdownPath(details.tailCheck) + ")";
-      const preview = details.preview;
-      if (typeof preview === "string" && /\.png$/i.test(preview))
-        body += "\n" + previewMarkdown(preview);
       if (Array.isArray(details.states))
         for (const [index, state] of details.states.entries()) {
           if (typeof state.strip === "string")
@@ -278,22 +265,6 @@ export default function register(pi: ExtensionAPI) {
               ")";
         }
       body = truncate(body, 198, 47900);
-      if (typeof preview === "string" && /\.png$/i.test(preview)) {
-        const bytes = readRequired(ctx.cwd, join(ctx.cwd, preview));
-
-        deliver(ctx, preview, p, details);
-        return {
-          content: [
-            { type: "text" as const, text: body },
-            {
-              type: "image" as const,
-              mimeType: "image/png",
-              data: bytes.toString("base64"),
-            },
-          ],
-          details,
-        };
-      }
       return { content: [{ type: "text" as const, text: body }], details };
     },
   });

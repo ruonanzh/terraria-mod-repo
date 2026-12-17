@@ -10,13 +10,19 @@ export default function register(pi: ExtensionAPI) {
     name: "process_2d_asset",
     label: "Process Terraria artwork",
     description:
-      "Recolor a PNG or animate a single item icon offline. Returns the finished PNG path and preview. Animation also returns frame timing.",
+      "Recolor a PNG or animate a single item icon offline. Returns the finished PNG path. Set preview=item to generate an HTML Art Card. Animation also returns frame timing.",
     promptSnippet: "Recolor PNGs or create item animations offline.",
     promptGuidelines: [
-      "Use process_2d_asset for local recoloring and item animation. Reuse the returned PNG for previews and packaging.",
+      "Use process_2d_asset for local recoloring and item animation. Reuse the returned PNG for packaging.",
     ],
     parameters: Type.Object({
       action: Type.Union([Type.Literal("recolor"), Type.Literal("animate")]),
+      preview: Type.Optional(
+        Type.Literal("item", {
+          description:
+            "Set item to generate an HTML Art Card for an inventory icon.",
+        }),
+      ),
       source: Type.String({
         description:
           "Project PNG or the extracted PNG returned by find_game_asset.",
@@ -96,9 +102,7 @@ export default function register(pi: ExtensionAPI) {
       ),
     }),
     async execute(_id, params, signal, _update, ctx) {
-      return artReply(ctx, params.out, () =>
-        processArtwork(params, ctx, signal),
-      );
+      return artReply(params.out, () => processArtwork(params, ctx, signal));
     },
   });
 }

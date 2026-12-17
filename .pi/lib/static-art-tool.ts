@@ -25,6 +25,7 @@ import {
   portablePath,
   publish,
   publishArtOutput,
+  publishArtwork,
   readArtReference,
   readRequired,
   reserveJob,
@@ -68,6 +69,7 @@ export type ArtParams = {
   geometry?: StaticGeometry;
   recolor?: Record<string, string>;
   itemPreview?: ItemPreview;
+  delivery?: "png" | "item";
   mode?: "map" | "hue" | "gradient";
   map?: Record<string, string>;
   targetColor?: string;
@@ -87,6 +89,7 @@ const recolorFields = new Set([
   "block",
   "mask",
   "itemPreview",
+  "delivery",
   ...colorFields,
 ]);
 export function hasRecolorInput(p: ArtParams) {
@@ -329,6 +332,39 @@ export async function finishStaticArt(
         )
       : (result?.png ?? raw);
   const check = checkStatic(reference, png, p.block);
+  if (p.delivery) {
+    const scenes =
+      p.delivery === "item"
+        ? await itemCardScenes(
+            workspace,
+            mod,
+            { ...p, itemPreview: {} },
+            reference,
+            png,
+            signal,
+          )
+        : undefined;
+    signal?.throwIfAborted();
+    const html =
+      p.delivery === "item"
+        ? renderArtCard(
+            p.name ?? "Terraria art",
+            reference,
+            png,
+            4,
+            undefined,
+            scenes,
+          )
+        : undefined;
+    return {
+      ok: check.dimensions,
+      check,
+      warning: !check.styleOk
+        ? "Check the visible pixel blocks. Check the transparency of the pixels."
+        : undefined,
+      ...publishArtwork(workspace, mod, out, png, html),
+    };
+  }
   const [width, height] = check.actual;
   const pixels = (width + grid.width + 2) * Math.max(height, grid.height);
   const zoom = Math.min(4, Math.floor(Math.sqrt(MAX_IMAGE_PIXELS / pixels)));

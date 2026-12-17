@@ -77,13 +77,10 @@ test("offline item delivery uses actual registration and world settings", async 
     );
     assert.equal(text.includes("AnimatesAsSoul"), world);
     assert.equal(text.includes("world drop stays static"), !world);
-    assert.match(
-      text,
-      /Send the animation preview, Art Card and \[finished PNG\]/,
-    );
+    assert.doesNotMatch(text, /Send the animation preview/);
     for (const key of ["output", "preview", "card"])
-      assert.ok(text.includes("(" + details[key] + ")"), key);
-    assert.equal(content[1].mimeType, "image/png");
+      assert.ok(text.includes(details[key]), key);
+    assert.equal(content.length, 1);
   }
 });
 test("failed item animation checks explain gap repair before delivery", async (t) => {

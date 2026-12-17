@@ -8,6 +8,10 @@ description: Create or check Terraria item art for inventory slots, world drops,
 Follow [Terraria pixel art](../2d-art/SKILL.md) for design approval and paid requests.
 For a specification question, give the texture key, dimensions and sampled frames. Stop there.
 
+Set `"preview":"item"` when generating, finishing, recoloring or animating item icons.
+Share the finished PNG and Art Card returned by the art tool.
+Direct reuse of a vanilla texture requires no Art Card. For script-only artwork, choose a suitable presentation.
+
 ## Which views change?
 
 Identify static inventory icons, animated items and three-state food separately. A moving companion has a separate sprite.
@@ -37,11 +41,11 @@ For a single icon from a sheet, crop the verified frame before changing its hue.
 Replace the example paths with files in the bound project.
 
 ```json
-{"action":"recolor","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#3366FF","out":"your_mods/star/.preview/star_v1.png"}
+{"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#3366FF","out":"your_mods/star/.preview/star_v1.png"}
 ```
 
 ```json
-{"action":"recolor","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#9933FF","out":"your_mods/star/.preview/star_v2.png"}
+{"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#9933FF","out":"your_mods/star/.preview/star_v2.png"}
 ```
 
 ## Animated item
@@ -49,7 +53,7 @@ Replace the example paths with files in the bound project.
 Use `process_2d_asset` to animate one approved PNG offline.
 
 ```json
-{"action":"animate","source":"your_mods/star/.preview/star_v2.png","animation":"twinkle","frames":8,"duration":1,"out":"your_mods/star/.preview/star_loop.png"}
+{"action":"animate","preview":"item","source":"your_mods/star/.preview/star_v2.png","animation":"twinkle","frames":8,"duration":1,"out":"your_mods/star/.preview/star_loop.png"}
 ```
 
 | Effect | Motion | Frames | Seconds |
@@ -72,16 +76,14 @@ Inventory and drops skip the bottom two pixel rows of the first cell. Held art u
 
 ## Review the item card
 
-After validation, use the Art Card for the bound item texture. Check native size, padding and each simulated view.
-For a vanilla binding, extract the matching PNG first. Keep the original C# binding.
-If a view is missing, report it as pending. These views are offline simulations.
+When the art tool returns a card, check native size, padding and each available view.
+These views are offline simulations. Mark missing views as pending.
 
 - Slot. Check apparent size and transparent padding.
 - Drop. Check contrast against the world background.
 - Held. Check alignment with the hand and facing in both directions. Omit this scene if the game hides the held sprite.
 - Plated food. Check that the bottom row appears on the platter.
 
-Mark unconfirmed views as pending. Send the preview and item card link to the player. Include a link to the finished PNG.
 Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise. Keep the previous version and repeat the affected checks.
 
 ## Bind and verify

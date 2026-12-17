@@ -61,7 +61,7 @@ Wait for the player to confirm the proposed design before implementation.
 
 Embed each final preview as an image data URL for new or changed art. Use the animation when available.
 Match the images to the textures the mod uses. Open the page offline and check each image.
-In chat, link the item Art Card and finished PNG separately from the summary. Follow [how-to-speak](../how-to-speak/SKILL.md).
+When an art tool returns an Art Card, link it and the finished PNG separately from the summary. Follow [how-to-speak](../how-to-speak/SKILL.md).
 
 ## Page styles
 

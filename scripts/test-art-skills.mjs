@@ -89,10 +89,14 @@ for (const name of ['mod-creator', '2d-art']) {
 }
 test('Static edits reuse the selected file',()=>assert.match(read('2d-art'),/same selected PNG/))
 test('Food sprites retain their three distinct uses',()=>assert.match(read('2d-item'),/inventory icon, held food and plated food/))
-test('Items use the validated texture and card',()=>assert.match(read('2d-item'),/After validation, use the Art Card/))
+test('Only item examples explicitly request a card',()=>{
+  assert.match(read('2d-item'), /"preview":"item"/)
+  for (const p of examples(read('2d-item'))) assert.equal(p.preview,'item')
+  for (const p of examples(read('2d-static'))) assert.equal(p.preview,p.type==='image'?'item':undefined)
+})
 test('Item cards distinguish simulation from client checks',()=>{
  const text=read('2d-item')
- for(const term of ['offline simulations','Slot.','Drop.','Held.','Plated food.','pending','Send the preview and item card link']) assert.ok(text.includes(term))
+ for(const term of ['offline simulations','Slot.','Drop.','Held.','Plated food.','pending','Share the finished PNG and Art Card']) assert.ok(text.includes(term))
 })
 test('Sheet scripts preserve gaps and check real sampling',()=>{
  const text=read('2d-sheet')

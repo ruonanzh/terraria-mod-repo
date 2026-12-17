@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   mkdtempSync,
   mkdirSync,
+  readdirSync,
   rmSync,
   readFileSync,
   writeFileSync,
@@ -44,16 +45,86 @@ async function fixture(t, toolName) {
   );
   let tool;
   register({
+    on(event) {
+      assert.fail("Unexpected art delivery hook: " + event);
+    },
     registerTool(t) {
       tool = t;
     },
     getSettings: () => ({}),
   });
-  const call = async (params) =>
-    (await tool.execute("split", params, undefined, undefined, ctx)).details;
+  const run = (params) =>
+    tool.execute("split", params, undefined, undefined, ctx);
+  const call = async (params) => (await run(params)).details;
   const bytes = (path) => readFileSync(join(cwd, path));
-  return { cwd, ctx, file, reference, call, png, bytes };
+  return { cwd, ctx, file, reference, call, run, png, bytes };
 }
+
+for (const action of ["recolor", "animate"]) {
+  test(action + " writes one PNG and only the requested card", async (t) => {
+    const { cwd, file, reference, run, bytes } = await fixture(t, "process");
+    const options =
+      action === "recolor"
+        ? { mode: "hue", targetColor: "#9933FF" }
+        : { animation: "twinkle", frames: 6, duration: 1 };
+    const request = {
+      action,
+      source: reference,
+      out: file("star.png"),
+      ...options,
+    };
+    const plain = await run(request);
+    assert.equal(plain.content.length, 1);
+    assert.equal(plain.details.card, undefined);
+    assert.equal(plain.details.preview, undefined);
+    assert.match(plain.content[0].text, /^PASS\nPNG: .*star\.png/);
+    assert.deepEqual(readdirSync(join(cwd, file(""))).sort(), [
+      "ref.png",
+      "star.png",
+    ]);
+    const item = await run({ ...request, preview: "item" });
+    const png = item.details.output ?? item.details.path;
+    assert.notEqual(png, request.out);
+    assert.deepEqual(bytes(png), bytes(request.out));
+    assert.equal(item.details.card, png.replace(/\.png$/, ".modpage.html"));
+    assert.equal(item.content.length, 1);
+    assert.ok(item.content[0].text.includes("Art Card: " + item.details.card));
+    assert.doesNotMatch(
+      item.content[0].text,
+      /Send |Show |preview\.png|comparison\.png/,
+    );
+    const html = bytes(item.details.card).toString();
+    assert.ok(html.includes(bytes(png).toString("base64")));
+    if (action === "animate") {
+      assert.match(item.content[0].text, /Frames: 6\nTicks per frame: 10/);
+      assert.match(html, /loop/);
+    }
+    assert.equal(readdirSync(join(cwd, file(""))).length, 4);
+  });
+}
+
+test("an existing card stays intact and a packaged PNG keeps its card outside the package", async (t) => {
+  const { cwd, file, reference, call, bytes } = await fixture(t, "process");
+  const target = "your_mods/Star/pack/Content/Images/Item_75.png";
+  const previous = file("Item_75.modpage.html");
+  writeFileSync(join(cwd, previous), "prior card");
+  const params = {
+    action: "recolor",
+    source: reference,
+    out: target,
+    mode: "hue",
+    targetColor: "#6789ab",
+    preview: "item",
+  };
+  const result = await call(params);
+  assert.equal(result.path, target);
+  assert.equal(bytes(previous).toString(), "prior card");
+  assert.match(result.card, /\.preview\/Item_75_[\da-f-]{36}\.modpage\.html$/);
+  assert.deepEqual(
+    readdirSync(join(cwd, "your_mods/Star/pack/Content/Images")),
+    ["Item_75.png"],
+  );
+});
 
 test("offline edits chain by output path in the bound project", async (t) => {
   const { ctx, file, reference, call, bytes } = await fixture(t, "process");
@@ -81,7 +152,7 @@ test("offline edits chain by output path in the bound project", async (t) => {
   });
   assert.equal(loop.animation.ticksPerFrame, 10);
   assert.equal(decodePng(bytes(loop.output)).height, 84);
-  assert.ok(bytes(loop.preview).length);
+  assert.equal(loop.preview, undefined);
   assert.equal(ctx.ui.confirm.mock.callCount(), 0);
   await assert.rejects(
     call({ ...change, out: "your_mods/Other/x.png" }),
@@ -110,18 +181,31 @@ test("image generation derives size and palette, then finishes the cached raw of
   };
   const first = await call(args);
   assert.equal(first.ok, true, JSON.stringify(first));
+  assert.equal(first.card, undefined);
+  assert.equal(first.preview, undefined);
   assert.equal(decodePng(bytes(first.path)).width, 32);
   const again = await call({
     action: "finish",
     type: "image",
+    preview: "item",
     reference,
     source: first.raw,
     out: file("next.png"),
   });
   assert.deepEqual(bytes(again.path), bytes(first.path));
+  assert.equal(again.card, file("next.modpage.html"));
+  assert.ok(
+    bytes(again.card).toString().includes(bytes(again.path).toString("base64")),
+  );
   assert.equal((await call(args)).code, "OUTPUT_EXISTS");
-  assert.equal(ctx.ui.confirm.mock.callCount(), 1);
-  assert.equal(network.mock.callCount(), 1);
+  const item = await call({ ...args, preview: "item", out: file("item.png") });
+  assert.equal(item.card, file("item.modpage.html"));
+  assert.equal(item.preview, undefined);
+  assert.ok(
+    bytes(item.card).toString().includes(bytes(item.path).toString("base64")),
+  );
+  assert.equal(ctx.ui.confirm.mock.callCount(), 2);
+  assert.equal(network.mock.callCount(), 2);
 });
 
 test("a video resumes by task ID and reuses its downloaded MP4", async (t) => {
@@ -148,6 +232,8 @@ test("a video resumes by task ID and reuses its downloaded MP4", async (t) => {
     prompt: "Walk",
     out: file("walk.mp4"),
   };
+  await assert.rejects(call({ ...args, preview: "item" }), /INVALID_PREVIEW/);
+  assert.equal(network.mock.callCount(), 0);
   const first = await call(args);
   assert.equal(first.taskId, "clip-id", JSON.stringify(first));
   assert.equal((await call(args)).code, "OUTPUT_EXISTS");

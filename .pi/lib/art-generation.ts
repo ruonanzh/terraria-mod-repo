@@ -226,6 +226,7 @@ export async function runArtGeneration(
           {
             modDir: params.modDir,
             type: params.type === "image" ? "static" : params.type,
+            delivery: params.delivery,
             reference: params.reference,
             name: params.name,
             action: "process",

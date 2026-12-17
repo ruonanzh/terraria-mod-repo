@@ -8,6 +8,7 @@ import {
   type ArtToolContext,
   artOutput,
   publishArtOutput,
+  publishArtwork,
   findBoundMod,
   getPalette,
   readArtReference,
@@ -92,6 +93,51 @@ export async function runArtSheet(
   const grid = prepared?.grid ?? checkStatic(original, png, p.block);
   if (!Array.isArray(grid) && grid.mixed)
     issues.push("Mixed logical pixels: " + grid.mixed);
+  if (p.delivery && animation) {
+    let html: string | undefined;
+    if (p.delivery === "item") {
+      const scenes = await itemCardScenes(root, mod, p, ref, image, signal, {
+        ...table,
+        staticOriginal: prepared?.single,
+      });
+      const loop = encodeApng(
+        frames.map((frame) => ({
+          image: frame,
+          delay: [animation.ticksPerFrame, 60] as const,
+        })),
+        true,
+      );
+      html = renderArtCard(
+        p.name ?? "Terraria art",
+        encodePng(ref),
+        png,
+        4,
+        {
+          animation,
+          views: [
+            {
+              name: "inventory",
+              strip: png,
+              loop,
+              timing:
+                animation.ticksPerFrame + " ticks per frame at 60 ticks/s",
+            },
+          ],
+        },
+        scenes,
+      );
+    }
+    signal?.throwIfAborted();
+    const { path, card } = publishArtwork(root, mod, out, png, html);
+    return {
+      ok: !gapChanges,
+      output: path,
+      ...(card ? { card } : {}),
+      animation,
+      issues,
+      review: issues.length > 0,
+    };
+  }
   const design = compareDesign(original, png);
   const job = jobPath(root, mod, "sheet-", p.name ?? randomUUID());
   const files = new Map<string, Buffer>();

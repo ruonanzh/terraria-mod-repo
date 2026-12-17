@@ -174,7 +174,9 @@ export function artOutput(
   if (params.out === undefined) return;
   if (
     params.video ||
-    !["generate", "process", "recolor", "assemble", "animate"].includes(params.action)
+    !["generate", "process", "recolor", "assemble", "animate"].includes(
+      params.action,
+    )
   )
     throw Error("INVALID_ACTION");
   const path = modFile(workspace, mod, params.out, ".png");
@@ -202,6 +204,50 @@ export function publishArtOutput(workspace: string, path: string, png: Buffer) {
     publish(workspace, renamed, png, true);
     return portablePath(workspace, renamed);
   }
+}
+
+/** Publish a matching pair, keeping HTML outside the game payload. */
+export function publishArtwork(
+  root: string,
+  mod: string,
+  out: string | undefined,
+  png: Buffer,
+  html?: string,
+) {
+  const preview = join(mod, ".preview");
+  const requested = out ?? join(preview, randomUUID() + ".png");
+  if (!html) return { path: publishArtOutput(root, requested, png) };
+  const parent = dirname(requested);
+  const cardDir = relativeWithin(preview, requested) ? parent : preview;
+  for (const dir of new Set([parent, cardDir])) {
+    if (!checkedPath(root, dir, "directory"))
+      mkdirSync(dir, { recursive: true });
+  }
+  const ext = extname(requested);
+  const stem = basename(requested, ext);
+  const cardBytes = Buffer.from(html);
+  for (const name of [stem, stem + "_" + randomUUID()]) {
+    const path = join(parent, name + ext);
+    if (checkedPath(root, path, "file")) continue;
+    let card = join(cardDir, name + ".modpage.html");
+    if (checkedPath(root, card, "file"))
+      card = join(cardDir, name + "_" + randomUUID() + ".modpage.html");
+    try {
+      publish(root, card, cardBytes, true);
+      try {
+        publish(root, path, png, true);
+      } catch (error) {
+        if (readChecked(root, card, cardBytes.length)?.equals(cardBytes))
+          unlinkSync(card);
+        throw error;
+      }
+      return { path: portablePath(root, path), card: portablePath(root, card) };
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== "OUTPUT_CONFLICT")
+        throw error;
+    }
+  }
+  throw Error("OUTPUT_CONFLICT");
 }
 
 export function findBoundMod(

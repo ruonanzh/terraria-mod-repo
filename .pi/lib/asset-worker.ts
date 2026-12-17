@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 import { Worker } from "node:worker_threads";
 
 // From STS2 6a9e411 character-atlas/chat.ts.
-function markdownPath(path: string): string {
+export function markdownPath(path: string): string {
   return path
     .split("/")
     .map((part) =>

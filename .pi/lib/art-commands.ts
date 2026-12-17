@@ -5,7 +5,6 @@ import { runArtGeneration } from "./art-generation.ts";
 import { runArtSheet } from "./art-sheet.ts";
 import { runStaticArtTool, type ArtParams } from "./static-art-tool.ts";
 import { toolFailure } from "./mod-artifacts.ts";
-import { previewMarkdown } from "./asset-worker.ts";
 import { truncate } from "./tool-output.ts";
 import {
   checkedPath,
@@ -13,12 +12,11 @@ import {
   modFile,
   portablePath,
   readChecked,
-  readRequired,
   type ArtSettingsSource,
   type ArtToolContext,
 } from "./art-tool-files.ts";
 
-type Command = Partial<ArtParams> & { action: string };
+type Command = Partial<ArtParams> & { action: string; preview?: "item" };
 type Result = Record<string, unknown>;
 
 function binding(ctx: ArtToolContext) {
@@ -32,6 +30,7 @@ export async function processArtwork(
     action: string;
     source: string;
     out: string;
+    preview?: "item";
     crop?: number[];
     mode?: ArtParams["mode"];
     map?: object;
@@ -70,6 +69,7 @@ export async function processArtwork(
     reference: source,
     out,
     type: "static",
+    delivery: input.preview ?? "png",
     crop: crop as ArtParams["crop"],
   };
   if (action === "recolor") {
@@ -142,6 +142,10 @@ export async function generateArtwork(
     frames,
   } = input;
   if (type === "video") {
+    if (input.preview !== undefined)
+      throw Error(
+        "INVALID_PREVIEW: Use preview=item for image generation or finishing.",
+      );
     const submit = action === "generate";
     if (
       !["generate", "resume", "finish"].includes(action) ||
@@ -160,7 +164,7 @@ export async function generateArtwork(
     const name = submit
       ? createHash("sha256").update(target!).digest("hex")
       : videoJob(root, mod, taskId);
-    return runArtGeneration(
+    const result = await runArtGeneration(
       {
         action: submit ? "generate" : "process",
         video: submit ? "submit" : action === "resume" ? "resume" : "process",
@@ -180,6 +184,8 @@ export async function generateArtwork(
       pi,
       signal,
     );
+    delete result.preview;
+    return result;
   }
   if (type !== "image" || taskId || frames) throw Error("INVALID_ACTION");
   if (action === "generate") {
@@ -190,6 +196,7 @@ export async function generateArtwork(
         action,
         type,
         reference,
+        delivery: input.preview ?? "png",
         out,
         block,
         palette,
@@ -211,6 +218,7 @@ export async function generateArtwork(
       action: "process",
       type: "static",
       reference: original,
+      delivery: input.preview ?? "png",
       source,
       out,
       block,
@@ -230,8 +238,7 @@ function recovery(code: string, d: Result) {
     return "Check provider task history. Do not submit again.";
   if (/CANCEL|NOT_CONFIRMED/.test(code))
     return "Stop. Do not retry without a new player request.";
-  if (d.ok)
-    return "Review the preview and reported issues before using the output.";
+  if (d.ok) return "Review the reported issues before using the output.";
   if (d.raw)
     return "Use action=finish with the saved raw PNG and matching reference. Do not regenerate.";
   if (/ARK|VIDEO|OUTPUT_BUSY|OUTPUT_EXISTS|GENERATION/.test(code))
@@ -240,7 +247,6 @@ function recovery(code: string, d: Result) {
 }
 
 export async function artReply(
-  ctx: ArtToolContext,
   out: string | undefined,
   run: () => Promise<Result>,
 ) {
@@ -275,8 +281,27 @@ export async function artReply(
     : details.raw || code === "VIDEO_TASK_PENDING"
       ? "PARTIAL"
       : "FAIL";
-  let text = status + " " + truncate(JSON.stringify(details), 120, 32000);
   const output = details.output ?? details.path;
+  const png =
+    details.ok && typeof output === "string" && /\.png$/i.test(output);
+  const lines = [status];
+  if (png) {
+    lines.push("PNG: " + output);
+    if (details.card) lines.push("Art Card: " + details.card);
+    if (details.raw) lines.push("Raw PNG: " + details.raw);
+    if (details.animation) {
+      const { frames, ticksPerFrame } = details.animation as {
+        frames: number;
+        ticksPerFrame: number;
+      };
+      lines.push("Frames: " + frames, "Ticks per frame: " + ticksPerFrame);
+    }
+    if (details.warning) lines.push(String(details.warning));
+    if (Array.isArray(details.issues)) lines.push(...details.issues);
+  } else {
+    lines[0] += " " + truncate(JSON.stringify(details), 120, 32000);
+  }
+  let text = lines.join("\n");
   if (
     details.ok &&
     out &&
@@ -286,20 +311,5 @@ export async function artReply(
     text += "\nNOTE: OUTPUT_CONFLICT. Renamed to " + output + ".";
   if (status !== "PASS")
     text += "\nNEXT: " + (details.next || recovery(code, details));
-  const preview = details.preview;
-  if (typeof preview === "string" && /\.png$/i.test(preview)) {
-    const bytes = readRequired(ctx.cwd, join(ctx.cwd, preview));
-    return {
-      content: [
-        { type: "text" as const, text: text + "\n" + previewMarkdown(preview) },
-        {
-          type: "image" as const,
-          mimeType: "image/png",
-          data: bytes.toString("base64"),
-        },
-      ],
-      details,
-    };
-  }
   return { content: [{ type: "text" as const, text }], details };
 }

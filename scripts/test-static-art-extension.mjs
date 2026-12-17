@@ -21,11 +21,9 @@ import { fileURLToPath } from "node:url";
 
 function assertDelivery({ content, details }) {
   const text = content[0].text;
-  assert.equal(text.match(/Send the item card link/g)?.length, 1);
-  assert.match(
-    text,
-    /Send the item card link.*\n\[Review and annotate\]\(your_mods\/.*\.html\)\n!\[Texture comparison\]\(your_mods\/.*\.png\)/,
-  );
+  assert.doesNotMatch(text, /Send the item card link/);
+  assert.equal(content.length, 1);
+  assert.match(text, /Review and annotate/);
   assert.equal(
     text.split("\n")[0].split(" ").slice(1).join(" "),
     JSON.stringify(details),
@@ -61,6 +59,7 @@ test("desktop TypeBox exposes only the generation and offline editing schemas", 
   assert.deepEqual(Object.keys(gen), [
     "action",
     "type",
+    "preview",
     "prompt",
     "reference",
     "playerRef",
@@ -75,6 +74,7 @@ test("desktop TypeBox exposes only the generation and offline editing schemas", 
   ]);
   assert.deepEqual(Object.keys(local), [
     "action",
+    "preview",
     "source",
     "out",
     "crop",
@@ -197,7 +197,7 @@ test("a regular sheet needs only row and column counts, and a frame needs only a
   );
 });
 
-test("registered offline processing delivers inline PNG and encoded relative links", async (t) => {
+test("legacy offline processing keeps encoded links without chat attachments", async (t) => {
   let tool;
   register({
     registerTool(value) {
@@ -300,7 +300,7 @@ test("registered offline processing delivers inline PNG and encoded relative lin
       /Review and annotate|comparison\.png|design-card/,
     );
     const preview = join(cwd, details.preview);
-    assert.equal(content[1].data, readFileSync(preview).toString("base64"));
+    assert.equal(content.length, 1);
     const files = ["original.png", "preview.png"];
     if (dirname(details.path) === dirname(details.preview))
       files.push("result.png");
@@ -346,7 +346,7 @@ test("registered offline processing delivers inline PNG and encoded relative lin
     const painted = await call(options);
     assert.equal(painted.details.ok, true);
     assertStaticPreview(painted);
-    assert.equal(painted.content[1].mimeType, "image/png");
+    assert.equal(painted.content.length, 1);
   }
   for (const extra of [
     { source: mixed },
@@ -404,13 +404,9 @@ test("registered offline processing delivers inline PNG and encoded relative lin
   );
   assert.match(assembled.content[0].text, /State 1 animation/);
   assert.match(assembled.content[0].text, /Try-on overlay/);
-  assert.match(assembled.content[0].text, /Open texture comparison/);
-  assert.equal(result.content[1].mimeType, "image/png");
-  assert.match(result.content[0].text, /!\[.*\]\(your_mods\/A%20%28%23%25%29/);
-  assert.match(
-    result.content[0].text,
-    /\[Open texture comparison\]\(your_mods\//,
-  );
+  assert.doesNotMatch(assembled.content[0].text, /Open texture comparison/);
+  assert.equal(result.content.length, 1);
+  assert.match(assembled.content[0].text, /your_mods\/A%20%28%23%25%29/);
 });
 
 test("static generate delivers checked art and recovers offline from a mismatched canvas", async (t) => {
@@ -485,7 +481,7 @@ test("static generate delivers checked art and recovers offline from a mismatche
   for (const key of ["raw", "path", "comparison", "preview", "card", "request"])
     assert.ok(read(details[key]).length, key);
   assert.notEqual(details.raw, details.preview);
-  assert.equal(content[1].data, read(details.preview).toString("base64"));
+  assert.equal(content.length, 1);
   assertDelivery({ details, content });
   assert.match(read(details.card).toString(), /Game textures unavailable/);
   const revised = modDir + "/.preview/star_v2.png";

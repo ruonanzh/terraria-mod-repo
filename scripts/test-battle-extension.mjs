@@ -50,7 +50,7 @@ test("registered assembler delivers a comparison card and loop with no network s
     ctx,
   );
   assert.equal(result.details.ok, true);
-  assert.equal(result.content[1].mimeType, "image/png");
+  assert.equal(result.content.length, 1);
   const card = readFileSync(join(cwd, result.details.card), "utf8");
   assert.ok(card.includes("Try-on"));
   await assert.rejects(
@@ -98,7 +98,7 @@ test("registered assembler delivers a comparison card and loop with no network s
     ctx,
   );
   assert.equal(food.details.states.length, 3);
-  assert.equal(food.content[0].text.match(/Send the item card/g)?.length, 1);
+  assert.doesNotMatch(food.content[0].text, /Send the item card/);
   for (const [type, template, w, h, index, ticks] of [
     ["item_sheet", "star", 22, 208, 1, 5],
     ["projectile", "bunny", 48, 320, 1, 1],
@@ -120,10 +120,7 @@ test("registered assembler delivers a comparison card and loop with no network s
       undefined,
       ctx,
     );
-    assert.equal(
-      response.content[0].text.match(/Send the item card/g)?.length ?? 0,
-      type === "item_sheet" ? 1 : 0,
-    );
+    assert.doesNotMatch(response.content[0].text, /Send the item card/);
     const html = readFileSync(join(cwd, response.details.card), "utf8");
     assert.equal(
       html.includes("Game textures unavailable"),

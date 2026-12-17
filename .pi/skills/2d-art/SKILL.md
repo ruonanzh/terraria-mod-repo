@@ -52,7 +52,8 @@ If generation is unavailable, use an approved local image or report the missing 
 
 Compare the result with the original at native size. Check silhouette, shading, pixel scale and transparency.
 For animations, check transitions and the loop. Verify that untouched regions and empty cells remain unchanged.
-Show the preview and a separate file link. Use [mod-page](../mod-page/SKILL.md) for annotations and revisions.
+For tool-created art, link the finished PNG and any Art Card returned for the selected version.
+Use [mod-page](../mod-page/SKILL.md) for annotations and revisions.
 Keep the previous valid result until the revision passes.
 
 ## Integrate and test
@@ -63,7 +64,7 @@ Package only approved game files. Keep comparisons and working files in `.previe
 - For a new texture or custom drawing, put the PNG under `src/<InternalName>/`. Verify the tModLoader texture binding in code.
 
 For a new or changed item that uses a vanilla texture directly, follow [item art](../2d-item/SKILL.md).
-Match each card to the final texture and type. Exclude cards for unused alternatives.
+Use only the files returned for the selected design. Direct reuse of vanilla art requires no Art Card.
 
 Run `validate_mod` and follow [mod-creator](../mod-creator/SKILL.md) for testing and delivery.
 Check loading, the affected view, an unchanged case and restoration after disabling the change.
