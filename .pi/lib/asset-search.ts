@@ -97,5 +97,9 @@ export function searchAssets<T extends { key: string }>(
   scored.sort(
     (a, b) => b.score - a.score || a.row.key.localeCompare(b.row.key),
   );
-  return scored.slice(0, 10).map(({ row }) => row);
+  // Normalize only after ranking. Numeric IDs use the raw score to prefer items.
+  return scored.slice(0, 10).map(({ row, score }) => ({
+    ...row,
+    score: numeric || score === 200 ? 100 : Math.min(99, Math.round(score)),
+  }));
 }

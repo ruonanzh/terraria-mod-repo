@@ -30,6 +30,27 @@ test("name search ranks all candidates before taking ten without pagination", as
     [duck]: ["RoastedDuck", "Roasted Duck", "\u70e4\u9e2d"],
   };
   const rows = Object.keys(aliases).map((key) => ({ key }));
+  for (const [query, expected] of [
+    ["Roasted Duck", 100],
+    ["roast duck", 95],
+    ["roast duck wrap", 63],
+    ["Taco", 12],
+    ["4032", 100],
+    [duck, 100],
+  ]) {
+    const results = searchAssets(rows, aliases, query);
+    assert.equal(results[0].score, expected, query);
+    for (const [i, { score }] of results.entries()) {
+      assert(Number.isInteger(score) && score >= 0 && score <= 100);
+      if (i) assert(score <= results[i - 1].score);
+    }
+  }
+  assert.equal(searchAssets(rows, aliases, "duck")[0].score, 100);
+  assert.equal(
+    searchAssets(rows, aliases, "duck").find((r) => r.key === duck).score,
+    99,
+  );
+  assert(rows.every((r) => !("score" in r)));
   const search = (q, type) =>
     searchAssets(rows, aliases, q, type).map((r) => r.key);
   for (const query of [

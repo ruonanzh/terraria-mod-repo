@@ -53,6 +53,7 @@ for (const [name, assemblyPath, contentPath] of [
     assert.equal(result.total, 1);
     assert.equal("page" in result, false);
     assert.deepEqual(result.items[0].names, ["Dirt Block"]);
+    assert.equal(result.items[0].score, 100);
     assert.equal(result.items[0].path, image);
     assert.deepEqual(result.items[0].size, { width: 16, height: 16 });
   });
