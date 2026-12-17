@@ -18,7 +18,7 @@ test('Versioned recolors use a common source and different destinations',()=>{
  }
 })
 test('Finish uses cached image and avoids resubmission',()=>{
- const [generate,finish]=examples(read('2d-static')).filter(p=>p.type==='image')
+ const [generate,finish]=examples(read('2d-item')).filter(p=>p.type==='image')
  assert.equal(generate.action,'generate')
  assert.equal(finish.action,'finish')
  assert.equal(finish.source,'<raw_png>')
@@ -43,7 +43,8 @@ function checkPage(name) {
   const text = read(name)
   assert.equal(text.match(/^---\r?\nname: ([\w-]+)\r?\ndescription: .+/)?.[1], name)
   assert.doesNotMatch(text, /champion|zodiac|godot/i)
-  for (const [, href] of text.matchAll(/\]\(([^)#]+)/g)) {
+  const prose = text.replace(/^```md\r?\n[\s\S]*?^```$/gm, "")
+  for (const [, href] of prose.matchAll(/\]\(([^)#]+)/g)) {
     const target = new URL(href, new URL('../' + name + '/SKILL.md', overview))
     if (target.protocol === 'file:') assert.ok(existsSync(target), href)
   }
@@ -92,11 +93,11 @@ test('Food sprites retain their three distinct uses',()=>assert.match(read('2d-i
 test('Only item examples explicitly request a card',()=>{
   assert.match(read('2d-item'), /"preview":"item"/)
   for (const p of examples(read('2d-item'))) assert.equal(p.preview,'item')
-  for (const p of examples(read('2d-static'))) assert.equal(p.preview,p.type==='image'?'item':undefined)
+  for (const p of examples(read('2d-static'))) assert.equal(p.preview,undefined)
 })
 test('Item cards distinguish simulation from client checks',()=>{
  const text=read('2d-item')
- for(const term of ['offline simulations','Slot.','Drop.','Held.','Plated food.','pending','Share the finished PNG and Art Card']) assert.ok(text.includes(term))
+ for(const term of ['offline simulations','Slot.','Drop.','Held.','Plated food.','pending','Animation.']) assert.ok(text.includes(term))
 })
 test('Sheet scripts preserve gaps and check real sampling',()=>{
  const text=read('2d-sheet')

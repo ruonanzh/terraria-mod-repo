@@ -8,14 +8,6 @@ description: Create or check Terraria item art for inventory slots, world drops,
 Follow [Terraria pixel art](../2d-art/SKILL.md) for design approval and paid requests.
 For a specification question, give the texture key, dimensions and sampled frames. Stop there.
 
-Set `"preview":"item"` when generating, finishing, recoloring or animating item icons.
-Share the finished PNG and Art Card returned by the art tool.
-Direct reuse of a vanilla texture requires no Art Card. For an existing custom icon without a card, call `process_2d_asset` on the finished PNG.
-
-```json
-{"action":"preview","source":"your_mods/star/.preview/star_v1.png","preview":"item"}
-```
-
 ## Which views change?
 
 Identify static inventory icons, animated items and three-state food separately. A moving companion has a separate sprite.
@@ -52,6 +44,18 @@ Replace the example paths with files in the bound project.
 {"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#9933FF","out":"your_mods/star/.preview/star_v2.png"}
 ```
 
+For new artwork, call `generate_2d_asset` after paid confirmation.
+
+```json
+{"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
+```
+
+To finish the saved image offline, use the returned raw PNG and matching reference.
+
+```json
+{"action":"finish","type":"image","preview":"item","source":"<raw_png>","reference":"<reference_png>","out":"your_mods/star/.preview/star_v2.png"}
+```
+
 ## Animated item
 
 Use `process_2d_asset` to animate one approved PNG offline.
@@ -78,19 +82,41 @@ The three equal rows represent the inventory icon, held food and plated food.
 Inventory and drops skip the bottom two pixel rows of the first cell. Held art uses the full middle row.
 `TileDrawing.cs` uses the full bottom row on a food platter. Verify all three views.
 
-## Review the item card
+## Deliver the design card
 
-When the art tool returns a card, check native size, padding and each available view.
+Before delivery, check the finished icon against the player's requested item and design.
+Direct reuse of an unchanged vanilla texture requires no Art Card.
+
+Set `"preview":"item"` when generating, finishing, recoloring or animating an item icon.
+The art tool returns the finished PNG and its HTML Art Card.
+For an existing custom icon without a card, call `process_2d_asset` on the finished PNG.
+
+```json
+{"action":"preview","source":"your_mods/star/.preview/star_v1.png","preview":"item"}
+```
+
+Open the returned Art Card. Check native size, silhouette, colors, transparent margins and each available view.
 These views are offline simulations. Mark missing views as pending.
 
 - Slot. Check apparent size and transparent padding.
 - Drop. Check contrast against the world background.
 - Held. Check alignment with the hand and facing in both directions. Omit this scene if the game hides the held sprite.
 - Plated food. Check that the bottom row appears on the platter.
+- Animation. Check frame alignment, playback speed and loop continuity.
 
-Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise. Keep the previous version and repeat the affected checks.
+Include both returned Markdown links in your next assistant message before making further tool calls.
+Use the actual returned paths and translate the labels into the player's language.
 
-## Bind and verify
+```md
+[Art Card](your_mods/star/.preview/star_v1.modpage.html)
+
+[Finished PNG](your_mods/star/.preview/star_v1.png)
+```
+
+Deliver each icon and card before starting the next item.
+Show the current version and explain any suggested changes. Wait for approval before revising the artwork.
+Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise.
+Keep the previous version. Use a new output path and repeat the checks and delivery for each revision.
 
 For integration, bind the approved PNG to the intended Resource Pack key or tModLoader item texture.
 For animated items, verify inventory registration and world animation separately.

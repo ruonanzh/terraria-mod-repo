@@ -19,7 +19,7 @@ export default function register(pi: ExtensionAPI) {
     name: "generate_2d_asset",
     label: "Generate Terraria artwork",
     description:
-      "Generate an image or video with Ark after paid confirmation. Finish a saved job offline or resume a submitted video. Returns file paths and task information. Set preview=item for an item icon and its Art Card.",
+      "Generate an image or video with Ark after paid confirmation. Finish a saved job offline or resume a submitted video. Returns file paths and task information.",
     promptSnippet:
       "Generate Terraria images and videos or finish saved artwork.",
     promptGuidelines: [

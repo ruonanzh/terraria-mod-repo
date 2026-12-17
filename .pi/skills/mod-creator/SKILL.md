@@ -70,7 +70,6 @@ node tools/headless-test/run.ts your_mods/clay_recipe world
 6. Report observed values and log paths. Identify checks that remain pending, including headless gameplay on unsupported platforms and visible input or layout. Recipe registration alone cannot prove ingredient consumption. Separate build, server and client evidence. Update the result page in a writable bound project.
 
 Trace each final texture for a new or changed item to the packaged file or the vanilla key in C#.
-For item art made with an art tool, link the returned Art Card and finished PNG.
 Follow [2d-art](../2d-art/SKILL.md) for the matching checks and [how-to-speak](../how-to-speak/SKILL.md) for the final reply.
 
 ## Install when requested

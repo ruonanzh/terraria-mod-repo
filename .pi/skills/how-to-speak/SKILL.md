@@ -19,21 +19,17 @@ Use these rules for every reply in the Terraria mod workspace.
 
 ## Deliver finished art
 
-For tool-created art, link the finished PNG and any Art Card returned for the selected version in the final reply.
-For direct vanilla reuse, no image or card is required. For script-only artwork, choose a suitable presentation.
+For tool-created art, link the finished PNG for the selected version once.
 Link the summary Mod Page once.
 
 Use actual workspace-relative paths. Omit missing entries. Translate the labels.
 
 | Placeholder | Value |
 | --- | --- |
-| `<design_card_path>` | The matching HTML Art Card from the art tool. |
 | `<finished_png_path>` | The finished PNG from the selected version. |
 | `<summary_path>` | The finished mod summary. |
 
 ```md
-[Art Card](<design_card_path>)
-
 [Finished PNG](<finished_png_path>)
 
 [Mod Page](<summary_path>)

@@ -12,11 +12,10 @@ const section = (name, title) =>
     .split("## " + title)[1]
     .split("\n## ")[0];
 
-test("Final chat example links the available card, PNG and summary", () => {
+test("General delivery links the PNG and summary", () => {
   const reply = section("how-to-speak", "Deliver finished art");
   const example = reply.match(/```md\s+([\s\S]*?)```/)[1];
   const targets = [
-    ["[Art Card]", "<design_card_path>"],
     ["[Finished PNG]", "<finished_png_path>"],
     ["[Mod Page]", "<summary_path>"],
   ];
@@ -41,16 +40,25 @@ test("Delivery traces final textures and excludes unused alternatives", () => {
   assert.match(art, /only the files returned for the selected design/);
   const page = section("mod-page", "Finished mod summary");
   assert.match(page, /Embed each final preview as an image data URL/);
-  assert.match(
-    page,
-    /When an art tool returns an Art Card.*finished PNG.*separately/,
-  );
+  for (const name of ["2d-static", "2d-art", "mod-creator", "mod-page", "how-to-speak"])
+    assert.doesNotMatch(skill(name), /Art Card|design_card_path|"preview":"item"/i);
+});
+
+test("Item card instructions close the item skill", () => {
+  const art = skill("2d-item");
+  const title = "Deliver the design card";
+  assert.equal(art.match(/^## .+$/gm).at(-1), "## " + title);
+  assert.doesNotMatch(art.split("## " + title)[0], /Art Card|"action":"preview"/i);
+  const delivery = section("2d-item", title);
+  assert.match(delivery, /next assistant message before making further tool calls/);
+  const stem = "your_mods/star/.preview/star_v1";
+  assert.ok(delivery.includes(`[Art Card](${stem}.modpage.html)\n\n[Finished PNG](${stem}.png)`));
 });
 
 test("the item skill connects vanilla extraction, food and bound cards", () => {
   const art = skill("2d-item");
-  assert.match(art, /Direct reuse of a vanilla texture requires no Art Card/);
-  assert.match(art, /When the art tool returns a card/);
+  assert.match(art, /Direct reuse of an unchanged vanilla texture requires no Art Card/);
+  assert.match(art, /Open the returned Art Card/);
   assert.match(
     section("2d-item", "Food states"),
     /inventory icon, held food and plated food/,
@@ -61,5 +69,5 @@ test("item art delegates local effects and uses actual frame timing", () => {
   const art = skill("2d-item");
   assert.match(art, /process_2d_asset/);
   assert.match(art, /DrawAnimationVertical\(ticksPerFrame, frames\)/);
-  assert.match(art, /Share the finished PNG and Art Card/);
+  assert.match(art, /Set `"preview":"item"`/);
 });

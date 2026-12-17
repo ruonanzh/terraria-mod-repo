@@ -35,14 +35,6 @@ Use `generate_2d_asset` after design approval. Confirm each paid request separat
 Describe the subject and pose. Use `reference` for style and `playerRef` for the player's design.
 Keep the approved inputs, raw PNG and request record. Use the actual returned output path.
 
-```json
-{"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
-```
-
 To process the cached PNG offline, use the returned raw path as `source`. Keep the matching reference.
-
-```json
-{"action":"finish","type":"image","preview":"item","source":"<raw_png>","reference":"<reference_png>","out":"your_mods/star/.preview/star_v2.png"}
-```
 
 Review the result at native size. Check shading, silhouette, transparency, pixel scale and unchanged regions.
