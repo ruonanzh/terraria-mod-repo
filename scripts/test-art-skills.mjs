@@ -67,11 +67,12 @@ test('Art overview covers design approval, integration and review', () => {
     assert.ok(text.includes(term), term)
   }
 })
-test('Item art links related sprites and explains vanilla extraction', () => {
+test('Item art explains shared textures and vanilla extraction', () => {
   const text = read('2d-item')
-  for (const name of ['projectile', 'equipment', 'tile']) {
-    assert.ok(text.includes('](../2d-' + name + '/SKILL.md)'), name)
-  }
+  const shared = text.split('## Shared textures')[1].split('## Select the original')[0].trim()
+  assert.match(shared, /Inventory icons, world drops and held items may share the same texture/)
+  assert.match(shared, /all three places/)
+  assert.doesNotMatch(shared, /SKILL[.]md|[.]cs\b/)
   for (const term of ['find_game_asset', 'vanilla', 'extract', 'Images/Item_75']) {
     assert.ok(text.includes(term), term)
   }

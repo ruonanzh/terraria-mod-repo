@@ -8,19 +8,10 @@ description: Create or check Terraria item art for inventory slots, world drops,
 Follow [Terraria pixel art](../2d-art/SKILL.md) for design approval and paid requests.
 For a specification question, give the texture key, dimensions and sampled frames. Stop there.
 
-## Which views change?
+## Shared textures
 
-Identify static inventory icons, animated items and three-state food separately. A moving companion has a separate sprite.
-
-Trace the requested views in the draw calls. Check inventory in `UI/ItemSlot.cs`, drops in `Main.DrawItem_GetBasics` and held art in `Player.GetItemDrawFrame` and `PlayerDrawLayers.cs`.
-Record the texture and source rectangle for each view. If multiple views share pixels, edit the shared pixels once. Review every affected view.
-If the player wants only one shared view changed, explain the other effects before replacing the texture.
-
-For example, compare a bow's inventory icon with its held sprite. Check whether they use the same item texture.
-The arrow in flight belongs to [projectiles](../2d-projectile/SKILL.md).
-Use [equipment](../2d-equipment/SKILL.md) for sprites displayed on the player when equipped.
-Use [tiles and furniture](../2d-tile/SKILL.md) for sprites displayed in the world after placement.
-Use this skill for their inventory icons.
+Inventory icons, world drops and held items may share the same texture.
+Replacing that texture can change how the item looks in all three places.
 
 ## Select the original
 
