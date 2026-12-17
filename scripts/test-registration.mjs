@@ -52,6 +52,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "buff",
     "how-to-speak",
     "item",
+    "localization",
     "mod-creator",
     "mod-installer",
     "mod-page",
