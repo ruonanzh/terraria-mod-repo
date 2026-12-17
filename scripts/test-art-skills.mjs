@@ -110,6 +110,8 @@ test('Item generation separates paid artwork and finishing from local effects', 
   assert.deepEqual(sections.map(s => examples(s).map(p => p.action)), [
     ['recolor', 'recolor'], ['animate'], [], ['generate', 'finish'], ['preview']
   ])
+  assert.match(sections[3], /^Item art generation\s+Use AI-generated artwork only when the player explicitly requests AI image generation\./)
+  assert.match(sections[3], /Call `generate_2d_asset` after paid confirmation/)
   assert.doesNotMatch(sections[3], /process_2d_asset/)
 })
 test('Only item examples explicitly request a card',()=>{

@@ -90,6 +90,8 @@ The rows do not play in sequence.
 
 ## Item art generation
 
+Use AI-generated artwork only when the player explicitly requests AI image generation.
+
 Follow [static images](../2d-static/SKILL.md) for AI-generated artwork.
 Call `generate_2d_asset` after paid confirmation.
 
