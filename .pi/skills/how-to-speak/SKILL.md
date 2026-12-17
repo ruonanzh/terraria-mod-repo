@@ -20,6 +20,7 @@ Use these rules for every reply in the Terraria mod workspace.
 ## Deliver finished art
 
 For tool-created art, link the finished PNG for the selected version once.
+If the art tool returns an Art Card, share it with the finished PNG in your next assistant message.
 Link the summary Mod Page once.
 
 Use actual workspace-relative paths. Omit missing entries. Translate the labels.

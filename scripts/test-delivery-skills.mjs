@@ -25,6 +25,11 @@ test("General delivery links the PNG and summary", () => {
   );
   for (const [, path] of targets)
     assert.ok(reply.includes("| `" + path + "` |"));
+  assert.match(
+    reply,
+    /If the art tool returns an Art Card, share it with the finished PNG in your next assistant message/,
+  );
+  assert.doesNotMatch(skill("how-to-speak"), /design_card_path|"preview":"item"/i);
   assert.match(reply, /Omit missing entries/);
   assert.doesNotMatch(reply, /<preview_path>/);
 });
@@ -40,7 +45,7 @@ test("Delivery traces final textures and excludes unused alternatives", () => {
   assert.match(art, /only the files returned for the selected design/);
   const page = section("mod-page", "Finished mod summary");
   assert.match(page, /Embed each final preview as an image data URL/);
-  for (const name of ["2d-static", "2d-art", "mod-creator", "mod-page", "how-to-speak"])
+  for (const name of ["2d-static", "2d-art", "mod-creator", "mod-page"])
     assert.doesNotMatch(skill(name), /Art Card|design_card_path|"preview":"item"/i);
 });
 
