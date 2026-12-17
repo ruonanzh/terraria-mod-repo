@@ -69,6 +69,9 @@ export const sheetFields = {
           Type.Object({ ...piece, frame: opt(i), tint: opt(Type.String()) }),
         ),
       ),
+    }, {
+      description:
+        "For a regular grid, supply rows and columns. For a known layout, supply its template.",
     }),
   ),
 };

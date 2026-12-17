@@ -199,7 +199,7 @@ export default function register(pi: ExtensionAPI) {
           minItems: 4,
           maxItems: 4,
           description:
-            "For process, override geometry with a verified [x,y,width,height] rectangle in raw PNG pixels.",
+            "Use [x,y,width,height] in PNG pixels. For process without source or for recolor, crop the reference. For process with source, crop the raw PNG.",
         }),
       ),
       geometry: Type.Optional(

@@ -8,7 +8,8 @@ import { artCanvas } from "./art-generation.ts";
 import { renderArtCard } from "../../tools/art-card/render.mjs";
 import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import type { ItemPreview } from "./item-scenes.ts";
-import { MAX_IMAGE_PIXELS, decodePng, readPngSize } from "./art-png.ts";
+import { MAX_IMAGE_PIXELS, decodePng, encodePng, readPngSize } from "./art-png.ts";
+import { cut } from "./battle-art.ts";
 import {
   artOutput,
   checkedPath,
@@ -73,6 +74,7 @@ const recolorFields = new Set([
   "reference",
   "name",
   "out",
+  "crop",
   "block",
   "mask",
   "itemPreview",
@@ -194,7 +196,11 @@ export async function runStaticArtTool(
   const workspace = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, workspace, p);
   const out = artOutput(workspace, mod, p);
-  const reference = readArtReference(workspace, mod, p.reference);
+  const original = readArtReference(workspace, mod, p.reference);
+  const crop = !p.source && (p.action === "process" || p.action === "recolor")
+    ? p.crop
+    : undefined;
+  const reference = crop ? encodePng(cut(decodePng(original), crop)) : original;
   if (p.itemPreview !== undefined) {
     const { width, height } = readPngSize(reference);
     validateItemPreview(p, width, height);
@@ -236,9 +242,16 @@ export async function runStaticArtTool(
   const raw = p.source ? readArtReference(workspace, mod, p.source) : reference;
   const palette =
     p.action === "recolor" ? undefined : getPalette(workspace, mod, p.palette);
-  const mask = p.mask
+  let mask = p.mask
     ? readRequired(workspace, modFile(workspace, mod, p.mask, ".png"))
     : undefined;
+  if (crop && mask) {
+    const size = readPngSize(original);
+    const image = decodePng(mask);
+    if (image.width !== size.width || image.height !== size.height)
+      throw Error("INVALID_MASK");
+    mask = encodePng(cut(image, crop));
+  }
   return finishStaticArt(
     workspace,
     mod,
@@ -266,9 +279,12 @@ export async function finishStaticArt(
   out?: string,
 ) {
   const grid = measureGrid(reference, p.block);
+  // A reference crop is already at native size. Only a separate source needs fitting.
+  const cropped = !p.source && p.crop;
+  const fit = cropped ? { ...p, crop: undefined, geometry: undefined } : p;
   const result =
-    p.action === "process"
-      ? await processStatic(reference, raw, { ...p, palette, mask }, signal)
+    p.action === "process" && (!cropped || palette || mask || p.chromaKey || p.recolor)
+      ? await processStatic(reference, raw, { ...fit, palette, mask }, signal)
       : undefined;
   const png =
     p.action === "recolor"
@@ -332,7 +348,7 @@ export async function finishStaticArt(
         : undefined,
     check,
     scale: result?.scale,
-    crop: result?.crop,
+    crop: cropped || result?.crop,
     sourceSize: readPngSize(raw),
     reference: reservedJob
       ? portablePath(workspace, join(job, "original.png"))

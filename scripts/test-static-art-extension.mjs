@@ -12,7 +12,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { encodePng } from "../.pi/lib/art-png.ts";
+import { decodePng, encodePng } from "../.pi/lib/art-png.ts";
 import {
   arkPngResponse,
   useArkImageCredential,
@@ -114,6 +114,58 @@ test("static schema identifies required inputs with desktop TypeBox", async (t) 
     /static images.*nonzero mask alpha selects cells.*action=generate or action=process.*recolor, nonzero alpha selects pixels/,
   );
 });
+test("a regular sheet needs only row and column counts, and a frame needs only a crop", async (t) => {
+  let tool;
+  register({ registerTool(value) { tool = value; } });
+  const cwd = mkdtempSync(join(tmpdir(), "frame-crop-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const modDir = "your_mods/Frames";
+  mkdirSync(join(cwd, modDir), { recursive: true });
+  const reference = modDir + "/sheet.png";
+  const rgba = Buffer.alloc(22 * 208 * 4, 255);
+  const frame = rgba.subarray(22 * 26 * 4, 22 * 52 * 4);
+  frame.fill(Buffer.from([10, 20, 30, 128]));
+  writeFileSync(join(cwd, reference), encodePng({ width: 22, height: 208, rgba }));
+  const ctx = {
+    cwd,
+    sessionManager: { getEntries: () => [
+      { type: "custom", customType: "mod", data: { modPath: modDir } },
+    ] },
+  };
+  const call = async (params) => (await tool.execute(
+    "frame", { modDir, reference, type: "item", ...params }, undefined, undefined, ctx,
+  )).details;
+  const crop = [0, 26, 22, 26];
+  const read = (file) => decodePng(readFileSync(join(cwd, file)));
+  const cut = await call({ action: "process", crop, out: modDir + "/frame.png" });
+  assert.deepEqual(cut.check.actual, [22, 26]);
+  assert.deepEqual(read(cut.path).rgba, frame);
+  const fitted = await call({ action: "process", source: reference, reference: cut.path, crop, block: 1 });
+  assert.deepEqual(fitted.check.actual, [22, 26]);
+  const painted = await call({
+    action: "recolor", crop, mode: "map", map: { "#0A141E": "#334455" },
+  });
+  assert.deepEqual(read(painted.reference).rgba, frame);
+  assert.deepEqual(read(painted.path).rgba, Buffer.alloc(frame.length, Buffer.from([51, 68, 85, 128])));
+  const mask = modDir + "/mask.png";
+  const selection = Buffer.alloc(rgba.length);
+  selection[22 * 26 * 4 + 3] = 255;
+  writeFileSync(join(cwd, mask), encodePng({ width: 22, height: 208, rgba: selection }));
+  const masked = await call({
+    action: "recolor", crop, mask, mode: "map", map: { "#0A141E": "#334455" },
+  });
+  const expected = Buffer.from(frame);
+  expected.write("334455", "hex");
+  assert.deepEqual(read(masked.path).rgba, expected);
+  assert.deepEqual(read(reference).rgba, rgba);
+  await assert.rejects(call({ action: "process", crop: [0, 183, 22, 26] }), /INVALID_CROP/);
+  const grid = { action: "refs", type: "item_sheet", sheet: { rows: 8, columns: 1 } };
+  const result = await call(grid);
+  const report = JSON.parse(readFileSync(join(cwd, result.report), "utf8"));
+  assert.deepEqual(report.table.cells[1], crop);
+  await assert.rejects(call({ ...grid, sheet: { rows: 7, columns: 1 } }), /INVALID_LAYOUT/);
+});
+
 test("registered offline processing delivers inline PNG and encoded relative links", async (t) => {
   let tool;
   register({
@@ -266,7 +318,6 @@ test("registered offline processing delivers inline PNG and encoded relative lin
     { prompt: "art" },
     { palette: ["#000000"] },
     { recolor: {} },
-    { crop: [0, 0, 2, 2] },
     { action: "generate" },
     { action: "process" },
     { action: "assemble" },

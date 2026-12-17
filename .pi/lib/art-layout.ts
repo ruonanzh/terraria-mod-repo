@@ -14,7 +14,7 @@ type Piece = {
   flip?: boolean;
 };
 export type Sheet = {
-  template: string;
+  template?: string;
   columns?: number;
   rows?: number;
   step?: ArtSize;
@@ -34,6 +34,7 @@ const state = (name: string, frames: number[], fps?: number) => ({
 });
 // Frame numbers are zero-based.
 export function layout(type: string, s: Sheet, w: number, h: number) {
+  const template = s.template ?? "custom";
   let columns = 1,
     rows = 0,
     step: ArtSize = [w, h],
@@ -41,23 +42,20 @@ export function layout(type: string, s: Sheet, w: number, h: number) {
     states: State[] = [],
     expected = "",
     trim = false;
-  const explicit = ["custom", "tile", "furniture"].includes(s.template);
+  const explicit = ["custom", "tile", "furniture"].includes(template);
   if (
     !explicit &&
     ([s.columns, s.rows, s.step].some((v) => v !== undefined) ||
-      (s.template !== "hair" && s.sample !== undefined))
+      (template !== "hair" && s.sample !== undefined))
   )
     throw Error("PRESET_LAYOUT: Use custom for other geometry");
   if (s.region) {
-    if (
-      !["tile", "furniture", "custom"].includes(s.template) ||
-      !validCrop(s.region, [w, h])
-    )
+    if (!explicit || !validCrop(s.region, [w, h]))
       throw Error("INVALID_REGION");
     w = s.region[2];
     h = s.region[3];
   }
-  switch (s.template) {
+  switch (template) {
     case "star": {
       expected = "item_sheet";
       rows = 8;
@@ -140,7 +138,7 @@ export function layout(type: string, s: Sheet, w: number, h: number) {
       break;
     case "skin_coat":
     case "coat":
-      expected = s.template === "skin_coat" ? "player_skin" : "equipment";
+      expected = template === "skin_coat" ? "player_skin" : "equipment";
       columns = 9;
       rows = 4;
       step = [40, 56];
@@ -175,21 +173,21 @@ export function layout(type: string, s: Sheet, w: number, h: number) {
       // Armor_Head_1 and Armor_Legs_1 are 40x1120. Player_0_0 ends two rows earlier.
       if (w !== 40 || ![1118, 1120].includes(h))
         throw Error("UNKNOWN_PLAYER_LAYOUT: Supply a custom layout");
-      expected = s.template === "skin" ? "player_skin" : "equipment";
+      expected = template === "skin" ? "player_skin" : "equipment";
       rows = 20;
       step = [40, 56];
       trim = h === 1118;
       states = [
-        state(s.template === "legs" ? "legFrame" : "bodyFrame", range(20)),
+        state(template === "legs" ? "legFrame" : "bodyFrame", range(20)),
       ];
       break;
     case "custom":
     case "tile":
     case "furniture":
-      expected = s.template === "custom" ? type : "static";
+      expected = template === "custom" ? type : "static";
       columns = s.columns!;
       rows = s.rows!;
-      step = s.step!;
+      step = s.step ?? [w / columns, h / rows];
       sample = s.sample;
       break;
     default:
@@ -210,7 +208,7 @@ export function layout(type: string, s: Sheet, w: number, h: number) {
     [sw, sh] = sample ?? step;
   const heights = s.rowHeights ?? range(rows).map(() => sh);
   if (
-    (s.rowHeights && s.template !== "furniture") ||
+    (s.rowHeights && template !== "furniture") ||
     heights.length !== rows ||
     heights.some((n) => !Number.isSafeInteger(n) || n < 1) ||
     sw > dx ||
