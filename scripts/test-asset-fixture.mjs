@@ -122,7 +122,7 @@ test(
           source: "vanilla",
           key: isolatedKey,
         });
-        assert.equal(result.success, 1, JSON.stringify(result));
+        assert(result.item.png, JSON.stringify(result));
       } finally {
         process.env.PATH = path;
       }
@@ -141,10 +141,31 @@ test(
       key,
     );
     const extract = async (source) =>
-      (await call({ action: "extract", source, key })).items[0];
+      (await call({ action: "extract", source, key })).item;
     const vanilla = await extract("vanilla"),
       first = await extract("1");
     assert((await extract("1")).cacheHit);
+    for (const action of ["info", "extract"]) {
+      const single = await call({ action, id: vanilla.id });
+      assert.equal(single.status, "PASS");
+      assert.equal(single.item.png, vanilla.png);
+      assert.equal(single.item.path, vanilla.path);
+      const missing = await call({ action, id: Number.MAX_SAFE_INTEGER });
+      assert.equal(missing.status, "FAIL");
+      assert.equal(missing.item.missing, Number.MAX_SAFE_INTEGER);
+      assert(missing.next);
+      for (const field of ["items", "success", "missing", "failed"]) {
+        assert(!(field in single));
+        assert(!(field in missing));
+      }
+    }
+    const broken = await call({
+      action: "extract",
+      source: "vanilla",
+      key: "Images/Bad",
+    });
+    assert.equal(broken.status, "FAIL");
+    assert(broken.item.error && broken.next);
     assert.equal(digest(), initial);
     paint(200);
     const updated = digest();

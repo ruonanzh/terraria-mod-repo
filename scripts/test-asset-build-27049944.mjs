@@ -85,9 +85,9 @@ test(
     );
     assert(preview.scales.every((s) => s > 1));
     for (const r of rows) {
-      const item = (await call("info", { id: r.id })).items[0];
+      const item = (await call("info", { id: r.id })).item;
       assert.equal(item.path, r.path);
-      const out = (await call("extract", { id: r.id })).items[0];
+      const out = (await call("extract", { id: r.id })).item;
       assert.equal(dirname(out.png), join(cwd, ".preview", "terraria-assets-v1"));
       assert(out.cacheHit);
       assert.equal(out.sha256, hash(out.png));
@@ -99,7 +99,7 @@ test(
       originals,
     );
     const extract = async (key) =>
-      (await call("extract", { source: "vanilla", key })).items[0];
+      (await call("extract", { source: "vanilla", key })).item;
     const glow = await extract("Images/Glow_1");
     assert.deepEqual(
       [...decodePng(fs.readFileSync(glow.png)).rgba.subarray(104, 108)],

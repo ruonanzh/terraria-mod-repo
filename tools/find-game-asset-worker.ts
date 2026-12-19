@@ -258,6 +258,8 @@ async function run() {
         ? "Check the requested assets and their source files. Then repeat the failed operation."
         : undefined,
   };
+  if (p.action === "info" || p.action === "extract")
+    return { status, item: items[0], next: result.next };
   if (batch) {
     const manifest = join(cache, randomUUID() + ".json");
     publish(
