@@ -11,7 +11,7 @@ export default function register(pi: ExtensionAPI) {
     name: "find_game_asset",
     label: "Find game asset",
     description:
-      "Find Terraria images in vanilla files and Workshop resource packs. Use search with a name, game ID, key or type. Search returns up to 10 results ranked by relevance. Higher scores (0 to 100) indicate closer matches to the query. Use preview with ids for a numbered sheet. Use info with id for dimensions and source. Use extract to save the original-size PNG. Supply the id from search or both source and key. Use batch with source and either keys or type. Batch returns a JSON manifest. Extracted PNGs are cached in the workspace `.preview/` directory. Use the returned PNG paths directly for editing or generation.",
+      "Find Terraria images in vanilla files and Workshop resource packs. Use search with a name, game ID, key or type. Search returns up to 10 results ranked by relevance. Higher scores (0 to 100) indicate closer matches to the query. Use preview with ids for a numbered sheet. Use info with id for dimensions and source. Use extract to save the original-size PNG. Supply the id from search or both source and key. Use batch with source and either keys or type. Batch returns a JSON manifest. Extracted PNGs are cached in the workspace `.preview/` directory. Use `items[].png` directly for editing or generation. `items[].path` is the original game or Workshop file.",
     promptSnippet:
       "Compare and extract original Terraria and Workshop textures",
     promptGuidelines: [
