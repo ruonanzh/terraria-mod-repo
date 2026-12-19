@@ -1,8 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assess } from "../.pi/lib/runtime.ts";
+import { assess, runtime } from "../.pi/lib/runtime.ts";
+import { paths, readPaths, savePaths } from "../.pi/lib/game-paths.ts";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 test("direct builds require matching .NET runtime, vanilla has no tML dependency", () => {
-  assert.equal(assess("pack", true, false, [], []).ok, true);
+  assert.equal(assess("pack", true, false, [8], [8]).ok, true);
   assert.equal(assess("tml", true, true, [9], [9]).ok, false);
   assert.equal(assess("tml", true, true, [8], [9]).ok, true);
   assert.equal(assess("tml", true, true, [8], []).ok, false);
@@ -42,15 +46,64 @@ test("only missing prerequisites produce installation instructions", () => {
   const runtime = assess("code", true, false, [9], [9], true);
   assert.match(runtime.text, /\.NET 8 runtime/);
   assert.doesNotMatch(runtime.text, /1281930/);
-  assert.doesNotMatch(assess("pack", true, false, [], [], true).text, /NEXT:/);
+  assert.doesNotMatch(
+    assess("pack", true, false, [8], [9], true).text,
+    /NEXT:/,
+  );
 });
 
 for (const target of ["pack", "tml", "code"]) {
   test("setup guidance retains target=" + target, () => {
     const { text } = assess(target, false, false, [], [], true);
     assert.match(text, /^FAIL:.*\nNEXT:/);
-    assert.ok(text.includes("check_runtime with target=" + target + " after setup"));
+    assert.ok(
+      text.includes("check_runtime with target=" + target + " after setup"),
+    );
     assert.match(text, /This tool did not install software/);
-    if (target === "tml") assert.match(text, /1281930.*set_game_dir with tmlDir/);
+    if (target === "tml")
+      assert.match(text, /1281930.*set_game_dir with tmlDir/);
   });
 }
+
+test("all targets check .NET before reporting stale game paths", async (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "runtime-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  writeFileSync(join(cwd, "Terraria.exe"), "");
+  writeFileSync(join(cwd, "tModLoader.dll"), "");
+  assert(
+    paths(cwd, "set", { gameDir: cwd, tmlDir: cwd }, { steamRoots: [] }).ok,
+  );
+  const ready = async () => ({ path: "dotnet", rt: [8], sdk: [9] });
+  for (const target of ["pack", "code", "tml"]) {
+    assert((await runtime(cwd, target, false, ready)).ok);
+    for (const [rt, sdk, reason] of [
+      [[], [9], ".NET 8 runtime"],
+      [[8], [7], ".NET SDK 8 or later"],
+    ]) {
+      const probe = async () => ({ path: "dotnet", rt, sdk });
+      for (const guide of [false, true]) {
+        const result = await runtime(cwd, target, guide, probe);
+        assert(!result.ok && result.text.includes(reason));
+        assert.equal(readPaths(cwd).runtime.ready, false);
+      }
+    }
+  }
+  savePaths(cwd, { packRoot: join(cwd, "stale") });
+  const expected = paths(cwd, "check");
+  assert(!expected.ok);
+  for (const target of ["pack", "code"]) {
+    const missing = async () => ({ path: "dotnet", rt: [], sdk: [] });
+    assert.match(
+      (await runtime(cwd, target, false, missing)).text,
+      /\.NET 8 runtime/,
+    );
+    for (const guide of [false, true]) {
+      assert.deepEqual(await runtime(cwd, target, guide, ready), expected);
+      assert.equal(readPaths(cwd).runtime.ready, false);
+    }
+  }
+  assert((await runtime(cwd, "tml", false, ready)).ok);
+  assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
+  assert((await runtime(cwd, "pack", false, ready)).ok);
+  assert.equal(readPaths(cwd).runtime.ready, true);
+});

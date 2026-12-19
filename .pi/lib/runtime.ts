@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { existsSync } from "node:fs";
-import { readPaths, savePaths } from "./game-paths.ts";
+import { paths, readPaths, savePaths } from "./game-paths.ts";
 import { join, isAbsolute } from "node:path";
 import os from "node:os";
 const run = promisify(execFile);
@@ -102,6 +102,13 @@ export async function probeDotnet(
 export async function dotnetPath() {
   return (await probeDotnet()).path;
 }
+function missingDotnet(runtimes: number[], sdks: number[]) {
+  const missing: string[] = [];
+  if (!runtimes.includes(8)) missing.push(".NET 8 runtime");
+  if (!sdks.some((v) => v >= 8)) missing.push(".NET SDK 8 or later");
+  return missing;
+}
+
 export function assess(
   target: string,
   game: boolean,
@@ -110,8 +117,14 @@ export function assess(
   sdks: number[],
   guide = false,
 ) {
-  const missing: string[] = [];
+  const missing = missingDotnet(runtimes, sdks);
   const steps: string[] = [];
+  if (missing.length)
+    steps.push(
+      "Get " +
+        missing.join(" and ") +
+        " from https://dotnet.microsoft.com/download/dotnet/8.0 .",
+    );
   if (target !== "tml" && !game) {
     missing.push("Terraria");
     steps.push("Locate Terraria with try_set_game_dir.");
@@ -121,19 +134,6 @@ export function assess(
     steps.push(
       "If necessary, install tModLoader from https://store.steampowered.com/app/1281930/ . Then run set_game_dir with tmlDir set to the installation directory.",
     );
-  }
-  if (target !== "pack") {
-    const required = [];
-    if (!runtimes.includes(8)) required.push(".NET 8 runtime");
-    if (!sdks.some((v) => v >= 8)) required.push(".NET SDK 8 or later");
-    if (required.length) {
-      missing.push(...required);
-      steps.push(
-        "Get " +
-          required.join(" and ") +
-          " from https://dotnet.microsoft.com/download/dotnet/8.0 .",
-      );
-    }
   }
   const ready = missing.length === 0;
   const detail = JSON.stringify({
@@ -154,26 +154,37 @@ export function assess(
         (guide
           ? "\nNEXT: " +
             steps.join(" ") +
-            " Run check_runtime with target=" + target + " after setup. This tool did not install software."
+            " Run check_runtime with target=" +
+            target +
+            " after setup. This tool did not install software."
           : "\nNEXT: Use install_runtime with target " +
             target +
             " for guidance."),
   };
 }
-export async function runtime(cwd: string, target: string, guide: boolean) {
+export async function runtime(
+  cwd: string,
+  target: string,
+  guide: boolean,
+  probe = probeDotnet,
+) {
+  const { rt, sdk, path } = await probe();
   const p = readPaths(cwd);
-  const { rt, sdk, path } =
-    target === "pack"
-      ? { rt: [], sdk: [], path: undefined }
-      : await probeDotnet();
-  const result = assess(
-    target,
-    !!p.gameAssembly && existsSync(p.gameAssembly),
-    !!p.tmlAssembly && existsSync(p.tmlAssembly),
-    rt,
-    sdk,
-    guide,
-  );
+  const checked =
+    target !== "tml" && !missingDotnet(rt, sdk).length
+      ? paths(cwd, "check")
+      : undefined;
+  const result =
+    checked && !checked.ok
+      ? checked
+      : assess(
+          target,
+          checked?.ok ?? !!p.gameAssembly,
+          !!p.tmlAssembly && existsSync(p.tmlAssembly),
+          rt,
+          sdk,
+          guide,
+        );
   if (target === "tml")
     result.text +=
       "\nLoader: " +
