@@ -10,7 +10,7 @@ export default function register(pi: ExtensionAPI) {
     name: "process_2d_asset",
     label: "Process Terraria artwork",
     description:
-      "Recolor a PNG or animate a single item icon offline. Returns the finished PNG path. Animation also returns frame timing.",
+      'Recolor a PNG or animate a single item icon offline. Returns the finished PNG path. Animation also returns frame timing. Use preview with `preview="item"` to create an HTML Art Card from an existing project PNG.',
     promptSnippet: "Recolor PNGs or create item animations offline.",
     promptGuidelines: [
       "Use process_2d_asset for local recoloring and item animation. Reuse the returned PNG for packaging.",
