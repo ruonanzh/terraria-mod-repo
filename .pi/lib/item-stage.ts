@@ -1,9 +1,7 @@
-import { readFileSync } from "node:fs";
 import { unlink } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
-import { runAssetWorker } from "./asset-worker.ts";
-import { readArtReference } from "./art-tool-files.ts";
+import { basename, dirname } from "node:path";
+import { assetCacheDir, runAssetWorker } from "./asset-worker.ts";
+import { readArtReference, readRequired } from "./art-tool-files.ts";
 import { decodePng, type PngImage } from "./art-png.ts";
 import { cropPixels } from "./static-art.ts";
 
@@ -128,13 +126,13 @@ export async function loadItemStage(
     );
     if (
       !manifest ||
-      dirname(manifest) !== join(tmpdir(), "terraria-assets-v1") ||
+      dirname(manifest) !== assetCacheDir(workspace) ||
       !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.json$/.test(
         basename(manifest),
       )
     )
       throw Error("INVALID_MANIFEST");
-    const data = readFileSync(manifest, "utf8");
+    const data = readRequired(workspace, manifest).toString("utf8");
     await unlink(manifest).catch(() => undefined);
     signal?.throwIfAborted();
     if (success !== keys.length) return;

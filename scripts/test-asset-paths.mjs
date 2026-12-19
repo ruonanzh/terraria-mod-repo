@@ -4,6 +4,21 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { runAssetWorker } from "../.pi/lib/asset-worker.ts";
+import { readArtReference } from "../.pi/lib/art-tool-files.ts";
+
+test("extracted references stay inside the current workspace cache", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "asset-ref-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const cache = join(root, ".preview", "terraria-assets-v1");
+  const mod = join(root, "your_mods", "Test");
+  mkdirSync(cache, { recursive: true });
+  mkdirSync(mod, { recursive: true });
+  const png = join(cache, "a".repeat(64) + ".png");
+  writeFileSync(png, "fixture");
+  assert.equal(readArtReference(root, mod, png).toString(), "fixture");
+  assert.throws(() => readArtReference(mod, mod, png));
+  assert.throws(() => readArtReference(root, mod, join(cache, "preview.png")));
+});
 
 for (const [name, assemblyPath, contentPath] of [
   ["flat Windows", "Terraria.exe", "Content"],
@@ -27,6 +42,7 @@ for (const [name, assemblyPath, contentPath] of [
       "tools/find-game-asset-worker.ts",
       "tools/asset-image.ts",
       ".pi/lib/asset-search.ts",
+      ".pi/lib/asset-worker.ts",
       ".pi/lib/game-paths.ts",
       ".pi/lib/runtime.ts",
       ".pi/lib/art-png.ts",

@@ -7,6 +7,7 @@ import {
   readFileSync,
   cpSync,
   readdirSync,
+  renameSync,
   symlinkSync,
   unlinkSync,
 } from "node:fs";
@@ -152,8 +153,12 @@ test(
     const preview = () => call({ action: "preview", ids: [vanilla.id] });
     const root = join(cwd, ".preview");
     const cache = join(root, "terraria-assets-v1");
+    assert.equal(batch.manifest, join(cache, basename(batch.manifest)));
+    assert.equal(vanilla.png, join(cache, basename(vanilla.png)));
+    assert.equal(first.png, join(cache, basename(first.png)));
     const outside = mkdtempSync(join(tmpdir(), "outside-preview-"));
     for (const link of [root, cache]) {
+      renameSync(link, link + ".saved");
       symlinkSync(
         outside,
         link,
@@ -161,16 +166,21 @@ test(
       );
       try {
         await assert.rejects(preview(), /LINK:/);
+        await assert.rejects(extract("vanilla"), /LINK:/);
         assert.deepEqual(readdirSync(outside), []);
       } finally {
         unlinkSync(link);
+        renameSync(link + ".saved", link);
       }
-      mkdirSync(link);
     }
+    const files = readdirSync(cache);
     const { preview: sheet } = await preview();
     assert.equal(sheet, join(cache, basename(sheet)));
     assert.equal((await preview()).preview, sheet);
-    assert.deepEqual(readdirSync(cache), [basename(sheet)]);
+    assert.deepEqual(
+      readdirSync(cache).sort(),
+      [...files, basename(sheet)].sort(),
+    );
     assert(!existsSync(join(cwd, "your_mods")));
     assert.equal(digest(), updated);
     console.log({ initial, updated, cwd });

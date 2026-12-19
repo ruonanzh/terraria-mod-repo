@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { decodePng } from "../.pi/lib/art-png.ts";
@@ -89,7 +88,7 @@ test(
       const item = (await call("info", { id: r.id })).items[0];
       assert.equal(item.path, r.path);
       const out = (await call("extract", { id: r.id })).items[0];
-      assert.equal(dirname(out.png), join(tmpdir(), "terraria-assets-v1"));
+      assert.equal(dirname(out.png), join(cwd, ".preview", "terraria-assets-v1"));
       assert(out.cacheHit);
       assert.equal(out.sha256, hash(out.png));
       assert.deepEqual(out.size, { width: 52, height: 52 });

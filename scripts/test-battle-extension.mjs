@@ -159,10 +159,9 @@ test("item scene budget preserves the assembled sheet, state loop and comparison
     `
     import { workerData, parentPort } from "node:worker_threads";
     import { mkdirSync, writeFileSync } from "node:fs";
-    import { tmpdir } from "node:os";
     import { join } from "node:path";
     import { randomUUID } from "node:crypto";
-    const dir = join(tmpdir(), "terraria-assets-v1");
+    const dir = join(workerData.cwd, ".preview", "terraria-assets-v1");
     mkdirSync(dir, { recursive: true });
     const manifest = join(dir, randomUUID() + ".json");
     const items = workerData.params.keys.map(() => ({ png: "your_mods/Test/stage.png" }));

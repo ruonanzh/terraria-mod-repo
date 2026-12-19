@@ -1,7 +1,7 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { createHash, randomUUID } from "node:crypto";
-import { basename, join } from "node:path";
-import { tmpdir } from "node:os";
+import { basename, dirname, join } from "node:path";
+import { assetCacheDir } from "../.pi/lib/asset-worker.ts";
 import {
   readFileSync,
   writeFileSync,
@@ -143,8 +143,26 @@ async function run() {
     : preview
       ? p.ids.map(byId)
       : [p.id ? byId(p.id) : byKey(p.key)];
-  const cache = join(tmpdir(), "terraria-assets-v1");
-  mkdirSync(cache, { recursive: true });
+  const cache = assetCacheDir(cwd);
+  for (const path of [dirname(cache), cache]) {
+    mkdirSync(path, { recursive: true });
+    if (!dir(path)) throw Error("LINK: " + path);
+  }
+  function publish(path: string, bytes: Buffer | string) {
+    const staging = join(cache, randomUUID() + ".tmp");
+    const fd = openSync(staging, "wx");
+    try {
+      try {
+        writeFileSync(fd, bytes);
+      } finally {
+        closeSync(fd);
+      }
+      renameSync(staging, path);
+    } catch (error) {
+      rmSync(staging, { force: true });
+      throw error;
+    }
+  }
   const engine = spawn(await dotnetPath(), [await reader(cwd)], {
     windowsHide: true,
     env: { ...process.env, ...dotnetToolPathEnv },
@@ -163,8 +181,13 @@ async function run() {
       hash(JSON.stringify([gameBuild, r.source, r.version, r.key, digest])),
     );
     const png = base + ".png";
+    const sidecar = base + ".json";
+    for (const path of [png, sidecar]) {
+      const stat = lstatSync(path, { throwIfNoEntry: false });
+      if (stat && !stat.isFile()) throw Error("LINK: " + path);
+    }
     try {
-      const metadata = json(base + ".json");
+      const metadata = json(sidecar);
       if (hash(readFileSync(png)) === metadata.sha256)
         return { ...describe(r), ...metadata, png, cacheHit: true };
     } catch {}
@@ -189,8 +212,8 @@ async function run() {
       lost,
       warning: lost ? "Colors cannot be fully restored." : undefined,
     };
-    writeFileSync(png, image);
-    writeFileSync(base + ".json", JSON.stringify(metadata));
+    publish(png, image);
+    publish(sidecar, JSON.stringify(metadata));
     return { ...describe(r), ...metadata, png, cacheHit: false };
   }
   const items = [];
@@ -233,7 +256,7 @@ async function run() {
   };
   if (batch) {
     const manifest = join(cache, randomUUID() + ".json");
-    writeFileSync(
+    publish(
       manifest,
       JSON.stringify(
         { ...result, source: p.source, gameBuild, items },
@@ -249,27 +272,8 @@ async function run() {
   }
   if (preview && success) {
     const { scales, bytes } = sheet(items.filter((x) => x.png));
-    // Only the comparison sheet needs to be readable from the chat workspace.
-    let output = cwd;
-    for (const part of [".preview", "terraria-assets-v1"]) {
-      output = join(output, part);
-      mkdirSync(output, { recursive: true });
-      if (!dir(output)) throw Error("LINK: " + output);
-    }
-    const path = join(output, "preview-" + hash(bytes) + ".png");
-    const staging = join(output, randomUUID() + ".tmp");
-    const fd = openSync(staging, "wx");
-    try {
-      try {
-        writeFileSync(fd, bytes);
-      } finally {
-        closeSync(fd);
-      }
-      renameSync(staging, path);
-    } catch (error) {
-      rmSync(staging, { force: true });
-      throw error;
-    }
+    const path = join(cache, "preview-" + hash(bytes) + ".png");
+    publish(path, bytes);
     return {
       ...result,
       items,

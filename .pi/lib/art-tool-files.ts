@@ -22,7 +22,7 @@ import {
 import { decodePng } from "./art-png.ts";
 import { project, requirePlain as pathStat } from "./mod-artifacts.ts";
 import { relative, isAbsolute, basename, resolve } from "node:path";
-import { tmpdir } from "node:os";
+import { assetCacheDir } from "./asset-worker.ts";
 function relativeWithin(root: string, path: string) {
   const rel = relative(root, path);
   return rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel)
@@ -34,13 +34,13 @@ export function readArtReference(
   mod: string,
   input: string,
 ) {
-  const cache = join(tmpdir(), "terraria-assets-v1");
+  const cache = assetCacheDir(workspace);
   if (
     isAbsolute(input) &&
     dirname(resolve(input)) === cache &&
     /^[a-f0-9]{64}\.png$/.test(basename(input))
   )
-    return readRequired(cache, resolve(input));
+    return readRequired(workspace, resolve(input));
   return readRequired(workspace, modFile(workspace, mod, input, ".png"));
 }
 import { enlargePng, normalizePalette } from "./static-art.ts";

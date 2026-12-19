@@ -1,5 +1,9 @@
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { Worker } from "node:worker_threads";
+
+export function assetCacheDir(workspace: string) {
+  return join(workspace, ".preview", "terraria-assets-v1");
+}
 
 // From STS2 6a9e411 character-atlas/chat.ts.
 export function markdownPath(path: string): string {
