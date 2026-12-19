@@ -61,7 +61,10 @@ for (const target of ["pack", "tml", "code"]) {
     );
     assert.match(text, /This tool did not install software/);
     if (target === "tml")
-      assert.match(text, /1281930.*set_game_dir with tmlDir/);
+      assert.match(
+        text,
+        /1281930.*Then run try_set_game_dir.*If tmlDir is still missing, ask the player.*run set_game_dir with tmlDir/,
+      );
   });
 }
 

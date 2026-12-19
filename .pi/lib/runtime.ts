@@ -132,7 +132,7 @@ export function assess(
   if (target === "tml" && !tml) {
     missing.push("tModLoader");
     steps.push(
-      "If necessary, install tModLoader from https://store.steampowered.com/app/1281930/ . Then run set_game_dir with tmlDir set to the installation directory.",
+      "If necessary, install tModLoader from https://store.steampowered.com/app/1281930/ . Then run try_set_game_dir to locate tModLoader automatically. If tmlDir is still missing, ask the player for the installation directory and run set_game_dir with tmlDir.",
     );
   }
   const ready = missing.length === 0;
