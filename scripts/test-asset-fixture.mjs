@@ -156,6 +156,8 @@ test(
     assert.equal(batch.manifest, join(cache, basename(batch.manifest)));
     assert.equal(vanilla.png, join(cache, basename(vanilla.png)));
     assert.equal(first.png, join(cache, basename(first.png)));
+    assert.match(basename(vanilla.png), /^Inventory_Back_[a-f0-9]{8}\.png$/);
+    assert.notEqual(vanilla.png, first.png);
     const outside = mkdtempSync(join(tmpdir(), "outside-preview-"));
     for (const link of [root, cache]) {
       renameSync(link, link + ".saved");

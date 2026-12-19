@@ -22,7 +22,7 @@ import {
 import { decodePng } from "./art-png.ts";
 import { project, requirePlain as pathStat } from "./mod-artifacts.ts";
 import { relative, isAbsolute, basename, resolve } from "node:path";
-import { assetCacheDir } from "./asset-worker.ts";
+import { assetCacheDir, isExtractedPng } from "./asset-worker.ts";
 function relativeWithin(root: string, path: string) {
   const rel = relative(root, path);
   return rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel)
@@ -38,7 +38,7 @@ export function readArtReference(
   if (
     isAbsolute(input) &&
     dirname(resolve(input)) === cache &&
-    /^[a-f0-9]{64}\.png$/.test(basename(input))
+    isExtractedPng(basename(input))
   )
     return readRequired(workspace, resolve(input));
   return readRequired(workspace, modFile(workspace, mod, input, ".png"));

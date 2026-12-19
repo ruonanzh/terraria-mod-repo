@@ -1,8 +1,33 @@
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { Worker } from "node:worker_threads";
 
 export function assetCacheDir(workspace: string) {
   return join(workspace, ".preview", "terraria-assets-v1");
+}
+
+export function assetCacheStem(
+  key: string,
+  aliases: string[] | undefined,
+  hash: string,
+) {
+  // The first alias is the internal ID. Skip unresolved localization tokens.
+  const english = aliases
+    ?.slice(1)
+    .find(
+      (name) =>
+        name && /[a-z]/i.test(name) && !/[{}\p{Script=Han}]/u.test(name),
+    );
+  const label = english?.replace(/[^a-z0-9]/gi, "");
+  const file = basename(key).replace(/[<>:"|?*\\\x00-\x1f]/g, "_");
+  let stem = label ? file + "_" + label : file;
+  // Leave space for the suffix and the longer .json extension.
+  while (Buffer.byteLength(stem) > 240) stem = stem.slice(0, -1);
+  return stem + "_" + hash.slice(0, 8);
+}
+
+export function isExtractedPng(file: string) {
+  // Existing jobs can still refer to the original full-hash cache names.
+  return /^(?:[a-f0-9]{64}|.+_[a-f0-9]{8})\.png$/.test(file);
 }
 
 // From STS2 6a9e411 character-atlas/chat.ts.

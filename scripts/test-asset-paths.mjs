@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { runAssetWorker } from "../.pi/lib/asset-worker.ts";
+import { assetCacheStem, runAssetWorker } from "../.pi/lib/asset-worker.ts";
 import { readArtReference } from "../.pi/lib/art-tool-files.ts";
 
 test("extracted references stay inside the current workspace cache", (t) => {
@@ -18,6 +18,19 @@ test("extracted references stay inside the current workspace cache", (t) => {
   assert.equal(readArtReference(root, mod, png).toString(), "fixture");
   assert.throws(() => readArtReference(mod, mod, png));
   assert.throws(() => readArtReference(root, mod, join(cache, "preview.png")));
+  for (const [key, names, expected] of [
+    ["Images/Item_4032", ["RoastedDuck", "Roasted Duck"], "Item_4032_RoastedDuck"],
+    ["Images/Projectile_1", ["WoodenArrowFriendly", "Wooden Arrow"], "Projectile_1_WoodenArrow"],
+    ["Images/Tiles_2", undefined, "Tiles_2"],
+    ["Images/Backgrounds/Underworld 0", undefined, "Underworld 0"],
+    ["Images/Item_7", ["Internal", "{$ItemName.Other}"], "Item_7"],
+  ]) {
+    const stem = assetCacheStem(key, names, "1234abcd" + "0".repeat(56));
+    assert.equal(stem, expected + "_1234abcd");
+    const path = join(cache, stem + ".png");
+    writeFileSync(path, "fixture");
+    assert.equal(readArtReference(root, mod, path).toString(), "fixture");
+  }
 });
 
 for (const [name, assemblyPath, contentPath] of [

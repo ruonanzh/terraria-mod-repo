@@ -1,7 +1,7 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { createHash, randomUUID } from "node:crypto";
 import { basename, dirname, join } from "node:path";
-import { assetCacheDir } from "../.pi/lib/asset-worker.ts";
+import { assetCacheDir, assetCacheStem } from "../.pi/lib/asset-worker.ts";
 import {
   readFileSync,
   writeFileSync,
@@ -176,10 +176,11 @@ async function run() {
   async function extract(r: Row) {
     const bytes = readFileSync(r.path),
       digest = hash(bytes);
-    const base = join(
-      cache,
-      hash(JSON.stringify([gameBuild, r.source, r.version, r.key, digest])),
+    const cacheKey = hash(
+      JSON.stringify([gameBuild, r.source, r.version, r.key, digest]),
     );
+    const names = aliases[lower.get(r.key.toLowerCase()) ?? r.key];
+    const base = join(cache, assetCacheStem(r.key, names, cacheKey));
     const png = base + ".png";
     const sidecar = base + ".json";
     for (const path of [png, sidecar]) {
@@ -188,7 +189,10 @@ async function run() {
     }
     try {
       const metadata = json(sidecar);
-      if (hash(readFileSync(png)) === metadata.sha256)
+      if (
+        metadata.sourceSha256 === digest &&
+        hash(readFileSync(png)) === metadata.sha256
+      )
         return { ...describe(r), ...metadata, png, cacheHit: true };
     } catch {}
     let image: Buffer = bytes,
