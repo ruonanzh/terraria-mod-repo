@@ -28,7 +28,7 @@ Use [sprite sheets](../2d-sheet/SKILL.md) when the game samples multiple cells f
 
 ## Choose a tool
 
-Use `find_game_asset` to extract originals. Use `process_2d_asset` for offline recoloring and item animation.
+Use `find_game_asset` to extract originals. Pass the returned PNG path directly as `source` for recoloring or `reference` for image generation. Use `process_2d_asset` for offline recoloring and item animation.
 Use `generate_2d_asset` for requested AI artwork, offline finishing of generated files and video recovery.
 For custom layouts, use local scripts with the PNG helpers in [sprite sheets](../2d-sheet/SKILL.md).
 Use the same selected PNG for scene previews and packaging.

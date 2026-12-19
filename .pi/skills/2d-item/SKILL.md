@@ -37,7 +37,7 @@ If the reference contains several frames, select the frame you want to use as th
 
 Use `process_2d_asset` for recoloring.
 For a single icon from a sheet, crop the verified frame before changing its hue.
-Replace the example paths with files in the bound project.
+Replace the example input paths with the selected PNG paths. Save outputs in the bound project.
 
 ```json
 {"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#3366FF","out":"your_mods/star/.preview/star_v1.png"}
