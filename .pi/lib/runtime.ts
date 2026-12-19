@@ -125,7 +125,7 @@ export function assess(
         missing.join(" and ") +
         " from https://dotnet.microsoft.com/download/dotnet/8.0 .",
     );
-  if (target !== "tml" && !game) {
+  if (!game) {
     missing.push("Terraria");
     steps.push("Locate Terraria with try_set_game_dir.");
   }
@@ -170,10 +170,9 @@ export async function runtime(
 ) {
   const { rt, sdk, path } = await probe();
   const p = readPaths(cwd);
-  const checked =
-    target !== "tml" && !missingDotnet(rt, sdk).length
-      ? paths(cwd, "check")
-      : undefined;
+  const checked = missingDotnet(rt, sdk).length
+    ? undefined
+    : paths(cwd, "check");
   const result =
     checked && !checked.ok
       ? checked
@@ -185,7 +184,7 @@ export async function runtime(
           sdk,
           guide,
         );
-  if (target === "tml")
+  if (target === "tml" && checked?.ok !== false)
     result.text +=
       "\nLoader: " +
       (p.tmlVersion ?? "unknown") +

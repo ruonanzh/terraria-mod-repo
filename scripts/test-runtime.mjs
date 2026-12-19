@@ -91,7 +91,7 @@ test("all targets check .NET before reporting stale game paths", async (t) => {
   savePaths(cwd, { packRoot: join(cwd, "stale") });
   const expected = paths(cwd, "check");
   assert(!expected.ok);
-  for (const target of ["pack", "code"]) {
+  for (const target of ["pack", "code", "tml"]) {
     const missing = async () => ({ path: "dotnet", rt: [], sdk: [] });
     assert.match(
       (await runtime(cwd, target, false, missing)).text,
@@ -102,8 +102,38 @@ test("all targets check .NET before reporting stale game paths", async (t) => {
       assert.equal(readPaths(cwd).runtime.ready, false);
     }
   }
-  assert((await runtime(cwd, "tml", false, ready)).ok);
   assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
-  assert((await runtime(cwd, "pack", false, ready)).ok);
+  assert((await runtime(cwd, "tml", false, ready)).ok);
   assert.equal(readPaths(cwd).runtime.ready, true);
+});
+
+test("all targets require Terraria and only tml requires the loader", async (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "runtime-targets-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const game = join(cwd, "Terraria.exe");
+  const loader = join(cwd, "tModLoader.dll");
+  const ready = async () => ({ path: "dotnet", rt: [8], sdk: [8] });
+  writeFileSync(game, "");
+  assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
+  for (const guide of [false, true]) {
+    for (const target of ["pack", "code"])
+      assert((await runtime(cwd, target, guide, ready)).ok);
+    const missing = await runtime(cwd, "tml", guide, ready);
+    assert(!missing.ok);
+    assert.match(missing.text, /"missing":\["tModLoader"\]/);
+  }
+  writeFileSync(loader, "");
+  assert(paths(cwd, "set", { tmlDir: cwd }, { steamRoots: [] }).ok);
+  assert((await runtime(cwd, "tml", false, ready)).ok);
+  rmSync(game);
+  const expected = paths(cwd, "check");
+  assert(!expected.ok);
+  for (const target of ["pack", "code", "tml"]) {
+    assert.deepEqual(await runtime(cwd, target, false, ready), expected);
+    assert.equal(readPaths(cwd).runtime.ready, false);
+  }
+  writeFileSync(game, "");
+  assert.equal(paths(cwd, "check").ok, false);
+  assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
+  assert((await runtime(cwd, "tml", false, ready)).ok);
 });
