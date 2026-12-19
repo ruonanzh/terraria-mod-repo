@@ -18,7 +18,7 @@ export function assetCacheStem(
         name && /[a-z]/i.test(name) && !/[{}\p{Script=Han}]/u.test(name),
     );
   const label = english?.replace(/[^a-z0-9]/gi, "");
-  const file = basename(key).replace(/[<>:"|?*\\\x00-\x1f]/g, "_");
+  const file = basename(key).replace(/[ <>:"|?*\\\x00-\x1f]/g, "_");
   let stem = label ? file + "_" + label : file;
   // Leave space for the suffix and the longer .json extension.
   while (Buffer.byteLength(stem) > 240) stem = stem.slice(0, -1);

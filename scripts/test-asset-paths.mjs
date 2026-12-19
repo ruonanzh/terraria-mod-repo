@@ -22,7 +22,7 @@ test("extracted references stay inside the current workspace cache", (t) => {
     ["Images/Item_4032", ["RoastedDuck", "Roasted Duck"], "Item_4032_RoastedDuck"],
     ["Images/Projectile_1", ["WoodenArrowFriendly", "Wooden Arrow"], "Projectile_1_WoodenArrow"],
     ["Images/Tiles_2", undefined, "Tiles_2"],
-    ["Images/Backgrounds/Underworld 0", undefined, "Underworld 0"],
+    ["Images/Backgrounds/Underworld 0", undefined, "Underworld_0"],
     ["Images/Item_7", ["Internal", "{$ItemName.Other}"], "Item_7"],
   ]) {
     const stem = assetCacheStem(key, names, "1234abcd" + "0".repeat(56));
