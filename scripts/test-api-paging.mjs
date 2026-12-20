@@ -27,7 +27,7 @@ for (const action of ["search", "strings"]) {
   async function page(limit, offset = 0) {
     const text = await query(action, limit, offset);
     const lines = text.split("\n");
-    assert.ok(lines.length <= 200, `${lines.length} lines`);
+    assert.ok(lines.length <= limit + 3, `${lines.length} lines`);
     assert.ok(Buffer.byteLength(text) <= 48000);
     assert.ok(
       !/more lines truncated|--offset/.test(text),
@@ -50,10 +50,11 @@ for (const action of ["search", "strings"]) {
     return { rows, total, end };
   }
 
-  for (const limit of [1, 5, 500]) {
+  for (const limit of [1, 5, 200, 500]) {
     test(`${action} counts records at limit ${limit}`, async () => {
       const { rows } = await page(limit);
-      assert.equal(rows.length, Math.min(limit, 197));
+      if (limit <= 200) assert.equal(rows.length, limit);
+      else assert.ok(rows.length > 200);
     });
   }
 

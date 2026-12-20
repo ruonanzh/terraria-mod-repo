@@ -18,7 +18,7 @@ async function lines(action, options) {
 
 test("API defaults to limit 200 within the output budget", async () => {
   const page = await lines("strings", { target: "" });
-  assert.equal(page.at(-1), "Next page: offset=197.");
+  assert.equal(page.at(-1), "Next page: offset=200.");
   assert.deepEqual(page, await lines("strings", { target: "", limit: 200 }));
 });
 

@@ -101,7 +101,10 @@ export default function register(pi: ExtensionAPI) {
         if (typeof result === "string") {
           return {
             content: [
-              { type: "text" as const, text: truncate("PASS: " + result) },
+              {
+                type: "text" as const,
+                text: truncate("PASS: " + result, Infinity),
+              },
             ],
             details,
           };

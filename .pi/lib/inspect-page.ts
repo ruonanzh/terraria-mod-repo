@@ -6,6 +6,7 @@ export function inspectPage(
   hasMore: boolean,
   render: (shown: number, capped: boolean, compact?: boolean) => string,
   prefix = "PASS: ",
+  maxLines = 200,
 ): string {
   const footer = (shown: number) =>
     hasMore || shown < count ? `\nNext page: offset=${offset + shown}.` : "";
@@ -13,7 +14,7 @@ export function inspectPage(
     render(shown, hasMore || shown < count) + footer(shown);
   const fits = (text: string) =>
     Buffer.byteLength(prefix + text) <= 48000 &&
-    (prefix + text).split("\n").length <= 200;
+    (maxLines === Infinity || (prefix + text).split("\n").length <= maxLines);
 
   const full = page(count);
   if (fits(full)) return full;
@@ -41,7 +42,7 @@ export function inspectPage(
 
   // Reserve one line and 48 bytes for truncate's own notice.
   const extra = prefix + tail;
-  const lines = 200 - extra.split("\n").length;
+  const lines = maxLines - extra.split("\n").length;
   const bytes = 48000 - Buffer.byteLength(extra) - 48;
   const byLine = truncate(compact, lines, Infinity);
   if (fits(byLine + tail)) return byLine + tail;

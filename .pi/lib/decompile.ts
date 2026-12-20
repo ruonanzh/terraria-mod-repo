@@ -144,6 +144,8 @@ export function referencePage(
         );
       return lines.join("\n");
     },
+    "PASS: ",
+    Infinity,
   );
 }
 
@@ -316,8 +318,14 @@ export async function inspect(
       remaining = Math.max(0, Number(match[1]) - offset);
     }
     const count = Math.min(limit, rows.length, remaining);
-    return inspectPage(offset, count, count < remaining, (shown) =>
-      [label, header, ...rows.slice(0, shown)].join("\n"),
+    // The API already limits body rows. Only the byte budget can shorten a page.
+    return inspectPage(
+      offset,
+      count,
+      count < remaining,
+      (shown) => [label, header, ...rows.slice(0, shown)].join("\n"),
+      "PASS: ",
+      Infinity,
     );
   }
 

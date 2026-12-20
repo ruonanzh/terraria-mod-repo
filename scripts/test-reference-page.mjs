@@ -37,17 +37,19 @@ test("reference pages report all overloads and only the displayed groups and sit
 
 for (const padding of ["", "x".repeat(500)]) {
   test(
-    "reference groups resume at the " + (padding ? "byte" : "line") + " limit",
+    padding
+      ? "reference groups resume at the byte limit"
+      : "headers do not consume reference groups",
     () => {
       const rows = Array.from({ length: 210 }, (_, i) => ({
         text: "caller " + i + padding,
         sites: i + 1,
       }));
-      const output = "PASS: " + page(rows, 215, 5);
+      const output = "PASS: " + page(rows, 216, 5);
       assert.ok(Buffer.byteLength(output) <= 48000);
-      assert.ok(output.split("\n").length <= 200);
       const shown = output.match(/^caller /gm).length;
-      assert.ok(shown > 0 && shown < rows.length);
+      if (padding) assert.ok(shown > 0 && shown < rows.length);
+      else assert.equal(shown, rows.length);
       const sites = rows
         .slice(0, shown)
         .reduce((sum, row) => sum + row.sites, 0);
@@ -58,7 +60,7 @@ for (const padding of ["", "x".repeat(500)]) {
       );
       assert.ok(
         output.includes(
-          `# Page: returned=${shown}, total=215, offset=5, next_offset=${5 + shown}`,
+          `# Page: returned=${shown}, total=216, offset=5, next_offset=${5 + shown}`,
         ),
       );
       assert.ok(output.endsWith(`Next page: offset=${5 + shown}.`));

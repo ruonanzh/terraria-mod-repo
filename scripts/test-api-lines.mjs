@@ -39,6 +39,17 @@ async function query(action, limit, offset = 0, small = false) {
   return { text, rows, next: next && Number(next[1]) };
 }
 
+test("the default API page returns 200 body lines before continuing", async () => {
+  const first = await query("il", undefined);
+  assert.equal(first.rows.length, 200);
+  assert.equal(first.next, 200);
+  const second = await query("il", 200, 200);
+  const combined = await query("il", 400);
+  assert.ok(
+    [...first.rows, ...second.rows].join("\n") === combined.rows.join("\n"),
+  );
+});
+
 test("MessageBuffer.GetData IL advances at offset 500", async () => {
   const first = await query("il", 5);
   const later = await query("il", 5, 500);
@@ -62,9 +73,9 @@ for (const action of ["members", "decompile", "il"]) {
 
   test(`${action} respects the output cap and resumes after displayed lines`, async () => {
     const page = await query(action, 500);
-    assert.ok(page.text.split("\n").length <= 200);
+    assert.ok(page.text.split("\n").length <= 503);
     assert.ok(Buffer.byteLength(page.text) <= 48000);
-    assert.ok(page.rows.length > 0);
+    assert.ok(page.rows.length >= 200);
     assert.equal(page.next, page.rows.length);
   });
 
