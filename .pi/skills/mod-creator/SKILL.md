@@ -65,3 +65,5 @@ Follow [2d-art](../2d-art/SKILL.md) for the matching checks and [how-to-speak](.
 ## Install when requested
 
 After validation and testing, report the result. Leave the game copy unchanged unless the player explicitly requested installation or an update for this version. If they did, follow `mod-installer` without asking again. Report isolated test results separately from observations in the player's installation.
+
+For sharing, follow [mod-sharing](../mod-sharing/SKILL.md).

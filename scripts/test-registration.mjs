@@ -25,6 +25,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
   assert.deepEqual(names.sort(), [
     "check_game_paths",
     "check_runtime",
+    "export_mod",
     "find_game_asset",
     "generate_2d_asset",
     "inspect_game_api",
@@ -56,6 +57,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "mod-creator",
     "mod-installer",
     "mod-page",
+    "mod-sharing",
     "recipe",
     "setup-workspace",
     "terraria-modder",
@@ -162,7 +164,8 @@ test("asset replies distinguish evidence, source paths and preview targets", () 
   assert.match(skill("mod-creator"), /tableKey/);
 });
 
-test("Game Helper cannot launch a mod through additionalTools", () => {
+test("Game Helper cannot launch or export a mod through additionalTools", () => {
   const { additionalTools } = JSON.parse(readFileSync("mod-repo.json", "utf8"));
   assert.ok(!additionalTools.includes("run_mod"));
+  assert.ok(!additionalTools.includes("export_mod"));
 });

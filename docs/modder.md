@@ -97,3 +97,18 @@ Changing the item key left the old items invisible. Keep the manifest ID and loc
 **Split oversized stacks before lowering a limit.** Back up the lab first.
 In a separate test version, reducing the limit from 20 to 5 left stacks of 13 in both the inventory and chest.
 The loader did not split them. This test did not establish safety for subsequent transfers or crafting.
+
+## Sharing
+
+Use [mod-sharing](../.pi/skills/mod-sharing/SKILL.md) for a local code mod ZIP.
+Send the SHA-256 separately when authorized. The recipient needs their own
+game and the exact fork in README.txt. The ZIP supplies neither.
+
+Test on a clean Apple Silicon Mac without the author project, cache or Agent.
+Read README.txt before installing anything. Confirm that it identifies the
+required game build and fork. Follow its setup in a fresh directory.
+Compare Core alone with the extracted mod. Check the current Core log and
+repeat the relevant in-game check above. Close the game before moving files.
+Disable, enable and disable again. Uninstall only the moved mod.
+Restart after removal and check that the effect is gone and lab saves remain.
+Record the platform and build with the results. Windows needs separate verification.

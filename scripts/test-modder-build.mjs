@@ -92,6 +92,18 @@ cp "$src/X.cs" "$dest/X.dll"
     mkdirSync(join(a, "modder", "assets"));
     writeFileSync(join(a, "modder", "assets", "stray.dll"), "external");
     await check(a);
+    const { exportMod } = await import("../.pi/lib/mod-export.ts");
+    const archive = await exportMod(a);
+    assert.match(archive.zip, /a-1\.0\.0-/);
+    const reserved = create("reserved", "con");
+    await check(reserved);
+    await assert.rejects(exportMod(reserved), /EXPORT_PATH/);
+    assert.deepEqual(archive.files, [
+      "a/README.txt",
+      "a/X.dll",
+      "a/manifest.json",
+    ]);
+    assert.ok(!existsSync(join(a, ".pi-mod.json")));
     mkdirSync(join(cwd, "other"));
     symlinkSync(join(cwd, "other"), join(cwd, "branch"));
     await assert.rejects(install(a, "install"), /LINK:/);
@@ -142,6 +154,7 @@ cp "$src/X.cs" "$dest/X.dll"
     }
     writeFileSync(state, JSON.stringify(original));
     writeFileSync(join(validated.artifact, "X.dll"), "changed");
+    await assert.rejects(exportMod(a), /Artifact changed/);
     await assert.rejects(verified(a), /Artifact changed/);
     writeFileSync(join(validated.artifact, "X.dll"), "a");
     const old = await verified(a);
