@@ -2,7 +2,7 @@ import { homedir } from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import {
   mkdir,
   mkdtemp,
@@ -30,6 +30,44 @@ const hash = async (path: string) =>
     .digest("hex");
 const failedRebuilds = new Map<string, { key: object; message: string }>();
 const compiling = new Map<string, Promise<unknown>>();
+
+function probeInputs(project: string) {
+  return [
+    ...readdirSync(project).filter((name) => /\.(cs|csproj)$/i.test(name)),
+    ...readdirSync(join(project, "lib"), { withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => "lib/" + entry.name),
+  ].sort();
+}
+
+// Adapted from escape-from-duckov-mod/.pi/lib/probe.ts.
+function probeUpToDate(project: string, dll: string) {
+  const output = dirname(dll);
+  const stem = dll.slice(0, -4);
+  try {
+    const built = statSync(dll).mtimeMs;
+    const config = JSON.parse(
+      readFileSync(stem + ".runtimeconfig.json", "utf8"),
+    );
+    if (config.runtimeOptions?.tfm !== basename(output)) return false;
+    const deps = JSON.parse(readFileSync(stem + ".deps.json", "utf8"));
+    const assets = deps.targets[deps.runtimeTarget.name] as Record<
+      string,
+      { runtime?: object }
+    >;
+    for (const asset of Object.values(assets)) {
+      for (const name of Object.keys(asset.runtime ?? {})) {
+        if (!existsSync(join(output, name))) return false;
+      }
+    }
+    return probeInputs(project).every(
+      (name) => statSync(join(project, name)).mtimeMs <= built,
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function probe(
   project: string,
   file: string,
@@ -38,7 +76,8 @@ async function probe(
 ) {
   const cwd = dirname(dirname(project));
   const dotnet = await dotnetPath(cwd);
-  if (!compiling.has(project)) {
+  const dll = join(project, "bin/Release/net8.0/api-probe.dll");
+  if (!compiling.has(project) && !probeUpToDate(project, dll)) {
     compiling.set(
       project,
       run(dotnet, ["build", project, "-c", "Release", "-p:NuGetAudit=false"], {
@@ -51,14 +90,7 @@ async function probe(
   await compiling.get(project);
   const { stdout } = await run(
     dotnet,
-    [
-      join(project, "bin/Release/net8.0/api-probe.dll"),
-      "--managed",
-      dirname(file),
-      "--dll",
-      basename(file),
-      ...args,
-    ],
+    [dll, "--managed", dirname(file), "--dll", basename(file), ...args],
     {
       env: { ...process.env, ...dotnetToolPathEnv },
       signal,
@@ -150,14 +182,7 @@ export async function inspect(
     coverage: [basename(file)],
     sha256: await hash(file),
     probe: await Promise.all(
-      [
-        "Program.cs",
-        "api-probe.csproj",
-        ...readdirSync(join(project, "lib"))
-          .filter((f) => f.endsWith(".dll"))
-          .sort()
-          .map((f) => "lib/" + f),
-      ].map((f) => hash(join(project, f))),
+      probeInputs(project).map((name) => hash(join(project, name))),
     ),
   };
   const label = [source, key.build, basename(file), key.sha256].join(" ");
