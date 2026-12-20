@@ -15,6 +15,7 @@ export default function register(pi: ExtensionAPI) {
     promptGuidelines: [
       "Call inspect_game_api before using an unfamiliar type or member. Use search with a short substring. Then use members with the declaring type as target.",
       "Use inspect_game_api for IL, string literals or a known type without building a full cache.",
+      "For inspect_game_api, zero matches mean the query found nothing in the selected source. Do not conclude that a name is unused outside that scope.",
     ],
     parameters: Type.Object(
       {

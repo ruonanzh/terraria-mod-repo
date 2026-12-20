@@ -9,12 +9,13 @@ export default function register(pi: ExtensionAPI) {
     name: "inspect_game_code",
     label: "Inspect game code",
     description:
-      "For modder, search the pinned C# sources or check status. For vanilla, use status to check cache coverage. Use dump to rebuild the cache. Use search to find literal text in file paths and lines. Use type to read a type. Use body to read a method body. Queries rebuild missing or stale local caches.",
+      "For modder, search the pinned C# sources or check status. For vanilla, use status to check cache coverage. Use dump to rebuild the cache. Use search to find literal text in file paths and lines. Use type to read a type. Use body to read a method body. Vanilla queries rebuild a missing or stale cache. If a rebuild fails, fix the cause and use action=dump to retry.",
     promptSnippet:
       "Search local Terraria code or pinned fork sources and read a type or member",
     promptGuidelines: [
       "Use inspect_game_code with action=search to find possible callers. Use action=body to check each candidate method. Check action=status for coverage before you interpret empty results.",
-      "Use inspect_game_code with the qualified type name if a short name is ambiguous. The tool rebuilds stale caches automatically.",
+      "Use inspect_game_code with the qualified type name if a short name is ambiguous. After a failed rebuild, repeating the same query returns the previous error. Use action=dump after fixing the cause.",
+      "For inspect_game_code, zero matches mean the query found nothing in the selected source. Do not conclude that a name is unused outside that scope.",
     ],
     parameters: Type.Object(
       {

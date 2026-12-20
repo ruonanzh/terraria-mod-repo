@@ -28,6 +28,7 @@ const hash = async (path: string) =>
   createHash("sha256")
     .update(await readFile(path))
     .digest("hex");
+const failedRebuilds = new Map<string, { key: object; message: string }>();
 const compiling = new Map<string, Promise<unknown>>();
 async function probe(
   project: string,
@@ -237,6 +238,14 @@ export async function inspect(
     return label + " " + state + "\n" + JSON.stringify(manifest ?? null);
   if (action !== "dump" && !target.trim()) throw Error("Provide target");
   if (action === "body" && !member.trim()) throw Error("Provide member");
+  const cache = resolve(dir);
+  const rebuildKey = { file: resolve(file), key };
+  const failure = failedRebuilds.get(cache);
+  if (failure) {
+    if (state === "fresh" || !isDeepStrictEqual(failure.key, rebuildKey))
+      failedRebuilds.delete(cache);
+    else if (action !== "dump") throw Error(failure.message);
+  }
   if (action === "dump" || state !== "fresh") {
     await mkdir(root, { recursive: true });
     const tmp = await mkdtemp(join(root, source + "-"));
@@ -276,10 +285,13 @@ export async function inspect(
         throw e;
       }
       await rm(backup, { recursive: true, force: true });
+      failedRebuilds.delete(cache);
     } catch (e) {
-      throw Error(
-        "Rebuild failed. Previous cache: " + state + ". " + String(e),
-      );
+      const message =
+        "Rebuild failed. Previous cache: " + state + ". " + String(e);
+      if (!signal?.aborted && !(e instanceof Error && e.name === "AbortError"))
+        failedRebuilds.set(cache, { key: rebuildKey, message });
+      throw Error(message);
     } finally {
       await rm(tmp, { recursive: true, force: true });
     }
