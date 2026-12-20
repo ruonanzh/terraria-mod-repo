@@ -41,7 +41,7 @@ static class ApiProbe
             missing.Add(key);
         }
         var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-            { "managed", "action", "dll", "target", "member", "limit", "offset", "out", "budget" };
+            { "managed", "action", "dll", "target", "member", "limit", "offset", "out", "budget", "access" };
         var unknown = opt.Keys.Where(k => !known.Contains(k)).OrderBy(k => k, StringComparer.Ordinal).ToList();
         if (unknown.Count > 0 || missing.Count > 0)
         {
@@ -65,12 +65,12 @@ static class ApiProbe
         int offset = int.TryParse(Get(opt, "offset"), out var ofs) ? Math.Max(0, ofs) : 0;
         if (managed == null || action == null)
         {
-            Console.Error.WriteLine("usage: api-probe --managed <dir> --dll <name[,name]|path|*> --action <search|members|decompile|il|strings|dump> [--target <t>] [--member <m>] [--limit N] [--offset N] [--out <dir> --budget <bytes>]");
+            Console.Error.WriteLine("usage: api-probe --managed <dir> --dll <name[,name]|path|*> --action <search|members|decompile|il|strings|references|dump> [--access <kind>] [--target <t>] [--member <m>] [--limit N] [--offset N] [--out <dir> --budget <bytes>]");
             return 2;
         }
-        if (action is not ("search" or "members" or "decompile" or "il" or "strings" or "dump"))
+        if (action is not ("search" or "members" or "decompile" or "il" or "strings" or "references" or "dump"))
         {
-            Console.Error.WriteLine($"api-probe: unknown action '{action}' (known: search members decompile il strings dump)");
+            Console.Error.WriteLine($"api-probe: unknown action '{action}' (known: search members decompile il strings references dump)");
             return 2;
         }
         // `dump` writes a tree instead of answering about one type.
@@ -98,6 +98,9 @@ static class ApiProbe
             if (v != null && !int.TryParse(v, out _))
             { Console.Error.WriteLine($"api-probe: --{k} needs an integer, got '{v}'"); return 2; }
         }
+        var access = Get(opt, "access");
+        if (access != null && action != "references")
+        { Console.Error.WriteLine("api-probe: --access requires references"); return 2; }
         var dlls = ResolveDlls(managed, dllArg);
         if (dlls.Count == 0) { Console.Error.WriteLine($"api-probe: no DLL matched '{dllArg}' under {managed}"); return 1; }
         if (dllArg != "*" && !dllArg.Contains('*'))
@@ -112,6 +115,24 @@ static class ApiProbe
                 Console.Error.WriteLine($"api-probe: --dll matched nothing for: {string.Join(", ", absent)} (searched under {managed})");
         }
 
+        if (action == "references")
+        {
+            if (dlls.Count != 1 || dllArg.Contains(',') || dllArg.Contains('*') ||
+                !Path.GetFileName(dlls[0]).Equals("Terraria.exe", StringComparison.OrdinalIgnoreCase) ||
+                string.IsNullOrWhiteSpace(target) || string.IsNullOrWhiteSpace(member))
+            { Console.Error.WriteLine("api-probe: references requires Terraria.exe, target and member"); return 2; }
+            try
+            {
+                var page = References.Scan(dlls[0], target, member, access, offset, limit);
+                Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(page));
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"api-probe: references failed: {ex.Message}");
+                return 1;
+            }
+        }
         var outLines = new List<string>();
         int failedDlls = 0;                                  // Count parse failures separately from valid output.
         if (action == "dump")
@@ -376,14 +397,61 @@ static class ApiProbe
         _ => k.ToString().ToLowerInvariant()
     };
 
+    // Adapted from escape-from-duckov-mod@057c3df.
+    static string TypeName(IType type)
+    {
+        if (type is ByReferenceType byRef) return "ref " + TypeName(byRef.ElementType);
+        if (type is ArrayType array) return TypeName(array.ElementType) + "[" + new string(',', array.Dimensions - 1) + "]";
+        if (type is PointerType pointer) return TypeName(pointer.ElementType) + "*";
+        if (type.TypeArguments.Count == 0) return type.FullName;
+        var outer = type.DeclaringType;
+        var name = outer == null ? type.FullName : TypeName(outer) + "." + type.Name;
+        var args = type.TypeArguments.Skip(outer?.TypeParameterCount ?? 0).Select(TypeName).ToList();
+        return args.Count == 0 ? name : name + "<" + string.Join(", ", args) + ">";
+    }
+
+    static string ParameterSig(IParameter parameter)
+    {
+        var modifier = parameter.ReferenceKind switch
+        {
+            ReferenceKind.Ref => "ref ",
+            ReferenceKind.Out => "out ",
+            ReferenceKind.In => "in ",
+            ReferenceKind.RefReadOnly => "ref readonly ",
+            _ => parameter.IsParams ? "params " : ""
+        };
+        var type = parameter.Type is ByReferenceType byRef ? byRef.ElementType : parameter.Type;
+        return modifier + TypeName(type) + " " + parameter.Name;
+    }
+
+    static string DeclaringName(ITypeDefinition type)
+    {
+        if (type.TypeParameterCount == 0) return type.FullName;
+        var outer = type.DeclaringTypeDefinition;
+        var name = outer == null ? type.FullName : DeclaringName(outer) + "." + type.Name;
+        var parameters = type.TypeParameters.Skip(outer?.TypeParameterCount ?? 0).Select(t => t.Name);
+        return parameters.Any() ? name + "<" + string.Join(", ", parameters) + ">" : name;
+    }
+
     static string Sig(IMember m)
     {
+        var kind = KindName(m.SymbolKind).ToUpperInvariant();
+        var name = DeclaringName(m.DeclaringTypeDefinition) + "." + m.Name;
+        var result = TypeName(m.ReturnType);
         if (m is IMethod meth)
         {
-            var ps = string.Join(", ", meth.Parameters.Select(p => p.Type.FullName + " " + p.Name));
-            return $"{KindName(m.SymbolKind)} {meth.ReturnType.FullName} {meth.Name}({ps})";
+            if (meth.TypeParameters.Count > 0)
+                name += "<" + string.Join(", ", meth.TypeParameters.Select(t => t.Name)) + ">";
+            name += "(" + string.Join(", ", meth.Parameters.Select(ParameterSig)) + ")";
         }
-        return $"{KindName(m.SymbolKind)} {m.ReturnType.FullName} {m.Name}";
+        else if (m is IProperty prop)
+        {
+            if (prop.IsIndexer) name += "[" + string.Join(", ", prop.Parameters.Select(ParameterSig)) + "]";
+            var get = prop.CanGet ? "get; " : "";
+            var set = !prop.CanSet ? "" : prop.Setter.IsInitOnly ? "init; " : "set; ";
+            name += " { " + get + set + "}";
+        }
+        return $"{kind} {result} {name}";
     }
 
     // Look up members by name first. Map accessor names back to properties and events
@@ -442,7 +510,7 @@ static class ApiProbe
             if (type.FullName.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0) hits.Add($"TYPE  {type.FullName}");
             foreach (var m in type.Members)
                 if (Visible(dll, m) && m.Name.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0)
-                    hits.Add($"  {KindName(m.SymbolKind)} {type.FullName}.{m.Name}");
+                    hits.Add("  " + Sig(m));
         }
         if (hits.Count == 0) return new List<string>();
         const int cap = 500;
@@ -460,7 +528,7 @@ static class ApiProbe
         var type = FindType(dc, target);
         if (type == null || !Visible(dll, type)) return new List<string>();
         var outp = new List<string> { $"## {Path.GetFileName(dll)} - members of {type.FullName}" };
-        var bases = type.DirectBaseTypes.Where(b => b.Kind != TypeKind.Unknown).Select(b => b.FullName);
+        var bases = type.DirectBaseTypes.Where(b => b.Kind != TypeKind.Unknown).Select(TypeName);
         outp.Add($"  base: {string.Join(", ", bases)}");
         outp.AddRange(type.Members.Where(m => Visible(dll, m)).Select(Sig).Select(s => "  " + s));
         return outp;

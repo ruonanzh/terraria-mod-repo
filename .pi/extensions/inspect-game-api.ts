@@ -9,13 +9,15 @@ export default function register(pi: ExtensionAPI) {
     name: "inspect_game_api",
     label: "Inspect game API",
     description:
-      "Read Terraria or the prepared Core assembly directly. For Core, use search or members. Search names, list members, decompile C#, read IL or find string literals without building a full cache.",
+      "Read full member signatures with search or members. For vanilla Terraria, also find static IL references, decompile C#, read IL or find string literals. Each query reads one assembly without running game code or building a full cache.",
     promptSnippet:
-      "Search Terraria or TerrariaModder Core for type and member names before writing code",
+      "Find Terraria and Core signatures or trace static references in Terraria.",
     promptGuidelines: [
       "Call inspect_game_api before using an unfamiliar type or member. Use search with a short substring. Then use members with the declaring type as target.",
       "Use inspect_game_api for IL, string literals or a known type without building a full cache.",
       "For inspect_game_api, zero matches mean the query found nothing in the selected source. Do not conclude that a name is unused outside that scope.",
+      "Use inspect_game_api with action=references for vanilla callers, constructor calls, field reads or writes, property accesses, field addresses and method pointers. Pass the full declaring type as target and the member name separately.",
+      "For inspect_game_api references, groups_returned counts groups. sites_returned counts IL instructions on this page. Reflection, dynamic dispatch and indirect calls may be missed. Zero references do not prove a member is unused. Inspect caller implementations before inferring behavior.",
     ],
     parameters: Type.Object(
       {
@@ -26,31 +28,50 @@ export default function register(pi: ExtensionAPI) {
           Type.Literal("decompile"),
           Type.Literal("il"),
           Type.Literal("strings"),
+          Type.Literal("references"),
         ]),
         target: Type.Optional(
           Type.String({
             description:
-              "Optional search text for search or strings. A type name is required for members, decompile and il.",
+              "Optional search text for search or strings. A type name is required for members, decompile and il. For references, supply the full declaring type name.",
           }),
         ),
         member: Type.Optional(
           Type.String({
-            description: "Optional member name for decompile or il.",
+            description:
+              "Optional member name for decompile or il. Required for references. Use the member name without parameters, .ctor for constructors or the property name for accessors.",
           }),
+        ),
+        access: Type.Optional(
+          Type.Union(
+            [
+              Type.Literal("all"),
+              Type.Literal("call"),
+              Type.Literal("read"),
+              Type.Literal("write"),
+              Type.Literal("address"),
+              Type.Literal("method_ref"),
+            ],
+            {
+              description:
+                "For references only. Use all (default), call, read, write, address or method_ref.",
+            },
+          ),
         ),
         limit: Type.Optional(
           Type.Integer({
             minimum: 1,
             maximum: 500,
             description:
-              "Maximum matches for search or strings. For other actions, maximum output lines including headers. Defaults to 50.",
+              "Maximum matches for search or strings, reference groups for references, or output lines including headers for other actions. Defaults to 50.",
           }),
         ),
         offset: Type.Optional(
           Type.Integer({
             minimum: 0,
             maximum: maxOffset,
-            description: "Matches to skip for search or strings",
+            description:
+              "Matches to skip for search or strings. Groups to skip for references.",
           }),
         ),
       },
@@ -84,6 +105,25 @@ export default function register(pi: ExtensionAPI) {
           };
         }
         const target = q.target ?? "";
+        if ("missingReference" in result) {
+          return {
+            content: [
+              {
+                type: "text" as const,
+                text: truncate(
+                  `FAIL: No matching member: ${target}.${q.member}.\nNEXT: Check the declaring type and member with search or members.`,
+                ),
+              },
+            ],
+            details: {
+              ...details,
+              target,
+              member: q.member,
+              ok: false,
+              reason: "NO_MATCH",
+            },
+          };
+        }
         const hints = result.suggestions.map((s) => `Did you mean: ${s}`);
         const lines = result.emptyList
           ? [
@@ -106,6 +146,8 @@ export default function register(pi: ExtensionAPI) {
             : { ...details, target, ok: false, reason: "NO_MATCH" },
         };
       } catch (e) {
+        if (e instanceof Error && e.message.startsWith("INVALID_ARGUMENT:"))
+          throw e;
         throw Error(
           "CODE_QUERY: Check the target, assembly and .NET SDK. " +
             truncate(String(e), 12),

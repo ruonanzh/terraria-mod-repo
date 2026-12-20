@@ -128,3 +128,72 @@ for (const register of [registerApi, registerCode]) {
     }
   });
 }
+
+test("references validates vanilla member names and access before lookup", async () => {
+  let tool;
+  registerApi({ registerTool: (value) => (tool = value) });
+  const execute = (args) =>
+    tool.execute(
+      "id",
+      {
+        source: "vanilla",
+        action: "references",
+        target: "Terraria.Item",
+        member: "NewItem",
+        ...args,
+      },
+      undefined,
+      undefined,
+      { cwd },
+    );
+  for (const access of [
+    undefined,
+    "all",
+    "call",
+    "read",
+    "write",
+    "address",
+    "method_ref",
+  ]) {
+    assert.match(
+      (await execute({ access })).content[0].text,
+      /^FAIL: Missing vanilla assembly/,
+    );
+  }
+  assert.match(
+    (await execute({ member: ".ctor" })).content[0].text,
+    /^FAIL: Missing vanilla assembly/,
+  );
+  for (const target of ["Sample.Box<T, U>", "Sample.Box<T, U>.Nested"]) {
+    assert.match(
+      (await execute({ target })).content[0].text,
+      /^FAIL: Missing vanilla assembly/,
+    );
+  }
+  for (const [args, message] of [
+    [{ source: "modder" }, 'Unsupported action "references".'],
+    [{ target: undefined }, "target is required for references."],
+    [{ member: " " }, "member is required for references."],
+    [{ access: "bad" }, 'Unsupported access "bad".'],
+    [
+      { action: "search", access: "all" },
+      "access is only valid for references.",
+    ],
+  ])
+    await assert.rejects(execute(args), {
+      message: "INVALID_ARGUMENT: " + message,
+    });
+  for (const args of [
+    { target: "Item" },
+    { target: "Box<T, U>" },
+    { target: "Sample.Box T" },
+    { target: "Terraria.Item()" },
+    { member: "Item.NewItem" },
+    { member: "NewItem()" },
+  ]) {
+    await assert.rejects(execute(args), {
+      message:
+        "INVALID_ARGUMENT: Use the full declaring type name and a separate member name for references.",
+    });
+  }
+});

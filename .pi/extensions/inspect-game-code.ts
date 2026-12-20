@@ -13,7 +13,7 @@ export default function register(pi: ExtensionAPI) {
     promptSnippet:
       "Search local Terraria code or pinned fork sources and read a type or member",
     promptGuidelines: [
-      "Use inspect_game_code with action=search to find possible callers. Use action=body to check each candidate method. Check action=status for coverage before you interpret empty results.",
+      "For vanilla callers, use inspect_game_api with action=references first. Use inspect_game_code with action=search for text matches and action=body to verify callers. Check action=status for coverage before you interpret empty results.",
       "Use inspect_game_code with the qualified type name if a short name is ambiguous. After a failed rebuild, repeating the same query returns the previous error. Use action=dump after fixing the cause.",
       "For inspect_game_code, zero matches mean the query found nothing in the selected source. Do not conclude that a name is unused outside that scope.",
     ],

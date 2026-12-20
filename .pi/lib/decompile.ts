@@ -105,10 +105,48 @@ export interface Query {
   action: string;
   target?: string;
   member?: string;
+  access?: string;
   context?: number;
   offset?: number;
   limit?: number;
 }
+interface ReferenceResult {
+  targets: string[];
+  total: number;
+  rows: { text: string; sites: number }[];
+}
+
+export function referencePage(
+  label: string,
+  access: string,
+  offset: number,
+  { targets, total, rows }: ReferenceResult,
+) {
+  return inspectPage(
+    offset,
+    rows.length,
+    offset + rows.length < total,
+    (shown, capped) => {
+      const visible = rows.slice(0, shown);
+      const sites = visible.reduce((sum, row) => sum + row.sites, 0);
+      const next = capped ? offset + shown : "none";
+      const lines = [
+        label,
+        ...targets.map((signature) => "# Target: " + signature),
+        "# Access: " + access,
+        `# References: groups_returned=${shown}, sites_returned=${sites} (sum of count on this page)`,
+        `# Page: returned=${shown}, total=${total}, offset=${offset}, next_offset=${next}`,
+        ...visible.map((row) => row.text),
+      ];
+      if (total === 0)
+        lines.push(
+          "NOTE: Zero static references do not prove the member is unused.",
+        );
+      return lines.join("\n");
+    },
+  );
+}
+
 export const cacheRoot = join(
   homedir(),
   ".gamer-agent-pi/decompiled/terraria-mod-repo",
@@ -187,7 +225,16 @@ export async function inspect(
   };
   const label = [source, key.build, basename(file), key.sha256].join(" ");
   if (!cached) {
-    if (!["search", "members", "decompile", "il", "strings"].includes(action))
+    if (
+      ![
+        "search",
+        "members",
+        "decompile",
+        "il",
+        "strings",
+        "references",
+      ].includes(action)
+    )
       throw Error("Invalid API action");
     const paged = action === "search" || action === "strings";
     // One probe page contains a header, up to 500 records and a CLI hint.
@@ -201,8 +248,29 @@ export async function inspect(
     ];
     if (target) args.push("--target", target);
     if (member) args.push("--member", member);
+    const access = q.access ?? "all";
+    if (action === "references") args.push("--access", access);
     if (args.some((a, i) => i % 2 && a.startsWith("--")))
       throw Error("Invalid option value");
+    if (action === "references") {
+      const result = JSON.parse(await probe(project, file, args, signal));
+      switch (result.status) {
+        case "ok":
+          return referencePage(label, access, offset, result);
+        case "missing":
+          return { missingReference: true as const };
+        case "ambiguous":
+          throw Error(
+            "INVALID_ARGUMENT: Use the full declaring type name and a separate member name for references.",
+          );
+        case "invalid":
+          throw Error(
+            "INVALID_ARGUMENT: The requested access does not apply to this member.",
+          );
+        default:
+          throw Error("Invalid probe reference response");
+      }
+    }
     // STS2@6a9e411 inspect-game-api.ts: preserve stdout on a normal type miss.
     const query = async () => {
       try {
