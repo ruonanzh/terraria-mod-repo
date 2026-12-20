@@ -1,3 +1,5 @@
+import { truncateInspect } from "./tool-output.ts";
+
 export const maxOffset = 2147483647;
 
 const actions = {
@@ -12,7 +14,7 @@ const actions = {
 };
 
 function invalid(message: string): never {
-  throw Error("INVALID_ARGUMENT: " + message);
+  throw Error(truncateInspect("INVALID_ARGUMENT: " + message, Infinity));
 }
 
 export function validateInspectArgs(kind: "api" | "code", q: unknown): void {

@@ -89,8 +89,10 @@ export default function register(pi: ExtensionAPI) {
         };
       } catch (e) {
         throw Error(
-          "CODE_QUERY: Check the target, assembly and .NET SDK. " +
-            truncate(String(e), 64),
+          truncate(
+            "CODE_QUERY: Check the target, assembly and .NET SDK. " + String(e),
+            64,
+          ),
         );
       }
     },

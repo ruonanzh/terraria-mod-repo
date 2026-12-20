@@ -151,11 +151,15 @@ export default function register(pi: ExtensionAPI) {
             : { ...details, target, ok: false, reason: "NO_MATCH" },
         };
       } catch (e) {
-        if (e instanceof Error && e.message.startsWith("INVALID_ARGUMENT:"))
+        if (e instanceof Error && e.message.startsWith("INVALID_ARGUMENT:")) {
+          e.message = truncate(e.message, Infinity);
           throw e;
+        }
         throw Error(
-          "CODE_QUERY: Check the target, assembly and .NET SDK. " +
-            truncate(String(e), 12),
+          truncate(
+            "CODE_QUERY: Check the target, assembly and .NET SDK. " + String(e),
+            12,
+          ),
         );
       }
     },

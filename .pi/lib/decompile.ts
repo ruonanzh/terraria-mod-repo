@@ -546,7 +546,7 @@ export function extractMethod(
   return blocks;
 }
 
-export { truncate } from "./tool-output.ts";
+export { truncateInspect as truncate } from "./tool-output.ts";
 
 // STS2@6a9e411 dump reader, with asynchronous, cancellable tree search.
 export interface TreeHit {
