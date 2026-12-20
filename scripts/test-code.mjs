@@ -11,9 +11,9 @@ test("code inspection distinguishes search and method limits", async () => {
     registerTool: (value) => (tool = value),
   });
   const fields = tool.parameters.properties ?? tool.parameters;
-  assert.match(
+  assert.equal(
     (fields.limit.inner ?? fields.limit).description,
-    /search hits.*50.*body.*20/,
+    "Maximum matches for search (default 50) or body lines for type and body (default 200). Headers do not count. Output limits may shorten a page.",
   );
   assert.ok(fields.context);
   const context = fields.context.inner ?? fields.context;
@@ -289,14 +289,10 @@ test("searchHeader says when the list was cut", () => {
   );
 });
 
-test("bodyHeader says when the overload list was cut", () => {
+test("bodyHeader reports the total number of matching blocks", () => {
   assert.equal(
-    bodyHeader("A/B.cs", "Show", 2, false),
-    "# A/B.cs :: Show: 2 block(s)",
-  );
-  assert.equal(
-    bodyHeader("A/B.cs", "Show", 20, true),
-    "# A/B.cs :: Show: 20 block(s) - capped at 20 blocks, so more overloads may match",
+    bodyHeader("A/B.cs", "Show", 25),
+    "# A/B.cs :: Show: 25 block(s)",
   );
 });
 
@@ -327,16 +323,13 @@ test("searchTree reports one hit past the limit, so the caller can tell", async 
   }
 });
 
-test("extractMethod reports one block past the limit, so the caller can tell", () => {
+test("extractMethod returns every overload by default", () => {
   const one = (i) => `\tpublic int Foo(int a${i})\n\t{\n\t\treturn ${i};\n\t}`;
   const src = `public class T\n{\n${Array.from({ length: 25 }, (_, i) => one(i)).join("\n")}\n}`;
 
-  const cut = takeCapped(extractMethod(src, "Foo", 21), 20);
-  assert.equal(cut.hits.length, 20);
-  assert.equal(cut.capped, true);
-
-  const few = takeCapped(extractMethod(src, "Foo", 21).slice(0, 3), 20);
-  assert.equal(few.capped, false);
+  const blocks = extractMethod(src, "Foo");
+  assert.equal(blocks.length, 25);
+  assert.match(blocks.at(-1).text, /return 24;/);
 });
 
 test("code search returns readable absolute paths and merges overlapping context", async (t) => {

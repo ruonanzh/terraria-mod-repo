@@ -188,7 +188,7 @@ export async function inspect(
     target = "",
     member = "",
     offset = 0,
-    limit = cached ? 50 : 200,
+    limit = cached && action === "search" ? 50 : 200,
   } = q;
   if (source === "modder") {
     if (cached) {
@@ -427,7 +427,7 @@ export async function inspect(
   let title = path,
     body = code;
   if (action === "body") {
-    const { hits, capped } = takeCapped(extractMethod(code, member, 21), 20);
+    const hits = extractMethod(code, member);
     if (!hits.length) {
       const listed = takeCapped(listMembers(code, 61), 60);
       throw Error(
@@ -437,16 +437,24 @@ export async function inspect(
           listed.hits.join("\n"),
       );
     }
-    title = bodyHeader(path, member, hits.length, capped);
+    title = bodyHeader(path, member, hits.length);
     body = hits.map((h) => h.text).join("\n\n");
   }
-  return (
-    header +
-    title +
-    " offset=" +
-    offset +
-    "\n" +
-    body.split("\n").slice(offset).join("\n")
+  const lines = body.split(/\r?\n/);
+  if (lines.at(-1) === "") lines.pop();
+  const count = Math.min(limit, Math.max(0, lines.length - offset));
+  return inspectPage(
+    offset,
+    count,
+    offset + count < lines.length,
+    (shown) =>
+      header +
+      [
+        title + " offset=" + offset,
+        ...lines.slice(offset, offset + shown),
+      ].join("\n"),
+    "PASS: ",
+    Infinity,
   );
 }
 // STS2 decompile.ts: top-level type lookup and declaration extraction.
@@ -484,12 +492,8 @@ const DECL_START =
  * brace. Only declarations are matched, never call sites, so asking for a method
  * name does not return the places that call it. Overloads all come back.
  */
-export function extractMethod(
-  source: string,
-  member: string,
-  limit = 20,
-): MethodBlock[] {
-  const lines = source.split("\n");
+export function extractMethod(source: string, member: string): MethodBlock[] {
+  const lines = source.split(/\r?\n/);
   const needle = member.toLowerCase();
   // A plain identifier must match as a word, so "Capacity" does not match
   // "CapacityHash". Anything with spaces or punctuation stays a substring test.
@@ -501,7 +505,7 @@ export function extractMethod(
       ? matcher.test(text.toLowerCase())
       : text.toLowerCase().includes(needle);
   const blocks: MethodBlock[] = [];
-  for (let i = 0; i < lines.length && blocks.length < limit; i++) {
+  for (let i = 0; i < lines.length; i++) {
     if (!DECL_START.test(lines[i].trim())) continue;
     // A signature may wrap; look a few lines ahead for the name before giving up.
     let head = "";
@@ -694,13 +698,8 @@ export function bodyHeader(
   rel: string,
   member: string | undefined,
   blocks: number,
-  capped: boolean,
-  limit = 20,
 ): string {
-  const cut = capped
-    ? ` - capped at ${limit} blocks, so more overloads may match`
-    : "";
-  return `# ${rel}${member ? ` :: ${member}` : ""}: ${blocks} block(s)${cut}`;
+  return `# ${rel}${member ? ` :: ${member}` : ""}: ${blocks} block(s)`;
 }
 
 /** Heading of the member list a failed body lookup returns. */

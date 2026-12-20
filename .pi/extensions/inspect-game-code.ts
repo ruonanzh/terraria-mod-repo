@@ -16,6 +16,7 @@ export default function register(pi: ExtensionAPI) {
       "For vanilla callers, use inspect_game_api with action=references first. Use inspect_game_code with action=search for text matches and action=body to verify callers. Check action=status for coverage before you interpret empty results.",
       "Use inspect_game_code with the qualified type name if a short name is ambiguous. After a failed rebuild, repeating the same query returns the previous error. Use action=dump after fixing the cause.",
       "For inspect_game_code, zero matches mean the query found nothing in the selected source. Do not conclude that a name is unused outside that scope.",
+      "For inspect_game_code, continue only when the result shows Next page. Use the exact offset shown. Do not calculate it from limit.",
     ],
     parameters: Type.Object(
       {
@@ -41,7 +42,7 @@ export default function register(pi: ExtensionAPI) {
             minimum: 1,
             maximum: 500,
             description:
-              "Maximum search hits. The default is 50. The body action has a separate limit of 20 matching blocks.",
+              "Maximum matches for search (default 50) or body lines for type and body (default 200). Headers do not count. Output limits may shorten a page.",
           }),
         ),
         context: Type.Optional(
@@ -57,7 +58,7 @@ export default function register(pi: ExtensionAPI) {
             minimum: 0,
             maximum: maxOffset,
             description:
-              "Matches to skip for search. Lines to skip for type or body.",
+              "Matches to skip for search. Body lines to skip for type or body. Defaults to 0.",
           }),
         ),
       },
@@ -83,7 +84,15 @@ export default function register(pi: ExtensionAPI) {
         const result = await inspect(ctx.cwd, file, build, q, true, signal);
         return {
           content: [
-            { type: "text" as const, text: truncate("PASS: " + result) },
+            {
+              type: "text" as const,
+              text: truncate(
+                "PASS: " + result,
+                q.action === "type" || q.action === "body"
+                  ? Infinity
+                  : undefined,
+              ),
+            },
           ],
           details: { source: q.source, build },
         };
