@@ -25,7 +25,7 @@ Reuse successful checks only for the same workspace and target in the current se
 1. If a path is already recorded, go to step 2. Otherwise, run `try_set_game_dir`. If discovery fails, ask for the missing directory and record it with `set_game_dir`. Set only `gameDir` for Terraria.
 2. Once the path is recorded or confirmed, run `check_game_paths` without arguments. Check the reported paths and any fallback warnings.
 3. If the path check fails, stop. For a missing or stale path, repeat discovery and then run `check_game_paths` again. If discovery cannot find the installation, ask for the missing path. Do not continue until the check returns PASS.
-4. Only after `check_game_paths` returns PASS, run `check_runtime` with the selected target. For missing prerequisites, run `install_runtime` with the same target. Only prepare the pinned fork for a requested code mod. The macOS compiler uses the .NET 9 SDK. Do not prepare it for packs. Recommend only components in the missing list. The .NET 8 runtime and an SDK at version 8 or later can have different versions. After the player finishes setup, run `check_runtime` again.
+4. Only after `check_game_paths` returns PASS, run `check_runtime` with the selected target. For missing prerequisites, run `install_runtime` with the same target. Only prepare the pinned fork for a requested code mod. Do not prepare the fork for packs. Recommend only components in the missing list. All targets support .NET SDK 8 or later. If the SDK is missing, recommend the .NET 10 LTS SDK. After the player finishes setup, run `check_runtime` again.
 
 Keep the runtime separate from the original game. A missing Workshop directory does not establish subscription status or prevent local work.
 

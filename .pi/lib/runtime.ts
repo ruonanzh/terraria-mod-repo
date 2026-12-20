@@ -1,9 +1,10 @@
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { prepareModder, modderEnvironment } from "./modder-runtime.ts";
 import { paths, readPaths, savePaths } from "./game-paths.ts";
-import { join, isAbsolute } from "node:path";
+import { delimiter, join, isAbsolute } from "node:path";
 import os from "node:os";
 const run = promisify(execFile);
 
@@ -15,7 +16,12 @@ export const dotnetToolPathEnv = {
 // Candidate discovery adapted from sts2-mod-repo@6a9e411 .pi/lib/dotnet.ts.
 export function dotnetCandidates(): string[] {
   const bin = process.platform === "win32" ? "dotnet.exe" : "dotnet";
-  const out = ["dotnet"];
+  const out = (process.env.PATH ?? "")
+    .split(delimiter)
+    .filter((dir) => isAbsolute(dir))
+    .map((dir) => join(dir, bin));
+  if (process.env.DOTNET_ROOT && isAbsolute(process.env.DOTNET_ROOT))
+    out.push(join(process.env.DOTNET_ROOT, bin));
   out.push(join(os.homedir(), ".dotnet", bin));
   if (process.platform === "win32") {
     out.push("C:\\Program Files\\dotnet\\dotnet.exe");
@@ -28,27 +34,11 @@ export function dotnetCandidates(): string[] {
   }
   return [...new Set(out)];
 }
-export function resolveOnPath(name: string): string | null {
-  const dirs = (process.env.PATH ?? "").split(
-    process.platform === "win32" ? ";" : ":",
-  );
-  const exts =
-    process.platform === "win32"
-      ? (process.env.PATHEXT ?? ".EXE;.CMD;.BAT").split(";").filter(Boolean)
-      : [""];
-  for (const dir of dirs) {
-    if (!isAbsolute(dir)) continue;
-    for (const ext of exts) {
-      const p = join(dir, name + ext);
-      if (existsSync(p)) return p;
-    }
-  }
-  return null;
-}
 
-async function query(bin: string, arg: string) {
+async function query(bin: string, arg: string, cwd: string) {
   try {
     const { stdout } = await run(bin, [arg], {
+      cwd,
       windowsHide: true,
       timeout: 10000,
       env: { ...process.env, ...dotnetToolPathEnv },
@@ -66,48 +56,72 @@ function installed(output: string, pattern: RegExp) {
   });
 }
 
-export async function probeDotnet(
-  candidates = [
-    ...new Set(
-      dotnetCandidates()
-        .map((bin) => (bin === "dotnet" ? resolveOnPath(bin) : bin))
-        .filter((bin): bin is string => !!bin && existsSync(bin)),
-    ),
-  ],
-  list = query,
-) {
-  const results = await Promise.all(
-    candidates.map(async (path) => {
-      const [runtime, sdks] = await Promise.all([
-        list(path, "--list-runtimes"),
-        list(path, "--list-sdks"),
-      ]);
-      return {
-        path,
-        rt: installed(runtime, /^Microsoft\.NETCore\.App (\d+)\./),
-        sdk: installed(sdks, /^(\d+)\./),
-      };
-    }),
-  );
-  const score = (p: (typeof results)[number]) =>
-    (p.rt.includes(8) ? 1000 : 0) + Math.max(0, ...p.sdk);
-  return (
-    results.sort((a, b) => score(b) - score(a))[0] ?? {
-      path: "dotnet",
-      rt: [],
-      sdk: [],
-    }
-  );
+async function canBuildAndRun(path: string, major: number, cwd: string) {
+  const dir = await mkdtemp(join(os.tmpdir(), "terraria-sdk-"));
+  const options = {
+    cwd,
+    windowsHide: true,
+    timeout: 60000,
+    env: { ...process.env, ...dotnetToolPathEnv },
+  };
+  try {
+    const project = join(dir, "probe.csproj");
+    await writeFile(
+      project,
+      `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+      <TargetFramework>net${major}.0</TargetFramework><OutputType>Exe</OutputType>
+      <RollForward>Major</RollForward><UseAppHost>false</UseAppHost></PropertyGroup></Project>`,
+    );
+    await writeFile(join(dir, "Program.cs"), 'System.Console.Write("ok");');
+    await run(
+      path,
+      ["build", project, "-o", join(dir, "out"), "-p:NuGetAudit=false"],
+      options,
+    );
+    const { stdout } = await run(path, [join(dir, "out/probe.dll")], options);
+    return stdout.trim() === "ok";
+  } catch {
+    return false;
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 }
 
-export async function dotnetPath() {
-  return (await probeDotnet()).path;
+export async function probeDotnet(
+  candidates = dotnetCandidates().filter((path) => existsSync(path)),
+  list = query,
+  verify?: typeof canBuildAndRun,
+  cwd = process.cwd(),
+) {
+  for (const path of candidates) {
+    const [runtime, version] = await Promise.all([
+      list(path, "--list-runtimes", cwd),
+      list(path, "--version", cwd),
+    ]);
+    const rt = installed(runtime, /^Microsoft\.NETCore\.App (\d+)\./);
+    const sdk = installed(version, /^(\d+)\.\d+\.\d+/);
+    if (missingDotnet(rt, sdk).length) continue;
+    if (!verify || (await verify(path, sdk[0], cwd))) return { path, rt, sdk };
+  }
+  return { path: "dotnet", rt: [], sdk: [] };
+}
+
+// Recheck SDK selection on every call, but only compile during setup checks.
+export async function selectDotnet(cwd = process.cwd()) {
+  const preferred = readPaths(cwd).runtime?.dotnet;
+  const candidates = dotnetCandidates().filter((path) => existsSync(path));
+  candidates.sort((a, b) => Number(b === preferred) - Number(a === preferred));
+  const { path, sdk } = await probeDotnet(candidates, query, undefined, cwd);
+  return { path, major: sdk[0] ?? 0 };
+}
+
+export async function dotnetPath(cwd = process.cwd()) {
+  return (await selectDotnet(cwd)).path;
 }
 function missingDotnet(runtimes: number[], sdks: number[]) {
-  const missing: string[] = [];
-  if (!runtimes.includes(8)) missing.push(".NET 8 runtime");
-  if (!sdks.some((v) => v >= 8)) missing.push(".NET SDK 8 or later");
-  return missing;
+  return sdks.some((v) => v >= 8 && runtimes.includes(v))
+    ? []
+    : [".NET SDK 8 or later with a matching runtime that can build and run C#"];
 }
 
 export function assess(
@@ -121,22 +135,11 @@ export function assess(
   const steps: string[] = [];
   if (missing.length)
     steps.push(
-      "Get " +
-        missing.join(" and ") +
-        " from https://dotnet.microsoft.com/download/dotnet/8.0 .",
+      "Use an existing .NET SDK 8 or later with its matching runtime. Check PATH and global.json. If needed, get .NET 10 SDK (LTS) from https://dotnet.microsoft.com/download/dotnet/10.0 .",
     );
   if (!game) {
     missing.push("Terraria");
     steps.push("Locate Terraria with try_set_game_dir.");
-  }
-  if (
-    target === "modder" &&
-    (!sdks.some((v) => v >= 9) || !runtimes.includes(9))
-  ) {
-    missing.push(".NET 9 runtime and SDK 9 or later");
-    steps.push(
-      "Get .NET 9 from https://dotnet.microsoft.com/download/dotnet/9.0 .",
-    );
   }
   const ready = missing.length === 0;
   const detail = JSON.stringify({
@@ -167,7 +170,14 @@ export async function runtime(
   cwd: string,
   target: string,
   guide: boolean,
-  probe = probeDotnet,
+  probe = () =>
+    probeDotnet(
+      undefined,
+      query,
+      (path, major) =>
+        canBuildAndRun(path, target === "modder" ? major : 8, cwd),
+      cwd,
+    ),
 ) {
   if (!["pack", "modder", "code"].includes(target))
     throw Error("INVALID_TARGET: Choose pack, modder or code.");
@@ -196,6 +206,7 @@ export async function runtime(
   savePaths(cwd, {
     runtime: {
       ...p.runtime,
+      dotnet: sdk.length ? path : undefined,
       [target]: { rt, sdk, dotnet: path, ready: result.ok },
     },
   });

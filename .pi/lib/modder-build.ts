@@ -10,6 +10,7 @@ import {
 import { dirname, join, basename } from "node:path";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
+import { dotnetPath } from "./runtime.ts";
 import type { modderEnvironment } from "./modder-runtime.ts";
 
 export function manifest(root: string) {
@@ -81,7 +82,7 @@ export async function buildModder(
     await promisify(execFile)(
       "/bin/bash",
       [
-        "build-mac.sh",
+        join(work, "build-mac.sh"),
         "--app",
         env.app,
         "--harmony",
@@ -90,11 +91,11 @@ export async function buildModder(
         input,
       ],
       {
-        cwd: work,
+        cwd: env.cwd,
         signal,
         env: {
           ...process.env,
-          PATH: dirname(env.dotnet) + ":" + process.env.PATH,
+          PATH: dirname(await dotnetPath(env.cwd)) + ":" + process.env.PATH,
           DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: "false",
         },
       },

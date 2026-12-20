@@ -25,7 +25,8 @@ echo "$LAB"
 Save this path. In a new Terminal, set LAB to that path to reuse your saves.
 
 If the matching Core and launcher are ready, skip the build.
-Otherwise unpack the fork in a fresh directory and use the .NET 9 SDK.
+Otherwise unpack the fork in a fresh directory and use .NET SDK 8 or later.
+If no compatible SDK is available, install the .NET 10 LTS SDK.
 The build downloads Lib.Harmony 2.4.2 and replaces all of build/mac.
 bash build-mac.sh --app "$APP"
 

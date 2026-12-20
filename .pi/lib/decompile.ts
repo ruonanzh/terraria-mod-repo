@@ -36,11 +36,13 @@ async function probe(
   args: string[],
   signal?: AbortSignal,
 ) {
-  const dotnet = await dotnetPath();
+  const cwd = dirname(dirname(project));
+  const dotnet = await dotnetPath(cwd);
   if (!compiling.has(project)) {
     compiling.set(
       project,
       run(dotnet, ["build", project, "-c", "Release", "-p:NuGetAudit=false"], {
+        cwd,
         env: { ...process.env, ...dotnetToolPathEnv },
         windowsHide: true,
       }).finally(() => compiling.delete(project)),
@@ -50,8 +52,6 @@ async function probe(
   const { stdout } = await run(
     dotnet,
     [
-      "--roll-forward",
-      "Major",
       join(project, "bin/Release/net8.0/api-probe.dll"),
       "--managed",
       dirname(file),

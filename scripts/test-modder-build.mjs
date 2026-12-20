@@ -22,13 +22,20 @@ test(
     t.after(() => rmSync(cwd, { recursive: true, force: true }));
     const hooks = registerHooks({
       load(url, ctx, next) {
+        if (url.endsWith("/lib/runtime.ts")) {
+          return {
+            shortCircuit: true,
+            format: "module",
+            source: 'export const dotnetToolPathEnv = {}; export async function dotnetPath(cwd) { return cwd + "/sdk/dotnet" }',
+          };
+        }
         if (!url.endsWith("/modder-runtime.ts")) return next(url, ctx);
         return {
           shortCircuit: true,
           format: "module",
           source: `
  export function prepareModder(){throw Error("unexpected preparation")} export function modInstallDir(cwd){return cwd+"/branch/parent/library"}
- export function modderEnvironment(cwd){return {sourceDir:cwd,commit:"fixture",app:cwd,harmony:cwd,dotnet:"dotnet"}}`,
+ export function modderEnvironment(cwd){return {cwd,sourceDir:cwd,commit:"fixture",app:cwd,harmony:cwd}}`,
         };
       },
     });
@@ -52,6 +59,10 @@ test(
     writeFileSync(
       join(cwd, "build-mac.sh"),
       `set -eu
+test "\${PATH%%:*}" = "${cwd}/sdk"
+test "$PWD" = "${cwd}"
+test "$(dirname "$0")" != "$PWD"
+test -d "$(dirname "$0")/macOS/Compiler"
 while [ "$1" != --mod ]; do shift; done
 src="$2"
 test ! -e "$src/ignored.sh"

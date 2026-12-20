@@ -163,7 +163,8 @@ async function run() {
       throw error;
     }
   }
-  const engine = spawn(await dotnetPath(), [await reader(cwd)], {
+  const dotnet = await dotnetPath(cwd);
+  const engine = spawn(dotnet, [await reader(cwd, dotnet)], {
     windowsHide: true,
     env: { ...process.env, ...dotnetToolPathEnv },
     stdio: ["pipe", "pipe", "ignore"],

@@ -16,13 +16,13 @@ import {
 } from "node:fs";
 import { mkdir, mkdtemp, rename, rm } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { readPaths } from "./game-paths.ts";
 
 const run = promisify(execFile);
-const commit = "dafc8a6c8f35ccd2025288880e6b763a1da41fa3";
+const commit = "7f91c555cf37797eb9e334edecd51a9ca5e22914";
 const archiveSHA =
-  "98a55ee37edf6e0217a2f4445fedb9ec5870429ad52b2ede6c5d464621a787ae";
+  "880c1befdefca3612d7858b1a8a631d221f2597f97708fcb911b63636321f370";
 const harmonySHA =
   "d64592e53090464559fce48612c9ca7c8dc73113841376b7aa3455f46fc5d579";
 const digest = (file: string) =>
@@ -94,9 +94,9 @@ export function modderEnvironment(cwd: string) {
   const root = join(cwd, ".artifacts/modder", commit);
   const state = join(root, "ready.json");
   if (!existsSync(state)) throw Error(missingError);
-  const { dotnet, signature } = JSON.parse(readFileSync(state, "utf8"));
+  const { signature } = JSON.parse(readFileSync(state, "utf8"));
   if (signature !== fingerprint(root, cwd)) throw Error(hashError);
-  return { ...paths(root), dotnet, app };
+  return { ...paths(root), cwd, app };
 }
 
 async function download(url: string, file: string, sha: string) {
@@ -170,8 +170,9 @@ export async function prepareModder(cwd: string, dotnet: string) {
       'mktemp "$state/logs/host.XXXXXXXX"',
       'mktemp "$build/logs/host.XXXXXXXX"',
     );
-    await run("bash", ["build-mac.sh", "--app", app, "--harmony", harmony], {
-      cwd: sourceDir,
+    const script = resolve(sourceDir, "build-mac.sh");
+    await run("bash", [script, "--app", app, "--harmony", harmony], {
+      cwd,
       env: {
         ...process.env,
         PATH: dirname(dotnet) + ":" + process.env.PATH,
@@ -180,7 +181,7 @@ export async function prepareModder(cwd: string, dotnet: string) {
     });
     writeFileSync(
       join(tmp, "ready.json"),
-      JSON.stringify({ dotnet, signature: fingerprint(tmp, cwd) }),
+      JSON.stringify({ signature: fingerprint(tmp, cwd) }),
     );
     const old = tmp + "-old";
     if (existsSync(dest)) await rename(dest, old);

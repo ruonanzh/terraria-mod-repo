@@ -6,7 +6,7 @@ import { existsSync, statSync, readdirSync } from "node:fs";
 import { readPaths } from "./game-paths.ts";
 
 const run = promisify(execFile);
-export async function reader(cwd: string) {
+export async function reader(cwd: string, dotnet?: string) {
   const dir = join(cwd, "tools", "xnb-reader"),
     dll = join(dir, "bin/Release/net8.0/reader.dll");
   if (
@@ -18,10 +18,10 @@ export async function reader(cwd: string) {
     )
   )
     await run(
-      await dotnetPath(),
-      ["build", "reader.csproj", "-c", "Release", "-p:NuGetAudit=false"],
+      dotnet ?? (await dotnetPath(cwd)),
+      ["build", join(dir, "reader.csproj"), "-c", "Release", "-p:NuGetAudit=false"],
       {
-        cwd: dir,
+        cwd,
         windowsHide: true,
         timeout: 120000,
         env: { ...process.env, ...dotnetToolPathEnv },
@@ -30,9 +30,10 @@ export async function reader(cwd: string) {
   return dll;
 }
 export async function catalog(cwd: string, assembly: string) {
+  const dotnet = await dotnetPath(cwd);
   const { stdout } = await run(
-    await dotnetPath(),
-    [await reader(cwd), assembly],
+    dotnet,
+    [await reader(cwd, dotnet), assembly],
     {
       windowsHide: true,
       env: { ...process.env, ...dotnetToolPathEnv },
