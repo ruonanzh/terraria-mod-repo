@@ -1,6 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
+import { maxOffset, validateInspectArgs } from "../lib/inspect-args.ts";
 import { inspectionInput, inspect, truncate } from "../lib/decompile.ts";
 
 export default function register(pi: ExtensionAPI) {
@@ -15,48 +16,54 @@ export default function register(pi: ExtensionAPI) {
       "Use inspect_game_code with action=search to find possible callers. Use action=body to check each candidate method. Check action=status for coverage before you interpret empty results.",
       "Use inspect_game_code with the qualified type name if a short name is ambiguous. The tool rebuilds stale caches automatically.",
     ],
-    parameters: Type.Object({
-      source: Type.Union([Type.Literal("vanilla"), Type.Literal("modder")]),
-      action: Type.Union([
-        Type.Literal("status"),
-        Type.Literal("dump"),
-        Type.Literal("search"),
-        Type.Literal("type"),
-        Type.Literal("body"),
-      ]),
-      target: Type.Optional(
-        Type.String({
-          description: "Search text or fully qualified type name",
-        }),
-      ),
-      member: Type.Optional(
-        Type.String({ description: "Member name, required for body" }),
-      ),
-      limit: Type.Optional(
-        Type.Integer({
-          minimum: 1,
-          maximum: 500,
-          description:
-            "Maximum search hits. The default is 50. The body action has a separate limit of 20 matching blocks.",
-        }),
-      ),
-      context: Type.Optional(
-        Type.Integer({
-          minimum: 0,
-          maximum: 50,
-          description:
-            "For search, include this many lines before and after each matching line (default 0). Results include absolute file paths.",
-        }),
-      ),
-      offset: Type.Optional(
-        Type.Integer({
-          minimum: 0,
-          description:
-            "Matches to skip for search. Lines to skip for type or body.",
-        }),
-      ),
-    }),
+    parameters: Type.Object(
+      {
+        source: Type.Union([Type.Literal("vanilla"), Type.Literal("modder")]),
+        action: Type.Union([
+          Type.Literal("status"),
+          Type.Literal("dump"),
+          Type.Literal("search"),
+          Type.Literal("type"),
+          Type.Literal("body"),
+        ]),
+        target: Type.Optional(
+          Type.String({
+            description:
+              "Search requires text. Type and body require a type name.",
+          }),
+        ),
+        member: Type.Optional(
+          Type.String({ description: "Member name, required for body" }),
+        ),
+        limit: Type.Optional(
+          Type.Integer({
+            minimum: 1,
+            maximum: 500,
+            description:
+              "Maximum search hits. The default is 50. The body action has a separate limit of 20 matching blocks.",
+          }),
+        ),
+        context: Type.Optional(
+          Type.Integer({
+            minimum: 0,
+            maximum: 50,
+            description:
+              "For search, include this many lines before and after each matching line (default 0). Results include absolute file paths.",
+          }),
+        ),
+        offset: Type.Optional(
+          Type.Integer({
+            minimum: 0,
+            maximum: maxOffset,
+            description:
+              "Matches to skip for search. Lines to skip for type or body.",
+          }),
+        ),
+      },
+      { additionalProperties: false },
+    ),
     async execute(_id, q, signal, _update, ctx) {
+      validateInspectArgs("code", q);
       const { file, build } = inspectionInput(ctx.cwd, q.source);
       if (!file)
         return {

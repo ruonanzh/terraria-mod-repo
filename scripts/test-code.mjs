@@ -222,7 +222,10 @@ test("upgrades and invalid assemblies preserve vanilla and never dump Core", asy
           /^FAIL:.*Fixture\.exe[\s\S]*NEXT:/,
         );
       }
-      await assert.rejects(query("members", ""), /CODE_QUERY/);
+      await assert.rejects(
+        query("members", ""),
+        /INVALID_ARGUMENT: target is required for members/,
+      );
       assert.match(
         (await query("members", "ApiProbe", 1)).content[0].text,
         /PASS:[\s\S]*more lines truncated/,

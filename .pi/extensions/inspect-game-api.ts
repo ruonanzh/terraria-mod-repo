@@ -1,6 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
+import { maxOffset, validateInspectArgs } from "../lib/inspect-args.ts";
 import { inspectionInput, inspect, truncate } from "../lib/decompile.ts";
 
 export default function register(pi: ExtensionAPI) {
@@ -15,37 +16,47 @@ export default function register(pi: ExtensionAPI) {
       "Call inspect_game_api before using an unfamiliar type or member. Use search with a short substring. Then use members with the declaring type as target.",
       "Use inspect_game_api for IL, string literals or a known type without building a full cache.",
     ],
-    parameters: Type.Object({
-      source: Type.Union([Type.Literal("vanilla"), Type.Literal("modder")]),
-      action: Type.Union([
-        Type.Literal("search"),
-        Type.Literal("members"),
-        Type.Literal("decompile"),
-        Type.Literal("il"),
-        Type.Literal("strings"),
-      ]),
-      target: Type.Optional(
-        Type.String({
-          description: "Search text or fully qualified type name",
-        }),
-      ),
-      member: Type.Optional(Type.String({ description: "Member name" })),
-      limit: Type.Optional(
-        Type.Integer({
-          minimum: 1,
-          maximum: 500,
-          description:
-            "Maximum matches for search or strings. For other actions, maximum output lines including headers. Defaults to 50.",
-        }),
-      ),
-      offset: Type.Optional(
-        Type.Integer({
-          minimum: 0,
-          description: "Matches to skip for search or strings",
-        }),
-      ),
-    }),
+    parameters: Type.Object(
+      {
+        source: Type.Union([Type.Literal("vanilla"), Type.Literal("modder")]),
+        action: Type.Union([
+          Type.Literal("search"),
+          Type.Literal("members"),
+          Type.Literal("decompile"),
+          Type.Literal("il"),
+          Type.Literal("strings"),
+        ]),
+        target: Type.Optional(
+          Type.String({
+            description:
+              "Optional search text for search or strings. A type name is required for members, decompile and il.",
+          }),
+        ),
+        member: Type.Optional(
+          Type.String({
+            description: "Optional member name for decompile or il.",
+          }),
+        ),
+        limit: Type.Optional(
+          Type.Integer({
+            minimum: 1,
+            maximum: 500,
+            description:
+              "Maximum matches for search or strings. For other actions, maximum output lines including headers. Defaults to 50.",
+          }),
+        ),
+        offset: Type.Optional(
+          Type.Integer({
+            minimum: 0,
+            maximum: maxOffset,
+            description: "Matches to skip for search or strings",
+          }),
+        ),
+      },
+      { additionalProperties: false },
+    ),
     async execute(_id, q, signal, _update, ctx) {
+      validateInspectArgs("api", q);
       const { file, build } = inspectionInput(ctx.cwd, q.source);
       if (!file)
         return {
