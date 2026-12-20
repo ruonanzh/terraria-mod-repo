@@ -6,7 +6,7 @@ export default function register(pi: ExtensionAPI) {
     name: "check_runtime",
     label: "check runtime",
     description:
-      "Check and record prerequisites for packs, macOS TerrariaModder builds or code inspection. A successful build still requires validate_mod.",
+      "Check prerequisites for packs, macOS TerrariaModder builds and the player app or code inspection. Record results for packs and code inspection. A successful build still requires validate_mod.",
     promptSnippet: "Check prerequisites after recording the game directory",
     promptGuidelines: [
       "Use check_runtime with target pack for vanilla, modder for macOS gameplay builds or code for inspection. Check again after setup.",

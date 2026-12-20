@@ -32,13 +32,17 @@ function roots(home: string) {
   const base = join(home, ".gamer-agent-pi"),
     root = join(base, "terraria-modder"),
     runs = join(root, "runs"),
-    data = join(root, "data");
-  for (const path of [base, root, runs, data]) plain(path);
+    data = join(root, "player");
+  for (const path of [base, root, runs]) plain(path);
   return { runs, data };
 }
 export function labPaths(home = homedir()) {
   const paths = roots(home),
     { data } = paths;
+  checkLab(data);
+  return paths;
+}
+export function checkLab(data: string) {
   const state = join(data, ".mintlab"),
     marker = join(state, "version"),
     lock = join(state, "running");
@@ -55,7 +59,6 @@ export function labPaths(home = homedir()) {
     )
       throw Error("INVALID_LAB: " + data);
   }
-  return paths;
 }
 
 function observed(host: string) {
@@ -82,6 +85,7 @@ export async function launch(
   cwd: string,
   projects: string[],
   source: "validated" | "installed",
+  reuseRunId?: string,
 ) {
   if (process.platform !== "darwin" || process.arch !== "arm64")
     throw Error("UNSUPPORTED_PLATFORM: " + process.platform);
@@ -93,15 +97,23 @@ export async function launch(
       : verified;
   const env = modderEnvironment(cwd);
   const selected = await Promise.all(projects.map((p) => verify(p)));
-  const { runs, data } = labPaths(),
+  const { runs } = roots(homedir()),
     id = randomUUID(),
     dir = join(runs, id),
-    tm = join(dir, "TerrariaModder"),
+    build = join(dir, "build"),
+    data = join(runs, reuseRunId ?? id, "data"),
+    tm = join(build, "TerrariaModder"),
     core = join(tm, "core");
+  if (reuseRunId !== undefined) {
+    const prior = await report(reuseRunId);
+    if (prior.process === "running") throw Error("LAB_BUSY: " + data);
+    if (!plain(data)?.isDirectory()) throw Error("INVALID_LAB: " + data);
+    checkLab(data);
+  }
   const mods: Target[] = [];
   await mkdir(runs, { recursive: true, mode: 0o700 });
   await mkdir(dir, { mode: 0o700 });
-  await mkdir(join(dir, "logs"));
+  await mkdir(join(build, "logs"), { recursive: true });
   await mkdir(join(tm, "mods"), { recursive: true });
   for (const item of selected) {
     if (item.kind !== "modder" || !/^[-a-z0-9]+$/.test(item.name))
@@ -122,7 +134,7 @@ export async function launch(
     });
   }
   const base = join(env.sourceDir, "build", "mac");
-  await cp(join(base, "MintLab.exe"), join(dir, "MintLab.exe"));
+  await cp(join(base, "MintLab.exe"), join(build, "MintLab.exe"));
   await cp(join(base, "TerrariaModder", "core"), core, { recursive: true });
   for (const file of ["enabled-mods.client.json", "enabled-mods.json"])
     await writeFile(join(core, file), JSON.stringify(mods.map((m) => m.id)));
@@ -137,7 +149,9 @@ export async function launch(
         "--data",
         data,
         "--build-dir",
-        dir,
+        build,
+        "--mode",
+        "test",
       ],
       {
         detached: true,
@@ -160,9 +174,10 @@ export async function launch(
 export async function report(id: string) {
   if (!/^[a-f0-9-]{36}$/.test(id)) throw Error("UNKNOWN_RUN: " + id);
   const dir = join(roots(homedir()).runs, id),
-    logs = join(dir, "logs"),
+    build = join(dir, "build"),
     record = join(dir, "run.json");
   plain(dir);
+  const logs = join(plain(build) ? build : dir, "logs");
   plain(logs);
   if (!plain(record)?.isFile()) throw Error("UNKNOWN_RUN: " + id);
   const { mods, pid }: { mods: Target[]; pid: number } = JSON.parse(

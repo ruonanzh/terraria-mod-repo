@@ -23,7 +23,7 @@ If the tool reports changed or unrecorded files, tell the player which copy need
 
 ## 3. Restart
 
-For vanilla, open Workshop and enable the pack in Resource Packs. Check the selected language and pack order. For a trusted code mod, use `run_mod` with the installed source and the selected projects in an isolated session. See [TerrariaModder](../terraria-modder/SKILL.md). Leave unrelated packages unchanged.
+For vanilla, open Workshop and enable the pack in Resource Packs. Check the selected language and pack order. For trusted code, close Terraria before installation. Open `~/Applications/TerrariaModder.app` and press F6. New mods start disabled. Select mods, save, exit and reopen the app. Updates keep the selection for the same ID. Removal clears that ID. Use `run_mod` with the installed source only for requested tests. See [TerrariaModder](../terraria-modder/SKILL.md). Leave unrelated packages unchanged.
 
 ## 4. Check the log
 

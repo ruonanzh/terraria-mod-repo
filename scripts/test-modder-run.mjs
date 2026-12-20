@@ -132,14 +132,19 @@ test(
       join(home, "run-mac.sh"),
       `set -eu
 test "$5" = --build-dir
+test "$7" = --mode && test "$8" = test
+test "$4" = "$(dirname "$6")/data" || test -f "$4/reused"
+mkdir -p "$4/.mintlab"
+echo 1 > "$4/.mintlab/version"
+echo "$4" > "$6/data-path"
 cd "$6"
 grep -q mint-ping TerrariaModder/core/enabled-mods.client.json || exit 0
 test -d TerrariaModder/mods/mint-ping
 printf 'MINT_MOD mint-ping 1.1.0 Loaded\\nMINT_END\\n' >logs/host.fixture
 printf 'Loaded: MintPing v1.1.0\\n=== Loaded 1 mod(s), 0 dependency error(s), 0 load error(s) ===' >logs/terrariamodder.log`,
     );
-    async function finish(projects) {
-      let r = await launch(home, projects, "validated");
+    async function finish(projects, reuse) {
+      let r = await launch(home, projects, "validated", reuse);
       for (let i = 0; i < 100 && r.process === "running"; i++) {
         await new Promise((resolve) => setTimeout(resolve, 20));
         r = await report(r.id);
@@ -151,6 +156,18 @@ printf 'Loaded: MintPing v1.1.0\\n=== Loaded 1 mod(s), 0 dependency error(s), 0 
     assert.ok(first.loaded, first.logs);
     const empty = await finish([]);
     assert.equal(empty.loaded, false);
+    const path = (id) => join(home, ".gamer-agent-pi/terraria-modder/runs", id);
+    const data = join(path(first.id), "data");
+    writeFileSync(join(data, "reused"), "");
+    const again = await finish([mod], first.id);
+    assert.equal(
+      readFileSync(join(path(again.id), "build/data-path"), "utf8").trim(),
+      data,
+    );
+    await assert.rejects(
+      launch(home, [], "validated", "../player"),
+      /UNKNOWN_RUN/,
+    );
     assert.ok((await report(first.id)).loaded);
     await assert.rejects(launch(home, [mod], "installed"), /stale/);
     await assert.rejects(launch(home, [mod, mod], "validated"), /INVALID_SET/);

@@ -16,6 +16,7 @@ import {
 import { readPaths, saveRoot } from "./game-paths.ts";
 import { requirePlain, treeHash, verified, project } from "./mod-artifacts.ts";
 import { modInstallDir } from "./modder-runtime.ts";
+import { withPlayerClosed } from "./player.ts";
 import { manifest } from "./modder-build.ts";
 
 function libraryRoot(cwd: string) {
@@ -152,6 +153,30 @@ async function transact(
     throw new InstallFailure("NO_TARGET", "Recheck game paths");
   if (pack) requirePlain(save);
 
+  const apply = async () =>
+    replacePackage(
+      root,
+      mod,
+      receipt,
+      source,
+      prior,
+      next,
+      pack,
+      options.beforeReceipt,
+    );
+  return pack ? apply() : withPlayerClosed(dirname(dirname(root)), apply);
+}
+function replacePackage(
+  root: string,
+  mod: string,
+  receipt: string,
+  source: Stats,
+  prior: InstallRecord | null,
+  next: Awaited<ReturnType<typeof verified>> | undefined,
+  pack: boolean,
+  beforeReceipt?: () => void,
+) {
+  const kind = next?.kind ?? prior!.kind;
   requirePlain(root);
   const digest = treeHash;
   let old: string | undefined;
@@ -220,6 +245,20 @@ async function transact(
     mkdirSync(path);
     remember(path);
   }
+  const prefs = join(
+    dirname(dirname(root)),
+    "player/.mintlab/enabled-mods.client.json",
+  );
+  const prefTmp = prefs + "." + id;
+  let original: string | undefined;
+  function setSelection(text: string) {
+    writeFileSync(prefTmp, text, { flag: "wx" });
+    try {
+      renameSync(prefTmp, prefs);
+    } finally {
+      rmSync(prefTmp, { force: true });
+    }
+  }
   let moved = false,
     placed = false;
   try {
@@ -265,7 +304,23 @@ async function transact(
       renameSync(stage, target);
       placed = true;
     }
-    options.beforeReceipt?.();
+    if (!pack && prior?.name !== next?.name && requirePlain(prefs)?.isFile()) {
+      const text = readFileSync(prefs, "utf8");
+      let ids: unknown;
+      try {
+        ids = JSON.parse(text);
+      } catch {
+        /* Core keeps a malformed list disabled. */
+      }
+      if (Array.isArray(ids) && ids.every((v) => typeof v === "string")) {
+        const keep = ids.filter((v) => v !== prior?.name && v !== next?.name);
+        if (keep.length !== ids.length) {
+          setSelection(JSON.stringify(keep));
+          original = text;
+        }
+      }
+    }
+    beforeReceipt?.();
     const current = requirePlain(mod);
     if (
       !current?.isDirectory() ||
@@ -282,6 +337,7 @@ async function transact(
   } catch (e) {
     // AOTA 4d2fb22: never overwrite a newly occupied path during rollback.
     try {
+      if (original !== undefined) setSelection(original);
       if (placed && target && requirePlain(target)) {
         if (
           requirePlain(stage) ||
@@ -344,7 +400,11 @@ async function transact(
     text:
       "PASS: " +
       (target ? "Installed " + target : "Removed " + old) +
-      ". The tool did not change which mods or resource packs the player enabled.",
+      (pack
+        ? ". The tool did not change which mods or resource packs the player enabled."
+        : target
+          ? ". Open ~/Applications/TerrariaModder.app. Press F6 to choose mods. Save, exit and reopen the app to apply changes. New mods start disabled."
+          : ". Removed this mod from the next launch. Player saves and mod data remain."),
   };
 }
 

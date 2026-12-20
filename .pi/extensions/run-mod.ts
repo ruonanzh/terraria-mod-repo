@@ -9,10 +9,10 @@ export default function register(pi: ExtensionAPI) {
     name: "run_mod",
     label: "run mod",
     description:
-      "Start offline Terraria on Apple Silicon with separate saves. Supply source and the complete modDirs list for start. Use [] for Core alone. Use runId for status or logs. This tool does not install mods or stop processes.",
+      "Test offline Terraria on Apple Silicon with fresh saves. Set reuseRunId to reuse saves from a closed test. Supply source and the complete modDirs list for start. Use [] for Core alone. Use runId for status or logs. This tool does not install mods or stop processes.",
     promptSnippet: "Launch a selected set of code mods or inspect a run by ID",
     promptGuidelines: [
-      "Use run_mod with action=start only when the player requests a launch. Confirm which code mods to run.",
+      "Use run_mod with action=start only when the player requests a test. For regular play, open TerrariaModder.app and select mods with F6. Confirm which code mods to run.",
       "Use run_mod with action=status to check loading. Verify gameplay separately.",
     ],
     parameters: Type.Object(
@@ -27,6 +27,12 @@ export default function register(pi: ExtensionAPI) {
         ),
         modDirs: Type.Optional(Type.Array(Type.String())),
         runId: Type.Optional(Type.String()),
+        reuseRunId: Type.Optional(
+          Type.String({
+            description:
+              "Optional. Previous test run ID for start. Defaults to fresh saves.",
+          }),
+        ),
       },
       { additionalProperties: false },
     ),
@@ -34,18 +40,24 @@ export default function register(pi: ExtensionAPI) {
       const start = p.action === "start";
       if (
         Object.keys(p).some(
-          (key) => !["action", "modDirs", "source", "runId"].includes(key),
+          (key) =>
+            !["action", "modDirs", "source", "runId", "reuseRunId"].includes(
+              key,
+            ),
         ) ||
         (start
           ? !Array.isArray(p.modDirs) ||
             !["validated", "installed"].includes(p.source ?? "") ||
-            p.runId !== undefined
+            p.runId !== undefined ||
+            (p.reuseRunId !== undefined &&
+              !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(p.reuseRunId))
           : !["status", "logs"].includes(p.action) ||
             !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(
               p.runId ?? "",
             ) ||
             p.modDirs !== undefined ||
-            p.source !== undefined)
+            p.source !== undefined ||
+            p.reuseRunId !== undefined)
       )
         throw new Error(
           "INVALID_RUN: Supply source and modDirs for start or runId for status and logs.",
@@ -54,7 +66,7 @@ export default function register(pi: ExtensionAPI) {
       let text: string;
       try {
         const r = start
-          ? await launch(ctx.cwd, projects, p.source!)
+          ? await launch(ctx.cwd, projects, p.source!, p.reuseRunId)
           : await report(p.runId!);
         const summary = `runId=${r.id} process=${r.process} selected=${JSON.stringify(r.mods)} observed=${JSON.stringify(r.observed)} gameplay=unverified`;
         text = r.loaded

@@ -20,9 +20,9 @@ import { join, dirname, resolve } from "node:path";
 import { readPaths } from "./game-paths.ts";
 
 const run = promisify(execFile);
-const commit = "7f91c555cf37797eb9e334edecd51a9ca5e22914";
+const commit = "a7b34ca72b20c57346a808feea00bad475948dbf";
 const archiveSHA =
-  "880c1befdefca3612d7858b1a8a631d221f2597f97708fcb911b63636321f370";
+  "95f7208a156593d7d9f2c35154283006db0d71e944da12adefb26d2a31173bca";
 const harmonySHA =
   "d64592e53090464559fce48612c9ca7c8dc73113841376b7aa3455f46fc5d579";
 const digest = (file: string) =>
@@ -143,33 +143,6 @@ export async function prepareModder(cwd: string, dotnet: string) {
       "-C",
       sourceDir,
     ]);
-    const patch = (name: string, old: string, replacement: string) => {
-      const file = join(sourceDir, name);
-      const source = readFileSync(file, "utf8");
-      if (source.split(old).length !== 2) throw Error(hashError);
-      writeFileSync(
-        file,
-        source.replace(old, () => replacement),
-      );
-    };
-    patch(
-      "macOS/Host/MacGame.cs",
-      "PluginLoader.OnContentLoaded();",
-      `PluginLoader.OnContentLoaded();
-        foreach (var m in PluginLoader.Mods)
-            Console.WriteLine($"MINT_MOD {m.Manifest.Id} {m.Manifest.Version} {m.State}");
-        Console.WriteLine("MINT_END");`,
-    );
-    patch(
-      "run-mac.sh",
-      'ln -s "$state/logs" "$core/logs"',
-      'ln -s "$build/logs" "$core/logs"',
-    );
-    patch(
-      "run-mac.sh",
-      'mktemp "$state/logs/host.XXXXXXXX"',
-      'mktemp "$build/logs/host.XXXXXXXX"',
-    );
     const script = resolve(sourceDir, "build-mac.sh");
     await run("bash", [script, "--app", app, "--harmony", harmony], {
       cwd,

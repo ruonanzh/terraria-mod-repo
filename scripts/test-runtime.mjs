@@ -117,7 +117,9 @@ test("all targets require Terraria and SDK 8 reaches modder checks", async (t) =
   for (const guide of [false, true]) {
     for (const target of ["pack", "code"])
       assert((await runtime(cwd, target, guide, ready)).ok);
+    const before = readPaths(cwd);
     const missing = await runtime(cwd, "modder", guide, ready);
+    if(!guide) assert.deepEqual(readPaths(cwd),before);
     assert(!missing.ok);
     assert.match(missing.text, /MODDER_PLATFORM/);
   }
@@ -126,8 +128,10 @@ test("all targets require Terraria and SDK 8 reaches modder checks", async (t) =
   const expected = paths(cwd, "check");
   assert(!expected.ok);
   for (const target of ["pack", "code", "modder"]) {
+    const before = readPaths(cwd);
     assert.deepEqual(await runtime(cwd, target, false, ready), expected);
-    assert.equal(readPaths(cwd).runtime[target].ready, false);
+    if (target === "modder") assert.deepEqual(readPaths(cwd),before);
+    else assert.equal(readPaths(cwd).runtime[target].ready, false);
   }
   writeFileSync(game, "");
   assert.equal(paths(cwd, "check").ok, false);

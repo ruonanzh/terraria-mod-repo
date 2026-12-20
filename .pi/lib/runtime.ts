@@ -178,6 +178,7 @@ export async function runtime(
         canBuildAndRun(path, target === "modder" ? major : 8, cwd),
       cwd,
     ),
+  copyLegacySaves = false,
 ) {
   if (!["pack", "modder", "code"].includes(target))
     throw Error("INVALID_TARGET: Choose pack, modder or code.");
@@ -195,14 +196,26 @@ export async function runtime(
       if (guide) await prepareModder(cwd, path);
       const env = modderEnvironment(cwd);
       result.text += "\nCore 0.4.4 " + env.commit + " " + env.coreDll;
+      const { playerRuntime } = await import("./player.ts");
+      const player = await playerRuntime(env, guide, copyLegacySaves);
+      result.text += "\nPlayer app: " + player.app;
+      if (player.legacy)
+        result.text +=
+          "\nOld progress: " +
+          player.legacy +
+          ". To continue this progress, close Terraria and request a copy into an empty player directory with copyLegacySaves=true.";
+      if (copyLegacySaves) result.text += "\nCopied old progress.";
     } catch (error) {
       result.ok = false;
       result.text =
         "FAIL: " +
+        result.text.slice(6) +
+        "\n" +
         String(error).slice(0, 1600) +
-        "\nNEXT: Check the macOS Terraria installation and network. Run install_runtime with target=modder.";
+        "\nNEXT: Close Terraria. Check the macOS game, player app and network. Run install_runtime with target=modder.";
     }
   }
+  if (target === "modder" && !guide) return result;
   savePaths(cwd, {
     runtime: {
       ...p.runtime,

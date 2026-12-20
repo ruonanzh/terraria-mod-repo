@@ -1,7 +1,7 @@
 # TerrariaModder on Apple Silicon
 
 The first target is offline single-player Terraria 1.4.6.2, Steam build 27049944.
-The [fork](https://github.com/ruonanzh/terraria-modder/tree/7f91c555cf37797eb9e334edecd51a9ca5e22914) supplies the compiler, Core and Mac host.
+The [fork](https://github.com/ruonanzh/terraria-modder/tree/a7b34ca72b20c57346a808feea00bad475948dbf) supplies the compiler, Core and Mac host.
 A Core version alone cannot identify this build. Windows client verification is pending.
 
 Use .NET SDK 8 or later to build the fork against the installed game's assemblies.
@@ -19,20 +19,34 @@ Unload removes the subscription. The sample registers no items and writes no sav
 ## Runs and saves
 
 Code mods execute with the player's access. Use trusted code.
-Each launch assembles a fresh copy under
+For everyday play, open `~/Applications/TerrariaModder.app`. Press F6 at the title
+screen or in a world. Select the mods to load next time. Save, quit and reopen
+the app. New mods start disabled. An update with the same ID keeps its selection.
+Removing a mod clears its selection and keeps the saves. Steam still starts vanilla.
+
+Player files live under `~/.gamer-agent-pi/terraria-modder/player/`. The next
+selection is in `.mintlab/enabled-mods.client.json`. Back up the entire player
+directory with the game closed. If the game moves or changes, locate it again
+and run `install_runtime` with target `modder` to repair the app.
+
+For a test, `run_mod` assembles a fresh copy under
 `~/.gamer-agent-pi/terraria-modder/runs/<runId>/`.
 The selected projects determine the full enabled list. An empty selection starts Core alone.
 The launcher runs a temporary game copy. Steam's normal launch does not use this selection.
 
-The shared lab directory is `~/.gamer-agent-pi/terraria-modder/data/`.
-A new lab starts empty. Its format marker is `.mintlab/version`.
-Close the previous client before starting a new run. Removal of a mod leaves the lab intact.
-Keep backups of the whole lab together, including hidden files, while the game is closed.
+Each test has fresh saves under `runs/<runId>/data/`. Close the client and pass
+the original test ID as `reuseRunId` to continue that test with its saves.
+
+The old shared lab at `~/.gamer-agent-pi/terraria-modder/data/` stays intact.
+Before the first player launch, close Terraria and back up the entire old lab,
+including hidden files. To copy the old characters, worlds and their mod data,
+explicitly request `install_runtime` with target `modder` and `copyLegacySaves=true`.
+The player directory must be empty. The copy excludes old test selections and logs.
 
 ## Evidence
 
-The run directory contains `run.json`, `launcher.log`, `logs/host.*` and
-`logs/terrariamodder.log`. A process ID proves only that the launcher started.
+The run directory contains `run.json`, `launcher.log`, `build/logs/host.*` and
+`build/logs/terrariamodder.log`. A process ID proves only that the launcher started.
 The host records each manifest ID, version and state after content loading.
 The Core log supplies the name, version and load summary for the same run.
 An empty run must report zero loaded mods. It cannot confirm MintPing.
