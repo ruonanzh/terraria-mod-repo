@@ -18,6 +18,8 @@ export default function register(pi: ExtensionAPI) {
       "For inspect_game_api, zero matches mean the query found nothing in the selected source. Do not conclude that a name is unused outside that scope.",
       "Use inspect_game_api with action=references for vanilla callers, constructor calls, field reads or writes, property accesses, field addresses and method pointers. Pass the full declaring type as target and the member name separately.",
       "For inspect_game_api references, groups_returned counts groups. sites_returned counts IL instructions on this page. Reflection, dynamic dispatch and indirect calls may be missed. Zero references do not prove a member is unused. Inspect caller implementations before inferring behavior.",
+      "For inspect_game_api, continue only when the result shows Next page. Use the exact offset shown. Do not calculate it from limit.",
+      "When inspect_game_api references already lists the requested IL offsets, use them directly. Do not page through an entire method just to confirm those offsets.",
     ],
     parameters: Type.Object(
       {
@@ -63,7 +65,7 @@ export default function register(pi: ExtensionAPI) {
             minimum: 1,
             maximum: 500,
             description:
-              "Maximum matches for search or strings, reference groups for references, or output lines including headers for other actions. Defaults to 50.",
+              "Maximum matches for search or strings, groups for references, or body lines for members, decompile or il. Headers do not count. Defaults to 200. Output limits may shorten a page.",
           }),
         ),
         offset: Type.Optional(
@@ -71,7 +73,7 @@ export default function register(pi: ExtensionAPI) {
             minimum: 0,
             maximum: maxOffset,
             description:
-              "Matches to skip for search or strings. Groups to skip for references.",
+              "Matches to skip for search or strings, groups for references, or body lines for members, decompile or il. Defaults to 0.",
           }),
         ),
       },

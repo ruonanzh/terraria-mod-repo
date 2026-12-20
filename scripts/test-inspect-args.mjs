@@ -101,12 +101,25 @@ for (const register of [registerApi, registerCode]) {
       }
   });
 
+  if (code) {
+    for (const action of ["status", "dump"]) {
+      test(action + " rejects explicit offsets, including zero", async () => {
+        for (const offset of [0, 1]) {
+          await assert.rejects(execute({ action, offset }), {
+            message: `INVALID_ARGUMENT: offset is not valid for ${action}.`,
+          });
+        }
+      });
+    }
+  }
+
   test(tool.name + " accepts optional fields and boundary values", async () => {
     const valid = code
       ? [
           { action: "status" },
           { action: "dump" },
-          { action: "body", target: "Item", member: "Use" },
+          { action: "type", target: "Item", offset: 1 },
+          { action: "body", target: "Item", member: "Use", offset: 1 },
         ]
       : [
           { action: "search" },

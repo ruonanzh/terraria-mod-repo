@@ -150,6 +150,16 @@ static class ApiProbe
                 outLines.Add($"## {Path.GetFileName(dll)}\n# ERROR: {ex.Message}");
             }
         }
+        if (failedDlls == 0 && outLines.Count > 0 && action is "members" or "decompile" or "il")
+        {
+            // Decompile can return several lines per entry. Keep the title outside the body offset.
+            var body = string.Join("\n", outLines.Skip(1)).ReplaceLineEndings("\n").TrimEnd('\n');
+            Console.WriteLine(outLines[0]);
+            if (body.Length > 0)
+                foreach (var line in body.Split('\n').Skip(offset).Take(limit))
+                    Console.WriteLine(line);
+            return 0;
+        }
         bool legalEmpty = false;
         if (outLines.Count == 0 && action is "search" or "strings")
         {

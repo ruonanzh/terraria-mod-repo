@@ -54,6 +54,12 @@ export function validateInspectArgs(kind: "api" | "code", q: unknown): void {
       invalid(`${key} must be an integer from ${min} to ${max}.`);
   }
   integer("limit", 1, 500);
+  if (
+    kind === "code" &&
+    (action === "status" || action === "dump") &&
+    args.offset !== undefined
+  )
+    invalid(`offset is not valid for ${action}.`);
   integer("offset", 0, maxOffset);
   if (kind === "code") integer("context", 0, 50);
 

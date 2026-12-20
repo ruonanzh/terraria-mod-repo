@@ -228,7 +228,7 @@ test("upgrades and invalid assemblies preserve vanilla and never dump Core", asy
       );
       assert.match(
         (await query("members", "ApiProbe", 1)).content[0].text,
-        /PASS:[\s\S]*more lines truncated/,
+        /^PASS: [^\n]+\n## [^\n]+\n[^\n]+\nNext page: offset=1\.$/,
       );
       const damaged = join(root, "Damaged.dll");
       await writeFile(damaged, "invalid");

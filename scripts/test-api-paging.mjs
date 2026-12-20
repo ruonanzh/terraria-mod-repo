@@ -70,9 +70,10 @@ for (const action of ["search", "strings"]) {
   });
 }
 
-test("members retains its line limit and truncation notice", async () => {
-  const lines = (await query("members", 5, 0, "Terraria.Player")).split("\n");
+test("members keeps the title at the maximum offset without wrapping", async () => {
+  const lines = (
+    await query("members", 5, 2147483647, "Terraria.Player")
+  ).split("\n");
   assert.match(lines[1], /members of Terraria\.Player/);
-  assert.equal(lines.length, 7);
-  assert.match(lines.at(-1), /^\.\.\. \(\d+ more lines truncated\)$/);
+  assert.equal(lines.length, 2);
 });

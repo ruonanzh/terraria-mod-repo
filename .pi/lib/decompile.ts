@@ -186,7 +186,7 @@ export async function inspect(
     target = "",
     member = "",
     offset = 0,
-    limit = 50,
+    limit = cached ? 50 : 200,
   } = q;
   if (source === "modder") {
     if (cached) {
@@ -237,12 +237,17 @@ export async function inspect(
     )
       throw Error("Invalid API action");
     const paged = action === "search" || action === "strings";
-    // One probe page contains a header, up to 500 records and a CLI hint.
+    // Search and strings include a header and CLI hint. Body pages need one lookahead line.
+    const probeLimit = paged
+      ? 502
+      : action === "references"
+        ? limit
+        : limit + 1;
     const args = [
       "--action",
       action,
       "--limit",
-      String(paged ? 502 : limit),
+      String(probeLimit),
       "--offset",
       String(offset),
     ];
@@ -287,7 +292,7 @@ export async function inspect(
     const emptySearch = /^# (search|strings): 0 match\(es\)/.test(output);
     if (missingTarget || emptySearch) {
       // The probe prints the spelling hint on line four, even for a one-line query.
-      if (missingTarget && limit < 4) {
+      if (missingTarget && probeLimit < 4) {
         args[3] = "4";
         output = await query();
       }
@@ -303,17 +308,17 @@ export async function inspect(
       };
     }
     if (output.includes("# ERROR:")) throw Error(output);
+    const [header, ...rows] = output.replace(/\r?\n$/, "").split(/\r?\n/);
+    let remaining = rows.length;
     if (paged) {
-      const [header, ...rows] = output.replace(/\r?\n$/, "").split(/\r?\n/);
       const match = header.match(/\((\d+) (?:match\(es\)|string\(s\))\)$/);
       if (!match) throw Error("Invalid probe page header");
-      const total = Number(match[1]);
-      const count = Math.min(limit, rows.length, Math.max(0, total - offset));
-      return inspectPage(offset, count, offset + count < total, (shown) =>
-        [label, header, ...rows.slice(0, shown)].join("\n"),
-      );
+      remaining = Math.max(0, Number(match[1]) - offset);
     }
-    return label + "\n" + output;
+    const count = Math.min(limit, rows.length, remaining);
+    return inspectPage(offset, count, count < remaining, (shown) =>
+      [label, header, ...rows.slice(0, shown)].join("\n"),
+    );
   }
 
   const dir = join(root, source);
