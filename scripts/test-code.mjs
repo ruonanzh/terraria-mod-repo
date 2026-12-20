@@ -11,7 +11,10 @@ test("code inspection distinguishes search and method limits", async () => {
     registerTool: (value) => (tool = value),
   });
   const fields = tool.parameters.properties ?? tool.parameters;
-  assert.match((fields.limit.inner ?? fields.limit).description, /search hits.*50.*body.*20/);
+  assert.match(
+    (fields.limit.inner ?? fields.limit).description,
+    /search hits.*50.*body.*20/,
+  );
   assert.ok(fields.context);
   const context = fields.context.inner ?? fields.context;
   assert.equal(context.minimum, 0);
@@ -69,7 +72,7 @@ import {
 import { basename, join } from "node:path";
 test("UTF-8 truncation", () =>
   assert.ok(Buffer.byteLength(truncate("€".repeat(50000))) < 50000));
-test("upgrades and invalid assemblies preserve the other source", async (t) => {
+test("upgrades and invalid assemblies preserve vanilla and never dump Core", async (t) => {
   const sandbox = await mkdtemp(join(tmpdir(), "terra-code-"));
   t.after(() => rm(sandbox, { recursive: true, force: true }));
   const cacheRoot = join(
@@ -99,16 +102,26 @@ test("upgrades and invalid assemblies preserve the other source", async (t) => {
     cwd,
     join(cwd, "tools/api-probe/lib/System.Collections.Immutable.dll"),
     "1",
-    { source: "tml", action: "search", target: "ImmutableArray" },
+    { source: "modder", action: "search", target: "ImmutableArray" },
     false,
   );
   await copyFile(
     join(cwd, "tools/api-probe/bin/Release/net8.0/api-probe.dll"),
     file,
   );
-  for (const s of ["tml", "vanilla"]) await run(s, "search");
+  const core = join(root, "TerrariaModder.Core.dll");
+  await copyFile(file, core);
+  const hidden = await inspect(
+    cwd,
+    core,
+    "test",
+    { source: "modder", action: "search", target: "ApiProbe" },
+    false,
+  );
+  assert.equal(hidden.emptyList, true);
+  await run("vanilla", "search");
   assert.match(
-    await run("tml", "search"),
+    await run("vanilla", "search"),
     /# search "ApiProbe": .*\n[^\n]*ApiProbe\.cs\r?\n/,
   );
   await assert.rejects(
@@ -117,7 +130,7 @@ test("upgrades and invalid assemblies preserve the other source", async (t) => {
       file,
       "1",
       {
-        source: "tml",
+        source: "vanilla",
         action: "body",
         target: "ApiProbe",
         member: "NoSuchMember",
@@ -128,7 +141,7 @@ test("upgrades and invalid assemblies preserve the other source", async (t) => {
     ),
     /# members in this file: [1-9][0-9]* listed[\s\S]*Main\(/,
   );
-  const other = await manifest("tml");
+
   const before = await manifest("vanilla");
   await t.test("failed types invalidate a complete file count", async () => {
     const damaged = JSON.parse(before);
@@ -204,7 +217,10 @@ test("upgrades and invalid assemblies preserve the other source", async (t) => {
         const result = await query(action, "ApiProbz", 1);
         assert.equal(result.details.ok, false);
         assert.equal(result.details.reason, "NO_MATCH");
-        assert.match(result.content[0].text, /^FAIL:.*Fixture\.exe[\s\S]*NEXT:/);
+        assert.match(
+          result.content[0].text,
+          /^FAIL:.*Fixture\.exe[\s\S]*NEXT:/,
+        );
       }
       await assert.rejects(query("members", ""), /CODE_QUERY/);
       assert.match(
@@ -229,7 +245,7 @@ test("upgrades and invalid assemblies preserve the other source", async (t) => {
   assert.match(await run("vanilla", "status", "2"), / stale/);
   await assert.rejects(run("vanilla", "search", "2"), /Rebuild failed.*stale/);
   assert.equal(await manifest("vanilla"), after);
-  assert.equal(await manifest("tml"), other);
+  await assert.rejects(manifest("modder"), /ENOENT/);
 });
 
 // STS2@6a9e411 scripts/pi-lib/decompile.test.mjs adapted for node:test.
@@ -325,7 +341,10 @@ test("code search returns readable absolute paths and merges overlapping context
   const dir = await mkdtemp(join(tmpdir(), "game code "));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const file = join(dir, "Player.cs");
-  await writeFile(file, "hit first\r\n  shared\r\n  hit again\r\ncontext\r\nskip\r\nbefore\r\nhit last\r\n");
+  await writeFile(
+    file,
+    "hit first\r\n  shared\r\n  hit again\r\ncontext\r\nskip\r\nbefore\r\nhit last\r\n",
+  );
   const plain = await searchCode(dir, "hit", 50);
   assert.ok(plain.includes("Path: " + file + "\n"));
   assert.equal(plain, await searchCode(dir, "hit", 50, 0));
@@ -334,19 +353,39 @@ test("code search returns readable absolute paths and merges overlapping context
   const nearby = await searchCode(dir, "hit", 50, 1);
   assert.deepEqual(nearby.split("\n").slice(1), [
     "Path: " + file,
-    "1: hit first", "2-   shared", "3:   hit again", "4- context",
-    "6- before", "7: hit last",
+    "1: hit first",
+    "2-   shared",
+    "3:   hit again",
+    "4- context",
+    "6- before",
+    "7: hit last",
   ]);
-  assert.equal(await searchCode(dir, "missing", 50, 2),
-    '# search "missing": 0 match(es) in 0 file(s)\n0 matches');
+  assert.equal(
+    await searchCode(dir, "missing", 50, 2),
+    '# search "missing": 0 match(es) in 0 file(s)\n0 matches',
+  );
   const byPath = await searchCode(dir, "Player.cs", 50, 2);
   assert.ok(byPath.endsWith("Path: " + file));
-  assert.equal(await readFile(byPath.split("Path: ")[1], "utf8"), await readFile(file, "utf8"));
+  assert.equal(
+    await readFile(byPath.split("Path: ")[1], "utf8"),
+    await readFile(file, "utf8"),
+  );
   await writeFile(join(dir, "Z.cs"), "other\nhit second file");
   const both = await searchCode(dir, "hit", 50, 1);
-  assert.ok(both.includes("Path: " + join(dir, "Z.cs") + "\n1- other\n2: hit second file"));
+  assert.ok(
+    both.includes(
+      "Path: " + join(dir, "Z.cs") + "\n1- other\n2: hit second file",
+    ),
+  );
   const capped = await searchCode(dir, "hit", 1, 1);
   assert.match(capped, /capped at 1 hits/);
   assert.equal(capped.match(/^\d+:/gm).length, 1);
   assert.doesNotMatch(capped, /second file/);
+});
+
+test("reject loader source before reading assemblies", async () => {
+  await assert.rejects(
+    inspect(".", "missing.dll", "", { source: "tml", action: "search" }, true),
+    /Invalid source/,
+  );
 });

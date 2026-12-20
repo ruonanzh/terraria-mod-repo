@@ -56,8 +56,8 @@ For a read-only comparison without a bound project, use the actual preview path 
 | `validate_mod` returns PASS | The mod has the expected files. The game still needs to load it. |
 | Installation returns PASS | The files are installed. Enable the pack or mod and check the change in the game. |
 | Uninstallation returns PASS | The game copy is gone. Restart the game. You can install it again from the workspace. |
-| The loader is missing | Install tModLoader for gameplay mods. Vanilla packs work without it. |
-| A recipe was found on the test server | The recipe is registered. Actual ingredient consumption still needs a crafting check. |
+| The loader is missing | Code mods use the pinned TerrariaModder fork in an isolated offline session. Vanilla packs work without it. |
+| A code mod loaded | Name the platform, runtime and mod version. State which effects you observed. |
 
 Avoid implementation details unless the player asks for them or needs them to resolve a problem.
 

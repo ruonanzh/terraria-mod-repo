@@ -23,17 +23,17 @@ If the tool reports changed or unrecorded files, tell the player which copy need
 
 ## 3. Restart
 
-For vanilla, open Workshop and enable the pack in Resource Packs. Check the selected language and pack order. For tModLoader, enable the mod in Manage Mods and reload. Leave unrelated packages unchanged.
+For vanilla, open Workshop and enable the pack in Resource Packs. Check the selected language and pack order. For a trusted code mod, use `run_mod` with the installed source and the selected projects in an isolated session. See [TerrariaModder](../terraria-modder/SKILL.md). Leave unrelated packages unchanged.
 
 ## 4. Check the log
 
-When checking a new tModLoader installation, read the current launch log if available. Identify the internal mod name and check for loading errors. A mod count alone cannot identify the installed project.
+For code mods, read the current launch log. Verify the manifest ID, version and Loaded state. A mod count alone cannot identify the installed project.
 
 For vanilla, check the enabled pack and the affected menu or asset. Distinguish copying files, enabling the package and observing the change.
 
 ## 5. Check capability behavior
 
-Ask the player to check the requested effect and an unaffected case. For example, compare the recipe with seven Dirt Blocks and with one fewer.
+Verify the effect and one unchanged case. For MintPing, change the Dirt Block count and check the overlay.
 
 After removal, use a fresh run to check the original behavior. For a language pack, compare the targeted label and one unchanged menu item.
 

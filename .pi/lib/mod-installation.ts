@@ -14,15 +14,15 @@ import {
   readdirSync,
 } from "node:fs";
 import { readPaths, saveRoot } from "./game-paths.ts";
-import {
-  requirePlain,
-  sha,
-  treeHash,
-  verified,
-  project,
-} from "./mod-artifacts.ts";
-import { readTmod } from "./tml-build.ts";
+import { requirePlain, treeHash, verified, project } from "./mod-artifacts.ts";
+import { modInstallDir } from "./modder-runtime.ts";
+import { manifest } from "./modder-build.ts";
 
+function libraryRoot(cwd: string) {
+  const root = modInstallDir(cwd);
+  for (let p = root; p !== dirname(p); p = dirname(p)) requirePlain(p);
+  return root;
+}
 function child(root: string, name: string) {
   if (
     !name ||
@@ -39,7 +39,12 @@ interface InstallRecord {
   installedDir: string;
   hash: string;
   project: string;
-  kind: "pack" | "tml";
+  kind: "pack" | "tml" | "modder";
+  commit?: string;
+  platform?: string;
+  build?: string;
+  inputHash?: string;
+  loaderHash?: string;
 }
 
 // Older Windows receipts used the caller's spelling, including short names.
@@ -63,7 +68,9 @@ function readRecord(path: string): InstallRecord | null {
       typeof record.name === "string" &&
       typeof record.installedDir === "string" &&
       typeof record.project === "string" &&
-      (record.kind === "pack" || record.kind === "tml") &&
+      (record.kind === "pack" ||
+        record.kind === "tml" ||
+        record.kind === "modder") &&
       typeof record.hash === "string" &&
       /^[a-f0-9]{64}$/.test(record.hash)
     )
@@ -115,7 +122,7 @@ async function transact(
     receipt = join(mod, ".pi-mod.json");
   const source = requirePlain(mod)!;
   const prior = readRecord(receipt);
-  if (!paths.gameAssembly && !paths.tmlAssembly)
+  if (!paths.gameAssembly)
     throw new InstallFailure(
       "NO_TARGET",
       "The recorded game directory is missing or invalid.",
@@ -128,55 +135,52 @@ async function transact(
       : undefined;
   if (!next && !prior) throw Error("No installation receipt");
   const kind = next?.kind ?? prior!.kind;
-  if (!["pack", "tml"].includes(kind) || (prior && prior.kind !== kind))
+  if (!["pack", "modder"].includes(kind) || (prior && prior.kind !== kind))
     throw Error("Package type changed");
   const pack = kind === "pack",
     save = options.save ?? saveRoot();
-  if (!pack && paths.tmlBranch && paths.tmlBranch !== "stable")
-    throw Error(
-      "Unverified installation root for tModLoader " + paths.tmlBranch,
-    );
-  const root = pack ? paths.packRoot : paths.tmlRoot;
-  const expected = pack
-    ? join(save, "ResourcePacks")
-    : join(save, "tModLoader", "Mods");
-  if (!root || !isAbsolute(root) || root !== expected)
+  const root = pack ? paths.packRoot : libraryRoot(cwd);
+
+  if (
+    !root ||
+    !isAbsolute(root) ||
+    (pack && root !== join(save, "ResourcePacks"))
+  )
     throw new InstallFailure("NO_TARGET", "Recheck install root");
-  const assembly = pack ? paths.gameAssembly : paths.tmlAssembly;
+  const assembly = paths.gameAssembly;
   if (!assembly || !requirePlain(assembly)?.isFile())
     throw new InstallFailure("NO_TARGET", "Recheck game paths");
-  requirePlain(save);
-  if (!pack) requirePlain(dirname(root));
+  if (pack) requirePlain(save);
+
   requirePlain(root);
-  const digest = pack ? treeHash : sha;
+  const digest = treeHash;
   let old: string | undefined;
   if (prior) {
     if (
       !recordedProject(mod, prior.project) ||
       (pack && prior.name !== prior.project) ||
-      prior.installedDir !== (pack ? prior.project : prior.name + ".tmod")
+      prior.installedDir !== prior.project
     )
       throw Error("Receipt mismatch");
     old = child(root, prior.installedDir);
     if (
       digest(old) !== prior.hash ||
-      (!pack && readTmod(old).name !== prior.name)
+      (!pack && manifest(old).name !== prior.name)
     )
       throw Error("Installed copy changed");
   }
   const projectName = prior?.project ?? basename(mod);
-  const target = next
-    ? child(root, pack ? projectName : next.name + ".tmod")
-    : undefined;
+  const target = next ? child(root, projectName) : undefined;
   if (target && target !== old && requirePlain(target))
     throw Error("Install target occupied: " + target);
   if (target && !pack && requirePlain(root)) {
-    for (const f of readdirSync(root).filter((f) => /\.tmod$/i.test(f))) {
+    for (const f of readdirSync(root)) {
       const other = child(root, f);
       if (
         other !== old &&
-        requirePlain(other)?.isFile() &&
-        readTmod(other).name === next.name
+        requirePlain(other)?.isDirectory() &&
+        requirePlain(join(other, "manifest.json"))?.isFile() &&
+        manifest(other).name === next.name
       )
         throw new InternalNameConflict("Internal name taken: " + f);
     }
@@ -220,17 +224,12 @@ async function transact(
     placed = false;
   try {
     if (target) {
-      if (pack) {
-        makeStageDirectory(stage);
-        for (const f of next.list) {
-          const dest = join(stage, f);
-          makeStageDirectory(dirname(dest));
-          copyFileSync(join(next.root, f), dest, constants.COPYFILE_EXCL);
-          remember(dest);
-        }
-      } else {
-        copyFileSync(next.artifact, stage, constants.COPYFILE_EXCL);
-        remember(stage);
+      makeStageDirectory(stage);
+      for (const f of next.list) {
+        const dest = join(stage, f);
+        makeStageDirectory(dirname(dest));
+        copyFileSync(join(next.root, f), dest, constants.COPYFILE_EXCL);
+        remember(dest);
       }
       if (digest(stage) !== next.artifactHash)
         throw Error("Staged digest mismatch");
@@ -243,6 +242,13 @@ async function transact(
             name: pack ? projectName : next.name,
             installedDir: basename(target),
             hash: next.artifactHash,
+            ...(!pack && {
+              commit: next.commit,
+              platform: next.platform,
+              build: next.build,
+              inputHash: next.inputHash,
+              loaderHash: next.loaderHash,
+            }),
           },
           null,
           2,
@@ -340,4 +346,28 @@ async function transact(
       (target ? "Installed " + target : "Removed " + old) +
       ". The tool did not change which mods or resource packs the player enabled.",
   };
+}
+
+export async function verifiedInstallation(mod: string) {
+  const current = await verified(mod);
+  const receipt = readRecord(join(current.mod, ".pi-mod.json"));
+  if (
+    !receipt ||
+    receipt.kind !== "modder" ||
+    current.kind !== "modder" ||
+    !recordedProject(current.mod, receipt.project) ||
+    receipt.project !== receipt.installedDir ||
+    receipt.name !== current.name ||
+    receipt.hash !== current.artifactHash ||
+    receipt.commit !== current.commit ||
+    receipt.platform !== current.platform ||
+    receipt.build !== current.build ||
+    receipt.inputHash !== current.inputHash ||
+    receipt.loaderHash !== current.loaderHash
+  )
+    throw Error("Receipt mismatch");
+  const library = libraryRoot(dirname(dirname(current.mod)));
+  const root = child(library, receipt.installedDir);
+  if (treeHash(root) !== receipt.hash) throw Error("Installed copy changed");
+  return { ...current, root, artifact: root };
 }

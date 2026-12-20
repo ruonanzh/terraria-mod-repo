@@ -1,0 +1,10 @@
+{
+  "id": "mint-ping",
+  "name": "MintPing",
+  "version": "1.1.0",
+  "framework_version": ">=0.4.4",
+  "author": "Codex",
+  "description": "Shows the current inventory count of Dirt Blocks below the hotbar.",
+  "entry_dll": "MintPing.dll",
+  "multiplayer": "client-only"
+}

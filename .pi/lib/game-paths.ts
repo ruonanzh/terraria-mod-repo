@@ -9,7 +9,14 @@ import {
   renameSync,
   rmSync,
 } from "node:fs";
-import { dirname, basename, join, relative, resolve, isAbsolute } from "node:path";
+import {
+  dirname,
+  basename,
+  join,
+  relative,
+  resolve,
+  isAbsolute,
+} from "node:path";
 import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -18,17 +25,11 @@ export interface Paths {
   gameDir?: string;
   gameBuild?: string;
   gameVersion?: string;
-  tmlVersion?: string;
-  tmlBranch?: string;
   gameAssembly?: string;
   workshopDir?: string;
-  tmlDir?: string;
-  tmlBuild?: string;
-  tmlAssembly?: string;
-  tmlWorkshopDir?: string;
   packRoot?: string;
-  tmlRoot?: string;
-  runtime?: unknown;
+  modInstallDir?: string;
+  runtime?: Record<string, unknown>;
 }
 const file = (cwd: string) => join(cwd, ".gamer-agent.local.json");
 export function readPaths(cwd: string): Paths {
@@ -36,23 +37,11 @@ export function readPaths(cwd: string): Paths {
     const state: Paths = JSON.parse(readFileSync(file(cwd), "utf8"));
     if (!state || typeof state !== "object" || Array.isArray(state))
       throw new TypeError();
-    for (const key of ["gameDir", "tmlDir"] as const) {
-      const value = state[key];
-      if (typeof value === "string" && value.trim())
-        state[key] = expandHome(value);
-    }
-    if (
-      state.tmlDir &&
-      state.tmlAssembly &&
-      inspect(state.tmlDir, "1281930")?.assembly !== state.tmlAssembly
-    ) {
-      delete state.tmlAssembly;
-      delete state.tmlVersion;
-      delete state.tmlBranch;
-      delete state.tmlBuild;
-      delete state.tmlWorkshopDir;
+    if (state.gameDir) state.gameDir = expandHome(state.gameDir);
+    for (const key of Object.keys(state))
+      if (key.startsWith("tml")) delete (state as Record<string, unknown>)[key];
+    if (state.runtime?.target || state.runtime?.ready !== undefined)
       delete state.runtime;
-    }
     // The desktop path picker only updates gameDir. Discard stale derived values on read.
     if (
       state.gameDir &&
@@ -212,14 +201,11 @@ export function vanillaContentDir(gameDir: string, gameAssembly: string) {
 }
 function inspect(dir: string | undefined, id: string) {
   if (!dir || !isAbsolute(dir) || !isDir(dir)) return;
-  const files =
-    id === "105600"
-      ? [
-          "Terraria.exe",
-          "Terraria.app/Contents/Resources/Terraria.exe",
-          "Terraria.app/Contents/MacOS/Terraria.exe",
-        ]
-      : ["tModLoader.dll"];
+  const files = [
+    "Terraria.exe",
+    "Terraria.app/Contents/Resources/Terraria.exe",
+    "Terraria.app/Contents/MacOS/Terraria.exe",
+  ];
   const assembly = files
     .map((f) => join(dir, f))
     .find((p) => statSync(p, { throwIfNoEntry: false })?.isFile());
@@ -239,7 +225,7 @@ function inspect(dir: string | undefined, id: string) {
 export function paths(
   cwd: string,
   mode: "auto" | "set" | "check",
-  params: { gameDir?: string; tmlDir?: string } = {},
+  params: { gameDir?: string; target?: string } = {},
   options: { steamRoots?: string[]; save?: string } = {},
 ) {
   const old = readPaths(cwd),
@@ -255,7 +241,9 @@ export function paths(
     if (explicit) return explicit;
     if (arg) {
       if (!discover) return;
-      warnings.push("The supplied path for " + (id === "105600" ? "Terraria" : "tModLoader") + " is invalid. The tool will check other paths.");
+      warnings.push(
+        "The supplied path for Terraria is invalid. The tool will check other paths.",
+      );
     }
     const saved = inspect(cached, id);
     if (saved) return saved;
@@ -263,21 +251,16 @@ export function paths(
       const apps = join(lib, "steamapps");
       const hit =
         inspect(manifest(apps, id)?.dir, id) ??
-        inspect(
-          join(apps, "common", id === "105600" ? "Terraria" : "tModLoader"),
-          id,
-        );
+        inspect(join(apps, "common", "Terraria"), id);
       if (hit) return hit;
     }
   }
-  const a = find("105600", params.gameDir, old.gameDir),
-    b = find("1281930", params.tmlDir, old.tmlDir);
-  if (!a || (!b && params.tmlDir))
+  const a = find("105600", params.gameDir, old.gameDir);
+  if (!a)
     return {
       ok: false,
       text:
-        "FAIL: Missing " +
-        (!a ? "Terraria.exe" : "tModLoader.dll") +
+        "FAIL: Missing Terraria.exe" +
         ".\nNEXT: Follow the setup-workspace skill to check the installation.",
     };
   const save = options.save ?? saveRoot();
@@ -288,45 +271,24 @@ export function paths(
     gameAssembly: a.assembly,
     workshopDir: a.workshop,
     packRoot: join(save, "ResourcePacks"),
-    tmlDir: b?.dir,
-    tmlBuild: b?.build ?? b?.version?.split("|")[0],
-    tmlVersion: b?.version?.split("|")[0],
-    tmlBranch: b?.version?.split("|")[2],
-    tmlAssembly: b?.assembly,
-    tmlWorkshopDir: b?.workshop,
-    tmlRoot: join(save, "tModLoader", "Mods"),
+    modInstallDir: join(save, "ResourcePacks"),
     runtime: old.runtime,
   };
   if (!isDir(a.workshop))
     warnings.push(
       "Terraria Workshop directory unavailable. Subscription status unknown.",
     );
-  if (!b) warnings.push("tModLoader unavailable. Vanilla packs are supported.");
-  else if (!isDir(b.workshop))
-    warnings.push(
-      "tModLoader Workshop directory unavailable. Subscription status unknown.",
-    );
   if (
     old.gameAssembly !== next.gameAssembly ||
-    old.tmlAssembly !== next.tmlAssembly ||
     old.gameDir !== next.gameDir ||
-    old.tmlDir !== next.tmlDir ||
     old.gameVersion !== next.gameVersion ||
-    old.tmlVersion !== next.tmlVersion ||
-    old.tmlBranch !== next.tmlBranch ||
-    old.gameBuild !== next.gameBuild ||
-    old.tmlBuild !== next.tmlBuild
+    old.gameBuild !== next.gameBuild
   )
     next.runtime = undefined;
   const changed = Object.keys(next).some(
     (key) => old[key as keyof Paths] !== next[key as keyof Paths],
   );
-  if (
-    !discover &&
-    changed &&
-    params.gameDir === undefined &&
-    params.tmlDir === undefined
-  )
+  if (!discover && changed && params.gameDir === undefined)
     return {
       ok: false,
       text: "FAIL: Recorded paths are incomplete or outdated.\nNEXT: Run try_set_game_dir to update the recorded paths. Then run check_game_paths again.",

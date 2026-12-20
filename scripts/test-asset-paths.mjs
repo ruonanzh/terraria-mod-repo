@@ -58,6 +58,7 @@ for (const [name, assemblyPath, contentPath] of [
       ".pi/lib/asset-worker.ts",
       ".pi/lib/game-paths.ts",
       ".pi/lib/runtime.ts",
+      ".pi/lib/modder-runtime.ts",
       ".pi/lib/art-png.ts",
     ]) {
       const target = join(cwd, file);

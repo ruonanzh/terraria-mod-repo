@@ -1,14 +1,12 @@
 # Terraria for pi-desktop
 
-Open this workspace to design a vanilla resource pack or write a C# mod for tModLoader.
-Use the [examples](docs/INDEX.md) to compare the two layouts.
-The workspace panel may show Unknown because the two package types use different installation roots.
+Build a vanilla Resource Pack or a TerrariaModder code mod for the installed Steam game.
+See [examples](docs/INDEX.md). A pack uses Terraria directly.
+Code mods currently target the offline Apple Silicon client with separate saves.
+Only run trusted code. A separate save directory does not restrict file access.
 
-Run `node scripts/run-tests.mjs` with Node 24 and Bun for offline checks.
+Run `node scripts/run-tests.mjs` with Node 24 and Bun.
 Run `node ../pi-desktop/node_modules/typescript/bin/tsc -p scripts/tsconfig.json` with the adjacent product dependencies.
-The inspection and asset helpers need a .NET 8 runtime and a compatible SDK. C# diagnostics also use the SDK.
-For local integration tests set TERRARIA_ASSET_LIVE=1 and TML_DIAGNOSTIC_DIR to the loader directory.
-Generate the twelve original cases with `node scripts/acceptance/validate-cases.mjs <loader> --generate <scratch>` after running the offline checks.
-Set TML_DIAGNOSTIC_CASES to the resulting fixtures directory before rerunning the suite.
-
-Game checks use isolated copies. Keep all game files, credentials, caches and saves local.
+Inspection and asset helpers use .NET 8. Prepare the .NET 9 SDK for the Mac code compiler.
+Set TERRARIA_ASSET_LIVE=1 to check local assets on build 27049944.
+Keep game files, caches and saves local.

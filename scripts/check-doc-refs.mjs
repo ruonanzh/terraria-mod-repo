@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const SKIP_DIRS = new Set([".git", "node_modules", "your_mods", "bin", "obj"]);
+const SKIP_DIRS = new Set([".git", ".artifacts", ".preview", "node_modules", "your_mods", "bin", "obj"]);
 const REPO_TOP_DIRS = [
   "docs",
   "scripts",

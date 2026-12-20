@@ -10,8 +10,12 @@ import {
   renameSync,
 } from "node:fs";
 import { readPaths } from "./game-paths.ts";
-import { buildTml, readTmod, isExcludedInput } from "./tml-build.ts";
-import { diagnose, type ItemBinding } from "./tml-diagnostics.ts";
+import { manifest, buildModder } from "./modder-build.ts";
+import { modderEnvironment } from "./modder-runtime.ts";
+const isExcludedInput = (file: string) =>
+  /^(?:\.preview|\.pi-mod\.json|\.git|bin|obj|compile_temp|workshop\.json)$|\.tmod$/i.test(
+    file,
+  );
 import { decodePng } from "./art-png.ts";
 import { readDimensions } from "./asset-table.ts";
 
@@ -74,24 +78,42 @@ export function treeHash(dir: string, list = files(dir)) {
     .digest("hex");
 }
 function input(mod: string) {
-  const pack = join(mod, "pack"),
-    src = join(mod, "src");
-  const hasPack = requirePlain(pack)?.isDirectory(),
-    hasSrc = requirePlain(src)?.isDirectory();
-  if (!!hasPack === !!hasSrc)
-    throw Error("Choose exactly one input: pack/ or src/<name>/");
-  const names = hasSrc ? readdirSync(src) : [];
-  if (hasSrc && names.length !== 1)
-    throw Error("Expected one src/<name>/ directory");
-  const root = hasPack ? pack : join(src, names[0]),
-    list = files(root, true);
-  return {
-    kind: hasPack ? "pack" : "tml",
-    name: hasPack ? basename(mod) : names[0],
-    root,
-    list,
-    inputHash: treeHash(root, list),
-  };
+  if (["src", "world"].some((f) => requirePlain(join(mod, f))))
+    throw Error("Unsupported project entry: src/ or world/");
+  const entries = (["pack", "modder"] as const).filter((f) =>
+    requirePlain(join(mod, f)),
+  );
+  if (entries.length !== 1)
+    throw Error("Choose exactly one input: pack/ or modder/");
+  const kind = entries[0],
+    root = join(mod, kind);
+  const list = files(root, true).filter(
+    (f) =>
+      kind === "pack" ||
+      (!f.split("/").some((p) => p.startsWith(".") || p === "build") &&
+        (f === "manifest.json" ||
+          /\.png$/i.test(f) ||
+          (!f.startsWith("assets/") && /\.cs$/i.test(f)))),
+  );
+  if (!list.length) throw Error("Empty project input");
+  const meta =
+    kind === "modder"
+      ? manifest(root)
+      : { name: basename(mod), version: "", entry: "" };
+  return { kind, root, list, inputHash: treeHash(root, list), ...meta };
+}
+function outputs(artifact: string, list: string[], entry: string) {
+  const actual = files(artifact);
+  const expected = [
+    entry,
+    ...list.filter((f) => f === "manifest.json" || /\.png$/i.test(f)),
+  ];
+  if (
+    actual.length !== expected.length ||
+    expected.some((f) => !actual.includes(f))
+  )
+    throw Error("Unexpected build output");
+  return actual;
 }
 function state(path: string) {
   const requested = resolve(path);
@@ -122,23 +144,19 @@ export async function validate(path: string, signal?: AbortSignal) {
   const paths = readPaths(cwd);
   try {
     signal?.throwIfAborted();
-    const { kind, name, root, list, inputHash } = input(mod);
-    let itemBindings: ItemBinding[] | undefined;
+    const { kind, name, version, entry, root, list, inputHash } = input(mod);
     let artifact = root,
       log = "",
-      version = "",
-      loaderHash = "";
-    const { tmlDir } = paths;
-    const gameAssembly = kind === "pack" ? paths.gameAssembly : undefined;
-    const build = kind === "pack" ? paths.gameBuild : paths.tmlBuild;
-    if (kind === "pack" && !gameAssembly)
+      commit = "";
+    const { gameAssembly, gameBuild: build } = paths;
+    if (!gameAssembly)
       return {
         ok: false,
         text: "PARTIAL: The workspace has no recorded path to the Terraria assembly.\nNEXT: Run try_set_game_dir before validation.",
         warnings,
         errors: ["Missing game assembly"],
       };
-    if (gameAssembly) loaderHash = sha(gameAssembly);
+    const loaderHash = sha(gameAssembly);
     if (kind === "pack") {
       const meta = json(join(root, "pack.json"));
       if (
@@ -183,32 +201,32 @@ export async function validate(path: string, signal?: AbortSignal) {
         throw Error(f + " " + String(e), { cause: e });
       }
     }
-    if (kind === "tml") {
-      if (!list.includes("build.txt")) throw Error("Missing build.txt");
-      if (!tmlDir)
+    if (kind === "modder") {
+      if (!list.some((f) => /\.cs$/i.test(f))) throw Error("Missing C# source");
+      let env;
+      try {
+        env = modderEnvironment(cwd);
+      } catch (e) {
+        toolFailure(e);
         return {
           ok: false,
-          text: "PARTIAL: The tool could not build the mod because the tModLoader directory is missing.\nNEXT: Run try_set_game_dir. Run check_runtime with target=tml. If the check passes, run validate_mod again.",
+          text: "PARTIAL: TerrariaModder is unavailable.\nNEXT: Run check_runtime with target=modder.",
           warnings,
-          errors: ["Build skipped"],
+          errors: [String(e)],
         };
-      const diagnostics = await diagnose(root, list, tmlDir);
-      itemBindings = diagnostics.itemBindings;
-      warnings.push(...diagnostics.warnings);
-      if (diagnostics.errors.length) throw Error(diagnostics.errors.join("\n"));
-      loaderHash = sha(join(tmlDir, "tModLoader.dll"));
-      const result = await buildTml({
-        tmlDir,
-        sourceDir: root,
-        root: join(dirname(record), id),
-        signal,
-      });
-      ({ artifact, version, log } = result);
+      }
+      commit = env.commit;
+      const out = join(dirname(record), id);
+      mkdirSync(out);
+      artifact = join(out, name);
+      await buildModder(env, root, list, artifact, signal);
+      outputs(artifact, list, entry);
     }
     signal?.throwIfAborted();
-    const artifactHash = kind === "pack" ? inputHash : sha(artifact);
+    const artifactHash = kind === "pack" ? inputHash : treeHash(artifact);
     const now = input(mod);
     if (
+      now.kind !== kind ||
       now.inputHash !== inputHash ||
       now.name !== name ||
       json(record).id !== id
@@ -223,8 +241,8 @@ export async function validate(path: string, signal?: AbortSignal) {
       artifact,
       artifactHash,
       inputHash,
-      itemBindings,
-      tmlDir,
+      commit,
+      platform: process.platform,
       gameAssembly,
       build,
       loaderHash,
@@ -268,35 +286,29 @@ export async function verified(path: string) {
     r.inputHash !== source.inputHash
   )
     throw Error("Revalidate changed input");
-  if (r.build !== (r.kind === "pack" ? paths.gameBuild : paths.tmlBuild))
-    throw Error("Build changed");
+  if (r.build !== paths.gameBuild) throw Error("Build changed");
   if (
-    r.kind === "pack" &&
-    (!paths.gameAssembly ||
-      paths.gameAssembly !== r.gameAssembly ||
-      sha(paths.gameAssembly) !== r.loaderHash)
+    !paths.gameAssembly ||
+    paths.gameAssembly !== r.gameAssembly ||
+    sha(paths.gameAssembly) !== r.loaderHash
   )
     throw Error("Game changed");
-  if (r.kind === "tml") {
+  if (r.kind === "modder") {
     if (
-      !paths.tmlDir ||
-      paths.tmlDir !== r.tmlDir ||
-      sha(join(paths.tmlDir, "tModLoader.dll")) !== r.loaderHash
+      r.platform !== process.platform ||
+      modderEnvironment(cwd).commit !== r.commit
     )
-      throw Error("Loader changed");
+      throw Error("Runtime changed");
     if (
       !/^[a-f0-9-]{36}$/.test(r.id) ||
-      r.artifact !==
-        join(dirname(record), r.id, "save", "Mods", r.name + ".tmod")
+      r.artifact !== join(dirname(record), r.id, r.name)
     )
       throw Error("Invalid artifact path");
-    for (const p of [r.id, r.id + "/save", r.id + "/save/Mods"])
-      requirePlain(join(dirname(record), p));
-    if (
-      sha(r.artifact) !== r.artifactHash ||
-      readTmod(r.artifact).name !== r.name
-    )
+    requirePlain(join(dirname(record), r.id));
+    const list = outputs(r.artifact, source.list, source.entry);
+    if (treeHash(r.artifact, list) !== r.artifactHash)
       throw Error("Artifact changed");
+    return { ...r, ...source, root: r.artifact, list };
   } else if (r.artifact !== source.root || r.artifactHash !== source.inputHash)
     throw Error("Pack changed");
   return { ...r, ...source };

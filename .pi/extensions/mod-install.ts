@@ -62,7 +62,7 @@ export default function register(pi: ExtensionAPI) {
           "INSTALL_CONFLICT",
           String(e),
           e instanceof InternalNameConflict
-            ? "Compare the installed mod and the project to check whether they are the same mod. For a new mod, follow these steps. 1. Choose a unique internal name. 2. Run validate_mod to rebuild the mod. 3. Retry installation only if validation passes. Renaming the .tmod file does not change its internal name."
+            ? "Check the installed mod ID. For a different mod, choose a unique ID and run validate_mod before retrying installation."
             : "Check the installation receipt and the installed copy before retrying.",
         );
       }

@@ -1,22 +1,22 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
-import { readPaths } from "../lib/game-paths.ts";
-import { inspect, truncate } from "../lib/decompile.ts";
+
+import { inspectionInput, inspect, truncate } from "../lib/decompile.ts";
 
 export default function register(pi: ExtensionAPI) {
   pi.registerTool({
     name: "inspect_game_api",
     label: "Inspect game API",
     description:
-      "Read an assembly directly. Search names, list members, decompile C#, read IL or find string literals without building a full cache.",
+      "Read Terraria or the prepared Core assembly directly. For Core, use search or members. Search names, list members, decompile C#, read IL or find string literals without building a full cache.",
     promptSnippet:
-      "Search Terraria or tModLoader for type and member names before writing code",
+      "Search Terraria or TerrariaModder Core for type and member names before writing code",
     promptGuidelines: [
       "Call inspect_game_api before using an unfamiliar type or member. Use search with a short substring. Then use members with the declaring type as target.",
       "Use inspect_game_api for IL, string literals or a known type without building a full cache.",
     ],
     parameters: Type.Object({
-      source: Type.Union([Type.Literal("vanilla"), Type.Literal("tml")]),
+      source: Type.Union([Type.Literal("vanilla"), Type.Literal("modder")]),
       action: Type.Union([
         Type.Literal("search"),
         Type.Literal("members"),
@@ -34,7 +34,8 @@ export default function register(pi: ExtensionAPI) {
         Type.Integer({
           minimum: 1,
           maximum: 500,
-          description: "Maximum output lines including headers. Defaults to 50.",
+          description:
+            "Maximum output lines including headers. Defaults to 50.",
         }),
       ),
       offset: Type.Optional(
@@ -45,15 +46,7 @@ export default function register(pi: ExtensionAPI) {
       ),
     }),
     async execute(_id, q, signal, _update, ctx) {
-      const p = readPaths(ctx.cwd);
-      const [file, build] =
-        q.source === "tml"
-          ? [p.tmlAssembly, p.tmlBuild]
-          : [
-              p.gameAssembly,
-              [p.gameBuild, p.gameVersion].filter(Boolean).join(" ") ||
-                undefined,
-            ];
+      const { file, build } = inspectionInput(ctx.cwd, q.source);
       if (!file)
         return {
           content: [
@@ -62,7 +55,7 @@ export default function register(pi: ExtensionAPI) {
               text:
                 "FAIL: Missing " +
                 q.source +
-                " assembly.\nNEXT: Follow the setup-workspace skill to locate the installation.",
+                " assembly.\nNEXT: Run try_set_game_dir for vanilla or install_runtime with target=modder for Core.",
             },
           ],
           details: {},
@@ -81,14 +74,21 @@ export default function register(pi: ExtensionAPI) {
         const target = q.target ?? "";
         const hints = result.suggestions.map((s) => `Did you mean: ${s}`);
         const lines = result.emptyList
-          ? [`PASS: ${result.label}`, "Matches: 0", `Target: ${target}`, ...hints]
+          ? [
+              `PASS: ${result.label}`,
+              "Matches: 0",
+              `Target: ${target}`,
+              ...hints,
+            ]
           : [
               `FAIL: nothing matched "${target}" in ${result.label}.`,
               ...hints,
               "NEXT: Check the spelling of target. For a search, try a shorter substring.",
             ];
         return {
-          content: [{ type: "text" as const, text: truncate(lines.join("\n")) }],
+          content: [
+            { type: "text" as const, text: truncate(lines.join("\n")) },
+          ],
           details: result.emptyList
             ? { ...details, target, ok: true, matches: 0 }
             : { ...details, target, ok: false, reason: "NO_MATCH" },

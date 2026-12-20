@@ -6,7 +6,7 @@ export default function register(pi: ExtensionAPI) {
     name: "try_set_game_dir",
     label: "try set game dir",
     description:
-      "Discover Terraria and optional tModLoader across Steam libraries. Record paths in workspace state.",
+      "Discover Terraria across Steam libraries. Record paths in workspace state.",
     promptSnippet:
       "Check recorded game directories and save changes after discovery",
     promptGuidelines: [

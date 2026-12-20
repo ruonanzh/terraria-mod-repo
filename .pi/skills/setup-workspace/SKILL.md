@@ -14,7 +14,7 @@ Reuse a recorded path when available. If the location is unknown, try automatic 
 | Item | Default |
 |---|---|
 | Game directory | Run `try_set_game_dir` with no arguments. It scans the Steam libraries. |
-| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for vanilla, `tml` for builds or `code` for inspection. |
+| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for vanilla, `modder` for code mods or `code` for inspection. |
 
 ## 2. Steps
 
@@ -22,12 +22,12 @@ Run each step separately. Wait for its result before starting the next step. Thi
 
 Reuse successful checks only for the same workspace and target in the current session. Reuse requires unchanged paths, game build and prerequisites. Repeat the affected checks after a change or a failed lookup.
 
-1. If a path is already recorded, go to step 2. Otherwise, run `try_set_game_dir`. If discovery fails, ask for the missing directory and record it with `set_game_dir`. Use `gameDir` for Terraria and `tmlDir` for tModLoader. They can be in different Steam libraries.
+1. If a path is already recorded, go to step 2. Otherwise, run `try_set_game_dir`. If discovery fails, ask for the missing directory and record it with `set_game_dir`. Set only `gameDir` for Terraria.
 2. Once the path is recorded or confirmed, run `check_game_paths` without arguments. Check the reported paths and any fallback warnings.
 3. If the path check fails, stop. For a missing or stale path, repeat discovery and then run `check_game_paths` again. If discovery cannot find the installation, ask for the missing path. Do not continue until the check returns PASS.
-4. Only after `check_game_paths` returns PASS, run `check_runtime` with the selected target. For missing prerequisites, run `install_runtime` with the same target. It provides guidance only. Recommend only components in the missing list. The .NET 8 runtime and an SDK at version 8 or later can have different versions. After the player finishes setup, run `check_runtime` again.
+4. Only after `check_game_paths` returns PASS, run `check_runtime` with the selected target. For missing prerequisites, run `install_runtime` with the same target. Only prepare the pinned fork for a requested code mod. The macOS compiler uses the .NET 9 SDK. Do not prepare it for packs. Recommend only components in the missing list. The .NET 8 runtime and an SDK at version 8 or later can have different versions. After the player finishes setup, run `check_runtime` again.
 
-Keep the two installation roots separate. Never install a loader into Terraria. Check each Workshop separately. A missing Workshop directory does not establish subscription status or prevent local work.
+Keep the runtime separate from the original game. A missing Workshop directory does not establish subscription status or prevent local work.
 
 ## 3. Acceptance
 

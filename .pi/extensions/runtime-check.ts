@@ -6,16 +6,16 @@ export default function register(pi: ExtensionAPI) {
     name: "check_runtime",
     label: "check runtime",
     description:
-      "Check and record prerequisites for packs, tModLoader builds or code inspection. A successful build still requires validate_mod.",
+      "Check and record prerequisites for packs, macOS TerrariaModder builds or code inspection. A successful build still requires validate_mod.",
     promptSnippet: "Check prerequisites after recording the game directory",
     promptGuidelines: [
-      "Use check_runtime with target pack for vanilla, tml for gameplay builds or code for inspection. Check again after setup.",
+      "Use check_runtime with target pack for vanilla, modder for macOS gameplay builds or code for inspection. Check again after setup.",
     ],
     parameters: Type.Object({
       target: Type.Optional(
         Type.Union([
           Type.Literal("pack"),
-          Type.Literal("tml"),
+          Type.Literal("modder"),
           Type.Literal("code"),
         ]),
       ),

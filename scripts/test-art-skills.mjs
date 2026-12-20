@@ -55,7 +55,7 @@ test('Art overview covers design approval, integration and review', () => {
   assert.match(text, /player's confirmation before implementation or paid generation/)
   assert.match(read('2d-projectile'), /player's approval for poses 0, 4, 6 and 7/)
   assert.match(read('2d-town-npc'), /player's approval for one representative pose/)
-  for (const term of ['request', 'design', 'confirm', 'paid', 'cancel', 'resource pack', 'tmodloader',
+  for (const term of ['request', 'design', 'confirm', 'paid', 'cancel', 'resource pack', 'modder/assets',
     'native size', 'silhouette', 'shading', 'pixel scale', 'transparency', 'animation', 'restore', 'validate_mod']) {
     assert.ok(text.includes(term), term)
   }
@@ -82,7 +82,7 @@ test('Item art distinguishes replacements from searches for new references', () 
 })
 test('Item review covers in-game visuals and stays within art scope', () => {
   const text = read('2d-item').toLowerCase()
-  for (const term of ['inventory', 'world', 'held', 'resource pack', 'tmodloader']) {
+  for (const term of ['inventory', 'world', 'held', 'resource pack', 'modder/assets']) {
     assert.ok(text.includes(term), term)
   }
   assert.doesNotMatch(text, /\b(crafting|recipes?|stacking|locali[sz]\w*|player saves?|save files?)\b/)

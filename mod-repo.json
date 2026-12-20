@@ -9,15 +9,12 @@
       "mac"
     ]
   },
-  "tml": {
-    "steamAppId": "1281930"
-  },
   "workshop": {
     "supported": true
   },
   "artifacts": {
     "pack": "pack/pack.json",
-    "tml": "src/<name>/build.txt"
+    "modder": "modder/manifest.json"
   },
   "additionalTools": [
     "inspect_game_api",

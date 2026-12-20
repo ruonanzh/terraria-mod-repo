@@ -67,7 +67,7 @@ async function probe(
   return stdout;
 }
 export interface Query {
-  source: "vanilla" | "tml";
+  source: "vanilla" | "modder";
   action: string;
   target?: string;
   member?: string;
@@ -79,6 +79,26 @@ export const cacheRoot = join(
   homedir(),
   ".gamer-agent-pi/decompiled/terraria-mod-repo",
 );
+import { readPaths } from "./game-paths.ts";
+import { modderEnvironment } from "./modder-runtime.ts";
+
+export function inspectionInput(cwd: string, source: string) {
+  if (source === "modder") {
+    try {
+      const { coreDll, commit } = modderEnvironment(cwd);
+      return { file: coreDll, build: commit };
+    } catch {
+      return {};
+    }
+  }
+  if (source !== "vanilla") throw Error("INVALID_SOURCE: Invalid source");
+  const p = readPaths(cwd);
+  return {
+    file: p.gameAssembly,
+    build: [p.gameBuild, p.gameVersion].filter(Boolean).join(" ") || undefined,
+  };
+}
+
 export async function inspect(
   cwd: string,
   file: string,
@@ -96,7 +116,23 @@ export async function inspect(
     offset = 0,
     limit = 50,
   } = q;
-  if (!["vanilla", "tml"].includes(source)) throw Error("Invalid source");
+  if (source === "modder") {
+    if (cached) {
+      const { sourceDir, commit } = modderEnvironment(cwd);
+      const dir = join(sourceDir, "src");
+      const header = "modder " + commit + " " + dir;
+      if (action === "status") return header;
+      if (action !== "search" || !target.trim())
+        throw Error("Use search with target or status for fork sources.");
+      return (
+        header +
+        "\n" +
+        (await searchCode(dir, target, limit, q.context, signal))
+      );
+    }
+    if (!["search", "members"].includes(action))
+      throw Error("Use search or members for Core.");
+  } else if (source !== "vanilla") throw Error("Invalid source");
   const project = join(cwd, "tools/api-probe");
   const key = {
     source,
@@ -155,7 +191,11 @@ export async function inspect(
         .filter((line) => line.startsWith("#   did you mean:"))
         .map((line) => line.replace("#   did you mean:", "").trim())
         .slice(0, 2);
-      return { label, suggestions, emptyList: emptySearch || action === "members" };
+      return {
+        label,
+        suggestions,
+        emptyList: emptySearch || action === "members",
+      };
     }
     if (output.includes("# ERROR:")) throw Error(output);
     return label + "\n" + output;
@@ -229,7 +269,10 @@ export async function inspect(
     return header + (await searchCode(dir, target, limit, q.context, signal));
   }
   const path = findTypeFile(dir, target);
-  if (!path) throw Error("The tool could not identify a unique type. Run inspect_game_code with action=search.");
+  if (!path)
+    throw Error(
+      "The tool could not identify a unique type. Run inspect_game_code with action=search.",
+    );
   const code = await readFile(join(dir, path), "utf8");
   let title = path,
     body = code;

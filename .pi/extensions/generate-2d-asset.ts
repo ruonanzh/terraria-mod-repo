@@ -222,21 +222,11 @@ export default function register(pi: ExtensionAPI) {
           details.animation &&
           typeof details.output === "string"
         ) {
-          const { ticksPerFrame, frames, world } = details.animation as {
+          const { ticksPerFrame, frames } = details.animation as {
             ticksPerFrame: number;
             frames: number;
-            world: boolean;
           };
-          body +=
-            "\nFor a new tModLoader item, register Main.RegisterItemAnimation(Type, new DrawAnimationVertical(" +
-            ticksPerFrame +
-            ", " +
-            frames +
-            ")).";
-          if (world)
-            body +=
-              " Set ItemID.Sets.AnimatesAsSoul[Type] = true for world drops.";
-          else body += " The world drop stays static.";
+          body += `\nPreview: ${frames} frames, ${ticksPerFrame} ticks per frame. Verify playback in the game.`;
         }
         body += "\n[Review and annotate](" + markdownPath(details.card) + ")";
       }

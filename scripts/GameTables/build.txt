@@ -1,3 +1,0 @@
-displayName = Game Tables
-author = Lab
-version = 0.1

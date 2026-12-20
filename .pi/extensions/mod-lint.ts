@@ -6,9 +6,9 @@ export default function register(pi: ExtensionAPI) {
     name: "validate_mod",
     label: "validate mod",
     description:
-      "Validate the bound project. Compile tModLoader sources in isolation and record artifact hashes under obj.",
+      "Validate the bound project. Check a resource pack or compile a TerrariaModder project in isolation. Record artifact hashes under obj without running the mod.",
     promptSnippet:
-      "Check a vanilla pack or build a tModLoader mod in isolation",
+      "Check a vanilla pack or build a TerrariaModder mod in isolation",
     promptGuidelines: [
       "Run validate_mod on the mod directory before install_mod.",
     ],

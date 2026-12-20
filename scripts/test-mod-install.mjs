@@ -13,14 +13,7 @@ import {
   readFileSync,
   existsSync,
 } from "node:fs";
-import { createHash, randomUUID } from "node:crypto";
-import {
-  validate,
-  verified,
-  toolFailure,
-  sha,
-  treeHash,
-} from "../.pi/lib/mod-artifacts.ts";
+import { validate, verified, toolFailure } from "../.pi/lib/mod-artifacts.ts";
 import registerInstall from "../.pi/extensions/mod-install.ts";
 import registerLint from "../.pi/extensions/mod-lint.ts";
 import { install } from "../.pi/lib/mod-installation.ts";
@@ -40,7 +33,10 @@ test("pack validation and transaction boundaries", async (t) => {
   const { cwd, mod, save, file, target, state } = setup(t);
   const first = readFileSync(file, "utf8");
   writeFileSync(join(cwd, ".gamer-agent.local.json"), "{}");
-  assert.match((await validate(mod)).text, /^PARTIAL: .*Terraria assembly\.\nNEXT: Run try_set_game_dir/);
+  assert.match(
+    (await validate(mod)).text,
+    /^PARTIAL: .*Terraria assembly\.\nNEXT: Run try_set_game_dir/,
+  );
   writeFileSync(join(cwd, ".gamer-agent.local.json"), JSON.stringify(state));
   assert.equal((await validate(mod)).ok, true);
   mkdirSync(join(cwd, "moved"));
@@ -342,7 +338,10 @@ for (const action of ["install", "uninstall"]) {
       assert.equal(result.details.ok, false);
       if (fault === "cleanup") {
         assert.match(result.content, /^PARTIAL:.*\nNEXT:/);
-        assert.match(result.content, /NEXT: Check write access.*reported path.*before cleanup/);
+        assert.match(
+          result.content,
+          /NEXT: Check write access.*reported path.*before cleanup/,
+        );
         assert.equal(result.details.reason, action.toUpperCase() + "_CLEANUP");
         assert.equal(result.details.installed, action === "install");
         assert.equal(existsSync(record), action === "install");
@@ -477,7 +476,10 @@ test("workspace aliases share the installation lock", async (t) => {
   const updated = await updating;
   assert.match(String(result), /in progress/);
   assertPass(updated);
-  assert.match(updated.content, /did not change which mods or resource packs the player enabled/);
+  assert.match(
+    updated.content,
+    /did not change which mods or resource packs the player enabled/,
+  );
 });
 
 test(
@@ -539,63 +541,81 @@ test(
   },
 );
 
-test("registered install explains a duplicate internal name under a different filename", async (t) => {
-  const s = registered(t);
-  const mod = join(s.cwd, "your_mods", "coast");
-  const src = join(mod, "src", "Coast");
-  const tmlRoot = join(s.save, "tModLoader", "Mods");
-  const tmlAssembly = join(s.cwd, "tModLoader.dll");
-  const id = randomUUID();
-  const validation = join(mod, "obj", "validation");
-  const output = join(validation, id, "save", "Mods");
-  const artifact = join(output, "Coast.tmod");
-  for (const dir of [src, tmlRoot, output]) mkdirSync(dir, { recursive: true });
-  writeFileSync(tmlAssembly, "loader");
-  writeFileSync(join(src, "build.txt"), "version = 1.0");
-  writeFileSync(
-    join(s.cwd, ".gamer-agent.local.json"),
-    JSON.stringify({ tmlDir: s.cwd, tmlRoot, tmlAssembly }),
+test("legacy receipt remains untouched", async (t) => {
+  const s = setup(t);
+  const path = join(s.mod, ".pi-mod.json");
+  const legacy = JSON.stringify({
+    kind: "tml",
+    project: "my_pack",
+    installedDir: "Old.tmod",
+    name: "Old",
+    hash: "0".repeat(64),
+  });
+  writeFileSync(path, legacy);
+  await assert.rejects(
+    install(s.mod, "uninstall", { save: s.save }),
+    /Package type changed/,
   );
+  assert.equal(readFileSync(path, "utf8"), legacy);
+});
 
-  // Header-only fixture for readTmod. No compiler or game process.
-  const body = Buffer.from("\x05Coast");
-  const size = Buffer.alloc(4);
-  size.writeUInt32LE(body.length);
-  const bytes = Buffer.concat([
-    Buffer.from("TMOD\x051.0.0"),
-    createHash("sha1").update(body).digest(),
-    Buffer.alloc(256),
-    size,
-    body,
-  ]);
-  writeFileSync(artifact, bytes);
-  writeFileSync(
-    join(validation, "current.json"),
-    JSON.stringify({
-      ok: true,
-      id,
-      kind: "tml",
-      name: "Coast",
-      mod,
-      artifact,
-      tmlDir: s.cwd,
-      loaderHash: sha(tmlAssembly),
-      artifactHash: sha(artifact),
-      inputHash: treeHash(src),
-    }),
+test("reject mixed, legacy and empty projects before compilation", async (t) => {
+  const { mod } = setup(t);
+  mkdirSync(join(mod, "modder"));
+  assert.match((await validate(mod)).text, /Choose exactly one input/);
+  rmSync(join(mod, "pack"), { recursive: true });
+  assert.match((await validate(mod)).text, /Empty project input/);
+  mkdirSync(join(mod, "src", "Legacy"), { recursive: true });
+  writeFileSync(join(mod, "src", "Legacy", "build.txt"), "");
+  assert.match((await validate(mod)).text, /Unsupported project entry/);
+});
+test("Core rejects underscores and unsafe DLL names before runtime checks", async (t) => {
+  const { mod } = setup(t);
+  rmSync(join(mod, "pack"), { recursive: true });
+  const root = join(mod, "modder");
+  mkdirSync(root);
+  writeFileSync(join(root, "X.cs"), "");
+  for (const [field, value] of [
+    ["id", "mint_ping"],
+    ["entry_dll", "../X.dll"],
+    ["version", "1.2.x"],
+    ["author", " "],
+    ["description", ""],
+    ["dependencies", {}],
+  ]) {
+    writeFileSync(
+      join(root, "manifest.json"),
+      JSON.stringify({
+        id: "mint-ping",
+        entry_dll: "X.dll",
+        version: "1.0.0",
+        name: "X",
+        author: "X",
+        description: "X",
+        [field]: value,
+      }),
+    );
+    assert.match(
+      (await validate(mod)).text,
+      new RegExp("Invalid manifest field: " + field),
+    );
+  }
+});
+test("invalid language JSON blocks validation and external packs survive name conflicts", async (t) => {
+  const { mod, save, target, packRoot } = setup(t);
+  const locale = join(mod, "pack", "Content", "Localization");
+  mkdirSync(locale, { recursive: true });
+  const file = join(locale, "en-US.json");
+  writeFileSync(file, "{");
+  assert.match((await validate(mod)).text, /FAIL: .*en-US.json/);
+  writeFileSync(file, '{"UI":{"Play":"Mint"}}');
+  assert.ok((await validate(mod)).ok);
+  mkdirSync(join(packRoot, "my_pack"), { recursive: true });
+  writeFileSync(target, "external");
+  await assert.rejects(
+    install(mod, "install", { save }),
+    /Install target occupied/,
   );
-  const other = join(tmlRoot, "Sunset.tmod");
-  writeFileSync(other, bytes);
-  const result = await s.install("your_mods/coast");
-  assertFail(result);
-  assert.equal(result.details.reason, "INSTALL_CONFLICT");
-  assert.match(result.content, /Internal name taken: Sunset\.tmod/);
-  assert.match(
-    result.content,
-    /NEXT: Compare .*unique internal name.*validate_mod to rebuild.*Retry installation only if validation passes/i,
-  );
-  assert.match(result.content, /renaming .*\.tmod.*does not/i);
-  assert.deepEqual(readFileSync(other), bytes);
-  assert.deepEqual(readdirSync(tmlRoot), ["Sunset.tmod"]);
+  assert.equal(readFileSync(target, "utf8"), "external");
   assert.ok(!existsSync(join(mod, ".pi-mod.json")));
 });

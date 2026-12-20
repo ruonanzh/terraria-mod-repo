@@ -90,7 +90,7 @@ test("register and execute path and runtime tools in an isolated workspace", (t)
     );
   }
   assert.match(
-    tool("runtime-install", "install_runtime", { target: "tml" }),
-    /1281930/,
+    tool("runtime-install", "install_runtime", { target: "modder" }),
+    /modder/i,
   );
 });

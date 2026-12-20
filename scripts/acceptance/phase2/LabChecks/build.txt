@@ -1,3 +1,0 @@
-displayName = Lab Checks
-author = Lab
-version = 1.0

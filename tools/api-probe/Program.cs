@@ -180,6 +180,7 @@ static class ApiProbe
                 foreach (var t in dc.TypeSystem.MainModule.TypeDefinitions)
                 {
                     if (res.Count >= max) break;
+                    if (!Visible(dll, t)) continue;
                     var n = t.Name;
                     if (n.Equals(w, StringComparison.Ordinal)) continue;
                     if (n.IndexOf(w, StringComparison.OrdinalIgnoreCase) >= 0 || w.IndexOf(n, StringComparison.OrdinalIgnoreCase) >= 0
@@ -423,15 +424,24 @@ static class ApiProbe
         return direct;
     }
 
+    static bool Visible(string dll, IEntity entity)
+    {
+        if (Path.GetFileName(dll) != "TerrariaModder.Core.dll") return true;
+        for (; entity != null; entity = entity.DeclaringTypeDefinition)
+            if (entity.Accessibility != Accessibility.Public) return false;
+        return true;
+    }
+
     static List<string> Search(string dll, CSharpDecompiler dc, string target, int offset)
     {
         var t = target ?? "";
         var hits = new List<string>();
         foreach (var type in dc.TypeSystem.MainModule.TypeDefinitions)
         {
+            if (!Visible(dll, type)) continue;
             if (type.FullName.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0) hits.Add($"TYPE  {type.FullName}");
             foreach (var m in type.Members)
-                if (m.Name.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0)
+                if (Visible(dll, m) && m.Name.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0)
                     hits.Add($"  {KindName(m.SymbolKind)} {type.FullName}.{m.Name}");
         }
         if (hits.Count == 0) return new List<string>();
@@ -448,11 +458,11 @@ static class ApiProbe
     static List<string> Members(string dll, CSharpDecompiler dc, string target)
     {
         var type = FindType(dc, target);
-        if (type == null) return new List<string>();
+        if (type == null || !Visible(dll, type)) return new List<string>();
         var outp = new List<string> { $"## {Path.GetFileName(dll)} - members of {type.FullName}" };
         var bases = type.DirectBaseTypes.Where(b => b.Kind != TypeKind.Unknown).Select(b => b.FullName);
         outp.Add($"  base: {string.Join(", ", bases)}");
-        outp.AddRange(type.Members.Select(Sig).Select(s => "  " + s));
+        outp.AddRange(type.Members.Where(m => Visible(dll, m)).Select(Sig).Select(s => "  " + s));
         return outp;
     }
 

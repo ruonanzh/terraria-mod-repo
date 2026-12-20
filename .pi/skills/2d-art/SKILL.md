@@ -60,7 +60,7 @@ Keep the previous valid result until the revision passes.
 Package only approved game files. Keep comparisons and working files in `.preview/`.
 
 - For a vanilla Resource Pack, match the original key, case and dimensions under `pack/Content/`.
-- For a new texture or custom drawing, put the PNG under `src/<InternalName>/`. Verify the tModLoader texture binding in code.
+- For a new texture or custom drawing, put the PNG under `modder/assets/`. Verify the texture path in code.
 
 For a new or changed item that uses a vanilla texture directly, follow [item art](../2d-item/SKILL.md).
 Use only the files returned for the selected design.

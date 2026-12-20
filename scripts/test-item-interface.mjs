@@ -70,13 +70,9 @@ test("offline item delivery uses actual registration and world settings", async 
     });
     assert.equal(details.ok, true);
     const text = content[0].text;
-    assert.ok(
-      text.includes(
-        "DrawAnimationVertical(" + details.animation.ticksPerFrame + ", 8)",
-      ),
-    );
-    assert.equal(text.includes("AnimatesAsSoul"), world);
-    assert.equal(text.includes("world drop stays static"), !world);
+    assert.ok(text.includes(details.animation.ticksPerFrame + " ticks per frame"));
+    assert.ok(text.includes("8 frames"));
+    assert.doesNotMatch(text, /tModLoader|AnimatesAsSoul/);
     assert.doesNotMatch(text, /Send the animation preview/);
     for (const key of ["output", "preview", "card"])
       assert.ok(text.includes(details[key]), key);

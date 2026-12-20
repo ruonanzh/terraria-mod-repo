@@ -1,3 +1,0 @@
-displayName = Dirt to Clay
-author = Terraria Workshop Lab
-version = 1.0

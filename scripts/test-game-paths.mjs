@@ -38,7 +38,8 @@ for (const mode of ["same", "split", "vanilla"])
       );
       return dir;
     }
-    const game = app(a, 105600, "Terraria", "Terraria.exe");
+    const game = app(b, 105600, "Terraria", "Terraria.exe");
+    mkdirSync(join(a, "steamapps"), { recursive: true });
     writeFileSync(
       join(a, "steamapps/libraryfolders.vdf"),
       '"path" "' + b + '"',
@@ -55,9 +56,9 @@ for (const mode of ["same", "split", "vanilla"])
     assert.equal(p.gameDir, game);
     assert.equal(p.gameBuild, "42");
     assert.equal(p.gameVersion, "1.4.6.2");
-    if (tml) assert.equal(p.tmlBranch, "stable");
-    assert.equal(p.tmlDir, tml);
-    assert.equal(p.modInstallDir, undefined);
+    assert.equal(p.tmlBranch, undefined);
+    assert.equal(p.tmlDir, undefined);
+    assert.equal(p.modInstallDir, p.packRoot);
     assert.equal(p.packRoot, join(opts.save, "ResourcePacks"));
     assert.ok(!existsSync(opts.save));
     const before = readFileSync(state);
@@ -67,7 +68,7 @@ for (const mode of ["same", "split", "vanilla"])
     const manual = app(join(cwd, "c"), 105600, "Manual game", "Terraria.exe");
     assert.equal(paths(cwd, "set", { gameDir: manual }, opts).ok, true);
     assert.equal(readPaths(cwd).gameDir, manual);
-    assert.equal(readPaths(cwd).tmlDir, tml);
+    assert.equal(readPaths(cwd).tmlDir, undefined);
     assert.match(paths(cwd, "set", { gameDir: cwd }, opts).text, /WARN/);
   });
 
@@ -87,11 +88,7 @@ test("blank inputs never check remembered paths or record fallback directories",
   const cached = JSON.stringify({ gameDir: f.game });
   writeFileSync(f.state, cached);
   for (const blank of ["", " \t"]) {
-    for (const arg of [
-      { gameDir: blank },
-      { tmlDir: blank },
-      { gameDir: f.game, tmlDir: blank },
-    ]) {
+    for (const arg of [{ gameDir: blank }]) {
       for (const mode of ["check", "set"])
         assert.throws(
           () => paths(f.root, mode, arg, f.opts),
@@ -161,8 +158,26 @@ test("fallback identifies each invalid directory by product", (t) => {
   const loader = join(f.root, "steamapps/common/tModLoader");
   mkdirSync(loader);
   writeFileSync(join(loader, "tModLoader.dll"), "");
-  const result = paths(f.root, "set", { gameDir: "bad", tmlDir: "bad" }, f.opts);
+  const result = paths(f.root, "set", { gameDir: "bad" }, f.opts);
   assert.match(result.text, /^PASS:/);
-  for (const product of ["Terraria", "tModLoader"])
-    assert.ok(result.text.includes("WARN: The supplied path for " + product + " is invalid."));
+  for (const product of ["Terraria"])
+    assert.ok(
+      result.text.includes(
+        "WARN: The supplied path for " + product + " is invalid.",
+      ),
+    );
+});
+
+test("ignore legacy loader state and readiness", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "legacy-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  writeFileSync(
+    join(cwd, ".gamer-agent.local.json"),
+    JSON.stringify({
+      tmlDir: cwd,
+      runtime: { target: "tml", ready: true },
+      other: true,
+    }),
+  );
+  assert.deepEqual(readPaths(cwd), { other: true });
 });

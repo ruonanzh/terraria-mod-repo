@@ -10,7 +10,7 @@ A mod page is one HTML file that the player reads. Use `how-to-speak` for its la
 ## Three page jobs
 
 - Explain a game mechanic or value.
-- Present a design before implementation.
+- Present a design before implementation. For code mods, include the runtime, isolated saves and how to disable the effect.
 - Summarize what an implemented mod changes.
 
 Do not mix these states on one page. Label a proposal as not implemented. Label a result as implemented.

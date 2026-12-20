@@ -2,7 +2,7 @@
 
 ## Terms
 
-Use Resource Packs for the vanilla list and Mods for tModLoader packages. Preserve identifiers such as UI.ResourcePacks and DirtBlock.
+Use Resource Packs for vanilla replacements and TerrariaModder for code mods. Preserve identifiers such as UI.ResourcePacks and DirtBlock.
 
 Use "static image" or "static images" for artwork without animation. Avoid "still image" and "still" as an art noun.
 Use "frame" for one image in an animation. Keep literals such as `type=static` intact.

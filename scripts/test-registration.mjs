@@ -32,6 +32,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "install_mod",
     "install_runtime",
     "process_2d_asset",
+    "run_mod",
     "set_game_dir",
     "try_set_game_dir",
     "validate_mod",
@@ -49,15 +50,13 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "2d-static",
     "2d-tile",
     "2d-town-npc",
-    "buff",
     "how-to-speak",
-    "item",
     "localization",
     "mod-creator",
     "mod-installer",
     "mod-page",
-    "recipe",
     "setup-workspace",
+    "terraria-modder",
   ]);
   for (const name of skills)
     assert.ok(
@@ -88,7 +87,7 @@ test("setup checks paths before the selected runtime and rechecks after guidance
   );
   assert.match(text, /wait for its result/i);
   assert.match(text, /Repeat the affected checks after a change or a failed lookup/i);
-  assert.match(text, /pack[\s\S]*tml[\s\S]*code/);
+  assert.match(text, /pack[\s\S]*modder[\s\S]*code/);
 });
 
 test("creation separates questions, proposals, implementation and game evidence", () => {
@@ -98,12 +97,12 @@ test("creation separates questions, proposals, implementation and game evidence"
   assert.match(text, /disposable proposal images locally under the bound project's `\.preview\/`/i);
   assert.match(
     text,
-    /Until confirmation, prohibit paid generation, implementation, writes to `pack\/` or `src\/`, and installation/i,
+    /Until confirmation, prohibit paid generation, implementation, writes to `pack\/` or `modder\/`, and installation/i,
   );
   assert.match(text, /Run `validate_mod` again\. Repeat the failed probe/i);
   assert.match(text, /save and load paths/i);
-  assert.match(text, /recipe 7[\s\S]*world/);
-  assert.match(text, /never start tModLoader to test a vanilla pack/i);
+  assert.match(text, /run_mod[\s\S]*world/);
+  assert.match(text, /never start TerrariaModder to test a vanilla pack/i);
 });
 
 test("installation distinguishes loader counts, project identity and behavior after removal", () => {
@@ -159,4 +158,9 @@ test("asset replies distinguish evidence, source paths and preview targets", () 
   assert.match(reply, /numeric build/i);
   assert.match(reply, /fallback behavior/i);
   assert.match(skill("mod-creator"), /tableKey/);
+});
+
+test("Game Helper cannot launch a mod through additionalTools", () => {
+  const { additionalTools } = JSON.parse(readFileSync("mod-repo.json", "utf8"));
+  assert.ok(!additionalTools.includes("run_mod"));
 });

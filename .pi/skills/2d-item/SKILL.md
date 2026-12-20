@@ -93,50 +93,12 @@ Call `generate_2d_asset` after paid confirmation.
 {"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
 ```
 
-## Integrate item art into tModLoader
+## Integrate item art
 
-Use the finished PNG as the item's texture.
-By default, place the PNG beside the ModItem class with the same name.
-
-### Static icon
-
-A single static icon needs no animation registration.
-
-### Animated icon
-
-Register the animation in `SetStaticDefaults()`.
-Use the frame count and ticks per frame from the finished animation.
-
-For example, for an eight-frame animation with 15 ticks per frame:
-
-```csharp
-public override void SetStaticDefaults()
-{
-    Main.RegisterItemAnimation(Type, new DrawAnimationVertical(15, 8));
-    ItemID.Sets.AnimatesAsSoul[Type] = true;
-}
-```
-
-The first line animates the inventory icon.
-The second line also plays the animation when the item is on the ground.
-Omit the second line if the player wants a static ground sprite.
-
-### Food
-
-For a three-row food texture, register the three states in `SetStaticDefaults()`.
-
-```csharp
-public override void SetStaticDefaults()
-{
-    ItemID.Sets.IsFood[Type] = true;
-    Main.RegisterItemAnimation(Type, new DrawAnimationVertical(int.MaxValue, 3));
-}
-```
-
-The three rows represent the inventory icon, held food and plated food.
-`int.MaxValue` keeps the inventory icon on the first frame.
-
-Use `Item.DefaultToFood()` in `SetDefaults()` to configure the eating behavior and buff.
+Use the exact vanilla key under `pack/Content/Images/` for a replacement.
+Keep the original frame count and ticks per frame. Check inventory, held and dropped views.
+For a code mod, put custom PNGs under `modder/assets/`. Verify the asset path in the running client.
+An animated preview alone does not change playback in the game.
 
 ## Deliver the design card
 

@@ -1,3 +1,0 @@
-displayName = LabObserver
-author = Lab
-version = 0.1

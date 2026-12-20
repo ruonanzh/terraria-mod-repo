@@ -1,0 +1,76 @@
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
+import { project, toolFailure } from "../lib/mod-artifacts.ts";
+import { launch, report } from "../lib/modder-run.ts";
+import { truncate } from "../lib/tool-output.ts";
+
+export default function register(pi: ExtensionAPI) {
+  pi.registerTool({
+    name: "run_mod",
+    label: "run mod",
+    description:
+      "Start offline Terraria on Apple Silicon with separate saves. Supply source and the complete modDirs list for start. Use [] for Core alone. Use runId for status or logs. This tool does not install mods or stop processes.",
+    promptSnippet: "Launch a selected set of code mods or inspect a run by ID",
+    promptGuidelines: [
+      "Use run_mod with action=start only when the player requests a launch. Confirm which code mods to run.",
+      "Use run_mod with action=status to check loading. Verify gameplay separately.",
+    ],
+    parameters: Type.Object(
+      {
+        action: Type.Union([
+          Type.Literal("start"),
+          Type.Literal("status"),
+          Type.Literal("logs"),
+        ]),
+        source: Type.Optional(
+          Type.Union([Type.Literal("validated"), Type.Literal("installed")]),
+        ),
+        modDirs: Type.Optional(Type.Array(Type.String())),
+        runId: Type.Optional(Type.String()),
+      },
+      { additionalProperties: false },
+    ),
+    async execute(_id, p, _signal, _update, ctx) {
+      const start = p.action === "start";
+      if (
+        Object.keys(p).some(
+          (key) => !["action", "modDirs", "source", "runId"].includes(key),
+        ) ||
+        (start
+          ? !Array.isArray(p.modDirs) ||
+            !["validated", "installed"].includes(p.source ?? "") ||
+            p.runId !== undefined
+          : !["status", "logs"].includes(p.action) ||
+            !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(
+              p.runId ?? "",
+            ) ||
+            p.modDirs !== undefined ||
+            p.source !== undefined)
+      )
+        throw new Error(
+          "INVALID_RUN: Supply source and modDirs for start or runId for status and logs.",
+        );
+      const projects = p.modDirs?.map((dir) => project(ctx.cwd, dir)) ?? [];
+      let text: string;
+      try {
+        const r = start
+          ? await launch(ctx.cwd, projects, p.source!)
+          : await report(p.runId!);
+        const summary = `runId=${r.id} process=${r.process} selected=${JSON.stringify(r.mods)} observed=${JSON.stringify(r.observed)} gameplay=unverified`;
+        text = r.loaded
+          ? `PASS: Load confirmed. ${summary}`
+          : r.process === "running" && !r.complete
+            ? `PARTIAL: Load pending. ${summary}\nNEXT: Check run_mod status.`
+            : `FAIL: Load unconfirmed. ${summary}\nNEXT: Inspect this run with run_mod logs.`;
+        if (p.action === "logs") text += "\n" + r.logs;
+      } catch (e) {
+        toolFailure(e);
+        text = `FAIL: ${String(e)}\nNEXT: Check the run ID, runtime, selected copies and save directory. Close the previous client before starting another run.`;
+      }
+      return {
+        content: [{ type: "text" as const, text: truncate(text) }],
+        details: { ok: text.startsWith("PASS:") },
+      };
+    },
+  });
+}
