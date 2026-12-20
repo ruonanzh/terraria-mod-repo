@@ -1,0 +1,9 @@
+{
+  "id": "mint-blade",
+  "name": "Mint Blade",
+  "version": "1.0.0",
+  "author": "Local",
+  "description": "Craft a Mint Blade by hand with seven Dirt Blocks.",
+  "entry_dll": "MintBlade.dll",
+  "multiplayer": "required"
+}

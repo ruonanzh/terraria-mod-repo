@@ -1,0 +1,9 @@
+{
+  "id": "clay-recipe",
+  "name": "Clay Recipe",
+  "version": "1.0.0",
+  "author": "Local",
+  "description": "Craft one Clay Block by hand with seven Dirt Blocks.",
+  "entry_dll": "ClayRecipe.dll",
+  "multiplayer": "required"
+}

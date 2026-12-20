@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { assess, runtime } from "../.pi/lib/runtime.ts";
 import { paths, readPaths, savePaths } from "../.pi/lib/game-paths.ts";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 test("direct builds require matching .NET runtime, vanilla has no tML dependency", () => {
@@ -142,4 +142,18 @@ test("missing or incompatible macOS inputs never trigger source downloads", asyn
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const { prepareModder } = await import("../.pi/lib/modder-runtime.ts");
   await assert.rejects(prepareModder(cwd, "dotnet"), /MODDER_PLATFORM/);
+});
+
+test("runtime and both fork references agree on a revision beyond the recipe-only failure", () => {
+  const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+  const source = read(".pi/lib/modder-runtime.ts");
+  const commit = source.match(/const commit = "([a-f0-9]{40})"/)?.[1];
+  const archive = source.match(/const archiveSHA =\s*"([a-f0-9]{64})"/)?.[1];
+  assert.ok(commit && archive);
+  assert.notEqual(commit, "4717e96138b435ae0f49074d83f49968fe3df529");
+  assert.notEqual(archive, "9a6ec280187b8cf18e53a89f880c6ebfc7d194d433e09c3ca6b78899f85ddb5a");
+  for (const file of ["docs/modder.md", "THIRD_PARTY_LICENSES.md"]) {
+    const link = read(file).match(/https:\/\/github\.com\/ruonanzh\/terraria-modder\/tree\/([a-f0-9]+)\)/);
+    assert.equal(link?.[1], commit, file);
+  }
 });

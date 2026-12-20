@@ -46,7 +46,7 @@ Distinguish vanilla results from Workshop results. A preview can be enlarged. Us
 
 ## Implement the confirmed proposal
 
-1. Adapt the closest example from `reference/example_mod/`. For a resource pack, use `resource_pack` and write `pack/pack.json` and changed files under `pack/Content/`. For a code mod, follow [TerrariaModder](../terraria-modder/SKILL.md) and [runtime notes](../../../docs/modder.md). Adapt `mint_ping` under `modder/`.
+1. Adapt the closest example from `reference/example_mod/`. For a resource pack, use `resource_pack` and write `pack/pack.json` and changed files under `pack/Content/`. For a code mod, follow [TerrariaModder](../terraria-modder/SKILL.md) and [runtime notes](../../../docs/modder.md). For a new item or weapon, follow [Item](../item/SKILL.md). For crafting, follow [Recipe](../recipe/SKILL.md). Adapt `mint_ping` for overlays.
 2. Implement in the bound mod directory. Copy shared arrays or nested resources before changing them for one owner. For persisted changes, trace the save and load paths. Preserve existing save IDs when extending a mod. Keep the internal name stable when changing the display name.
 3. Run `validate_mod` on the mod directory. Fix reported issues and repeat until it passes. A skipped build is incomplete.
 

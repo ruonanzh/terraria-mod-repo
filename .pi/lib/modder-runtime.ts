@@ -20,9 +20,9 @@ import { join, dirname } from "node:path";
 import { readPaths } from "./game-paths.ts";
 
 const run = promisify(execFile);
-const commit = "4717e96138b435ae0f49074d83f49968fe3df529";
+const commit = "dafc8a6c8f35ccd2025288880e6b763a1da41fa3";
 const archiveSHA =
-  "9a6ec280187b8cf18e53a89f880c6ebfc7d194d433e09c3ca6b78899f85ddb5a";
+  "98a55ee37edf6e0217a2f4445fedb9ec5870429ad52b2ede6c5d464621a787ae";
 const harmonySHA =
   "d64592e53090464559fce48612c9ca7c8dc73113841376b7aa3455f46fc5d579";
 const digest = (file: string) =>

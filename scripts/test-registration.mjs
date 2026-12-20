@@ -51,10 +51,12 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "2d-tile",
     "2d-town-npc",
     "how-to-speak",
+    "item",
     "localization",
     "mod-creator",
     "mod-installer",
     "mod-page",
+    "recipe",
     "setup-workspace",
     "terraria-modder",
   ]);
