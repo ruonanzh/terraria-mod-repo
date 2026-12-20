@@ -63,9 +63,9 @@ export default function register(pi: ExtensionAPI) {
         limit: Type.Optional(
           Type.Integer({
             minimum: 1,
-            maximum: 500,
+            maximum: Number.MAX_SAFE_INTEGER,
             description:
-              "Maximum matches for search or strings, groups for references, or body lines for members, decompile or il. Headers do not count. Defaults to 200. Output limits may shorten a page.",
+              "Maximum matches for search or strings, groups for references, or body lines for members, decompile or il. Headers do not count. Defaults to 200. The 48,000-byte output limit may shorten a page.",
           }),
         ),
         offset: Type.Optional(

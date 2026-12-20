@@ -36,48 +36,45 @@ test("resumed search merges shared context and ends on an exact page", async (t)
   ]);
 });
 
-for (const [budget, padding] of [
-  ["lines", ""],
-  ["bytes", "\u754c".repeat(400)],
+for (const [scenario, padding] of [
+  ["with more than 200 context and hit lines", ""],
+  ["at the byte limit", "\u754c".repeat(400)],
 ]) {
-  test(
-    "search resumes after visible hits within the " + budget + " budget",
-    async (t) => {
-      const hits = Array.from(
-        { length: padding ? 45 : 80 },
-        (_, i) => "hit " + i + padding,
+  test("search returns consecutive hits " + scenario, async (t) => {
+    const hits = Array.from(
+      { length: padding ? 45 : 80 },
+      (_, i) => "hit " + i + padding,
+    );
+    const source = hits.map((hit) => "before\n" + hit + "\nafter").join("\n");
+    const dir = await fixture(t, "Player.cs", source);
+    let offset = 0;
+    while (offset < hits.length) {
+      const page = await searchCode(
+        dir,
+        "hit",
+        80,
+        1,
+        undefined,
+        offset,
+        prefix,
       );
-      const source = hits.map((hit) => "before\n" + hit + "\nafter").join("\n");
-      const dir = await fixture(t, "Player.cs", source);
-      let offset = 0;
-      while (offset < hits.length) {
-        const page = await searchCode(
-          dir,
-          "hit",
-          80,
-          1,
-          undefined,
-          offset,
-          prefix,
+      const output = prefix + page;
+      if (!padding) assert.ok(output.split("\n").length > 200);
+      assert.ok(Buffer.byteLength(output) <= 48000);
+      const shown = [...page.matchAll(/^\d+: (.*)$/gm)].map((m) => m[1]);
+      assert.ok(shown.length > 0);
+      assert.deepEqual(shown, hits.slice(offset, offset + shown.length));
+      offset += shown.length;
+      if (offset < hits.length) {
+        assert.equal(
+          page.split("\n").at(-1),
+          "Next page: offset=" + offset + ".",
         );
-        const output = prefix + page;
-        assert.ok(output.split("\n").length <= 200);
-        assert.ok(Buffer.byteLength(output) <= 48000);
-        const shown = [...page.matchAll(/^\d+: (.*)$/gm)].map((m) => m[1]);
-        assert.ok(shown.length > 0);
-        assert.deepEqual(shown, hits.slice(offset, offset + shown.length));
-        offset += shown.length;
-        if (offset < hits.length) {
-          assert.equal(
-            page.split("\n").at(-1),
-            "Next page: offset=" + offset + ".",
-          );
-        } else {
-          assert.doesNotMatch(page, /Next page/);
-        }
+      } else {
+        assert.doesNotMatch(page, /Next page/);
       }
-    },
-  );
+    }
+  });
 }
 
 test("one oversized hit still advances to the next hit", async (t) => {

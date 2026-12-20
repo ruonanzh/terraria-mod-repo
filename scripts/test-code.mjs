@@ -13,7 +13,7 @@ test("code inspection distinguishes search and method limits", async () => {
   const fields = tool.parameters.properties ?? tool.parameters;
   assert.equal(
     (fields.limit.inner ?? fields.limit).description,
-    "Maximum matches for search (default 50) or body lines for type and body (default 200). Headers do not count. Output limits may shorten a page.",
+    "Maximum matches for search (default 50) or body lines for type and body (default 200). Headers do not count. The 48,000-byte output limit may shorten a page.",
   );
   assert.ok(fields.context);
   const context = fields.context.inner ?? fields.context;
@@ -278,14 +278,14 @@ test("takeCapped separates the end of a list from a cut list", () => {
   assert.equal(more.hits.at(-1), 49);
 });
 
-test("searchHeader says when the list was cut", () => {
+test("searchHeader reports only this page", () => {
   assert.equal(
-    searchHeader("Item", 12, 4, false),
+    searchHeader("Item", 12, 4),
     '# search "Item": 12 match(es) in 4 file(s)',
   );
   assert.equal(
-    searchHeader("Item", 50, 37, true),
-    '# search "Item": 50 match(es) in 37 file(s) - capped at 50 hits, so more may match',
+    searchHeader("Item", 50, 37),
+    '# search "Item": 50 match(es) in 37 file(s)',
   );
 });
 
@@ -311,11 +311,11 @@ test("searchTree reports one hit past the limit, so the caller can tell", async 
     writeFileSync(join(dir, "Game", "A.cs"), "hit\nhit\nhit\n");
     writeFileSync(join(dir, "Game", "B.cs"), "hit\nhit\n");
 
-    const cut = takeCapped(await searchTree(dir, "hit", 5), 4);
+    const cut = takeCapped((await searchTree(dir, "hit", 5)).hits, 4);
     assert.equal(cut.hits.length, 4);
     assert.equal(cut.capped, true);
 
-    const whole = takeCapped(await searchTree(dir, "hit", 6), 6);
+    const whole = takeCapped((await searchTree(dir, "hit", 6)).hits, 6);
     assert.equal(whole.hits.length, 5);
     assert.equal(whole.capped, false);
   } finally {
@@ -374,7 +374,8 @@ test("code search returns readable absolute paths and merges overlapping context
     ),
   );
   const capped = await searchCode(dir, "hit", 1, 1);
-  assert.match(capped, /capped at 1 hits/);
+  assert.doesNotMatch(capped, /capped/);
+  assert.ok(capped.endsWith("Next page: offset=1."));
   assert.equal(capped.match(/^\d+:/gm).length, 1);
   assert.doesNotMatch(capped, /second file/);
 });

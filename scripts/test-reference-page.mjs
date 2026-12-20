@@ -67,3 +67,26 @@ for (const padding of ["", "x".repeat(500)]) {
     },
   );
 }
+
+test("past the last reference group differs from an unused member", () => {
+  const past = page([], 7, 10);
+  assert.ok(past.endsWith("next_offset=none\nNo more results at offset=10."));
+  assert.doesNotMatch(page([], 0, 10), /No more results/);
+});
+
+test("an oversized reference group keeps its count, target and continuation", () => {
+  const positions = Array.from(
+    { length: 8000 },
+    (_, i) => "IL_" + i.toString(16).toUpperCase().padStart(4, "0"),
+  ).join(",");
+  const text = "CALL method count=8000 " + positions + " -> METHOD target";
+  const output = "PASS: " + page([{ text, sites: 8000 }], 2);
+  assert.ok(Buffer.byteLength(output) <= 48000);
+  assert.ok(output.includes("count=8000 IL_0000,IL_0001"));
+  assert.ok(output.includes(" -> METHOD target"));
+  assert.ok(
+    output.endsWith(
+      "NOTE: IL offsets for this group were truncated to fit the output limit.\nNext page: offset=1.",
+    ),
+  );
+});

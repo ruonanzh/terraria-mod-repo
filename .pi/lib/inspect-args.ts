@@ -55,7 +55,12 @@ export function validateInspectArgs(kind: "api" | "code", q: unknown): void {
     )
       invalid(`${key} must be an integer from ${min} to ${max}.`);
   }
-  integer("limit", 1, 500);
+  const { limit } = args;
+  if (
+    limit !== undefined &&
+    (typeof limit !== "number" || !Number.isSafeInteger(limit) || limit < 1)
+  )
+    invalid("limit must be a positive safe integer.");
   if (
     kind === "code" &&
     (action === "status" || action === "dump") &&

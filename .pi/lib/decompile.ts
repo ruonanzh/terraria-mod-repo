@@ -126,7 +126,7 @@ export function referencePage(
     offset,
     rows.length,
     offset + rows.length < total,
-    (shown, capped) => {
+    (shown, capped, compact) => {
       const visible = rows.slice(0, shown);
       const sites = visible.reduce((sum, row) => sum + row.sites, 0);
       const next = capped ? offset + shown : "none";
@@ -142,6 +142,29 @@ export function referencePage(
         lines.push(
           "NOTE: Zero static references do not prove the member is unused.",
         );
+      else if (offset >= total)
+        lines.push(`No more results at offset=${offset}.`);
+      else if (compact) {
+        // A single group exceeds the page. Keep whole offsets and both signatures.
+        const row = lines.pop()!;
+        const note =
+          "NOTE: IL offsets for this group were truncated to fit the output limit.";
+        const tail = capped ? `\nNext page: offset=${next}.` : "";
+        const available =
+          48000 -
+          Buffer.byteLength("PASS: " + lines.join("\n") + "\n\n" + note + tail);
+        lines.push(
+          row.replace(/IL_[0-9A-F]+(?:,IL_[0-9A-F]+)+/, (positions) => {
+            const end =
+              available - (Buffer.byteLength(row) - positions.length) - 4;
+            return (
+              positions.slice(0, Math.max(0, positions.lastIndexOf(",", end))) +
+              ",..."
+            );
+          }),
+          note,
+        );
+      }
       return lines.join("\n");
     },
     "PASS: ",
@@ -239,12 +262,10 @@ export async function inspect(
     )
       throw Error("Invalid API action");
     const paged = action === "search" || action === "strings";
-    // Search and strings include a header and CLI hint. Body pages need one lookahead line.
-    const probeLimit = paged
-      ? 502
-      : action === "references"
-        ? limit
-        : limit + 1;
+    // Even empty lines need a separator. Bound the probe request before converting to Int32.
+    const capacity = Math.min(limit, 48000);
+    const probeLimit =
+      paged || action === "references" ? capacity : capacity + 1;
     const args = [
       "--action",
       action,
@@ -317,7 +338,9 @@ export async function inspect(
       if (!match) throw Error("Invalid probe page header");
       remaining = Math.max(0, Number(match[1]) - offset);
     }
-    const count = Math.min(limit, rows.length, remaining);
+    if (offset > 0 && remaining === 0)
+      return [label, header, `No more results at offset=${offset}.`].join("\n");
+    const count = Math.min(capacity, rows.length, remaining);
     // The API already limits body rows. Only the byte budget can shorten a page.
     return inspectPage(
       offset,
@@ -442,7 +465,11 @@ export async function inspect(
   }
   const lines = body.split(/\r?\n/);
   if (lines.at(-1) === "") lines.pop();
-  const count = Math.min(limit, Math.max(0, lines.length - offset));
+  if (offset > 0 && offset >= lines.length)
+    return (
+      header + title + ` offset=${offset}\nNo more results at offset=${offset}.`
+    );
+  const count = Math.min(limit, lines.length - offset);
   return inspectPage(
     offset,
     count,
@@ -568,19 +595,20 @@ export async function searchTree(
   signal?: AbortSignal,
   context = 0,
   offset = 0,
-): Promise<TreeHit[]> {
+) {
   const needle = query.toLowerCase();
   const hits: TreeHit[] = [];
+  let skipped = 0;
   const files = listTree(dir);
   for (const rel of files) {
     signal?.throwIfAborted();
     if (rel.toLowerCase().includes(needle)) {
-      if (offset > 0) {
-        offset--;
+      if (skipped < offset) {
+        skipped++;
         continue;
       }
       hits.push({ file: rel, line: 0, text: "" });
-      if (hits.length >= limit) return hits;
+      if (hits.length >= limit) return { hits, skipped };
     }
   }
   for (const rel of files) {
@@ -589,8 +617,8 @@ export async function searchTree(
     if (lines.at(-1) === "") lines.pop();
     for (let i = 0; i < lines.length; i++) {
       if (!lines[i].toLowerCase().includes(needle)) continue;
-      if (offset > 0) {
-        offset--;
+      if (skipped < offset) {
+        skipped++;
         continue;
       }
       const hit: TreeHit = {
@@ -606,10 +634,10 @@ export async function searchTree(
         };
       }
       hits.push(hit);
-      if (hits.length >= limit) return hits;
+      if (hits.length >= limit) return { hits, skipped };
     }
   }
-  return hits;
+  return { hits, skipped };
 }
 
 /** Group by absolute path. Context never consumes a hit or repeats overlapping lines. */
@@ -622,17 +650,27 @@ export async function searchCode(
   offset = 0,
   prefix = "",
 ): Promise<string> {
-  const { hits, capped } = takeCapped(
-    await searchTree(dir, target, limit + 1, signal, context, offset),
-    limit,
+  // Each hit needs at least "\n1: " or a longer path line, even without context.
+  const capacity = Math.min(limit, Math.floor(48000 / 4));
+  const page = await searchTree(
+    dir,
+    target,
+    capacity + 1,
+    signal,
+    context,
+    offset,
   );
+  if (!page.hits.length && page.skipped)
+    return `No more results at offset=${offset}.`;
+  const { hits, capped } = takeCapped(page.hits, capacity);
   return inspectPage(
     offset,
     hits.length,
     capped,
-    (shown, cut, compact) =>
-      renderSearch(dir, target, hits.slice(0, shown), cut, compact),
+    (shown, _cut, compact) =>
+      renderSearch(dir, target, hits.slice(0, shown), compact),
     prefix,
+    Infinity,
   );
 }
 
@@ -640,7 +678,6 @@ function renderSearch(
   dir: string,
   target: string,
   hits: TreeHit[],
-  capped: boolean,
   compact = false,
 ): string {
   const files = new Map<string, Map<number, string>>();
@@ -660,9 +697,7 @@ function renderSearch(
     }
     rows.set(hit.line, hit.line + ": " + hit.text);
   }
-  const output = [
-    searchHeader(target, hits.length, files.size, capped, hits.length),
-  ];
+  const output = [searchHeader(target, hits.length, files.size)];
   if (!hits.length) output.push("0 matches");
   for (const [file, rows] of files) {
     output.push("Path: " + resolve(dir, file), ...rows.values());
@@ -686,11 +721,8 @@ export function searchHeader(
   target: string,
   matches: number,
   files: number,
-  capped: boolean,
-  limit = 50,
 ): string {
-  const cut = capped ? ` - capped at ${limit} hits, so more may match` : "";
-  return `# search "${target}": ${matches} match(es) in ${files} file(s)${cut}`;
+  return `# search "${target}": ${matches} match(es) in ${files} file(s)`;
 }
 
 /** First line of one member's bodies. */

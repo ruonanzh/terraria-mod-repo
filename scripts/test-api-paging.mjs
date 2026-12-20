@@ -76,5 +76,6 @@ test("members keeps the title at the maximum offset without wrapping", async () 
     await query("members", 5, 2147483647, "Terraria.Player")
   ).split("\n");
   assert.match(lines[1], /members of Terraria\.Player/);
-  assert.equal(lines.length, 2);
+  assert.equal(lines.length, 3);
+  assert.equal(lines[2], "No more results at offset=2147483647.");
 });

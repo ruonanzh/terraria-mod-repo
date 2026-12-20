@@ -50,11 +50,22 @@ for (const register of [registerApi, registerCode]) {
   });
 
   test(tool.name + " checks integer ranges", async () => {
-    for (const limit of [0, 501, 1.5]) {
-      await assert.rejects(
-        execute({ ...search, limit }),
-        /INVALID_ARGUMENT: limit must be an integer from 1 to 500\./,
-      );
+    const fields = tool.parameters.properties ?? tool.parameters;
+    assert.equal(
+      (fields.limit.inner ?? fields.limit).maximum,
+      Number.MAX_SAFE_INTEGER,
+    );
+    for (const limit of [
+      0,
+      -1,
+      1.5,
+      "1",
+      Infinity,
+      Number.MAX_SAFE_INTEGER + 1,
+    ]) {
+      await assert.rejects(execute({ ...search, limit }), {
+        message: "INVALID_ARGUMENT: limit must be a positive safe integer.",
+      });
     }
     for (const offset of [-1, 1.5, 2147483648]) {
       await assert.rejects(
@@ -128,6 +139,8 @@ for (const register of [registerApi, registerCode]) {
         ];
     for (const args of [
       ...valid,
+      { ...search, limit: 501 },
+      { ...search, limit: Number.MAX_SAFE_INTEGER },
       { ...search, limit: 1, offset: 0, ...(code && { context: 0 }) },
       {
         ...search,

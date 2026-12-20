@@ -88,3 +88,11 @@ for (const action of ["members", "decompile", "il"]) {
     assert.ok(!last.next);
   });
 }
+
+test("API empty later pages retain the header and explain the offset", async () => {
+  for (const action of ["members", "decompile", "il"]) {
+    const last = await query(action, 10, 99999, true);
+    assert.deepEqual(last.rows, ["No more results at offset=99999."]);
+    assert.ok(!last.next);
+  }
+});

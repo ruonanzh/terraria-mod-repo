@@ -141,7 +141,7 @@ static class ApiProbe
         {
             try
             {
-                var lines = RunOne(dll, managed, action, target, member, offset);
+                var lines = RunOne(dll, managed, action, target, member, offset, limit);
                 outLines.AddRange(lines);
             }
             catch (Exception ex)
@@ -183,8 +183,11 @@ static class ApiProbe
         }
 
         var text = string.Join("\n", outLines);
-        var lines2 = text.Split('\n');
-        if (lines2.Length > limit) text = string.Join("\n", lines2.Take(limit)) + $"\n... ({lines2.Length - limit} more lines truncated)";
+        if (failedDlls > 0 || action is not ("search" or "strings"))
+        {
+            var lines2 = text.Split('\n');
+            if (lines2.Length > limit) text = string.Join("\n", lines2.Take(limit)) + $"\n... ({lines2.Length - limit} more lines truncated)";
+        }
         Console.Write(text);
         if (!text.EndsWith("\n")) Console.WriteLine();
         // Exit 1 for missing targets or parse failures. Valid empty results carry a warning and exit 0.
@@ -371,7 +374,7 @@ static class ApiProbe
         return Convert.ToHexString(sha.ComputeHash(fs)).ToLowerInvariant();
     }
 
-    static List<string> RunOne(string dll, string managed, string action, string target, string member, int offset)
+    static List<string> RunOne(string dll, string managed, string action, string target, string member, int offset, int limit)
     {
         var pe = new PEFile(dll);
         var resolver = new UniversalAssemblyResolver(dll, false, pe.Metadata.DetectTargetFrameworkId());
@@ -379,11 +382,11 @@ static class ApiProbe
         var dc = new CSharpDecompiler(pe, resolver, new DecompilerSettings());
         return action switch
         {
-            "search" => Search(dll, dc, target, offset),
+            "search" => Search(dll, dc, target, offset, limit),
             "members" => Members(dll, dc, target),
             "decompile" => Decompile(dll, dc, target, member),
             "il" => Il(dll, pe, dc, target, member),
-            "strings" => Strings(dll, target, offset),
+            "strings" => Strings(dll, target, offset, limit),
             _ => new List<string> { $"// unknown action '{action}'" },
         };
     }
@@ -510,7 +513,7 @@ static class ApiProbe
         return true;
     }
 
-    static List<string> Search(string dll, CSharpDecompiler dc, string target, int offset)
+    static List<string> Search(string dll, CSharpDecompiler dc, string target, int offset, int limit)
     {
         var t = target ?? "";
         var hits = new List<string>();
@@ -523,8 +526,7 @@ static class ApiProbe
                     hits.Add("  " + Sig(m));
         }
         if (hits.Count == 0) return new List<string>();
-        const int cap = 500;
-        var page = hits.Skip(offset).Take(cap).ToList();
+        var page = hits.Skip(offset).Take(limit).ToList();
         var outp = new List<string> { $"## {Path.GetFileName(dll)} - search '{target}'  ({hits.Count} match(es))" };
         outp.AddRange(page);
         int last = offset + page.Count;
@@ -577,7 +579,7 @@ static class ApiProbe
         return outp;
     }
 
-    static List<string> Strings(string dll, string target, int offset)
+    static List<string> Strings(string dll, string target, int offset, int limit)
     {
         var bytes = File.ReadAllBytes(dll);
         var hits = new List<string>();
@@ -631,8 +633,7 @@ static class ApiProbe
         }
 
         if (hits.Count == 0) return new List<string>();
-        const int cap = 500;
-        var page = hits.Skip(offset).Take(cap).ToList();
+        var page = hits.Skip(offset).Take(limit).ToList();
         var outp = new List<string> { $"## {Path.GetFileName(dll)} - strings '{target}'  ({hits.Count} string(s))" };
         outp.AddRange(page);
         int last = offset + page.Count;

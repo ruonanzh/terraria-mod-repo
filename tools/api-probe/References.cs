@@ -224,8 +224,7 @@ static class References
             else if (name.Contains('<') || type.Contains('<')) caller += " [generated]";
             foreach (var ((member, kind), offsets) in groups)
             {
-                var positions = string.Join(",", offsets.Take(16).Select(i => $"IL_{i:X4}"));
-                if (offsets.Count > 16) positions += ",...";
+                var positions = string.Join(",", offsets.Select(i => $"IL_{i:X4}"));
                 rows.Add(($"{kind} {caller} count={offsets.Count} {positions} -> {member.Display}", offsets.Count));
             }
         }

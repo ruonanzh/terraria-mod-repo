@@ -17,6 +17,7 @@ export default function register(pi: ExtensionAPI) {
       "Use inspect_game_code with the qualified type name if a short name is ambiguous. After a failed rebuild, repeating the same query returns the previous error. Use action=dump after fixing the cause.",
       "For inspect_game_code, zero matches mean the query found nothing in the selected source. Do not conclude that a name is unused outside that scope.",
       "For inspect_game_code, continue only when the result shows Next page. Use the exact offset shown. Do not calculate it from limit.",
+      "When inspect_game_code search already shows the requested code and context, use that evidence directly. Avoid paging through an entire file to confirm it.",
     ],
     parameters: Type.Object(
       {
@@ -40,9 +41,9 @@ export default function register(pi: ExtensionAPI) {
         limit: Type.Optional(
           Type.Integer({
             minimum: 1,
-            maximum: 500,
+            maximum: Number.MAX_SAFE_INTEGER,
             description:
-              "Maximum matches for search (default 50) or body lines for type and body (default 200). Headers do not count. Output limits may shorten a page.",
+              "Maximum matches for search (default 50) or body lines for type and body (default 200). Headers do not count. The 48,000-byte output limit may shorten a page.",
           }),
         ),
         context: Type.Optional(
@@ -88,7 +89,9 @@ export default function register(pi: ExtensionAPI) {
               type: "text" as const,
               text: truncate(
                 "PASS: " + result,
-                q.action === "type" || q.action === "body"
+                q.action === "search" ||
+                  q.action === "type" ||
+                  q.action === "body"
                   ? Infinity
                   : undefined,
               ),
