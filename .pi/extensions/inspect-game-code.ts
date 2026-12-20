@@ -51,7 +51,8 @@ export default function register(pi: ExtensionAPI) {
       offset: Type.Optional(
         Type.Integer({
           minimum: 0,
-          description: "Lines to skip for type or body",
+          description:
+            "Matches to skip for search. Lines to skip for type or body.",
         }),
       ),
     }),

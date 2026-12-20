@@ -15,6 +15,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 import { dotnetToolPathEnv, dotnetPath } from "./runtime.ts";
+import { inspectPage } from "./inspect-page.ts";
 const run = promisify(execFile);
 export function freshness(key: object, manifest: any) {
   return !manifest
@@ -127,7 +128,15 @@ export async function inspect(
       return (
         header +
         "\n" +
-        (await searchCode(dir, target, limit, q.context, signal))
+        (await searchCode(
+          dir,
+          target,
+          limit,
+          q.context,
+          signal,
+          offset,
+          "PASS: " + header + "\n",
+        ))
       );
     }
     if (!["search", "members"].includes(action))
@@ -154,11 +163,13 @@ export async function inspect(
   if (!cached) {
     if (!["search", "members", "decompile", "il", "strings"].includes(action))
       throw Error("Invalid API action");
+    const paged = action === "search" || action === "strings";
+    // One probe page contains a header, up to 500 records and a CLI hint.
     const args = [
       "--action",
       action,
       "--limit",
-      String(limit),
+      String(paged ? 502 : limit),
       "--offset",
       String(offset),
     ];
@@ -198,6 +209,16 @@ export async function inspect(
       };
     }
     if (output.includes("# ERROR:")) throw Error(output);
+    if (paged) {
+      const [header, ...rows] = output.replace(/\r?\n$/, "").split(/\r?\n/);
+      const match = header.match(/\((\d+) (?:match\(es\)|string\(s\))\)$/);
+      if (!match) throw Error("Invalid probe page header");
+      const total = Number(match[1]);
+      const count = Math.min(limit, rows.length, Math.max(0, total - offset));
+      return inspectPage(offset, count, offset + count < total, (shown) =>
+        [label, header, ...rows.slice(0, shown)].join("\n"),
+      );
+    }
     return label + "\n" + output;
   }
 
@@ -266,7 +287,18 @@ export async function inspect(
   if (action === "dump") return JSON.stringify(manifest);
   const header = label + " files=" + manifest.summary.files + "\n";
   if (action === "search") {
-    return header + (await searchCode(dir, target, limit, q.context, signal));
+    return (
+      header +
+      (await searchCode(
+        dir,
+        target,
+        limit,
+        q.context,
+        signal,
+        offset,
+        "PASS: " + header,
+      ))
+    );
   }
   const path = findTypeFile(dir, target);
   if (!path)
@@ -413,6 +445,7 @@ export async function searchTree(
   limit = 50,
   signal?: AbortSignal,
   context = 0,
+  offset = 0,
 ): Promise<TreeHit[]> {
   const needle = query.toLowerCase();
   const hits: TreeHit[] = [];
@@ -420,6 +453,10 @@ export async function searchTree(
   for (const rel of files) {
     signal?.throwIfAborted();
     if (rel.toLowerCase().includes(needle)) {
+      if (offset > 0) {
+        offset--;
+        continue;
+      }
       hits.push({ file: rel, line: 0, text: "" });
       if (hits.length >= limit) return hits;
     }
@@ -430,6 +467,10 @@ export async function searchTree(
     if (lines.at(-1) === "") lines.pop();
     for (let i = 0; i < lines.length; i++) {
       if (!lines[i].toLowerCase().includes(needle)) continue;
+      if (offset > 0) {
+        offset--;
+        continue;
+      }
       const hit: TreeHit = {
         file: rel,
         line: i + 1,
@@ -456,11 +497,30 @@ export async function searchCode(
   limit: number,
   context = 0,
   signal?: AbortSignal,
+  offset = 0,
+  prefix = "",
 ): Promise<string> {
   const { hits, capped } = takeCapped(
-    await searchTree(dir, target, limit + 1, signal, context),
+    await searchTree(dir, target, limit + 1, signal, context, offset),
     limit,
   );
+  return inspectPage(
+    offset,
+    hits.length,
+    capped,
+    (shown, cut, compact) =>
+      renderSearch(dir, target, hits.slice(0, shown), cut, compact),
+    prefix,
+  );
+}
+
+function renderSearch(
+  dir: string,
+  target: string,
+  hits: TreeHit[],
+  capped: boolean,
+  compact = false,
+): string {
   const files = new Map<string, Map<number, string>>();
   for (const hit of hits) {
     let rows = files.get(hit.file);
@@ -469,7 +529,7 @@ export async function searchCode(
       files.set(hit.file, rows);
     }
     if (!hit.line) continue;
-    if (hit.nearby) {
+    if (hit.nearby && !compact) {
       const { first, lines } = hit.nearby;
       for (let i = 0; i < lines.length; i++) {
         const n = first + i;
@@ -478,7 +538,9 @@ export async function searchCode(
     }
     rows.set(hit.line, hit.line + ": " + hit.text);
   }
-  const output = [searchHeader(target, hits.length, files.size, capped, limit)];
+  const output = [
+    searchHeader(target, hits.length, files.size, capped, hits.length),
+  ];
   if (!hits.length) output.push("0 matches");
   for (const [file, rows] of files) {
     output.push("Path: " + resolve(dir, file), ...rows.values());

@@ -35,7 +35,7 @@ export default function register(pi: ExtensionAPI) {
           minimum: 1,
           maximum: 500,
           description:
-            "Maximum output lines including headers. Defaults to 50.",
+            "Maximum matches for search or strings. For other actions, maximum output lines including headers. Defaults to 50.",
         }),
       ),
       offset: Type.Optional(
