@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { renderArtCard } from "../tools/art-card/render.mjs";
+import { renderArtCard } from "../tools/art-card/render.ts";
 import { encodeApng, encodePng } from "../.pi/lib/art-png.ts";
 test("portable review embeds native and magnified frames with editable feedback and safe captions", () => {
   const image = { width: 4, height: 4, rgba: Buffer.alloc(64, 255) };

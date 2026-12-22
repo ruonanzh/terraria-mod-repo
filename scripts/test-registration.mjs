@@ -3,15 +3,21 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, delimiter } from "node:path";
+
+const bun = (process.env.PATH || "")
+  .split(delimiter)
+  .flatMap((p) => [
+    join(p, "bun.exe"),
+    join(p, "node_modules/bun/bin/bun.exe"),
+    join(p, "bun"),
+  ])
+  .find(existsSync);
+
+test("Agent Host extension imports stay reloadable", () => {
+  execFileSync(bun, ["scripts/check-extension-imports.mjs"]);
+});
+
 test("fresh extension inventory, skill metadata and editor identity", () => {
-  const bun = (process.env.PATH || "")
-    .split(delimiter)
-    .flatMap((p) => [
-      join(p, "bun.exe"),
-      join(p, "node_modules/bun/bin/bun.exe"),
-      join(p, "bun"),
-    ])
-    .find(existsSync);
   const names = readdirSync(".pi/extensions")
     .filter((f) => f.endsWith(".ts"))
     .flatMap((f) =>

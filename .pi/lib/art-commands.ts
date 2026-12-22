@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, realpathSync } from "node:fs";
 import { basename, dirname, extname, join } from "node:path";
-import { renderArtCard } from "../../tools/art-card/render.mjs";
+import { renderArtCard } from "../../tools/art-card/render.ts";
 import { decodePng } from "./art-png.ts";
 import { itemCardScenes } from "./art-item-preview.ts";
 import { markdownPath } from "./asset-worker.ts";

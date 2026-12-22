@@ -1,5 +1,5 @@
 import { prepareAnimation, sheetDigest } from "./item-animation.ts";
-import { renderArtCard } from "../../tools/art-card/render.mjs";
+import { renderArtCard } from "../../tools/art-card/render.ts";
 import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import { realpathSync } from "node:fs";
 import { join } from "node:path";

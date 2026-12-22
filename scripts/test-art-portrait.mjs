@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { executable } from "../tools/art-portrait/native.mjs";
+import { executable } from "../tools/art-portrait/native.ts";
 import { readGpl, writeGpl } from "../.pi/lib/art-gpl.ts";
 test("the two native binaries match the documented builds and ship their license terms", () => {
   for (const [name, digest] of [

@@ -1,39 +1,52 @@
+import type { ItemScenes, ScenePair } from "../../.pi/lib/item-scenes.ts";
 import { readPngSize } from "../../.pi/lib/art-png.ts";
-const escape = (text) =>
+const escape = (text: string) =>
   text
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const img = (bytes, w, h, alt) =>
+const img = (bytes: Buffer, w: number, h: number, alt: string) =>
   `<img src="data:image/png;base64,${bytes.toString("base64")}" width="${w}" height="${h}" alt="${escape(alt)}">`;
-function itemViews(item, compare) {
+function itemViews(item: ItemScenes | null | undefined, compare: boolean) {
   if (item === undefined) return "";
   if (!item)
     return compare
       ? '<p class="notice">Game textures unavailable. Only the sprite comparison is shown.</p>'
       : '<p class="notice">Game textures unavailable.</p>';
 
-  function row(pair, title, scale = 2) {
+  function row(pair: ScenePair, title: string, scale = 2) {
     const { width, height } = readPngSize(pair.original);
-    const cell = (bytes, label) =>
+    const cell = (bytes: Buffer, label: string) =>
       `<td>${img(bytes, width * scale, height * scale, title + " · " + label)}</td>`;
     return `<tr><th scope="row">${title}</th>${compare ? cell(pair.original, "Original") : ""}${cell(pair.finished, compare ? "Proposal" : "Finished")}</tr>`;
   }
-  const shown = item.held === "shown" && item.right && item.left;
+  const { right, left } = item;
+  const shown = item.held === "shown" && right && left;
   return `<section class="scenes">
 <h2>Item preview</h2><p>Offline simulation. Appearance in Terraria may differ.</p>
 <table><thead><tr><td></td>${compare ? '<th scope="col">Original</th><th scope="col">Proposal</th>' : '<th scope="col">Finished</th>'}</tr></thead>
 <tbody>${row(item.slot, "Inventory slot", 3)}${row(item.world, "World drop")}
-${shown ? row(item.right, "Held item · Facing right") + row(item.left, "Held item · Facing left") : ""}
+${shown ? row(right, "Held item · Facing right") + row(left, "Held item · Facing left") : ""}
 </tbody></table>
 ${shown ? "" : item.held === "hidden" ? "<p>This item is hidden while in use.</p>" : "<p>Held preview pending. Check the pose in Terraria.</p>"}
 ${item.clipped ? '<p class="notice">Some pixels fall outside the preview. Check the item in Terraria.</p>' : ""}
 </section>`;
 }
 
-export function renderArtCard(name, original, asset, zoom, sheet, item) {
-  function preview(bytes, title, scale) {
+export function renderArtCard(
+  name: string,
+  original: Buffer | undefined,
+  asset: Buffer,
+  zoom: number,
+  sheet?: {
+    views: { name: string; strip: Buffer; loop?: Buffer; timing?: string }[];
+    animation?: import("../../.pi/lib/item-animation.ts").ItemAnimation;
+    tryOn?: Buffer;
+  },
+  item?: ItemScenes | null,
+): string {
+  function preview(bytes: Buffer, title: string, scale: number) {
     const { width, height } = readPngSize(bytes);
     return (
       '<div class="large">' +
@@ -61,7 +74,7 @@ export function renderArtCard(name, original, asset, zoom, sheet, item) {
             (loop
               ? preview(loop, name + " loop", zoom) +
                 "<p>" +
-                escape(timing) +
+                escape(timing!) +
                 "</p>"
               : "") +
             preview(strip, name + " frames", Math.min(zoom, 2)) +
@@ -71,7 +84,7 @@ export function renderArtCard(name, original, asset, zoom, sheet, item) {
       "</main>"
     : "";
 
-  function iconViews(bytes, title) {
+  function iconViews(bytes: Buffer, title: string) {
     const { width: w, height: h } = readPngSize(bytes);
     const view = img(bytes, w, h, title);
     return `<section><h2>${escape(title)}</h2><div class="large">${img(bytes, w * zoom, h * zoom, title)}</div><p>${w} × ${h} · ${zoom}×</p>

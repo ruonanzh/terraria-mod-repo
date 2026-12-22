@@ -5,7 +5,7 @@ import { readGenerationReceipt } from "./paid-art-job.ts";
 import { dirname, join } from "node:path";
 import { writeGpl } from "./art-gpl.ts";
 import { artCanvas } from "./art-generation.ts";
-import { renderArtCard } from "../../tools/art-card/render.mjs";
+import { renderArtCard } from "../../tools/art-card/render.ts";
 import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import type { ItemPreview } from "./item-scenes.ts";
 import {
