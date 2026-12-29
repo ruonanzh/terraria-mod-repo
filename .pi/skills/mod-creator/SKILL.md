@@ -1,67 +1,68 @@
 ---
 name: mod-creator
-description: "Use to investigate Terraria mechanics, design a resource pack, write C# gameplay mods or revise a bound project."
+description: Investigate Terraria mechanics, plan or revise a Resource Pack or a TerrariaModder code mod.
 ---
 
-# Make a mod
+# Make a Terraria mod
+
+Follow [workspace setup](../setup-workspace/SKILL.md) for the task.
+Use [how to speak](../how-to-speak/SKILL.md) for every player reply.
 
 ## Start with the request
 
-Before changing persistent data, explain backup and recovery limits. Use disposable saves only.
+Use the [documentation index](../../../docs/INDEX.md) and the closest example.
+For a question, answer from evidence without creating a project.
 
-Use existing game art to test gameplay by default. Create new art only when the player explicitly requests it. Keep game assets out of distributed examples.
-For texture specifications, recoloring, new artwork or frame checks, follow [Terraria pixel art](../2d-art/SKILL.md).
-For new or changed items, follow [Item art](../2d-item/SKILL.md) even when you reuse game art.
+- To replace an existing texture or label, use a Resource Pack. See [art](../2d-art/SKILL.md) or [localization](../localization/SKILL.md).
+- For new behavior, live UI, items or recipes, use [TerrariaModder](../terraria-modder/SKILL.md).
 
-1. Read [the documentation index](../../../docs/INDEX.md) and open the entry matching the request. Prefer game code, original resources, and current behavior when they differ from the guide.
-2. For a research-only question, use the lookup steps below. Answer in the player's language and stop without creating a project. For a reported failure, distinguish the documented case from the player's run. State which cause remains unconfirmed and what evidence would distinguish it.
-3. For a request to make or change a mod, identify the target, the change, and the result the player can observe. Follow `setup-workspace` first. Use `pack` for a vanilla resource pack or `modder` for a code mod. If setup is blocked, explain what is missing and stop. Once setup passes, use the closest reference and the lookup steps below to resolve facts that affect the proposal.
-4. Reuse the bound project. If no project is bound, call `create_mod_folder` once. Wait for the call to succeed. For a new design or a change to agreed behavior, values or wording, follow `mod-page`. Write that proposal under `.preview/`.
+For open questions about game behavior, APIs or patch targets, follow [Game Inspector](../game-inspector/SKILL.md).
+Use `source=vanilla` for Terraria and `source=modder` for the pinned fork.
+Check only what affects the design. Identify what should stay unchanged.
+For a replacement, check the original key, case and dimensions. A preview can be enlarged.
 
-   If a bug prevents the confirmed design from working, proceed directly to implementation in the bound project. Validate the fix. Test the fix. Skip the maintainer directory `scripts/` during mod sessions.
-5. Show the proposal. End the turn. Before confirmation, the proposal page is the only authored deliverable. For art proposals only, make disposable proposal images locally under the bound project's `.preview/`. Use extracted originals and offline tools for those images.
+## Agree on the design
 
-   Until confirmation, prohibit paid generation, implementation, writes to `pack/` or `modder/`, and installation. If the player changes the request, update the same page. Wait for confirmation of the revised design. Ask about the design alone. Never include installation in that question. Never write another project.
+Reuse the bound project. If none is bound, call `create_mod_folder` once before writing the proposal.
+Use [Mod Page](../mod-page/SKILL.md) for a new design or a change to agreed behavior, values or wording.
+Explain the launch method and any effect on saves. Explain backup and recovery limits before changing persistent data.
+Show existing images or player attachments. Describe new artwork in text.
+Show the proposal and wait for confirmation. Revise the same page if the player requests changes.
+Do not draw, recolor, generate assets or write implementation files before confirmation.
+Ask about the design alone. Paid generation requires separate approval.
 
-## Look up an open question
+## Make the approved change
 
-Compare the requested behavior with one case that must stay unchanged.
+For a pack, adapt [the example](../../../reference/example_mod/resource_pack/pack/) under `pack/`.
+Use `pack.json` and put changed resources under `pack/Content/`.
+For a code mod, work under `modder/`. Keep save IDs stable.
+For persistent changes, trace both the save and load paths.
+Reuse existing artwork by default. For item textures, follow [item art](../2d-item/SKILL.md).
+Keep game assets out of distributed examples. Keep working files in `.preview/`.
+For shared data, copy the part you change if other owners must keep their values.
+Check the final texture binding in the pack or C# source.
+Skip the maintainer directory `scripts/` during mod sessions.
 
-1. Use the recorded installation. If its path is missing, follow `setup-workspace`.
-2. For textures use `find_game_asset`. For translations follow [localization](../localization/SKILL.md).
-3. Use `inspect_game_api` with `source=vanilla` for the installed game or `source=modder` for Core. Verify the version.
-4. If ownership or behavior remains unclear, use `inspect_game_code` to find callers and read the relevant method. Record the build and relevant paths.
+For a bug in the approved design, fix the cause in the bound project without a new proposal.
 
-For example, investigate how Terraria checks a replacement texture.
+## Validate and deliver
 
-| Question | Tool and arguments |
-|---|---|
-| Where is the original texture? | `find_game_asset` with `{"action":"search","query":"Images/Inventory_Back"}` |
-| How does the game check its size? | `inspect_game_api` with `{"source":"vanilla","action":"decompile","target":"Terraria.GameContent.VanillaContentValidator"}` |
-| Which code assigns the validator? | `inspect_game_code` with `{"source":"vanilla","action":"search","target":"VanillaContentValidator"}` |
-| Which previews belong together? | Use `find_game_asset` with `action=preview` and the returned IDs. |
-| Which file should the pack use? | Check the source, path, dimensions and case before extraction. |
+Review the request and run `validate_mod`. Fix reported errors and validate the revised project.
+A skipped build is incomplete.
 
-Distinguish vanilla results from Workshop results. A preview can be enlarged. Use the original dimensions for the replacement. Check the exact `tableKey` and `caseMismatch` before claiming the game enforces a size. A matching filename alone cannot establish a table entry.
+Only write or run a game test if the player explicitly requests or approves that kind of test.
+Otherwise, continue to delivery without asking for test approval.
+For an approved pack test, use vanilla Terraria. For an approved code mod client test, see [runtime notes](../../../docs/modder.md#runs-and-saves).
+Use disposable saves. `run_mod` launches a graphical client. This workspace has no Headless runner.
+For an approved client test, verify the requested change and one unaffected case. Check restoration if relevant.
+If the player requests Headless testing, report that limit. Do not substitute a client launch.
+For code mods, check the manifest ID, version and Loaded state for the same run. Keep test evidence in `.preview/`.
 
-## Implement the confirmed proposal
-
-1. Adapt the closest example from `reference/example_mod/`. For a resource pack, use `resource_pack` and write `pack/pack.json` and changed files under `pack/Content/`. For a code mod, follow [TerrariaModder](../terraria-modder/SKILL.md) and [runtime notes](../../../docs/modder.md). For a new item or weapon, follow [Item](../item/SKILL.md). For crafting, follow [Recipe](../recipe/SKILL.md). Adapt `mint_ping` for overlays.
-2. Implement in the bound mod directory. Copy shared arrays or nested resources before changing them for one owner. For persisted changes, trace the save and load paths. Preserve existing save IDs when extending a mod. Keep the internal name stable when changing the display name.
-3. Run `validate_mod` on the mod directory. Fix reported issues and repeat until it passes. A skipped build is incomplete.
-
-## Test before delivery
-
-For vanilla packs, verify the affected client. Never start TerrariaModder to test a vanilla pack. Check the active language or asset, an unaffected case and restoration after disabling the pack.
-
-1. For trusted code, use `run_mod` in an isolated world. Verify the target ID, version and Loaded state for this run.
-2. Check the requested change, an unaffected case and a fresh run with the mod disabled.
-3. If the probe fails, check the current log and fix the cause. Run `validate_mod` again. Repeat the failed probe.
-4. Report build, loading and observed behavior separately. Name unverified effects. Keep evidence under `.preview/`.
-
-Trace each final texture for a new or changed item to the packaged file or the vanilla key in C#.
-Follow [2d-art](../2d-art/SKILL.md) for the matching checks and [how-to-speak](../how-to-speak/SKILL.md) for the final reply.
+Report validation, loading and observed behavior separately. State what remains unverified.
+Share the [finished Mod Page](../mod-page/SKILL.md#finished-mod-summary) and the relevant files.
+For artwork, include the finished PNG and any returned Art Card. Use the actual paths.
 
 ## Install when requested
 
-After validation and testing, report the result. Leave the game copy unchanged unless the player explicitly requested installation or an update for this version. If they did, follow `mod-installer` without asking again. Report isolated test results separately from observations in the player's installation.
+Follow [mod installation](../mod-installer/SKILL.md) only when the player requests installation or an update for this version.
+Design and test approval do not authorize installation.

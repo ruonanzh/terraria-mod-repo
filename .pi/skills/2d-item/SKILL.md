@@ -97,7 +97,7 @@ Call `generate_2d_asset` after paid confirmation.
 
 Use the exact vanilla key under `pack/Content/Images/` for a replacement.
 Keep the original frame count and ticks per frame. Check inventory, held and dropped views.
-For a code mod, put custom PNGs under `modder/assets/`. Verify the asset path in the running client.
+For a code mod, put custom PNGs under `modder/assets/`. Check the texture path in the code.
 An animated preview alone does not change playback in the game.
 
 ## Deliver the design card
@@ -128,5 +128,5 @@ Show the current version and explain any suggested changes. Wait for approval be
 Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise.
 Keep the previous version. Use a new output path and repeat the checks and delivery for each revision.
 
-Run in-game checks for loading, each affected view, an unchanged item and restoration after disabling the change.
+For an approved client test, check loading, each affected view, an unchanged item and restoration after disabling the change.
 Report client observations separately from simulations and compilation results. If a view differs, check the binding and sampled rectangle.

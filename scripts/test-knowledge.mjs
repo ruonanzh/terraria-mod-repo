@@ -16,22 +16,36 @@ test("agents can trace both project layouts to a real example and check behavior
     assert.ok(existsSync("reference/example_mod/"+name));
   }
   assert.match(guide,/modder.md/);
-  const skill=read(".pi/skills/terraria-modder/SKILL.md");
-  for (const term of ["validate_mod", "run_mod", "manifest.json", "Loaded"]) assert.ok(skill.includes(term),term);
+  const creator = read(".pi/skills/mod-creator/SKILL.md");
+  for (const term of ["validate_mod", "run_mod", "Loaded"]) assert.ok(creator.includes(term), term);
   assert.match(read(".pi/skills/mod-page/SKILL.md"), /isolated/i);
 });
-test("creation and runtime guidance route to item and recipe checks", () => {
-  for (const entry of ["mod-creator", "terraria-modder"]) {
-    const guide = read(`.pi/skills/${entry}/SKILL.md`);
-    for (const name of ["item", "recipe"])
-      assert.ok(guide.includes(`../${name}/SKILL.md`), entry + " -> " + name);
+test("one coding guide preserves the gameplay examples and points to inspection", () => {
+  const creator = read(".pi/skills/mod-creator/SKILL.md");
+  const coding = read(".pi/skills/terraria-modder/SKILL.md");
+  for (const guide of [read("AGENTS.md"), creator, read("docs/INDEX.md")]) {
+    assert.ok(guide.includes("terraria-modder/SKILL.md"));
+    assert.ok(guide.includes("game-inspector/SKILL.md"));
   }
-  const item = read(".pi/skills/item/SKILL.md");
-  assert.match(item, /mint-blade:blade/);
-  assert.match(item, /RegisterItem/);
-  assert.match(item, /inventory and another in a chest/);
-  const recipe = read(".pi/skills/recipe/SKILL.md");
-  assert.match(recipe, /RegisterRecipe/);
-  assert.match(recipe, /run it alone first/i);
-  assert.match(recipe, /near and away/);
+  for (const sample of ["mint_ping", "mint_blade", "clay_recipe"])
+    assert.ok(coding.includes(`reference/example_mod/${sample}/modder/`));
+  for (const term of ["manifest.json", "mint-blade:blade", "RegisterItem", "RegisterRecipe", "OnContentReady"])
+    assert.ok(coding.includes(term), term);
+  assert.match(coding, /docs\/modder\.md/);
+  const checks = read("docs/modder.md");
+  assert.match(checks, /inventory and.*chest/i);
+  assert.match(checks, /Clay Recipe alone/i);
+  assert.match(checks, /WorkBenches/);
+});
+
+test("coding queries name the inspector and distinguish game and Core sources", () => {
+  const guide = read(".pi/skills/terraria-modder/SKILL.md");
+  const sources = new Set();
+  for (const block of guide.matchAll(/^```json\r?\n([\s\S]*?)\r?\n```/gm)) {
+    const label = guide.slice(0, block.index).trimEnd().split(/\r?\n/).at(-1);
+    assert.match(label, /^`inspect_game_(api|code)`$/);
+    const query = JSON.parse(block[1]);
+    sources.add(query.source);
+  }
+  assert.deepEqual(sources, new Set(["vanilla", "modder"]));
 });

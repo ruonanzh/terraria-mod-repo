@@ -29,7 +29,7 @@ selection is in `.mintlab/enabled-mods.client.json`. Back up the entire player
 directory with the game closed. If the game moves or changes, locate it again
 and run `install_runtime` with target `modder` to repair the app.
 
-For a test, `run_mod` assembles a fresh copy under
+For an approved client test, `run_mod` assembles a fresh copy under
 `~/.gamer-agent-pi/terraria-modder/runs/<runId>/`.
 The selected projects determine the full enabled list. An empty selection starts Core alone.
 The launcher runs a temporary game copy. Steam's normal launch does not use this selection.
@@ -44,6 +44,8 @@ explicitly request `install_runtime` with target `modder` and `copyLegacySaves=t
 The player directory must be empty. The copy excludes old test selections and logs.
 
 ## Evidence
+
+Use the client checks below only when the player requests or approves them.
 
 The run directory contains `run.json`, `launcher.log`, `build/logs/host.*` and
 `build/logs/terrariamodder.log`. A process ID proves only that the launcher started.

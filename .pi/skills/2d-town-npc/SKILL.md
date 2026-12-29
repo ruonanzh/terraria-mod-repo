@@ -51,4 +51,4 @@ For CHROMA_FRINGE, compare the original frame and any separate cleanup candidate
 Inspect the motion report for foot height, center drift and source indices. Review the true first and final frames separately from the selection.
 Reselect locally to fill the walk sequence. Map the returned paths to the walking cells only.
 Shift the loop start or repair a drifting head locally while retaining vertical movement.
-Compare both routes for foot sliding, arm continuity, first-to-last transition, cost and repairs. Recheck turning, movement and restoration in game.
+Compare both routes for foot sliding, arm continuity, first-to-last transition, cost and repairs. For an approved client test, check turning, movement and restoration.

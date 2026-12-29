@@ -1,388 +1,197 @@
-import test from "node:test";
+// Adapted from tmodloader-mod-repo scripts/test-inspect-cache.mjs.
 import assert from "node:assert/strict";
+import { channel } from "node:diagnostics_channel";
 import {
-  freshness,
-  extractMethod,
-  findTypeFile,
-} from "../.pi/lib/decompile.ts";
-test("code inspection distinguishes search and method limits", async () => {
-  let tool;
-  (await import("../.pi/extensions/inspect-game-code.ts")).default({
-    registerTool: (value) => (tool = value),
-  });
-  const fields = tool.parameters.properties ?? tool.parameters;
-  assert.equal(
-    (fields.limit.inner ?? fields.limit).description,
-    "Maximum matches for search (default 50) or body lines for type and body (default 200). Headers do not count. The 48,000-byte output limit may shorten a page.",
-  );
-  assert.ok(fields.context);
-  const context = fields.context.inner ?? fields.context;
-  assert.equal(context.minimum, 0);
-  assert.match(context.description, /before and after/i);
-});
-
-test("source, build, coverage and binary must match", () => {
-  const key = {
-    source: "vanilla",
-    build: "1",
-    sha256: "a",
-    coverage: ["Terraria.exe"],
-    probe: "v1",
-  };
-  assert.equal(freshness(key, null), "missing");
-  assert.equal(freshness(key, { key }), "fresh");
-  for (const field of Object.keys(key))
-    assert.equal(
-      freshness(key, { key: { ...key, [field]: "changed" } }),
-      "stale",
-    );
-});
-test("type lookup refuses ambiguous names and mismatched namespaces", async (t) => {
-  const root = await mkdtemp(join(tmpdir(), "lookup-"));
-  t.after(() => rm(root, { recursive: true, force: true }));
-  for (const name of ["Alpha", "Beta"]) {
-    await mkdir(join(root, name));
-    await writeFile(join(root, name, "Example.cs"), "class Example {}");
-  }
-  assert.equal(findTypeFile(root, "Example"), null);
-  assert.equal(findTypeFile(root, "Alpha.Example"), "Alpha/Example.cs");
-  await rm(join(root, "Beta"), { recursive: true });
-  assert.equal(findTypeFile(root, "Beta.Example"), null);
-  assert.equal(findTypeFile(root, "Example"), "Alpha/Example.cs");
-});
-test("truncation preserves complete UTF-8 characters and reports omitted lines", () => {
-  const text = truncate("a" + "€".repeat(20000));
-  assert(!text.includes("�"));
-  assert.match(truncate("one\ntwo\nthree", 1), /2 more lines truncated/);
-});
-test("extract method", () =>
-  assert.equal(extractMethod("public void Load()\n{\n}\n", "Load").length, 1));
-import { tmpdir } from "node:os";
-import { inspect, truncate } from "../.pi/lib/decompile.ts";
-import {
+  appendFile,
+  copyFile,
+  cp,
   mkdir,
   mkdtemp,
-  cp,
-  copyFile,
-  symlink,
-  writeFile,
   readFile,
+  readdir,
   rm,
+  writeFile,
 } from "node:fs/promises";
-import { basename, join } from "node:path";
-test("UTF-8 truncation", () =>
-  assert.ok(Buffer.byteLength(truncate("€".repeat(50000))) < 50000));
-test("upgrades and invalid assemblies preserve vanilla and never dump Core", async (t) => {
-  const sandbox = await mkdtemp(join(tmpdir(), "terra-code-"));
-  t.after(() => rm(sandbox, { recursive: true, force: true }));
-  const cacheRoot = join(
-    sandbox,
-    ".gamer-agent-pi/decompiled/terraria-mod-repo",
-  );
-  await mkdir(cacheRoot, { recursive: true });
-  const root = await mkdtemp(join(cacheRoot, "fixture-"));
-  // Only the self-built test assembly is inspected in this disposable home.
-  const file = join(root, "Fixture.exe");
-  const cwd = process.cwd();
-  const run = (source, action, build = "1") =>
-    inspect(
-      cwd,
-      file,
-      build,
-      { source, action, target: "ApiProbe" },
-      true,
-      undefined,
-      root,
-    );
-  const manifest = (source) =>
-    readFile(join(root, source, "MANIFEST.json"), "utf8");
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import register from "../.pi/extensions/inspect-game-code.ts";
 
-  // Build the bundled probe by inspecting metadata, then use that small assembly as a fixture.
-  await inspect(
-    cwd,
-    join(cwd, "tools/api-probe/lib/System.Collections.Immutable.dll"),
-    "1",
-    { source: "modder", action: "search", target: "ImmutableArray" },
-    false,
-  );
-  await copyFile(
-    join(cwd, "tools/api-probe/bin/Release/net8.0/api-probe.dll"),
-    file,
-  );
-  const core = join(root, "TerrariaModder.Core.dll");
-  await copyFile(file, core);
-  const hidden = await inspect(
-    cwd,
-    core,
-    "test",
-    { source: "modder", action: "search", target: "ApiProbe" },
-    false,
-  );
-  assert.equal(hidden.emptyList, true);
-  await run("vanilla", "search");
-  assert.match(
-    await run("vanilla", "search"),
-    /# search "ApiProbe": .*\n[^\n]*ApiProbe\.cs\r?\n/,
-  );
-  await assert.rejects(
-    inspect(
-      cwd,
-      file,
-      "1",
-      {
-        source: "vanilla",
-        action: "body",
-        target: "ApiProbe",
-        member: "NoSuchMember",
-      },
-      true,
-      undefined,
-      root,
-    ),
-    /# members in this file: [1-9][0-9]* listed[\s\S]*Main\(/,
-  );
-
-  const before = await manifest("vanilla");
-  await t.test("failed types invalidate a complete file count", async () => {
-    const damaged = JSON.parse(before);
-    damaged.summary.failed = 1;
-    const path = join(root, "vanilla", "MANIFEST.json");
-    await writeFile(path, JSON.stringify(damaged));
-    try {
-      assert.match(await run("vanilla", "status"), / stale/);
-    } finally {
-      await writeFile(path, before);
-    }
+test("registered code queries share partial coverage until forced or stale", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "inspect-cache-"));
+  const previous = process.env.DECOMPILED_ROOT;
+  process.env.DECOMPILED_ROOT = join(root, "cache");
+  t.after(async () => {
+    if (previous === undefined) delete process.env.DECOMPILED_ROOT;
+    else process.env.DECOMPILED_ROOT = previous;
+    await rm(root, { recursive: true, force: true });
   });
-  await t.test(
-    "registered API distinguishes misses from tool errors",
-    async (t) => {
-      const { registerHooks } = await import("node:module");
-      const stub = registerHooks({
-        resolve(id, ctx, next) {
-          if (id !== "typebox") return next(id, ctx);
-          return {
-            url: "data:text/javascript,export const Type=new Proxy({},{get:()=>x=>x})",
-            shortCircuit: true,
-          };
-        },
-      });
-      let tool;
-      try {
-        (await import("../.pi/extensions/inspect-game-api.ts")).default({
-          registerTool: (value) => (tool = value),
-        });
-      } finally {
-        stub.deregister();
-      }
-      if (process.platform === "win32") {
-        await symlink(join(cwd, "tools"), join(root, "tools"), "junction");
-      } else {
-        await cp(join(cwd, "tools/api-probe"), join(root, "tools/api-probe"), {
-          recursive: true,
-          filter: (path) => !["bin", "obj"].includes(basename(path)),
-        });
-      }
-      await writeFile(
-        join(root, ".gamer-agent.local.json"),
-        JSON.stringify({ gameAssembly: file, gameBuild: "fixture" }),
-      );
-      const query = (action, target, limit = 50) =>
-        tool.execute(
-          "id",
-          { source: "vanilla", action, target, limit },
-          undefined,
-          undefined,
-          { cwd: root },
-        );
-      for (const action of ["search", "strings", "members"])
-        await t.test(action, async () => {
-          const result = await query(action, "ApiProbz", 1);
-          assert.deepEqual(result.details, {
-            ok: true,
-            matches: 0,
-            target: "ApiProbz",
-            source: "vanilla",
-            build: "fixture",
-          });
-          assert.match(
-            result.content[0].text,
-            /^PASS: vanilla fixture Fixture\.exe .*\nMatches: 0\nTarget: ApiProbz/,
-          );
-          assert.doesNotMatch(result.content[0].text, /FAIL:|NEXT:|# ERROR/);
-          if (action === "members")
-            assert.match(result.content[0].text, /Did you mean: .*ApiProbe/);
-        });
-      for (const action of ["decompile", "il"]) {
-        const result = await query(action, "ApiProbz", 1);
-        assert.equal(result.details.ok, false);
-        assert.equal(result.details.reason, "NO_MATCH");
-        assert.match(
-          result.content[0].text,
-          /^FAIL:.*Fixture\.exe[\s\S]*NEXT:/,
-        );
-      }
-      await assert.rejects(
-        query("members", ""),
-        /INVALID_ARGUMENT: target is required for members/,
-      );
-      assert.match(
-        (await query("members", "ApiProbe", 1)).content[0].text,
-        /^PASS: [^\n]+\n## [^\n]+\n[^\n]+\nNext page: offset=1\.$/,
-      );
-      const damaged = join(root, "Damaged.dll");
-      await writeFile(damaged, "invalid");
-      await writeFile(
-        join(root, ".gamer-agent.local.json"),
-        JSON.stringify({ gameAssembly: damaged, gameBuild: "fixture" }),
-      );
-      await assert.rejects(query("search", "ApiProbz"), /CODE_QUERY/);
-    },
-  );
-  await run("vanilla", "search");
-  assert.equal(await manifest("vanilla"), before);
-  await run("vanilla", "search", "2");
-  const after = await manifest("vanilla");
-  assert.notEqual(after, before);
-  await writeFile(file, "invalid");
-  assert.match(await run("vanilla", "status", "2"), / stale/);
-  await assert.rejects(run("vanilla", "search", "2"), /Rebuild failed.*stale/);
-  assert.equal(await manifest("vanilla"), after);
-  await assert.rejects(manifest("modder"), /ENOENT/);
-});
-
-// STS2@6a9e411 scripts/pi-lib/decompile.test.mjs adapted for node:test.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import {
-  bodyHeader,
-  memberListHeader,
-  searchHeader,
-  searchTree,
-  takeCapped,
-} from "../.pi/lib/decompile.ts";
-
-test("takeCapped separates the end of a list from a cut list", () => {
-  const exact = takeCapped(
-    Array.from({ length: 50 }, (_, i) => i),
-    50,
-  );
-  assert.equal(exact.hits.length, 50);
-  assert.equal(exact.capped, false);
-
-  const more = takeCapped(
-    Array.from({ length: 51 }, (_, i) => i),
-    50,
-  );
-  assert.equal(more.hits.length, 50);
-  assert.equal(more.capped, true);
-  assert.equal(more.hits.at(-1), 49);
-});
-
-test("searchHeader reports only this page", () => {
-  assert.equal(
-    searchHeader("Item", 12, 4),
-    '# search "Item": 12 match(es) in 4 file(s)',
-  );
-  assert.equal(
-    searchHeader("Item", 50, 37),
-    '# search "Item": 50 match(es) in 37 file(s)',
-  );
-});
-
-test("bodyHeader reports the total number of matching blocks", () => {
-  assert.equal(
-    bodyHeader("A/B.cs", "Show", 25),
-    "# A/B.cs :: Show: 25 block(s)",
-  );
-});
-
-test("memberListHeader says when the member list was cut", () => {
-  assert.equal(memberListHeader(3, false), "# members in this file: 3 listed");
-  assert.equal(
-    memberListHeader(60, true),
-    "# members in this file: 60 listed - capped at 60 members. Search for the member instead",
-  );
-});
-
-test("searchTree reports one hit past the limit, so the caller can tell", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "tree-"));
-  try {
-    mkdirSync(join(dir, "Game"), { recursive: true });
-    writeFileSync(join(dir, "Game", "A.cs"), "hit\nhit\nhit\n");
-    writeFileSync(join(dir, "Game", "B.cs"), "hit\nhit\n");
-
-    const cut = takeCapped((await searchTree(dir, "hit", 5)).hits, 4);
-    assert.equal(cut.hits.length, 4);
-    assert.equal(cut.capped, true);
-
-    const whole = takeCapped((await searchTree(dir, "hit", 6)).hits, 6);
-    assert.equal(whole.hits.length, 5);
-    assert.equal(whole.capped, false);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-test("extractMethod returns every overload by default", () => {
-  const one = (i) => `\tpublic int Foo(int a${i})\n\t{\n\t\treturn ${i};\n\t}`;
-  const src = `public class T\n{\n${Array.from({ length: 25 }, (_, i) => one(i)).join("\n")}\n}`;
-
-  const blocks = extractMethod(src, "Foo");
-  assert.equal(blocks.length, 25);
-  assert.match(blocks.at(-1).text, /return 24;/);
-});
-
-test("code search returns readable absolute paths and merges overlapping context", async (t) => {
-  const { searchCode } = await import("../.pi/lib/decompile.ts");
-  const dir = await mkdtemp(join(tmpdir(), "game code "));
-  t.after(() => rm(dir, { recursive: true, force: true }));
-  const file = join(dir, "Player.cs");
+  const cwd = join(root, "repo");
+  const probeFiles = await readdir("tools/api-probe", {
+    withFileTypes: true,
+  });
+  for (const path of [
+    ".pi/lib/decompile.json",
+    "vendor/csharp-game-inspector/revision.json",
+    ...probeFiles
+      .filter((f) => f.isFile())
+      .map((f) => "tools/api-probe/" + f.name),
+  ])
+    await cp(path, join(cwd, path));
+  const gameDir = join(root, "game");
+  const gameAssembly = join(gameDir, "Terraria.exe");
+  await mkdir(gameDir);
+  await copyFile("tools/api-probe/api-probe.dll", gameAssembly);
   await writeFile(
-    file,
-    "hit first\r\n  shared\r\n  hit again\r\ncontext\r\nskip\r\nbefore\r\nhit last\r\n",
+    join(cwd, ".gamer-agent.local.json"),
+    JSON.stringify({ gameDir, gameAssembly }),
   );
-  const plain = await searchCode(dir, "hit", 50);
-  assert.ok(plain.includes("Path: " + file + "\n"));
-  assert.equal(plain, await searchCode(dir, "hit", 50, 0));
-  assert.doesNotMatch(plain, /shared|context|skip|before/);
-  assert.match(plain, /3 match\(es\) in 1 file/);
-  const nearby = await searchCode(dir, "hit", 50, 1);
-  assert.deepEqual(nearby.split("\n").slice(1), [
-    "Path: " + file,
-    "1: hit first",
-    "2-   shared",
-    "3:   hit again",
-    "4- context",
-    "6- before",
-    "7: hit last",
-  ]);
-  assert.equal(
-    await searchCode(dir, "missing", 50, 2),
-    '# search "missing": 0 match(es) in 0 file(s)\n0 matches',
-  );
-  const byPath = await searchCode(dir, "Player.cs", 50, 2);
-  assert.ok(byPath.endsWith("Path: " + file));
-  assert.equal(
-    await readFile(byPath.split("Path: ")[1], "utf8"),
-    await readFile(file, "utf8"),
-  );
-  await writeFile(join(dir, "Z.cs"), "other\nhit second file");
-  const both = await searchCode(dir, "hit", 50, 1);
-  assert.ok(
-    both.includes(
-      "Path: " + join(dir, "Z.cs") + "\n1- other\n2: hit second file",
-    ),
-  );
-  const capped = await searchCode(dir, "hit", 1, 1);
-  assert.doesNotMatch(capped, /capped/);
-  assert.ok(capped.endsWith("Next page: offset=1."));
-  assert.equal(capped.match(/^\d+:/gm).length, 1);
-  assert.doesNotMatch(capped, /second file/);
-});
 
-test("reject loader source before reading assemblies", async () => {
-  await assert.rejects(
-    inspect(".", "missing.dll", "", { source: "tml", action: "search" }, true),
-    /Invalid source/,
+  let tool;
+  register({ registerTool: (value) => (tool = value) });
+  assert.deepEqual(tool.outputSchema?.required, ["status", "action"]);
+  const run = (action, params = {}) =>
+    tool.execute("test", { action, ...params }, undefined, undefined, {
+      cwd,
+    });
+  let runs = 0;
+  const children = channel("child_process");
+  const track = ({ process: child }) =>
+    child.once("spawn", () => {
+      const args = child.spawnargs;
+      if (args[args.indexOf("--action") + 1] === "dump") runs++;
+    });
+  children.subscribe(track);
+  t.after(() => children.unsubscribe(track));
+
+  for (const source of ["vanilla", "tml"]) {
+    const old = join(root, "cache", "repo", source);
+    await mkdir(old, { recursive: true });
+    await writeFile(join(old, "kept.txt"), "previous");
+  }
+  const manifest = join(root, "cache", "repo-vanilla", "MANIFEST.json");
+  const results = await Promise.all([run("dump"), run("dump"), run("dump")]);
+  assert.equal(runs, 1);
+  assert.equal(
+    results.filter((r) =>
+      r.content[0].text.startsWith("PASS: The source cache is current."),
+    ).length,
+    2,
   );
+
+  for (const { content, structuredContent: result } of results) {
+    assert.equal(result.action, "dump");
+    assert.equal(result.status, "PASS");
+    assert.equal(
+      result.reused,
+      content[0].text.startsWith("PASS: The source cache is current."),
+    );
+  }
+
+  const first = (await run("type", { target: "ApiProbe", limit: 1 }))
+    .structuredContent;
+  assert.equal(first.page.next_offset, 1);
+  const second = (
+    await run("type", {
+      target: "ApiProbe",
+      limit: 1,
+      offset: first.page.next_offset,
+    })
+  ).structuredContent;
+  assert.equal(second.page.offset, 1);
+  assert.notEqual(second.text, first.text);
+
+  // A legacy manifest can record failed types without a partial marker.
+  const data = JSON.parse(await readFile(manifest, "utf8"));
+  data.assemblies[0].failed = 2;
+  delete data.partial;
+  await writeFile(manifest, JSON.stringify(data));
+  const target = "ApiProbe";
+  for (const [action, params] of [
+    ["status"],
+    ["dump"],
+    ["search", { target }],
+    ["type", { target }],
+    ["body", { target, member: "Main" }],
+    ["search", { target: "AbsentMarker123" }],
+  ]) {
+    const {
+      content,
+      details,
+      structuredContent: result,
+    } = await run(action, params);
+    assert.equal(result.action, action);
+    assert.equal(result.status, "PARTIAL");
+    assert.equal(result.failedTypes, 2);
+    assert.deepEqual(result.failedAssemblies, details.failedAssemblies);
+    if (action === "dump") assert.equal(result.reused, true);
+    if (params) {
+      assert.deepEqual(
+        result.page,
+        JSON.parse(content[0].text.match(/# Page: (.+)/)[1]),
+      );
+      if (action === "search") {
+        assert.equal(result.rows.length, result.page.returned);
+        if (params.target === target) assert.ok(result.rows.length > 0);
+        else assert.equal(result.page.next_offset, null);
+      } else assert.match(result.text, /Main/);
+    }
+    assert.match(
+      content[0].text,
+      /^PARTIAL: Some types could not be decompiled/,
+    );
+    assert.match(content[0].text, /NEXT: .*force=true/);
+    assert.equal(details.ok, false);
+    assert.equal(details.failedTypes, 2);
+    assert.deepEqual(details.failedAssemblies, [
+      { assembly: "Terraria.exe", failed: 2 },
+    ]);
+    if (params?.target === "AbsentMarker123") {
+      assert.match(content[0].text, /Do not conclude/);
+      assert.match(content[0].text, /# Page: .*"returned":0/);
+    } else if (params) assert.match(content[0].text, /ApiProbe\.cs/);
+  }
+  assert.equal(runs, 1);
+  assert.match((await run("dump", { force: true })).content[0].text, /^PASS:/);
+  assert.match(
+    (await run("search", { target: "AbsentMarker123" })).content[0].text,
+    /^PASS: 0 matches/,
+  );
+  assert.equal(runs, 2);
+  await appendFile(gameAssembly, "fixture revision");
+  assert.match((await run("status")).content[0].text, /stale/);
+  assert.match(
+    (await run("search", { target })).content[0].text,
+    /ApiProbe\.cs/,
+  );
+  assert.equal(runs, 3);
+  const current = await run("dump");
+  assert.equal(current.content[0].text, "PASS: The source cache is current.");
+  assert.equal(current.structuredContent.reused, true);
+  assert.equal(runs, 3);
+  const previousManifest = await readFile(manifest, "utf8");
+  await writeFile(gameAssembly, "bad replacement");
+  await assert.rejects(run("search", { target }));
+  assert.equal(await readFile(manifest, "utf8"), previousManifest);
+  await copyFile("tools/api-probe/api-probe.dll", gameAssembly);
+  await assert.rejects(
+    tool.execute(
+      "test",
+      { action: "search", target },
+      AbortSignal.abort(),
+      undefined,
+      { cwd },
+    ),
+    { name: "AbortError" },
+  );
+  assert.equal(
+    (await run("search", { target })).structuredContent.status,
+    "PASS",
+  );
+  for (const source of ["vanilla", "tml"]) {
+    assert.equal(
+      await readFile(join(root, "cache", "repo", source, "kept.txt"), "utf8"),
+      "previous",
+    );
+  }
 });

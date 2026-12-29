@@ -6,10 +6,10 @@ export default function register(pi: ExtensionAPI) {
     name: "install_runtime",
     label: "install runtime",
     description:
-      "This tool checks prerequisites again. It saves the result in workspace state. It gives setup instructions for missing prerequisites. Only target=modder downloads verified sources and Harmony and builds Core on macOS. This target also creates or repairs TerrariaModder.app. Set copyLegacySaves only when the player explicitly requests a copy of old progress into an empty player directory.",
+      "Recheck prerequisites and report missing components. For code inspection, check the .NET runtime and bundled probe. Only target=modder downloads verified sources and Harmony and builds Core on macOS. This target also creates or repairs TerrariaModder.app. Set copyLegacySaves only when the player explicitly requests a copy of old progress into an empty player directory.",
     promptSnippet: "Check prerequisites or prepare TerrariaModder on macOS",
     promptGuidelines: [
-      "Use install_runtime with the same target when check_runtime reports missing software. It records the check result and gives setup instructions.",
+      "Use install_runtime with the same target for setup guidance. Only target=modder prepares the code mod environment.",
     ],
     parameters: Type.Object({
       copyLegacySaves: Type.Optional(
@@ -37,6 +37,7 @@ export default function register(pi: ExtensionAPI) {
         true,
         undefined,
         p.copyLegacySaves,
+        signal,
       );
       return {
         content: [{ type: "text" as const, text: result.text }],

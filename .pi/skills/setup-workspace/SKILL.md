@@ -5,7 +5,7 @@ description: 'Use before creating or revising a Terraria mod, after a path or ma
 
 # Get the workspace ready
 
-**Goal**. Record the game path and check the prerequisites for installing mods.
+**Goal**. Check the game path and the prerequisites for the requested task.
 
 ## 1. Required input
 
@@ -14,7 +14,7 @@ Reuse a recorded path when available. If the location is unknown, try automatic 
 | Item | Default |
 |---|---|
 | Game directory | Run `try_set_game_dir` with no arguments. It scans the Steam libraries. |
-| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for vanilla, `modder` for code mods or `code` for inspection. |
+| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for Resource Packs, `modder` for code mods or `code` for inspection. |
 
 ## 2. Steps
 
@@ -25,7 +25,13 @@ Reuse successful checks only for the same workspace and target in the current se
 1. If a path is already recorded, go to step 2. Otherwise, run `try_set_game_dir`. If discovery fails, ask for the missing directory and record it with `set_game_dir`. Set only `gameDir` for Terraria.
 2. Once the path is recorded or confirmed, run `check_game_paths` without arguments. Check the reported paths and any fallback warnings.
 3. If the path check fails, stop. For a missing or stale path, repeat discovery and then run `check_game_paths` again. If discovery cannot find the installation, ask for the missing path. Do not continue until the check returns PASS.
-4. Only after `check_game_paths` returns PASS, run `check_runtime` with the selected target. For missing prerequisites, run `install_runtime` with the same target. Only prepare the pinned fork for a requested code mod. For target=modder, repair a missing player app with `install_runtime` even if Core is ready. Report the app path. If old progress exists, offer to copy it. Use copyLegacySaves=true only after explicit approval and with the game closed. Do not prepare the fork for packs. Recommend only components in the missing list. All targets support .NET SDK 8 or later. If the SDK is missing, recommend the .NET 10 LTS SDK. After the player finishes setup, run `check_runtime` again.
+4. After `check_game_paths` passes, run `check_runtime` for the selected target. For missing prerequisites, use `install_runtime` with the same target. Repeat the affected check after setup.
+
+For inspection, use the .NET 10 runtime and bundled probe. A missing compiler does not block inspection.
+For pack tools and Mac mod builds, use a compatible .NET SDK 8 or later.
+Prepare the pinned fork only for a requested code mod.
+On Apple Silicon, use `install_runtime` with `target=modder` to repair a missing player app. Report the app path.
+If old progress exists, offer to copy it. Use `copyLegacySaves=true` only with explicit approval and with the game closed.
 
 Keep the runtime separate from the original game. A missing Workshop directory does not establish subscription status or prevent local work.
 
@@ -43,4 +49,4 @@ Keep the runtime separate from the original game. A missing Workshop directory d
 | The runtime is incomplete | Run `install_runtime`. Check the result with `check_runtime`. |
 | The selected location differs from the supplied path | Check the fallback warning and confirm the intended installation before deploying. |
 
-The workspace panel can show Unknown because packs and mods use separate roots. Verify the actual installation with its receipt and the game.
+The workspace panel can show Unknown because packs and mods use separate roots. Check the installation receipt. Report game behavior only if observed.

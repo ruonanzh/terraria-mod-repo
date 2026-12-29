@@ -18,10 +18,10 @@ async function query(args) {
     { cwd: process.cwd() },
   );
   const text = result.content[0].text;
-  assert.ok(text.startsWith("PASS: vanilla "));
-  assert.ok(Buffer.byteLength(text) <= 48000);
+  assert.match(text, /^PASS:/);
+  assert.ok(Buffer.byteLength(text) <= 49152);
   assert.ok(!/more lines truncated|--offset|output truncated/.test(text));
-  return text.split("\n");
+  return { text, ...result.structuredContent };
 }
 
 test("the API schema accepts a 600-record request", () => {
@@ -31,23 +31,22 @@ test("the API schema accepts a 600-record request", () => {
 
 for (const action of ["search", "strings"]) {
   live(`${action} returns 600 short records without a probe cap`, async () => {
-    const rows = (await query({ action, target: "a", limit: 600 })).slice(2);
-    assert.ok(rows.pop() === "Next page: offset=600.");
+    const { rows, page } = await query({ action, target: "a", limit: 600 });
+    assert.equal(page.next_offset, 600);
     assert.equal(rows.length, 600);
     const overlap = await query({ action, target: "a", offset: 499, limit: 2 });
-    assert.ok(rows[499] === overlap[2] && rows[500] === overlap[3]);
+    assert.deepEqual(rows.slice(499, 501), overlap.rows);
   });
 }
 
 live("long signatures resume at the actual UTF-8 page boundary", async () => {
   const args = { action: "search", target: "Item" };
-  const rows = (await query({ ...args, limit: 600 })).slice(2);
-  const next = rows.pop();
+  const { rows, page } = await query({ ...args, limit: 600 });
   assert.ok(rows.length > 0 && rows.length < 600);
-  assert.ok(next === `Next page: offset=${rows.length}.`);
+  assert.equal(page.next_offset, rows.length);
   const overlap = await query({ ...args, offset: rows.length - 1, limit: 2 });
   const resumed = await query({ ...args, offset: rows.length, limit: 1 });
-  assert.ok(rows.at(-1) === overlap[2] && overlap[3] === resumed[2]);
+  assert.deepEqual(overlap.rows, [rows.at(-1), resumed.rows[0]]);
 });
 
 live(
@@ -62,9 +61,9 @@ live(
       offset: 174,
       limit: 1,
     });
-    const row = lines.find((line) =>
-      line.startsWith("READ System.Void Terraria.NPC.AI() "),
-    );
+    const row = lines.text
+      .split("\n")
+      .find((line) => line.startsWith("READ System.Void Terraria.NPC.AI() "));
     assert.ok(row);
     const count = Number(row.match(/ count=(\d+) /)?.[1]);
     assert.ok(count > 16);

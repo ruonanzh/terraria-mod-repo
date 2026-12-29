@@ -7,8 +7,9 @@ Only run trusted code. A separate save directory does not restrict file access.
 
 Run `node scripts/run-tests.mjs` with Node 24 and Bun.
 Run `node ../pi-desktop/node_modules/typescript/bin/tsc -p scripts/tsconfig.json` with the adjacent product dependencies.
-Inspection, asset tools and the Mac code compiler use .NET SDK 8 or later.
+Code inspection uses a .NET 10 runtime and the bundled probe.
+Asset tools and the Mac code compiler use .NET SDK 8 or later.
 If no compatible SDK is available, install the .NET 10 LTS SDK.
-On first use, the inspection and asset tools may need to download .NET 8 reference packs from NuGet.
+On first use, the asset tools may need to download .NET 8 reference packs from NuGet.
 Set TERRARIA_ASSET_LIVE=1 to check local assets on build 27049944.
 Keep game files, caches and saves local.

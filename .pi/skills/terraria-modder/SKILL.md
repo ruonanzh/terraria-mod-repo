@@ -1,16 +1,79 @@
 ---
 name: terraria-modder
-description: Use for TerrariaModder code mods with custom items, recipes or live overlays.
+description: Create or change TerrariaModder C# mods for Terraria. Covers runtime behavior, overlays, items and recipes.
 ---
 
-For questions, explain the relevant API without creating a project. For implementation, identify the trigger, visible effect and when the effect must disappear. Use a Resource Pack for a static replacement.
+# TerrariaModder code mods
 
-Check the Core API with inspect_game_api and confirm implementation details with inspect_game_code. Use source=modder for both. Check Terraria types with source=vanilla.
+Use this guide for gameplay changes. For an existing texture or label alone, use a Resource Pack.
+Follow [mod-creator](../mod-creator/SKILL.md) for the proposal, approval and delivery.
 
-Set the ID in manifest.json, version and entry_dll. For new items, follow [Item](../item/SKILL.md). For crafting, follow [Recipe](../recipe/SKILL.md).
+## Start with the closest example
 
-For overlays, start from reference/example_mod/mint_ping/modder/. In ModBase.Initialize subscribe to FrameEvents.OnUIOverlay. Track world entry and exit through IModLifecycle. Clear state on exit and unsubscribe in Unload.
+Keep the C# files and `manifest.json` under `modder/` in the bound project.
+Adapt the [manifest](../../../reference/example_mod/mint_ping/modder/manifest.json) and set `entry_dll` to the DLL filename.
 
-Run validate_mod after changes. Fix compilation errors before launch. When the player requests a test, use run_mod with source=validated and the complete modDirs list. Check the returned runId with status and logs. For an installed copy use source=installed. Each test starts with fresh saves. To repeat a test with the same saves, set reuseRunId to the original test ID. For regular play, open TerrariaModder.app and use F6. After the player closes the client, restart with an empty list to test deactivation.
+| Request | Example | What to adapt |
+| --- | --- | --- |
+| Show a live value | [MintPing](../../../reference/example_mod/mint_ping/modder/MintPing.cs) | The event, value and visibility conditions |
+| Add an item | [Mint Blade](../../../reference/example_mod/mint_blade/modder/MintBlade.cs) | The item key, stats, texture and way to obtain it |
+| Add a recipe for an existing item | [Clay Recipe](../../../reference/example_mod/clay_recipe/modder/ClayRecipe.cs) | The result, ingredients and station |
 
-Check for Loaded. Report loading and gameplay separately. For MintPing, check the count after changing the inventory, opening it and reentering the world. If only loading is confirmed, leave the visible effect unverified.
+## Find the relevant code
+
+Use [Game Inspector](../game-inspector/SKILL.md) for open questions.
+Check Terraria for game behavior and Core for events and registration.
+Follow the relevant call only as far as needed.
+
+Example: find the game field that distinguishes day from night.
+
+`inspect_game_api`
+
+```json
+{"source":"vanilla","action":"search","target":"Terraria.Main.dayTime","limit":3}
+```
+
+Example: check how Core registers a recipe.
+
+`inspect_game_api`
+
+```json
+{"source":"modder","action":"search","target":"TerrariaModder.Core.ModContext.RegisterRecipe","limit":3}
+```
+
+Example: find how the fork resolves a crafting station.
+
+`inspect_game_code`
+
+```json
+{"source":"modder","action":"search","target":"ResolveTileType(","context":2,"limit":3}
+```
+
+## Implement the change
+
+For a `ModBase` entry, read `Id` in `Initialize`, after the loader binds the manifest.
+Subscribe to events in `Initialize` and unsubscribe in `Unload`.
+Use `IModLifecycle` to reset world state on entry and exit.
+For a HUD, follow the requested visibility rules. MintPing hides its counter when the inventory opens.
+
+For a new item, call `context.RegisterItem` with a local key and an `ItemDefinition`.
+Stop if registration fails. Register the item before its recipe.
+Keep the manifest ID and local key stable. Together they form the saved ID, such as `mint-blade:blade`.
+Use runtime type numbers only in the current run. Look them up in `OnContentReady`.
+For a custom [item texture](../2d-item/SKILL.md), use a path relative to `modder/`, such as `assets/MintBlade.png`.
+
+Example: in `Initialize`, craft one Clay Block from seven Dirt Blocks by hand.
+Use `TerrariaModder.Core.Assets`. Check vanilla IDs in `Terraria.ID.ItemID`.
+
+```csharp
+context.RegisterRecipe(new RecipeDefinition
+{
+    Result = "133",
+    ResultStack = 1,
+    Ingredients = { { "2", 7 } }
+});
+```
+
+For a station, use its `TileID` field name, such as `WorkBenches`.
+A queued recipe does not prove that the player can craft it.
+See [runtime notes](../../../docs/modder.md) for loading and save behavior.

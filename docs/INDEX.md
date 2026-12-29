@@ -8,4 +8,5 @@
 | Add a crafting recipe | [Clay Recipe](../reference/example_mod/clay_recipe/modder/) and [crafting checks](modder.md#crafting-checks) |
 | Check a discrepancy | [Client checks](traps.md) |
 
-Use the installed game for vanilla API and asset checks. For Core, use the pinned fork.
+For code mods, start with [TerrariaModder](../.pi/skills/terraria-modder/SKILL.md).
+Use [Game Inspector](../.pi/skills/game-inspector/SKILL.md) to check Terraria or the pinned Core.

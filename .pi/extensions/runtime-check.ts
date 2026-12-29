@@ -6,7 +6,7 @@ export default function register(pi: ExtensionAPI) {
     name: "check_runtime",
     label: "check runtime",
     description:
-      "Check prerequisites for packs, macOS TerrariaModder builds and the player app or code inspection. Record results for packs and code inspection. A successful build still requires validate_mod.",
+      "Check Resource Pack tools, TerrariaModder on macOS or C# inspection. Code inspection uses a .NET 10 runtime and the bundled probe. Use validate_mod to check the build.",
     promptSnippet: "Check prerequisites after recording the game directory",
     promptGuidelines: [
       "Use check_runtime with target pack for vanilla, modder for macOS gameplay builds or code for inspection. Check again after setup.",
@@ -21,7 +21,14 @@ export default function register(pi: ExtensionAPI) {
       ),
     }),
     async execute(_id, p, signal, _update, ctx) {
-      const result = await runtime(ctx.cwd, p.target ?? "pack", false);
+      const result = await runtime(
+        ctx.cwd,
+        p.target ?? "pack",
+        false,
+        undefined,
+        false,
+        signal,
+      );
       return {
         content: [{ type: "text" as const, text: result.text }],
         details: result,

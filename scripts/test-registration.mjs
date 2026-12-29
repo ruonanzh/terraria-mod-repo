@@ -56,13 +56,12 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "2d-static",
     "2d-tile",
     "2d-town-npc",
+    "game-inspector",
     "how-to-speak",
-    "item",
     "localization",
     "mod-creator",
     "mod-installer",
     "mod-page",
-    "recipe",
     "setup-workspace",
     "terraria-modder",
   ]);
@@ -96,28 +95,30 @@ test("setup checks paths before the selected runtime and rechecks after guidance
   assert.match(text, /wait for its result/i);
   assert.match(text, /Repeat the affected checks after a change or a failed lookup/i);
   assert.match(text, /pack[\s\S]*modder[\s\S]*code/);
+  assert.match(text, /inspection.*runtime.*probe/i);
+  assert.match(text, /pack.*mod builds.*SDK 8/i);
 });
 
 test("creation separates questions, proposals, implementation and game evidence", () => {
   const text = skill("mod-creator");
-  assert.match(text, /which cause remains unconfirmed/i);
-  assert.match(text, /Before confirmation, the proposal page is the only authored deliverable/i);
-  assert.match(text, /disposable proposal images locally under the bound project's `\.preview\/`/i);
-  assert.match(
-    text,
-    /Until confirmation, prohibit paid generation, implementation, writes to `pack\/` or `modder\/`, and installation/i,
-  );
-  assert.match(text, /Run `validate_mod` again\. Repeat the failed probe/i);
+  assert.match(text, /question.*without creating a project/i);
+  assert.match(text, /proposal.*wait for confirmation/i);
+  assert.match(text, /do not draw.*recolor.*implementation files before confirmation/i);
+  assert.match(text, /paid generation requires separate approval/i);
+  assert.match(text, /validate_mod.*validate the revised project/i);
   assert.match(text, /save and load paths/i);
-  assert.match(text, /run_mod[\s\S]*world/);
-  assert.match(text, /never start TerrariaModder to test a vanilla pack/i);
+  assert.match(text, /only write or run a game test.*explicitly/i);
+  assert.match(text, /without asking for test approval/i);
+  assert.match(text, /approved pack test.*vanilla Terraria/i);
+  assert.match(text, /Headless.*do not substitute a client launch/i);
+  assert.match(text, /approval.*not authorize installation/i);
 });
 
 test("installation distinguishes loader counts, project identity and behavior after removal", () => {
   const text = skill("mod-installer");
   assert.match(text, /current launch log/i);
   assert.match(text, /receipt/i);
-  assert.match(text, /fresh run/i);
+  assert.match(text, /after removal, ask the player to restart/i);
   assert.match(
     text,
     /without a writable bound mod directory|otherwise, summarize in text/i,
@@ -165,7 +166,7 @@ test("asset replies distinguish evidence, source paths and preview targets", () 
   assert.match(reply, /pixel differences/i);
   assert.match(reply, /numeric build/i);
   assert.match(reply, /fallback behavior/i);
-  assert.match(skill("mod-creator"), /tableKey/);
+  assert.match(skill("mod-creator"), /original key, case and dimensions/);
 });
 
 test("Game Helper cannot launch a mod through additionalTools", () => {

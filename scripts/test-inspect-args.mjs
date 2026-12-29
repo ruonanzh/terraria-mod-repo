@@ -33,9 +33,7 @@ for (const register of [registerApi, registerCode]) {
       execute({ ...search, typeid: 1 }),
       /INVALID_ARGUMENT: Unknown parameter "typeid"\./,
     );
-    const unsupported = code
-      ? ["dump", "type", "body"]
-      : ["strings", "decompile", "il"];
+    const unsupported = code ? ["dump", "type", "body"] : [];
     for (const action of unsupported) {
       await assert.rejects(
         execute({ source: "modder", action, target: "Item", member: "Use" }),
@@ -150,7 +148,7 @@ for (const register of [registerApi, registerCode]) {
       },
     ]) {
       const result = await execute(args);
-      assert.match(result.content[0].text, /^FAIL: Missing vanilla assembly/);
+      assert.match(result.content[0].text, /^FAIL: Missing Terraria.exe/);
     }
   });
 }
@@ -183,21 +181,25 @@ test("references validates vanilla member names and access before lookup", async
   ]) {
     assert.match(
       (await execute({ access })).content[0].text,
-      /^FAIL: Missing vanilla assembly/,
+      /^FAIL: Missing Terraria.exe/,
     );
   }
   assert.match(
     (await execute({ member: ".ctor" })).content[0].text,
-    /^FAIL: Missing vanilla assembly/,
+    /^FAIL: Missing Terraria.exe/,
   );
-  for (const target of ["Sample.Box<T, U>", "Sample.Box<T, U>.Nested"]) {
+  for (const target of [
+    "Item",
+    "Box<T, U>",
+    "Sample.Box<T, U>",
+    "Sample.Box<T, U>.Nested",
+  ]) {
     assert.match(
       (await execute({ target })).content[0].text,
-      /^FAIL: Missing vanilla assembly/,
+      /^FAIL: Missing Terraria.exe/,
     );
   }
   for (const [args, message] of [
-    [{ source: "modder" }, 'Unsupported action "references".'],
     [{ target: undefined }, "target is required for references."],
     [{ member: " " }, "member is required for references."],
     [{ access: "bad" }, 'Unsupported access "bad".'],
@@ -209,17 +211,18 @@ test("references validates vanilla member names and access before lookup", async
     await assert.rejects(execute(args), {
       message: "INVALID_ARGUMENT: " + message,
     });
+  for (const action of ["references", "callees", "derived"])
+    assert.match(
+      (await execute({ action, source: "modder", target: "GlobalType" }))
+        .content[0].text,
+      /Missing TerrariaModder Core/,
+    );
   for (const args of [
-    { target: "Item" },
-    { target: "Box<T, U>" },
     { target: "Sample.Box T" },
-    { target: "Terraria.Item()" },
-    { member: "Item.NewItem" },
-    { member: "NewItem()" },
+    { target: "Terraria..Item" },
+    { target: "Sample.Box<T" },
+    { target: ".Item" },
   ]) {
-    await assert.rejects(execute(args), {
-      message:
-        "INVALID_ARGUMENT: Use the full declaring type name and a separate member name for references.",
-    });
+    await assert.rejects(execute(args), /INVALID_ARGS: .*declaring type/);
   }
 });

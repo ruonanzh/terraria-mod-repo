@@ -19,30 +19,25 @@ async function query(action, limit, offset = 0, target = "Item") {
     { cwd: process.cwd() },
   );
   const text = result.content[0].text;
-  assert.ok(text.startsWith("PASS: vanilla "));
-  return text.trimEnd();
+  assert.match(text, /^PASS:/);
+  assert.deepEqual(
+    result.structuredContent.page,
+    JSON.parse(text.match(/^# Page: (.+)/m)[1]),
+  );
+  assert.ok(Buffer.byteLength(text) <= 49152);
+  return result.structuredContent;
 }
 
 for (const action of ["search", "strings"]) {
   async function page(limit, offset = 0) {
-    const text = await query(action, limit, offset);
-    const lines = text.split("\n");
-    assert.ok(lines.length <= limit + 3, `${lines.length} lines`);
-    assert.ok(Buffer.byteLength(text) <= 48000);
-    assert.ok(
-      !/more lines truncated|--offset/.test(text),
-      "unexpected truncation or CLI offset",
-    );
-    const [, header, ...rows] = lines;
-    const total = Number(
-      header.match(/\((\d+) (?:match\(es\)|string\(s\))\)/)?.[1],
-    );
-    assert.ok(total > 500, header);
-    const next = rows.at(-1)?.match(/^Next page: offset=(\d+)\.$/);
-    if (next) rows.pop();
+    const {
+      rows,
+      page: { next_offset: next, total },
+    } = await query(action, limit, offset);
+    assert.ok(total > 500);
     assert.ok(rows.length > 0 && rows.length <= limit);
     const end = offset + rows.length;
-    if (end < total) assert.equal(Number(next?.[1]), end);
+    if (end < total) assert.equal(next, end);
     else {
       assert.equal(end, total);
       assert.ok(!next);
@@ -72,10 +67,17 @@ for (const action of ["search", "strings"]) {
 }
 
 test("members keeps the title at the maximum offset without wrapping", async () => {
-  const lines = (
-    await query("members", 5, 2147483647, "Terraria.Player")
-  ).split("\n");
-  assert.match(lines[1], /members of Terraria\.Player/);
-  assert.equal(lines.length, 3);
-  assert.equal(lines[2], "No more results at offset=2147483647.");
+  const { target, rows, page } = await query(
+    "members",
+    5,
+    2147483647,
+    "Terraria.Player",
+  );
+  assert.equal(target, "Terraria.Player");
+  assert.deepEqual(rows, []);
+  assert.deepEqual(page, {
+    offset: 2147483647,
+    returned: 0,
+    next_offset: null,
+  });
 });

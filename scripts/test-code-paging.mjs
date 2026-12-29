@@ -3,95 +3,85 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { searchCode } from "../.pi/lib/decompile.ts";
-
-const prefix = "PASS: vanilla build=27049944 files=1\n";
+import { forkSource } from "../.pi/lib/decompile.ts";
 
 async function fixture(t, name, source) {
   const dir = await mkdtemp(join(tmpdir(), "code paging "));
-  t.after(() => rm(dir, { recursive: true, force: true }));
+  t.after(() => rm(dir, { force: true, recursive: true }));
   await writeFile(join(dir, name), source);
-  return dir;
-}
-
-test("limit one counts a path before source hits", async (t) => {
-  const dir = await fixture(t, "Hit.cs", "hit first\nhit second");
-  const page = (offset) => searchCode(dir, "hit", 1, 0, undefined, offset);
-  assert.deepEqual((await page(0)).split("\n").slice(1), [
-    "Path: " + join(dir, "Hit.cs"),
-    "Next page: offset=1.",
-  ]);
-  assert.match(await page(1), /1: hit first\nNext page: offset=2\.$/);
-  assert.match(await page(2), /2: hit second$/);
-});
-
-test("resumed search merges shared context and ends on an exact page", async (t) => {
-  const dir = await fixture(t, "Hit.cs", "hit first\nshared\nhit second");
-  const last = await searchCode(dir, "hit", 2, 1, undefined, 1);
-  assert.deepEqual(last.split("\n").slice(1), [
-    "Path: " + join(dir, "Hit.cs"),
-    "1: hit first",
-    "2- shared",
-    "3: hit second",
-  ]);
-});
-
-for (const [scenario, padding] of [
-  ["with more than 200 context and hit lines", ""],
-  ["at the byte limit", "\u754c".repeat(400)],
-]) {
-  test("search returns consecutive hits " + scenario, async (t) => {
-    const hits = Array.from(
-      { length: padding ? 45 : 80 },
-      (_, i) => "hit " + i + padding,
-    );
-    const source = hits.map((hit) => "before\n" + hit + "\nafter").join("\n");
-    const dir = await fixture(t, "Player.cs", source);
-    let offset = 0;
-    while (offset < hits.length) {
-      const page = await searchCode(
-        dir,
-        "hit",
-        80,
-        1,
-        undefined,
-        offset,
-        prefix,
-      );
-      const output = prefix + page;
-      if (!padding) assert.ok(output.split("\n").length > 200);
-      assert.ok(Buffer.byteLength(output) <= 48000);
-      const shown = [...page.matchAll(/^\d+: (.*)$/gm)].map((m) => m[1]);
-      assert.ok(shown.length > 0);
-      assert.deepEqual(shown, hits.slice(offset, offset + shown.length));
-      offset += shown.length;
-      if (offset < hits.length) {
-        assert.equal(
-          page.split("\n").at(-1),
-          "Next page: offset=" + offset + ".",
-        );
-      } else {
-        assert.doesNotMatch(page, /Next page/);
-      }
+  return (args = {}) => {
+    const { content, structuredContent: r } = forkSource(dir, "fixture", {
+      action: "search",
+      target: "hit",
+      ...args,
+    });
+    const text = content[0].text;
+    assert.match(text, /^PASS: modder fixture /);
+    assert.ok(Buffer.byteLength(text) <= 49152);
+    assert(!text.includes("\uFFFD"));
+    assert.equal(r.status, "PASS");
+    if (r.page) {
+      assert.deepEqual(r.page, JSON.parse(text.match(/^# Page: (.+)/m)[1]));
+      assert.equal(r.rows.length, r.page.returned);
+      for (const row of r.rows) assert.equal(row.path, join(dir, name));
     }
-  });
+    return r;
+  };
 }
-
-test("one oversized hit still advances to the next hit", async (t) => {
-  const source = "hit " + "\u754c".repeat(17000) + "\nhit next";
-  const dir = await fixture(t, "Player.cs", source);
-  const first = await searchCode(dir, "hit", 2, 0, undefined, 0, prefix);
-  assert.ok(Buffer.byteLength(prefix + first) <= 48000);
-  assert.ok(first.endsWith("\nNext page: offset=1."));
-  const last = await searchCode(dir, "hit", 2, 0, undefined, 1);
-  assert.ok(last.endsWith("\n2: hit next"));
-  assert.ok(!last.includes("1: hit"));
+test("Core search includes paths before code lines and merges adjacent context", async (t) => {
+  const find = await fixture(t, "Hit.cs", "hit first\nshared\nhit second");
+  const first = find({ limit: 1 });
+  assert.equal(first.rows[0].line, 0);
+  assert.equal(first.page.next_offset, 1);
+  const next = find({ offset: 1, context: 1 });
+  assert.equal(next.context.length, 1);
+  assert.deepEqual(next.context[0].lines, ["shared"]);
+  assert.deepEqual(
+    next.rows.map((r) => r.line),
+    [1, 3],
+  );
+  assert.equal(next.page.next_offset, null);
+  for (const args of [{ offset: 3 }, { target: "no matches" }]) {
+    assert.equal(find(args).page.next_offset, null);
+    assert.deepEqual(find(args).rows, []);
+  }
 });
-
-test("oversized context does not hide the hit", async (t) => {
-  const source = "x".repeat(50000) + "\nhit first\nhit next";
-  const dir = await fixture(t, "Player.cs", source);
-  const first = await searchCode(dir, "hit", 1, 1);
-  assert.ok(first.includes("\n2: hit first"));
-  assert.ok(first.endsWith("\nNext page: offset=1."));
+for (const size of [0, 90, 400])
+  test(
+    "Core pages return every hit through the byte limit, padding=" + size,
+    async (t) => {
+      const hits = Array.from(
+        { length: 610 },
+        (_, i) => "hit " + i + "\u754c".repeat(size),
+      );
+      const find = await fixture(
+        t,
+        "Player.cs",
+        hits.map((x) => "before\n" + x + "\nafter").join("\n"),
+      );
+      const seen = [];
+      do {
+        const r = find({ limit: 600, context: 1, offset: seen.length });
+        assert.ok(r.rows.length > 0);
+        if (!size && !seen.length) {
+          assert.equal(r.rows.length, 600);
+          assert.equal(r.context.flatMap((c) => c.lines).length, 1200);
+        }
+        seen.push(...r.rows.map((r) => r.text));
+        assert.equal(
+          r.page.next_offset,
+          seen.length < hits.length ? seen.length : null,
+        );
+      } while (seen.length < hits.length);
+      assert.deepEqual(seen, hits);
+    },
+  );
+test("Core search advances after oversized matches and drops oversized context", async (t) => {
+  const find = await fixture(
+    t,
+    "Player.cs",
+    "hit " + "\u754c".repeat(18000) + "\nhit next",
+  );
+  assert.equal(find().page.next_offset, 1);
+  assert.equal(find({ offset: 1, context: 1 }).rows[0].text, "hit next");
 });

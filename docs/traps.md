@@ -8,6 +8,8 @@ The initial count alone does not establish which frames appear during play.
 
 ## A counter never appears
 
+Use these steps only for an approved client test.
+
 Check the selected project, manifest ID, version and Loaded state in the same run.
 Enter a world and close the inventory. MintPing hides the counter in menus and while the inventory is open.
 Compare the logged count with the visible count after changing the stack.

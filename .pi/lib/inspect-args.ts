@@ -1,12 +1,22 @@
+import {
+  validateRelationArgs,
+  type Query,
+} from "../../vendor/csharp-game-inspector/lib/api-references.ts";
 import { truncateInspect } from "./tool-output.ts";
 
 export const maxOffset = 2147483647;
 
 const actions = {
-  api: {
-    vanilla: ["search", "members", "decompile", "il", "strings", "references"],
-    modder: ["search", "members"],
-  },
+  api: [
+    "search",
+    "members",
+    "decompile",
+    "il",
+    "strings",
+    "references",
+    "callees",
+    "derived",
+  ],
   code: {
     vanilla: ["status", "dump", "search", "type", "body"],
     modder: ["status", "search"],
@@ -22,16 +32,25 @@ export function validateInspectArgs(kind: "api" | "code", q: unknown): void {
     invalid("Parameters must be an object.");
   const args = q as Record<string, unknown>;
   const fields = ["source", "action", "target", "member", "limit", "offset"];
-  fields.push(kind === "code" ? "context" : "access");
+  if (kind === "code") fields.push("context", "force");
+  else fields.push("access");
   for (const key of Object.keys(args))
     if (!fields.includes(key)) invalid(`Unknown parameter "${key}".`);
 
-  const { source, action, access } = args;
+  const { source = "vanilla", action, access } = args;
   if (source !== "vanilla" && source !== "modder")
     invalid(`Unsupported source "${source}".`);
-  if (typeof action !== "string" || !actions[kind][source].includes(action))
+  if (
+    typeof action !== "string" ||
+    !(kind === "code" ? actions.code[source] : actions.api).includes(action)
+  )
     invalid(`Unsupported action "${action}".`);
 
+  if (
+    args.force !== undefined &&
+    (action !== "dump" || typeof args.force !== "boolean")
+  )
+    invalid('Unsupported action "' + action + '".');
   if (access !== undefined) {
     if (action !== "references")
       invalid("access is only valid for references.");
@@ -76,23 +95,12 @@ export function validateInspectArgs(kind: "api" | "code", q: unknown): void {
       invalid(`${key} must be a string.`);
     const required =
       key === "member"
-        ? action === "body" || action === "references"
+        ? action === "body" || action === "references" || action === "callees"
         : kind === "api"
           ? !["search", "strings"].includes(action)
           : !["status", "dump"].includes(action);
     if (required && !value?.trim())
       invalid(`${key} is required for ${action}.`);
   }
-  if (action === "references") {
-    const { target, member } = args;
-    if (
-      !/^[^\s.()]+(?:\.[^\s.()]+)+$/.test(
-        String(target).replace(/, +/g, ","),
-      ) ||
-      (member !== ".ctor" && /[\s.()]/.test(String(member)))
-    )
-      invalid(
-        "Use the full declaring type name and a separate member name for references.",
-      );
-  }
+  if (kind === "api") validateRelationArgs(q as Query, []);
 }

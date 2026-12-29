@@ -226,7 +226,7 @@ export default function register(pi: ExtensionAPI) {
             ticksPerFrame: number;
             frames: number;
           };
-          body += `\nPreview: ${frames} frames, ${ticksPerFrame} ticks per frame. Verify playback in the game.`;
+          body += `\nPreview: ${frames} frames, ${ticksPerFrame} ticks per frame. Game playback is unverified.`;
         }
         body += "\n[Review and annotate](" + markdownPath(details.card) + ")";
       }

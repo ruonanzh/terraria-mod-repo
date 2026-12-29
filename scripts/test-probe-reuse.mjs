@@ -1,86 +1,108 @@
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
-import { channel } from "node:diagnostics_channel";
-import { appendFile, cp, mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
 import test from "node:test";
-import { promisify } from "node:util";
-import { inspect } from "../.pi/lib/decompile.ts";
+import { channel } from "node:diagnostics_channel";
+import { registerHooks } from "node:module";
+import { mkdir, mkdtemp, cp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { probeFiles } from "../vendor/csharp-game-inspector/lib/probe.ts";
 
-const project = (cwd) => join(cwd, "tools/api-probe");
-const search = (cwd) =>
-  inspect(
-    cwd,
-    join(project(cwd), "lib/System.Collections.Immutable.dll"),
-    "fixture",
-    { source: "vanilla", action: "search", target: "ImmutableArray" },
-    false,
-  );
-
-let builds = 0;
-const children = channel("child_process");
-const track = ({ process: child }) => {
-  child.once("spawn", () => {
-    if (child.spawnargs[1] === "build") builds++;
+// Replace only the macOS runtime discovery. Both tools run against a real
+// managed binary and the fork route must read actual source files directly.
+test("registered Core inspection uses the shipped probe and pinned source without building or dumping", async (t) => {
+  const cwd = await mkdtemp(join(tmpdir(), "terraria-fork-"));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  for (const name of [
+    "vendor/csharp-game-inspector/revision.json",
+    ...probeFiles.map((f) => "tools/api-probe/" + f),
+  ])
+    await cp(name, join(cwd, name));
+  const sourceDir = join(cwd, "fork");
+  const coreDll = join(sourceDir, "build/TerrariaModder.Core.dll");
+  await cp(join(cwd, "tools/api-probe/api-probe.dll"), coreDll);
+  await mkdir(join(sourceDir, "src"));
+  const path = join(sourceDir, "src/ModContext.cs");
+  await writeFile(path, "before\nRegisterRecipe()\nafter");
+  const mock =
+    "export function modderEnvironment(){return " +
+    JSON.stringify({ sourceDir, coreDll, commit: "fixture" }) +
+    "}";
+  const hooks = registerHooks({
+    resolve(id, ctx, next) {
+      if (id !== "./modder-runtime.ts") return next(id, ctx);
+      return {
+        shortCircuit: true,
+        url: "data:text/javascript," + encodeURIComponent(mock),
+      };
+    },
   });
-};
-
-if (process.argv[2] === "--reuse") {
-  children.subscribe(track);
-  await search(process.argv[3]);
-  assert.equal(builds, 0, "a fresh process should reuse the compiled probe");
-} else {
-  test("reuse the compiled probe until inputs change or runtime assets disappear", async (t) => {
-    const cwd = await mkdtemp(join(tmpdir(), "terraria-probe-"));
-    t.after(() => rm(cwd, { recursive: true, force: true }));
-    const dir = project(cwd);
-    await cp("tools/api-probe", dir, {
-      recursive: true,
-      filter: (path) => !["bin", "obj"].includes(basename(path)),
-    });
-    children.subscribe(track);
-    t.after(() => children.unsubscribe(track));
-    await Promise.all([search(cwd), search(cwd)]);
-    assert.equal(builds, 1);
-    await search(cwd);
-    assert.equal(builds, 1);
-    await promisify(execFile)(process.execPath, [
-      import.meta.filename,
-      "--reuse",
-      cwd,
-    ]);
-
-    const output = join(dir, "bin/Release/net8.0");
-    const cached = (action) =>
-      inspect(
-        cwd,
-        join(output, "api-probe.dll"),
-        "fixture",
-        { source: "vanilla", action },
-        true,
-        undefined,
-        join(cwd, "cache"),
+  const tools = {};
+  try {
+    for (const name of ["api", "code"]) {
+      const { default: register } = await import(
+        "../.pi/extensions/inspect-game-" + name + ".ts"
       );
-    await cached("dump");
-    assert.match(await cached("status"), / fresh\n/);
-    await appendFile(join(dir, "References.cs"), "\n// fixture change\n");
-    assert.match(await cached("status"), / stale\n/);
-    await search(cwd);
-    assert.equal(builds, 2);
-    await search(cwd);
-    assert.equal(builds, 2);
-
-    for (const name of [
-      "api-probe.runtimeconfig.json",
-      "api-probe.deps.json",
-      "ICSharpCode.Decompiler.dll",
-      "api-probe.dll",
-    ]) {
-      await rm(join(output, name));
-      const before = builds;
-      await search(cwd);
-      assert.equal(builds, before + 1, name);
+      register({ registerTool: (t) => (tools[name] = t) });
     }
+  } finally {
+    hooks.deregister();
+  }
+  const run = (name, args) =>
+    tools[name].execute(
+      "test",
+      { source: "modder", ...args },
+      undefined,
+      undefined,
+      { cwd },
+    );
+  const track = channel("child_process");
+  const starts = [];
+  const monitor = ({ process: child }) =>
+    child.once("spawn", () => starts.push(child.spawnargs));
+  track.subscribe(monitor);
+  t.after(() => track.unsubscribe(monitor));
+  const status = await run("code", { action: "status" });
+  assert.equal(status.structuredContent.path, join(sourceDir, "src"));
+  const result = await run("code", {
+    action: "search",
+    target: "RegisterRecipe(",
+    context: 1,
   });
-}
+  assert.deepEqual(result.structuredContent.rows, [
+    { path, line: 2, text: "RegisterRecipe()" },
+  ]);
+  assert.equal(result.details.build, "fixture");
+  assert.equal(starts.length, 0);
+  for (const q of [
+    { action: "search", target: "ApiProbe" },
+    { action: "members", target: "ApiProbe" },
+    { action: "strings", limit: 2 },
+    { action: "decompile", target: "ApiProbe", member: "Main" },
+    { action: "il", target: "ApiProbe", member: "Main" },
+  ]) {
+    const r = await run("api", q);
+    assert.equal(
+      r.structuredContent.status,
+      "PASS",
+      r.content[0].text.slice(0, 120),
+    );
+    assert.equal(r.details.source, "modder");
+    assert.equal(r.details.build, "fixture");
+    assert.ok(r.structuredContent.page.returned > 0);
+  }
+  assert.equal(starts.length, 5);
+  for (const args of starts) {
+    assert.equal(args[args.indexOf("--dll") + 1], coreDll);
+    assert.equal(args[1], join(cwd, "tools/api-probe/api-probe.dll"));
+  }
+  await writeFile(join(cwd, "tools/api-probe/api-probe.dll"), "damaged");
+  assert.equal(
+    (await run("api", { action: "search" })).structuredContent.reason,
+    "PROBE_INVALID",
+  );
+  assert.equal(
+    (await run("code", { action: "status" })).structuredContent.status,
+    "PASS",
+  );
+  assert.equal(starts.length, 5);
+});

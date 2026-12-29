@@ -26,7 +26,7 @@ live(
     const text = await query({ action: "search", target: "NewItem" });
     const signatures =
       text.match(
-        /^ +METHOD System\.Int32 Terraria\.Item\.NewItem\(Terraria\.DataStructures\.IEntitySource source, .*\)$/gm,
+        /^ +method System\.Int32 Terraria\.Item\.NewItem\(Terraria\.DataStructures\.IEntitySource source, .*\)$/gm,
       ) ?? [];
     assert.ok(new Set(signatures).size >= 2);
     assert.ok(
@@ -40,7 +40,7 @@ live(
 live("members qualifies fields with the declaring type", async () => {
   const target = "Terraria.DataStructures.EntitySource_ItemUse";
   const text = await query({ action: "members", target });
-  assert.ok(text.includes("FIELD Terraria.Item " + target + ".Item"));
+  assert.ok(text.includes("field Terraria.Item " + target + ".Item"));
 });
 
 for (const [target, member, access, expected] of [
@@ -116,14 +116,14 @@ live("constructor calls include newobj sites", async () => {
   );
 });
 
-test("references requires both names and stays limited to vanilla", async () => {
+test("references requires both names and validates the selected source", async () => {
   const args = {
     action: "references",
     target: "Terraria.Player",
     member: "statLife",
   };
   for (const invalid of [
-    { source: "modder" },
+    { source: "other" },
     { target: "" },
     { member: "" },
     { access: "unknown" },

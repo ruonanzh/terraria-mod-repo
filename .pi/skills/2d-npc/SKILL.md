@@ -16,6 +16,6 @@ Use the complete same-action frame as reference. Use the exact approved concept 
 Review the finished pose before assembly. For a page, use one scale and pitch, then crop each corrected cell.
 
 The sheet is 32 by 52. Check both 26-row cells in idle, moving and special states.
-Watch the original grayscale texture under game tint. Compare facing, landing and acceleration.
+For an approved client test, check the game tint, facing, landing and acceleration.
 Repair only the faulty cell. Review every action that uses the repaired cell. Preserve the first output for comparison.
 For segmented creatures or phase changes, trace separate parts, heads and custom drawing.

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { cp, copyFile, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
-import { inspect } from "../.pi/lib/decompile.ts";
+import register from "../.pi/extensions/inspect-game-api.ts";
+import { probeFiles } from "../vendor/csharp-game-inspector/lib/probe.ts";
 import { dotnetPath, dotnetToolPathEnv } from "../.pi/lib/runtime.ts";
 
 // Single-assembly adaptation of Duckov scripts/test-api-references.mjs.
@@ -24,15 +25,17 @@ test("static references distinguish access, overloads and generated methods", as
     namespace Sample;
     public class Box<T> { public class Nested { public static U Echo<U>(U value) => value; } }
     public class Target {
-      public int Counter, Unused;
+      public int Counter, Unused, Repeated;
       public int Level {get;set;}
       public static void Run(int arg) {}
       public static void Run(string arg) {}
     }
+    public class Child : Target {}
     public class Consumer {
       public string NestedUse() => Box<int>.Nested.Echo("test");
       public void Twice(Target t) { t.Counter = 1; t.Counter = 2; }
       public int Read(Target t) => t.Counter;
+      public void Burst(Target t) { ${"t.Repeated++;".repeat(6800)} }
       public ref int ByRef(Target t) => ref t.Counter;
       public void Calls() { Target.Run(10); Target.Run("hello"); }
       public Action<int> Capture() => Target.Run;
@@ -49,16 +52,56 @@ test("static references distinguish access, overloads and generated methods", as
   );
   const file = join(dir, "Terraria.exe");
   await copyFile(join(dir, "bin/Release/net8.0/Sample.dll"), file);
-  const refs = (member, access = "all", target = "Sample.Target") =>
-    inspect(
-      process.cwd(),
-      file,
-      "fixture",
-      { source: "vanilla", action: "references", target, member, access },
-      false,
-    );
+  for (const path of [
+    "vendor/csharp-game-inspector/revision.json",
+    ...probeFiles.map((f) => "tools/api-probe/" + f),
+  ])
+    await cp(path, join(dir, path));
+  await writeFile(
+    join(dir, ".gamer-agent.local.json"),
+    JSON.stringify({ gameDir: dir, gameAssembly: file }),
+  );
+  let tool;
+  register({
+    registerTool(t) {
+      tool = t;
+    },
+  });
+  const query = (q) =>
+    tool.execute("test", q, undefined, undefined, { cwd: dir });
+  const refs = async (member, access = "all", target = "Sample.Target") =>
+    (await query({ action: "references", target, member, access })).content[0]
+      .text;
+  const derived = await query({ action: "derived", target: "Sample.Target" });
+  assert.match(derived.content[0].text, /Sample.Child/);
+  const callees = await query({
+    action: "callees",
+    target: "Sample.Consumer",
+    member: "Calls",
+  });
+  assert.equal(callees.structuredContent.rows.length, 2);
+  const offsets = new Set();
+  for (let offset = 0; offset !== null;) {
+    const page = await query({
+      action: "references",
+      target: "Sample.Target",
+      member: "Repeated",
+      access: "read",
+      offset,
+    });
+    assert.ok(Buffer.byteLength(page.content[0].text) <= 49152);
+    const { page: p, rows } = page.structuredContent;
+    assert.equal(p.total, 1);
+    assert.equal(p.offset, offset);
+    assert.equal(rows[0].fragment.total, 6800);
+    assert.equal(p.sites_returned, rows[0].ilOffsets.length);
+    for (const pos of rows[0].ilOffsets) offsets.add(pos);
+    assert.ok(p.next_offset === null || p.next_offset > offset);
+    offset = p.next_offset;
+  }
+  assert.equal(offsets.size, 6800);
   const writes = await refs("Counter", "write");
-  assert.match(writes, /groups_returned=2, sites_returned=3/);
+  assert.match(writes, /"returned":2,.*"sites_returned":3/);
   assert.match(writes, /WRITE .*Twice.*count=2.*IL_\w+,IL_\w+/);
   assert.match(writes, /WRITE .*Later/);
   assert.match(await refs("Counter", "read"), /READ .*Iterate/);
@@ -74,6 +117,6 @@ test("static references distinguish access, overloads and generated methods", as
     /CALL .*NestedUse/,
   );
   assert.match(await refs("Unused"), /Zero static references/);
-  assert.deepEqual(await refs("Missing"), { missingReference: true });
-  await assert.rejects(refs("Counter", "call"), /INVALID_ARGUMENT/);
+  assert.match(await refs("Missing"), /^WARN:/);
+  await assert.rejects(refs("Counter", "call"), /INVALID_ARGS/);
 });

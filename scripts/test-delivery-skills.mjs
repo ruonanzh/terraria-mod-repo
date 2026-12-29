@@ -35,8 +35,9 @@ test("General delivery links the PNG and summary", () => {
 });
 
 test("Delivery traces final textures and excludes unused alternatives", () => {
-  const delivery = section("mod-creator", "Test before delivery");
-  assert.match(delivery, /final texture.*vanilla key in C#/);
+  const delivery = skill("mod-creator");
+  assert.match(delivery, /final texture.*pack.*C# source/);
+  assert.match(delivery, /finished PNG and any returned Art Card/);
   for (const name of ["2d-art", "how-to-speak"])
     assert.ok(delivery.includes("](../" + name + "/SKILL.md)"));
   const art = section("2d-art", "Integrate and test");
@@ -45,7 +46,7 @@ test("Delivery traces final textures and excludes unused alternatives", () => {
   assert.match(art, /only the files returned for the selected design/);
   const page = section("mod-page", "Finished mod summary");
   assert.match(page, /Embed each final preview as an image data URL/);
-  for (const name of ["2d-static", "2d-art", "mod-creator", "mod-page"])
+  for (const name of ["2d-static", "2d-art", "mod-page"])
     assert.doesNotMatch(skill(name), /Art Card|design_card_path|"preview":"item"/i);
 });
 

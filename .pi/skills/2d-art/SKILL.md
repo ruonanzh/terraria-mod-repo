@@ -7,7 +7,7 @@ description: Choose a Terraria pixel art workflow for a texture specification, r
 
 Read [mod-creator](../mod-creator/SKILL.md) first.
 
-Use existing game art to implement and test gameplay by default. Create new art only when the player explicitly requests it.
+Use existing game art for gameplay by default. Create new art only when the player explicitly requests it.
 For a specification question, give the resource key, pixel dimensions and a matching original sample. Stop without creating a project.
 
 ## Choose a route
@@ -36,7 +36,7 @@ Use the same selected PNG for scene previews and packaging.
 ## Agree on the design
 
 For a mod change, follow the proposal and confirmation rules in mod-creator.
-Keep drafts in the bound project's `.preview/` directory. Use only extracted originals and offline tools for proposal images.
+Keep drafts in the bound project's `.preview/` directory. Show only existing artwork or player images in a proposal.
 If the change requires a proposal, show the proposal to the player. Wait for the player's confirmation before implementation or paid generation.
 
 Reuse the player's approved artwork and palette. If the intended image is unclear, ask which image to use.
@@ -66,6 +66,6 @@ For a new or changed item that uses a vanilla texture directly, follow [item art
 Use only the files returned for the selected design.
 
 Run `validate_mod` and follow [mod-creator](../mod-creator/SKILL.md) for testing and delivery.
-Check loading, the affected view, an unchanged case and restoration after disabling the change.
+For an approved client test, check loading, the affected view, an unchanged case and restoration after disabling the change.
 If the client differs from the preview, verify the packaged path and drawing code. Restore the previous result if the revision fails.
 Report build and server evidence separately from client observations. Include log or screenshot paths and list pending visual checks.

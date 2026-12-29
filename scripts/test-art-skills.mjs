@@ -87,11 +87,17 @@ test('Item review covers in-game visuals and stays within art scope', () => {
   }
   assert.doesNotMatch(text, /\b(crafting|recipes?|stacking|locali[sz]\w*|player saves?|save files?)\b/)
 })
-for (const name of ['mod-creator', '2d-art']) {
-  test(name + ' routes new and changed items to item art even for reused textures', () => {
-    assert.match(read(name), /^(?=.*\.\.\/2d-item\/SKILL\.md)(?=.*new or changed items)(?=.*reuse game art).*$/m)
-  })
-}
+test('The coding and art guides route item textures to item art', () => {
+  for (const name of ['mod-creator', 'terraria-modder', '2d-art'])
+    assert.ok(read(name).includes('](../2d-item/SKILL.md)'), name)
+  assert.match(read('2d-art'), /new or changed items.*reuse game art/)
+})
+test('Plans use existing art and client checks require approval', () => {
+  assert.match(read('mod-page'), /do not create artwork for the proposal/i)
+  assert.match(read('2d-art'), /only existing artwork or player images/i)
+  for (const name of ['art', 'item', 'npc', 'projectile', 'sheet', 'town-npc', 'tile'])
+    assert.match(read('2d-' + name), /approved client test/i, name)
+})
 test('Static edits reuse the selected file',()=>assert.match(read('2d-art'),/same selected PNG/))
 test('Item generation shows only the paid generation step', () => {
   const sections = read('2d-item').split(/^## /m)

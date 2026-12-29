@@ -45,15 +45,15 @@ An installer session without a writable bound mod directory summarizes in text i
 
 ## Terraria proposal pages
 
-Show unresolved design choices before implementation. Include a named editable text field for a menu label or a number input for ingredient quantity. Show the current and proposed result.
+Show the current behavior and the proposed change. Use named controls for choices the player can change.
 
-When the player supplies a texture, include it as an inline preview:
+Show an existing texture or a player attachment when helpful. Describe planned artwork in text. Do not create artwork for the proposal.
 
 ```html
-<img src="data:image/png;base64,..." alt="Proposed texture">
+<img src="data:image/png;base64,..." alt="Player texture">
 ```
 
-If there is no artwork, show the design values in text. Collect replacement images through chat.
+Collect replacement images through chat.
 
 Wait for the player to confirm the proposed design before implementation.
 

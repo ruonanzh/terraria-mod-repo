@@ -183,6 +183,8 @@ test("run_mod accepts only the selected set or a run ID", async () => {
     },
   });
 
+  assert.match(tool.description, /graphical client/i);
+  assert.match(tool.promptGuidelines.join(" "), /Headless approval does not authorize a client launch/i);
   for (const p of [
     { action: "start", source: "installed" },
     { action: "status", runId: "../logs" },

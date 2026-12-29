@@ -9,10 +9,10 @@ export default function register(pi: ExtensionAPI) {
     name: "run_mod",
     label: "run mod",
     description:
-      "Test offline Terraria on Apple Silicon with fresh saves. Set reuseRunId to reuse saves from a closed test. Supply source and the complete modDirs list for start. Use [] for Core alone. Use runId for status or logs. This tool does not install mods or stop processes.",
+      "Launch the offline Terraria graphical client on Apple Silicon with isolated saves. Set reuseRunId to reuse saves from a closed test. Supply source and the complete modDirs list for start. Use [] for Core alone. Use runId for status or logs. This tool does not install mods or stop processes.",
     promptSnippet: "Launch a selected set of code mods or inspect a run by ID",
     promptGuidelines: [
-      "Use run_mod with action=start only when the player requests a test. For regular play, open TerrariaModder.app and select mods with F6. Confirm which code mods to run.",
+      "Use run_mod with action=start only when the player explicitly requests or approves a client test. Headless approval does not authorize a client launch. For regular play, open TerrariaModder.app and select mods with F6. Confirm which code mods to run.",
       "Use run_mod with action=status to check loading. Verify gameplay separately.",
     ],
     parameters: Type.Object(

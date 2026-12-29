@@ -24,8 +24,9 @@ async function query(action, limit, offset = 0, small = false) {
     { cwd: process.cwd() },
   );
   const text = result.content[0].text;
-  const [label, header, ...rows] = text.split(/\r?\n/);
-  assert.ok(label.startsWith("PASS: vanilla "));
+  const [label, source, header, page, ...rows] = text.split(/\r?\n/);
+  assert.match(label, /^PASS:/);
+  assert.match(source, /vanilla/);
   const kind = { members: "members of", decompile: "decompile", il: "IL" }[
     action
   ];
@@ -34,17 +35,18 @@ async function query(action, limit, offset = 0, small = false) {
       `## Terraria.exe - ${kind} ${target}${member ? "." + member : ""}`,
     ),
   );
-  const next = rows.at(-1)?.match(/^Next page: offset=(\d+)\.$/);
-  if (next) rows.pop();
-  return { text, rows, next: next && Number(next[1]) };
+  const metadata = JSON.parse(page.slice("# Page: ".length));
+  assert.deepEqual(metadata, result.structuredContent.page);
+  assert.equal(rows.length, metadata.returned);
+  return { text, rows, next: metadata.next_offset };
 }
 
-test("the default API page returns 200 body lines before continuing", async () => {
+test("the default API page returns 400 body lines before continuing", async () => {
   const first = await query("il", undefined);
-  assert.equal(first.rows.length, 200);
-  assert.equal(first.next, 200);
-  const second = await query("il", 200, 200);
-  const combined = await query("il", 400);
+  assert.equal(first.rows.length, 400);
+  assert.equal(first.next, 400);
+  const second = await query("il", 5, 400);
+  const combined = await query("il", 405);
   assert.ok(
     [...first.rows, ...second.rows].join("\n") === combined.rows.join("\n"),
   );
@@ -73,8 +75,8 @@ for (const action of ["members", "decompile", "il"]) {
 
   test(`${action} respects the output cap and resumes after displayed lines`, async () => {
     const page = await query(action, 500);
-    assert.ok(page.text.split("\n").length <= 503);
-    assert.ok(Buffer.byteLength(page.text) <= 48000);
+    assert.ok(page.text.split("\n").length <= 504);
+    assert.ok(Buffer.byteLength(page.text) <= 49152);
     assert.ok(page.rows.length >= 200);
     assert.equal(page.next, page.rows.length);
   });
@@ -92,7 +94,7 @@ for (const action of ["members", "decompile", "il"]) {
 test("API empty later pages retain the header and explain the offset", async () => {
   for (const action of ["members", "decompile", "il"]) {
     const last = await query(action, 10, 99999, true);
-    assert.deepEqual(last.rows, ["No more results at offset=99999."]);
+    assert.deepEqual(last.rows, []);
     assert.ok(!last.next);
   }
 });

@@ -24,4 +24,4 @@ Keep the original intact. Write a new PNG in the bound project and compare chang
 
 Item_75 has eight cells. Each cell is 22 by 26 pixels. The visible area is 22 by 24.
 With a 26-pixel stride, cell 3 begins at y=78. Preserve the two gap rows.
-For layered previews, composite from back to front. Check timing, dyes, alignment and occlusion in the client.
+For layered previews, composite from back to front. For an approved client test, check timing, dyes, alignment and occlusion.

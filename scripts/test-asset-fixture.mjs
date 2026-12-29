@@ -28,7 +28,7 @@ test(
       workshopDir = join(cwd, "105600");
     const paths = readPaths(process.cwd());
     assert(paths.gameDir && paths.gameAssembly);
-    for (const dir of ["tools", ".pi/lib"])
+    for (const dir of ["tools", ".pi/lib", "vendor/csharp-game-inspector/lib"])
       cpSync(resolve(dir), join(cwd, dir), {
         recursive: true,
         filter: (path) => !/[\\/](obj|bin)$/.test(path),

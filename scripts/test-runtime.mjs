@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { assess, runtime } from "../.pi/lib/runtime.ts";
 import { paths, readPaths, savePaths } from "../.pi/lib/game-paths.ts";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 test("direct builds require matching .NET runtime, vanilla has no tML dependency", () => {
@@ -12,7 +12,7 @@ test("direct builds require matching .NET runtime, vanilla has no tML dependency
   assert.equal(assess("modder", true, [8, 9], [9]).ok, true);
   assert.equal(assess("modder", true, [8], []).ok, false);
   assert.equal(assess("modder", true, [7], [7]).ok, false);
-  assert.equal(assess("code", true, [8], []).ok, false);
+  assert.equal(assess("pack", true, [8], []).ok, false);
 });
 
 test("skip unselected SDKs, mismatched runtimes and failed builds", async () => {
@@ -49,13 +49,12 @@ test("only missing prerequisites produce installation instructions", () => {
   const sdk = assess("modder", true, [8], [7], true);
   assert.match(sdk.text, /SDK 8 or later/);
   assert.doesNotMatch(sdk.text, /1281930/);
-  const runtime = assess("code", true, [9], [9], true);
-  assert.match(runtime.text, /^PASS:/);
-  assert.doesNotMatch(runtime.text, /1281930/);
-  assert.doesNotMatch(assess("pack", true, [9], [9], true).text, /NEXT:/);
+  const pack = assess("pack", true, [9], [9], true);
+  assert.match(pack.text, /^PASS:/);
+  assert.doesNotMatch(pack.text, /1281930|NEXT:/);
 });
 
-for (const target of ["pack", "modder", "code"]) {
+for (const target of ["pack", "modder"]) {
   test("setup guidance retains target=" + target, () => {
     const { text } = assess(target, false, [], [], true);
     assert.match(text, /^FAIL:.*\nNEXT:/);
@@ -66,15 +65,15 @@ for (const target of ["pack", "modder", "code"]) {
   });
 }
 
-test("all targets check .NET before reporting stale game paths", async (t) => {
+test("pack and modder check the SDK before reporting stale game paths", async (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "runtime-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   writeFileSync(join(cwd, "Terraria.exe"), "");
 
   assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
   const ready = async () => ({ path: "dotnet", rt: [9], sdk: [9] });
-  for (const target of ["pack", "code"]) {
-    assert((await runtime(cwd, target, false, ready)).ok);
+  for (const target of ["pack", "modder"]) {
+    if (target === "pack") assert((await runtime(cwd, target, false, ready)).ok);
     for (const [rt, sdk, reason] of [
       [[], [9], ".NET SDK 8 or later"],
       [[8], [7], ".NET SDK 8 or later"],
@@ -83,14 +82,14 @@ test("all targets check .NET before reporting stale game paths", async (t) => {
       for (const guide of [false, true]) {
         const result = await runtime(cwd, target, guide, probe);
         assert(!result.ok && result.text.includes(reason));
-        assert.equal(readPaths(cwd).runtime[target].ready, false);
+        if (target === "pack" || guide) assert.equal(readPaths(cwd).runtime[target].ready, false);
       }
     }
   }
   savePaths(cwd, { packRoot: join(cwd, "stale") });
   const expected = paths(cwd, "check");
   assert(!expected.ok);
-  for (const target of ["pack", "code"]) {
+  for (const target of ["pack", "modder"]) {
     const missing = async () => ({ path: "dotnet", rt: [], sdk: [] });
     assert.match(
       (await runtime(cwd, target, false, missing)).text,
@@ -98,7 +97,7 @@ test("all targets check .NET before reporting stale game paths", async (t) => {
     );
     for (const guide of [false, true]) {
       assert.deepEqual(await runtime(cwd, target, guide, ready), expected);
-      assert.equal(readPaths(cwd).runtime[target].ready, false);
+      if (target === "pack" || guide) assert.equal(readPaths(cwd).runtime[target].ready, false);
     }
   }
   assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
@@ -106,7 +105,7 @@ test("all targets check .NET before reporting stale game paths", async (t) => {
   assert.equal(readPaths(cwd).runtime.pack.ready, true);
 });
 
-test("all targets require Terraria and SDK 8 reaches modder checks", async (t) => {
+test("both build targets require Terraria and SDK 8 reaches modder checks", async (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "runtime-targets-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const game = join(cwd, "Terraria.exe");
@@ -115,8 +114,7 @@ test("all targets require Terraria and SDK 8 reaches modder checks", async (t) =
   writeFileSync(game, "");
   assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
   for (const guide of [false, true]) {
-    for (const target of ["pack", "code"])
-      assert((await runtime(cwd, target, guide, ready)).ok);
+    assert((await runtime(cwd, "pack", guide, ready)).ok);
     const before = readPaths(cwd);
     const missing = await runtime(cwd, "modder", guide, ready);
     if(!guide) assert.deepEqual(readPaths(cwd),before);
@@ -127,7 +125,7 @@ test("all targets require Terraria and SDK 8 reaches modder checks", async (t) =
   rmSync(game);
   const expected = paths(cwd, "check");
   assert(!expected.ok);
-  for (const target of ["pack", "code", "modder"]) {
+  for (const target of ["pack", "modder"]) {
     const before = readPaths(cwd);
     assert.deepEqual(await runtime(cwd, target, false, ready), expected);
     if (target === "modder") assert.deepEqual(readPaths(cwd),before);
@@ -178,7 +176,6 @@ test("modder builds select the current SDK independently of cached fork metadata
 test("runtime rejects broken compilers and launchers before choosing a later PATH entry", {
   skip: process.platform === "win32",
 }, async (t) => {
-  const { mkdirSync } = await import("node:fs");
   const { dotnetPath } = await import("../.pi/lib/runtime.ts");
   const cwd = mkdtempSync(join(tmpdir(), "sdk-path-"));
   const original = process.env.PATH;
@@ -203,7 +200,7 @@ esac
     return dir;
   });
   process.env.PATH = dirs.join(":");
-  for (const target of ["modder", "pack", "code"]) {
+  for (const target of ["modder", "pack"]) {
     const result = await runtime(cwd, target, false);
     if (target === "modder") assert.match(result.text, /MODDER_PLATFORM/);
     else assert(result.ok);
@@ -213,10 +210,146 @@ esac
     assert.match(project, /<UseAppHost>false</);
   }
   const expected = join(dirs[2], "dotnet");
-  assert.equal(readPaths(cwd).runtime.code.dotnet, expected);
+  assert.equal(readPaths(cwd).runtime.pack.dotnet, expected);
   assert.equal(await dotnetPath(cwd), expected);
   const worker = await import("../.pi/lib/runtime.ts?worker");
   assert.equal(await worker.dotnetPath(cwd), expected);
   rmSync(expected);
   assert.notEqual(await worker.dotnetPath(cwd), expected);
+});
+
+const probeNames = [
+  "api-probe.dll",
+  "api-probe.deps.json",
+  "api-probe.runtimeconfig.json",
+  "ICSharpCode.Decompiler.dll",
+];
+
+function inspectionFixture(t) {
+  const cwd = mkdtempSync(join(tmpdir(), "code runtime "));
+  const original = process.env;
+  process.env = { ...original };
+  t.after(() => {
+    process.env = original;
+    rmSync(cwd, { recursive: true, force: true });
+  });
+  const probe = join(cwd, "tools/api-probe");
+  const vendor = "vendor/csharp-game-inspector";
+  mkdirSync(probe, { recursive: true });
+  mkdirSync(join(cwd, vendor), { recursive: true });
+  copyFileSync(vendor + "/revision.json", join(cwd, vendor, "revision.json"));
+  for (const name of probeNames)
+    copyFileSync(join("tools/api-probe", name), join(probe, name));
+  writeFileSync(join(cwd, "Terraria.exe"), "");
+  assert(paths(cwd, "set", { gameDir: cwd }, { steamRoots: [] }).ok);
+  return cwd;
+}
+
+test(
+  "inspection checks the runtime and exact probe type, never invokes an SDK",
+  {
+    skip: process.platform === "win32",
+  },
+  async (t) => {
+    const cwd = inspectionFixture(t);
+    const bin = join(cwd, "dotnet");
+    process.env.PI_DESKTOP_DOTNET = bin;
+    process.env.PATH = "";
+    delete process.env.PI_DESKTOP_CSC;
+    savePaths(cwd, {
+      runtime: { dotnet: "saved compiler", pack: { ready: true } },
+    });
+    const fake = (major, type) =>
+      writeFileSync(
+        bin,
+        `#!/bin/sh
+echo "$1" >> calls
+case "$1" in
+  --list-runtimes) echo "Microsoft.NETCore.App ${major}.0.1 [root]" ;;
+  */api-probe.dll) echo "TYPE  ${type}" ;;
+  *) exit 1 ;;
+esac
+`,
+        { mode: 0o755 },
+      );
+    for (const guide of [false, true]) {
+      fake(9, "ApiProbe");
+      assert.match(
+        (await runtime(cwd, "code", guide)).text,
+        /FAIL: Missing \.NET 10 runtime\.\nNEXT:/,
+      );
+      fake(10, "ApiProbe.Fake");
+      assert.match(
+        (await runtime(cwd, "code", guide)).text,
+        /FAIL: .*probe.*\nNEXT:/,
+      );
+      fake(10, "ApiProbe");
+      assert.match(
+        (await runtime(cwd, "code", guide)).text,
+        /^PASS: Code inspection is ready/,
+      );
+      assert.deepEqual(readPaths(cwd).runtime, {
+        dotnet: "saved compiler",
+        pack: { ready: true },
+        code: { ready: true },
+      });
+    }
+    assert.doesNotMatch(
+      readFileSync(join(cwd, "calls"), "utf8"),
+      /--version|build|restore/,
+    );
+    savePaths(cwd, { packRoot: join(cwd, "stale") });
+    assert.deepEqual(await runtime(cwd, "code", false), paths(cwd, "check"));
+    assert.equal(readPaths(cwd).runtime.code.ready, false);
+    rmSync(join(cwd, "Terraria.exe"));
+    assert.match(
+      (await runtime(cwd, "code", true)).text,
+      /Missing Terraria.exe/,
+    );
+  },
+);
+
+test("inspection detects corrupt probe files and recovers after repair", async (t) => {
+  const cwd = inspectionFixture(t);
+  const { runtimePath } = await import("../.pi/lib/probe.ts");
+  if (!runtimePath()) return t.skip(".NET 10 runtime unavailable");
+  for (const name of probeNames) {
+    const path = join(cwd, "tools/api-probe", name);
+    writeFileSync(path, "corrupt");
+    const result = await runtime(cwd, "code", false);
+    assert.equal(result.ok, false);
+    assert.match(result.text, /FAIL: .*probe.*\nNEXT:/);
+    assert.doesNotMatch(result.text, /SDK/);
+    copyFileSync(join("tools/api-probe", name), path);
+    assert.equal((await runtime(cwd, "code", true)).ok, true);
+  }
+});
+
+test("inspector prioritizes the current absolute desktop host and finds compatible installed runtimes", async (t) => {
+  const { runtimePath } = await import("../.pi/lib/probe.ts");
+  const cwd = inspectionFixture(t);
+  const bin = process.platform === "win32" ? "dotnet.exe" : "dotnet";
+  const local = join(cwd, "installed");
+  const old = join(cwd, "old");
+  const desktop = join(cwd, "desktop");
+  for (const [path, major] of [
+    [local, 10],
+    [old, 8],
+    [desktop, 10],
+  ]) {
+    mkdirSync(join(path, "shared", "Microsoft.NETCore.App", major + ".0.1"), {
+      recursive: true,
+    });
+    writeFileSync(join(path, bin), "");
+  }
+  process.env.PATH = [old, local].join(
+    process.platform === "win32" ? ";" : ":",
+  );
+  process.env.PI_DESKTOP_DOTNET = join(desktop, bin);
+  assert.equal(runtimePath(), join(desktop, bin));
+  process.env.PI_DESKTOP_DOTNET = bin;
+  assert.equal(runtimePath(), realpathSync(join(local, bin)));
+  process.env.PI_DESKTOP_DOTNET = join(desktop, bin);
+  rmSync(join(desktop, bin));
+  assert.equal(runtimePath(), realpathSync(join(local, bin)));
 });

@@ -4,36 +4,16 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { prepareModder, modderEnvironment } from "./modder-runtime.ts";
 import { paths, readPaths, savePaths } from "./game-paths.ts";
-import { delimiter, join, isAbsolute } from "node:path";
+import { join } from "node:path";
+import { dotnetCandidates, smokeProbe } from "./probe.ts";
 import os from "node:os";
+export { dotnetCandidates };
 const run = promisify(execFile);
 
 // A fresh CLI home triggers SDK first-run setup, including a persistent user PATH edit on Windows.
 export const dotnetToolPathEnv = {
   DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: "false",
 } as const;
-
-// Candidate discovery adapted from sts2-mod-repo@6a9e411 .pi/lib/dotnet.ts.
-export function dotnetCandidates(): string[] {
-  const bin = process.platform === "win32" ? "dotnet.exe" : "dotnet";
-  const out = (process.env.PATH ?? "")
-    .split(delimiter)
-    .filter((dir) => isAbsolute(dir))
-    .map((dir) => join(dir, bin));
-  if (process.env.DOTNET_ROOT && isAbsolute(process.env.DOTNET_ROOT))
-    out.push(join(process.env.DOTNET_ROOT, bin));
-  out.push(join(os.homedir(), ".dotnet", bin));
-  if (process.platform === "win32") {
-    out.push("C:\\Program Files\\dotnet\\dotnet.exe");
-    if (process.env.LOCALAPPDATA)
-      out.push(
-        join(process.env.LOCALAPPDATA, "Microsoft", "dotnet", "dotnet.exe"),
-      );
-  } else if (process.platform === "darwin") {
-    out.push("/usr/local/share/dotnet/dotnet");
-  }
-  return [...new Set(out)];
-}
 
 async function query(bin: string, arg: string, cwd: string) {
   try {
@@ -125,7 +105,7 @@ function missingDotnet(runtimes: number[], sdks: number[]) {
 }
 
 export function assess(
-  target: string,
+  target: "pack" | "modder",
   game: boolean,
   runtimes: number[],
   sdks: number[],
@@ -166,6 +146,28 @@ export function assess(
             " for guidance."),
   };
 }
+async function inspection(cwd: string, signal?: AbortSignal) {
+  const probe = await smokeProbe(cwd, signal);
+  if (probe === "runtime")
+    return {
+      ok: false,
+      text: "FAIL: Missing .NET 10 runtime.\nNEXT: Check the Pi Desktop .NET runtime or use a compatible local runtime.",
+    };
+  if (probe === "probe")
+    return {
+      ok: false,
+      text: "FAIL: The bundled API probe is missing or invalid.\nNEXT: Restore the workspace files and run check_runtime with target=code.",
+    };
+  const checked = paths(cwd, "check");
+  if (!checked.ok) return checked;
+  return {
+    ok: true,
+    text:
+      "PASS: Code inspection is ready. " +
+      JSON.stringify({ target: "code", runtime: 10 }),
+  };
+}
+
 export async function runtime(
   cwd: string,
   target: string,
@@ -179,8 +181,16 @@ export async function runtime(
       cwd,
     ),
   copyLegacySaves = false,
+  signal?: AbortSignal,
 ) {
-  if (!["pack", "modder", "code"].includes(target))
+  if (target === "code") {
+    const result = await inspection(cwd, signal);
+    // The host supplies the current runtime on every call. Preserve the compiler choice.
+    const previous = readPaths(cwd).runtime;
+    savePaths(cwd, { runtime: { ...previous, code: { ready: result.ok } } });
+    return result;
+  }
+  if (target !== "pack" && target !== "modder")
     throw Error("INVALID_TARGET: Choose pack, modder or code.");
   const { rt, sdk, path } = await probe();
   const p = readPaths(cwd);

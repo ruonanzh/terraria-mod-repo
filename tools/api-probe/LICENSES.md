@@ -2,9 +2,7 @@
 
 | File | Component | Version | License | Purpose | Shipped with the mod |
 |---|---|---|---|---|---|
-| `tools/api-probe/lib/ICSharpCode.Decompiler.dll` | [ICSharpCode.Decompiler](https://github.com/icsharpcode/ILSpy) (ILSpy) | **11.1.0.9782** | MIT | Decompiles C# and reads metadata | No (maintainer tool) |
-| `tools/api-probe/lib/System.Reflection.Metadata.dll` | System.Reflection.Metadata | **9.0.0.0** | MIT | A dependency of the component above | No |
-| `tools/api-probe/lib/System.Collections.Immutable.dll` | System.Collections.Immutable | **9.0.0.0** | MIT | A dependency of the component above | No |
+| `tools/api-probe/ICSharpCode.Decompiler.dll` | [ICSharpCode.Decompiler](https://github.com/icsharpcode/ILSpy) (ILSpy) | **11.1.0.9782** | MIT | Decompiles C# and reads metadata | No (maintainer tool) |
 ## The full MIT license text
 
 This text applies to the components marked MIT in the table above.

@@ -23,19 +23,23 @@ If the tool reports changed or unrecorded files, tell the player which copy need
 
 ## 3. Restart
 
-For vanilla, open Workshop and enable the pack in Resource Packs. Check the selected language and pack order. For trusted code, close Terraria before installation. Open `~/Applications/TerrariaModder.app` and press F6. New mods start disabled. Select mods, save, exit and reopen the app. Updates keep the selection for the same ID. Removal clears that ID. Use `run_mod` with the installed source only for requested tests. See [TerrariaModder](../terraria-modder/SKILL.md). Leave unrelated packages unchanged.
+For vanilla, tell the player how to enable the pack in Workshop under Resource Packs. Explain the language and pack order.
+For trusted code, close Terraria before installation. Tell the player to open `~/Applications/TerrariaModder.app` and press F6.
+New mods start disabled. The player selects mods, saves the selection and restarts the app.
+Updates keep the selection for the same ID. Removal clears that ID.
+Use `run_mod` with the installed source only for an approved client test. Leave unrelated packages unchanged.
 
 ## 4. Check the log
 
-For code mods, read the current launch log. Verify the manifest ID, version and Loaded state. A mod count alone cannot identify the installed project.
+For code mods, read the current launch log if available. Verify the manifest ID, version and Loaded state. A mod count alone cannot identify the installed project.
 
-For vanilla, check the enabled pack and the affected menu or asset. Distinguish copying files, enabling the package and observing the change.
+For vanilla, ask the player to check the enabled pack and the affected menu or asset. Distinguish copying files, enabling the package and observing the change.
 
 ## 5. Check capability behavior
 
-Verify the effect and one unchanged case. For MintPing, change the Dirt Block count and check the overlay.
+For an approved client test, verify the effect and one unchanged case. For MintPing, change the Dirt Block count and check the overlay.
 
-After removal, use a fresh run to check the original behavior. For a language pack, compare the targeted label and one unchanged menu item.
+After removal, ask the player to restart the game and check the original behavior. For a language pack, compare the targeted label and one unchanged menu item.
 
 Say whether each result came from visible play or a headless run. See [failure checks](../../../docs/traps.md) if the result differs.
 
