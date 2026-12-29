@@ -18,7 +18,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { encodePng } from "../.pi/lib/art-png.ts";
 test(
-  "Windows assets on build 27049944",
+  "Terraria assets on build 27049944",
   { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
   async () => {
     const { default: register } =
@@ -128,7 +128,19 @@ test(
       }
     }
     const initial = digest();
-    assert.equal((await call({ action: "search", query: key })).total, 2);
+    const defaults = await call({ action: "search", query: key });
+    assert.deepEqual(
+      defaults.items.map((r) => r.source),
+      ["vanilla"],
+    );
+    assert.equal(
+      (await call({ action: "search", source: "1", query: key })).total,
+      1,
+    );
+    assert.equal(
+      (await call({ action: "search", source: "2", query: key })).total,
+      0,
+    );
     const batch = await call({
       action: "batch",
       source: "vanilla",
@@ -146,13 +158,13 @@ test(
       first = await extract("1");
     assert((await extract("1")).cacheHit);
     for (const action of ["info", "extract"]) {
-      const single = await call({ action, id: vanilla.id });
+      const single = await call({ action, key });
       assert.equal(single.status, "PASS");
       assert.equal(single.item.png, vanilla.png);
       assert.equal(single.item.path, vanilla.path);
-      const missing = await call({ action, id: Number.MAX_SAFE_INTEGER });
+      const missing = await call({ action, key: "Images/Missing" });
       assert.equal(missing.status, "FAIL");
-      assert.equal(missing.item.missing, Number.MAX_SAFE_INTEGER);
+      assert.equal(missing.item.missing, "Images/Missing");
       assert(missing.next);
       for (const field of ["items", "success", "missing", "failed"]) {
         assert(!(field in single));
@@ -171,7 +183,7 @@ test(
     const updated = digest();
     assert.notEqual((await extract("1")).png, first.png);
     assert.equal((await extract("vanilla")).png, vanilla.png);
-    const preview = () => call({ action: "preview", ids: [vanilla.id] });
+    const preview = () => call({ action: "preview", keys: [key] });
     const root = join(cwd, ".preview");
     const cache = join(root, "terraria-assets-v1");
     assert.equal(batch.manifest, join(cache, basename(batch.manifest)));

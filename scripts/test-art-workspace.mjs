@@ -43,6 +43,7 @@ test("the trusted workspace exposes direct art tools without loading project art
     await session.bindExtensions({ mode: "rpc" });
     const names = session.getActiveToolNames();
     assert(names.includes("generate_2d_asset"));
+    assert(names.includes("preview_2d_asset"));
     assert(!names.includes("generate_concept_art"));
     const definitions = session.getAllTools();
     const referenceParams = definitions.find(

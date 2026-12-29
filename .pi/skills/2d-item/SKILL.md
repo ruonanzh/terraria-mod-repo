@@ -15,20 +15,39 @@ Replacing that texture can change how the item looks in all three places.
 
 ## Find a reference
 
-When the player wants to change the appearance of an existing item, use that item's original texture as the visual reference for the new artwork.
+For a replacement, extract the original item texture. Keep its dimensions and frame layout.
 
-For a new item, search for similar vanilla items with `find_game_asset`.
-Search returns up to 10 candidates ranked by name relevance.
-A higher `score` means a closer name match.
+Example: replace the Fallen Star.
 
-For example, to find a reference for a roast duck wrap:
+`find_game_asset`
 
 ```json
-{"action":"search","source":"vanilla","type":"Item","query":"roast duck wrap"}
+{"action":"search","type":"Item","query":"Fallen Star"}
 ```
 
-Preview promising candidates together and choose the closest visual reference.
-If none are suitable, try related names, shapes, materials or uses.
+`find_game_asset`
+
+```json
+{"action":"extract","key":"Images/Item_75"}
+```
+
+For a new item, look for vanilla items with a similar shape or use.
+
+Example: find a reference for a roast duck wrap.
+
+`find_game_asset`
+
+```json
+{"action":"search","type":"Item","query":"roast duck wrap"}
+```
+
+`find_game_asset`
+
+```json
+{"action":"extract","key":"Images/Item_4032"}
+```
+
+If the item uses several frames, follow [sprite sheets](../2d-sheet/SKILL.md).
 
 ## Item with a static icon
 
@@ -39,9 +58,13 @@ Use `process_2d_asset` for recoloring.
 For a single icon from a sheet, crop the verified frame before changing its hue.
 Replace the example input paths with the selected PNG paths. Save outputs in the bound project.
 
+`process_2d_asset`
+
 ```json
 {"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#3366FF","out":"your_mods/star/.preview/star_v1.png"}
 ```
+
+`process_2d_asset`
 
 ```json
 {"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#9933FF","out":"your_mods/star/.preview/star_v2.png"}
@@ -58,6 +81,8 @@ For a new vertical item animation, add two transparent pixel rows after each fra
 For a Resource Pack, preserve the original layout and playback.
 
 Use `process_2d_asset` to animate one approved PNG offline.
+
+`process_2d_asset`
 
 ```json
 {"action":"animate","preview":"item","source":"your_mods/star/.preview/star_v2.png","animation":"twinkle","frames":8,"duration":1,"out":"your_mods/star/.preview/star_loop.png"}
@@ -89,6 +114,8 @@ Use AI-generated artwork only when the player explicitly requests AI image gener
 Follow [static images](../2d-static/SKILL.md) for AI-generated artwork.
 Call `generate_2d_asset` after paid confirmation.
 
+`generate_2d_asset`
+
 ```json
 {"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
 ```
@@ -108,6 +135,8 @@ Direct reuse of an unchanged vanilla texture requires no Art Card.
 Set `"preview":"item"` when generating, finishing, recoloring or animating an item icon.
 The art tool returns the finished PNG and its HTML Art Card.
 For an existing custom icon without a card, call `process_2d_asset` on the finished PNG.
+
+`process_2d_asset`
 
 ```json
 {"action":"preview","source":"your_mods/star/.preview/star_v1.png","preview":"item"}

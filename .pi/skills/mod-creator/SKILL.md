@@ -21,11 +21,14 @@ Use `source=vanilla` for Terraria and `source=modder` for the pinned fork.
 Check only what affects the design. Identify what should stay unchanged.
 For a replacement, check the original key, case and dimensions. A preview can be enlarged.
 
+For player images, follow [Use player images](../2d-art/SKILL.md#use-player-images).
+
 ## Agree on the design
 
 Reuse the bound project. If none is bound, call `create_mod_folder` once before writing the proposal.
 Use [Mod Page](../mod-page/SKILL.md) for a new design or a change to agreed behavior, values or wording.
 Explain the launch method and any effect on saves. Explain backup and recovery limits before changing persistent data.
+Before confirmation, you can create the proposal page and save copies of the player's original images.
 Show existing images or player attachments. Describe new artwork in text.
 Show the proposal and wait for confirmation. Revise the same page if the player requests changes.
 Do not draw, recolor, generate assets or write implementation files before confirmation.

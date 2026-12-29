@@ -1,8 +1,17 @@
 import { createHash } from "node:crypto";
 import { readdirSync, realpathSync } from "node:fs";
-import { basename, dirname, extname, join } from "node:path";
+import {
+  basename,
+  dirname,
+  extname,
+  isAbsolute,
+  join,
+  resolve,
+  sep,
+} from "node:path";
 import { renderArtCard } from "../../tools/art-card/render.ts";
-import { decodePng } from "./art-png.ts";
+import { decodePng, encodePng } from "./art-png.ts";
+import { gridNotes, resizeNearest } from "./static-art.ts";
 import { itemCardScenes } from "./art-item-preview.ts";
 import { markdownPath } from "./asset-worker.ts";
 import { runArtGeneration } from "./art-generation.ts";
@@ -16,6 +25,7 @@ import {
   modFile,
   portablePath,
   publishArtOutput,
+  readArtReference,
   readRequired,
   readChecked,
   type ArtSettingsSource,
@@ -29,6 +39,71 @@ function binding(ctx: ArtToolContext) {
   const root = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, root, {});
   return { root, mod, modDir: portablePath(root, mod) };
+}
+
+function zoomLabel(scale: number) {
+  if (scale >= 1) return scale + "×";
+  const percent = Math.round(scale * 100);
+  return percent === 100 ? "<100%" : percent === 0 ? "<1%" : percent + "%";
+}
+
+export async function previewArtwork(
+  input: { type: "image"; source: string; out?: string },
+  ctx: ArtToolContext,
+  signal?: AbortSignal,
+): Promise<Result> {
+  if (input.type !== "image") throw Error("INVALID_ACTION");
+  if (
+    typeof input.source !== "string" ||
+    extname(input.source).toLowerCase() !== ".png"
+  )
+    throw Error("INVALID_PATH");
+  const root = realpathSync.native(ctx.cwd);
+  const mod = () => findBoundMod(ctx, root, {});
+  const target =
+    input.out === undefined
+      ? undefined
+      : modFile(root, mod(), input.out, ".png");
+  // The workspace and extracted PNG can use different aliases of the same Mac directory.
+  const source = input.source.startsWith(resolve(ctx.cwd) + sep)
+    ? portablePath(resolve(ctx.cwd), input.source)
+    : input.source;
+  const bytes = isAbsolute(input.source)
+    ? readRequired(
+        isAbsolute(source) ? dirname(source) : root,
+        resolve(root, source),
+      )
+    : readArtReference(root, mod, source);
+  const image = decodePng(bytes);
+  const { width, height } = image;
+  const path = isAbsolute(source)
+    ? source
+    : portablePath(root, resolve(root, source));
+  const notes = gridNotes(path, image);
+  const fit = 1600 / Math.max(width, height);
+  const scale =
+    fit < 1
+      ? fit
+      : Math.min(Math.floor(fit), Math.ceil(256 / Math.min(width, height)));
+  const previewWidth = Math.max(1, Math.round(width * scale));
+  const previewHeight = Math.max(1, Math.round(height * scale));
+  const imagePreview =
+    scale === 1
+      ? bytes
+      : encodePng(resizeNearest(image, previewWidth, previewHeight));
+  signal?.throwIfAborted();
+  return {
+    ok: true,
+    path: target ? publishArtOutput(root, target, bytes) : path,
+    ...(target ? { source: path } : {}),
+    width,
+    height,
+    scale,
+    previewWidth,
+    previewHeight,
+    notes,
+    imagePreview,
+  };
 }
 
 export async function processArtwork(
@@ -328,7 +403,19 @@ export async function artReply(
   const png =
     details.ok && typeof output === "string" && /\.png$/i.test(output);
   const lines = [status];
-  if (png) {
+  const inline = details.imagePreview;
+  delete details.imagePreview;
+  if (Buffer.isBuffer(inline)) {
+    const size = `${details.previewWidth} × ${details.previewHeight} px`;
+    lines.push(
+      "Image: " + (details.source ?? output),
+      `Original size: ${details.width} × ${details.height} px`,
+      `Preview: ${zoomLabel(Number(details.scale))} nearest-neighbor (${size})`,
+    );
+    if (Array.isArray(details.notes) && !details.notes.length)
+      lines.push("Pixel grid: Consistent 2 × 2");
+    if (out !== undefined) lines.push("Saved original PNG: " + output);
+  } else if (png) {
     if (typeof details.card === "string") {
       lines.push(
         "[Art Card](" + markdownPath(details.card) + ")",
@@ -359,7 +446,23 @@ export async function artReply(
     output !== out.replaceAll("\\", "/")
   )
     text += "\nNOTE: OUTPUT_CONFLICT. Renamed to " + output + ".";
+  if (Array.isArray(details.notes) && details.notes.length)
+    text += "\n" + details.notes.join("\n");
   if (status !== "PASS")
     text += "\nNEXT: " + (details.next || recovery(code, details));
-  return { content: [{ type: "text" as const, text }], details };
+  return {
+    content: [
+      { type: "text" as const, text },
+      ...(Buffer.isBuffer(inline)
+        ? [
+            {
+              type: "image" as const,
+              mimeType: "image/png",
+              data: inline.toString("base64"),
+            },
+          ]
+        : []),
+    ],
+    details,
+  };
 }

@@ -10,6 +10,40 @@ Read [mod-creator](../mod-creator/SKILL.md) first.
 Use existing game art for gameplay by default. Create new art only when the player explicitly requests it.
 For a specification question, give the resource key, pixel dimensions and a matching original sample. Stop without creating a project.
 
+## Use player images
+
+Use the original attachment file.
+The image shown in chat may have a different size or format.
+
+Example: inspect an attached PNG before a project is bound.
+
+`preview_2d_asset`
+
+```json
+{
+  "type": "image",
+  "source": "<player_attachment_path>"
+}
+```
+
+After binding the project, use `preview_2d_asset` to inspect
+and save the original PNG.
+
+Example: save a player-supplied sprite sheet.
+
+`preview_2d_asset`
+
+```json
+{
+  "type": "image",
+  "source": "<player_attachment_path>",
+  "out": "your_mods/star/.preview/player_fox.png"
+}
+```
+
+Use the returned PNG path for subsequent artwork and revisions.
+Keep the original PNG unchanged.
+
 ## Choose a route
 
 Choose by what the player sees. Check the drawing code if ownership is unclear.
@@ -26,9 +60,55 @@ Choose by what the player sees. Check the drawing code if ownership is unclear.
 For other artwork, use [static images](../2d-static/SKILL.md) to recolor, generate or check a single image.
 Use [sprite sheets](../2d-sheet/SKILL.md) when the game samples multiple cells from one PNG.
 
+## Find game assets
+
+Use [game data](../../../docs/game-data/INDEX.md) to look up game IDs, names and related textures.
+
+For a Resource Pack, find the original texture that the player wants to change. Keep its resource key, dimensions and frame layout.
+
+For a new design, choose a vanilla texture with a similar shape and use.
+
+Example: find a wooden chair.
+
+`find_game_asset`
+
+```json
+{"action":"search","query":"Wooden Chair"}
+```
+
+Example: find a texture by game ID.
+
+`find_game_asset`
+
+```json
+{"action":"search","type":"Item","query":"75"}
+```
+
+Example: extract a known texture.
+
+`find_game_asset`
+
+```json
+{"action":"extract","key":"Images/Item_75"}
+```
+
+Example: find a texture in a Workshop resource pack.
+
+`find_game_asset`
+
+```json
+{
+  "action":"search",
+  "source":"<workshop_item_id>",
+  "query":"Fallen Star"
+}
+```
+
 ## Choose a tool
 
-Use `find_game_asset` with `action=extract` to extract originals. Pass `item.png` directly as `source` for recoloring or `reference` for image generation. Use `process_2d_asset` for offline recoloring and item animation.
+Use the extracted `item.png` directly as `source` for recoloring or `reference` for image generation.
+Use `preview_2d_asset` to inspect a PNG or a complete sprite sheet.
+Use `process_2d_asset` for offline recoloring and item animation.
 Use `generate_2d_asset` for requested AI artwork, offline finishing of generated files and video recovery.
 For custom layouts, use local scripts with the PNG helpers in [sprite sheets](../2d-sheet/SKILL.md).
 Use the same selected PNG for scene previews and packaging.
@@ -50,7 +130,31 @@ If generation is unavailable, use an approved local image or report the missing 
 
 ## Review the artwork
 
-Compare the result with the original at native size. Check silhouette, shading, pixel scale and transparency.
+Compare the result with the original. Check silhouette, shading, pixel scale and transparency.
+
+Example: inspect a recolored inventory slot.
+
+`preview_2d_asset`
+
+```json
+{
+  "type":"image",
+  "source":"your_mods/mint/.preview/slot_v1.png"
+}
+```
+
+Example: inspect a complete NPC replacement sheet.
+
+`preview_2d_asset`
+
+```json
+{
+  "type":"image",
+  "source":"your_mods/forest/pack/Content/Images/NPC_32.png"
+}
+```
+
+Check the original dimensions and the zoom shown in the preview.
 For animations, check transitions and the loop. Verify that untouched regions and empty cells remain unchanged.
 Use [mod-page](../mod-page/SKILL.md) for annotations and revisions.
 Keep the previous valid result until the revision passes.

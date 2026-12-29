@@ -175,10 +175,21 @@ export function fitReference(png: Buffer, size?: number[]) {
   const [width, height] = size;
   const source = decodePng(png);
   if (source.width === width && source.height === height) return png;
-  const target = newImage(width, height);
   const scale = Math.min(width / source.width, height / source.height);
   const w = Math.max(1, Math.round(source.width * scale));
   const h = Math.max(1, Math.round(source.height * scale));
+  return encodePng(resizeNearest(source, width, height, w, h));
+}
+
+// A full-sheet preview fills its rounded output dimensions without padding.
+export function resizeNearest(
+  source: PngImage,
+  width: number,
+  height: number,
+  w = width,
+  h = height,
+) {
+  const target = newImage(width, height);
   const dx = Math.floor((width - w) / 2);
   const dy = Math.floor((height - h) / 2);
   for (let y = 0; y < h; y++) {
@@ -193,7 +204,7 @@ export function fitReference(png: Buffer, size?: number[]) {
       );
     }
   }
-  return encodePng(target);
+  return target;
 }
 
 export function blitNearest(
@@ -494,6 +505,14 @@ function inspectGrid(
     }
   return { mixed, visible, partial, samples };
 }
+
+export function gridNotes(path: string, image: PngImage): string[] {
+  const grid = inspectGrid(image, 2, visibleOrigin(image, 2));
+  if (grid.mixed)
+    return [`WARN: ${path} has an inconsistent 2 × 2 pixel grid.`];
+  return grid.visible ? [] : ["NOTE: This PNG has no visible pixels."];
+}
+
 export function measureGrid(png: Buffer, requested?: number) {
   const image = decodePng(png);
   const { width, height } = image;

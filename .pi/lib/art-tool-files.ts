@@ -31,17 +31,17 @@ function relativeWithin(root: string, path: string) {
 }
 export function readArtReference(
   workspace: string,
-  mod: string,
+  mod: string | (() => string),
   input: string,
 ) {
   const cache = assetCacheDir(workspace);
-  if (
-    isAbsolute(input) &&
-    dirname(resolve(input)) === cache &&
-    isExtractedPng(basename(input))
-  )
-    return readRequired(workspace, resolve(input));
-  return readRequired(workspace, modFile(workspace, mod, input, ".png"));
+  const file = isAbsolute(input)
+    ? resolve(input)
+    : join(workspace, ...pathParts(input));
+  if (dirname(file) === cache && isExtractedPng(basename(file)))
+    return readRequired(workspace, file);
+  const project = typeof mod === "string" ? mod : mod();
+  return readRequired(workspace, modFile(workspace, project, input, ".png"));
 }
 import { enlargePng, normalizePalette } from "./static-art.ts";
 

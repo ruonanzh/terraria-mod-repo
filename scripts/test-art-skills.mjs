@@ -18,6 +18,7 @@ test('Versioned recolors use a common source and different destinations',()=>{
  }
 })
 import register from '../.pi/extensions/generate-2d-asset.ts'
+import previewArt from '../.pi/extensions/preview-2d-asset.ts'
 import findAsset from '../.pi/extensions/find-game-asset.ts'
 import processArt from '../.pi/extensions/process-2d-asset.ts'
 import { layout } from '../.pi/lib/art-layout.ts'
@@ -43,9 +44,9 @@ function checkPage(name) {
   }
   return text
 }
-test('Art overview delegates examples to specialized pages', () => {
+test('Art overview links to the game data and specialized pages', () => {
   const text = checkPage('2d-art')
-  assert.doesNotMatch(text, /```json/i)
+  assert.ok(text.includes("docs/game-data/INDEX.md"))
   for (const name of [...pages.map(n => '2d-' + n), 'mod-creator', 'mod-page']) {
     assert.ok(text.includes('](../' + name + '/SKILL.md)'), name)
   }
@@ -56,7 +57,7 @@ test('Art overview covers design approval, integration and review', () => {
   assert.match(read('2d-projectile'), /player's approval for poses 0, 4, 6 and 7/)
   assert.match(read('2d-town-npc'), /player's approval for one representative pose/)
   for (const term of ['request', 'design', 'confirm', 'paid', 'cancel', 'resource pack', 'modder/assets',
-    'native size', 'silhouette', 'shading', 'pixel scale', 'transparency', 'animation', 'restore', 'validate_mod']) {
+    'original dimensions', 'silhouette', 'shading', 'pixel scale', 'transparency', 'animation', 'restore', 'validate_mod']) {
     assert.ok(text.includes(term), term)
   }
 })
@@ -70,15 +71,12 @@ test('Item art explains shared textures', () => {
 test('Item art distinguishes replacements from searches for new references', () => {
   const reference = read('2d-item').split('## Find a reference')[1]?.split('\n## ')[0]
   assert.ok(reference)
-  assert.match(reference, /change the appearance of an existing item, use that item's original texture as the visual reference/)
-  assert.match(reference, /new item, search for similar vanilla items with `find_game_asset`/)
-  assert.match(reference, /up to 10 candidates ranked by name relevance/)
-  assert.match(reference, /higher `score` means a closer name match/)
-  assert.deepEqual(examples(reference), [
-    {action: 'search', source: 'vanilla', type: 'Item', query: 'roast duck wrap'}
-  ])
-  assert.match(reference, /Preview promising candidates together/)
-  assert.match(reference, /none are suitable, try related names, shapes, materials or uses/)
+  assert.match(reference, /replacement.*original.*dimensions.*layout/i)
+  const [replacement, newItem] = reference.split(/For a new item/i)
+  for (const section of [replacement, newItem]) {
+    assert.ok(examples(section).some(call => call.action === 'search' && call.type === 'Item'))
+    assert.ok(examples(section).some(call => call.action === 'extract' && call.key))
+  }
 })
 test('Item review covers in-game visuals and stays within art scope', () => {
   const text = read('2d-item').toLowerCase()
@@ -116,7 +114,7 @@ test('Item generation shows only the paid generation step', () => {
 })
 test('Only item examples explicitly request a card',()=>{
   assert.match(read('2d-item'), /"preview":"item"/)
-  for (const p of examples(read('2d-item'))) assert.equal(p.preview, p.action === 'search' ? undefined : 'item')
+  for (const p of examples(read('2d-item'))) assert.equal(p.preview, ['search','extract'].includes(p.action) ? undefined : 'item')
   for (const p of examples(read('2d-static'))) assert.equal(p.preview,undefined)
 })
 test('Item cards distinguish simulation from client checks',()=>{
@@ -148,13 +146,20 @@ for(const [name,[type,template,width,height]] of Object.entries(routes)){
 }
 test('All examples use public tool parameters',()=>{
  const tools={}
- for(const load of [register,processArt,findAsset])load({registerTool(t){tools[t.name]=t.parameters.properties??t.parameters}})
- for(const call of pages.flatMap(name=>examples(read('2d-'+name)))){
-  const fields=tools[call.action==='search'?'find_game_asset':call.type?'generate_2d_asset':'process_2d_asset']
-  for(const key of Object.keys(call))assert.ok(Object.hasOwn(fields,key),key)
-  if(call.action==='generate')assert.ok(call.reference&&call.prompt&&call.out)
-  if(!call.type)assert.ok(call.source && (call.action==='preview' || call.out))
-  assert.doesNotMatch(call.prompt??'',/Match the framing|Maintain the character design|Keep the baseline/)
+ for(const load of [register,processArt,findAsset,previewArt])load({registerTool(t){tools[t.name]=t.parameters}})
+ for(const name of ['art',...pages]){
+  const text=read('2d-'+name)
+  for(const m of text.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)){
+   const call=JSON.parse(m[1])
+   const label=text.slice(0,m.index).trimEnd().split(/\r?\n/).at(-1).match(/^`(\w+)`$/)?.[1]
+   if(['art','static','sheet','item'].includes(name))assert.ok(tools[label],name+' example needs a registered tool name')
+   const schema=tools[label ?? (call.type?'generate_2d_asset':'process_2d_asset')]
+   for(const key of Object.keys(call))assert.ok(Object.hasOwn(schema.properties??schema,key),key)
+   for(const key of schema.required??[])assert.ok(Object.hasOwn(call,key),key)
+   if(call.action==='generate')assert.ok(call.reference&&call.prompt&&call.out)
+   if(schema===tools.process_2d_asset)assert.ok(call.source && (call.action==='preview' || call.out))
+   assert.doesNotMatch(call.prompt??'',/Match the framing|Maintain the character design|Keep the baseline/)
+  }
  }
 })
 
@@ -185,4 +190,17 @@ test('Video submission, recovery and selection share one task',()=>{
  assert.equal(jobs[0].out,jobs[1].out)
  assert.equal(jobs[1].taskId,jobs[2].taskId)
  assert.deepEqual(jobs[2].frames,[21,23,25])
+})
+test('PNG examples distinguish inspecting an attachment from saving it in the bound project', () => {
+ const calls = examples(read('2d-art')).filter(p=>p.source==='<player_attachment_path>' && p.type==='image')
+ assert.ok(calls.some(p=>!p.out))
+ assert.ok(calls.some(p=>/^your_mods\/[^/]+\/\.preview\/.+\.png$/.test(p.out)))
+ assert.match(read('mod-creator'),/2d-art\/SKILL.md#use-player-images/)
+})
+test('Comparison previews cover complete sheets and representative frames and use resource keys', () => {
+ const calls=examples(read('2d-sheet'))
+ assert.ok(calls.some(p=>p.action==='preview' && p.keys && !p.singleFrame))
+ assert.ok(calls.some(p=>p.action==='preview' && p.type && p.singleFrame))
+ assert.ok(calls.some(p=>p.action==='info' && p.key))
+ assert.ok(calls.some(p=>p.action==='batch' && p.keys))
 })

@@ -1,0 +1,697 @@
+id	key	en	zh	type	boss	countsAsBoss	npcFrameCount
+1	BlueSlime	Blue Slime	蓝史莱姆	1	false	false	2
+2	DemonEye	Demon Eye	恶魔眼	2	false	false	2
+3	Zombie	Zombie	僵尸	3	false	false	3
+4	EyeofCthulhu	Eye of Cthulhu	克苏鲁之眼	4	true	false	6
+5	ServantofCthulhu	Servant of Cthulhu	克苏鲁之仆	5	false	false	2
+6	EaterofSouls	Eater of Souls	噬魂怪	6	false	false	2
+7	DevourerHead	Devourer	吞噬怪	7	false	false	1
+8	DevourerBody	Devourer	吞噬怪	8	false	false	1
+9	DevourerTail	Devourer	吞噬怪	9	false	false	1
+10	GiantWormHead	Giant Worm	巨型蠕虫	10	false	false	1
+11	GiantWormBody	Giant Worm	巨型蠕虫	11	false	false	1
+12	GiantWormTail	Giant Worm	巨型蠕虫	12	false	false	1
+13	EaterofWorldsHead	Eater of Worlds	世界吞噬怪	13	false	true	1
+14	EaterofWorldsBody	Eater of Worlds	世界吞噬怪	14	false	false	1
+15	EaterofWorldsTail	Eater of Worlds	世界吞噬怪	15	false	false	1
+16	MotherSlime	Mother Slime	史莱姆之母	16	false	false	2
+17	Merchant	Merchant	商人	17	false	false	25
+18	Nurse	Nurse	护士	18	false	false	23
+19	ArmsDealer	Arms Dealer	军火商	19	false	false	25
+20	Dryad	Dryad	树妖	20	false	false	21
+21	Skeleton	Skeleton	骷髅	21	false	false	15
+22	Guide	Guide	向导	22	false	false	26
+23	MeteorHead	Meteor Head	流星头	23	false	false	2
+24	FireImp	Fire Imp	火焰小鬼	24	false	false	10
+25	BurningSphere	Burning Sphere	烈焰球	25	false	false	1
+26	GoblinPeon	Goblin Peon	哥布林苦力	26	false	false	16
+27	GoblinThief	Goblin Thief	哥布林盗贼	27	false	false	16
+28	GoblinWarrior	Goblin Warrior	哥布林战士	28	false	false	16
+29	GoblinSorcerer	Goblin Sorcerer	哥布林巫士	29	false	false	3
+30	ChaosBall	Chaos Ball	混沌球	30	false	false	1
+31	AngryBones	Angry Bones	愤怒骷髅怪	31	false	false	15
+32	DarkCaster	Dark Caster	暗黑法师	32	false	false	6
+33	WaterSphere	Water Sphere	水球	33	false	false	1
+34	CursedSkull	Cursed Skull	诅咒骷髅头	34	false	false	3
+35	SkeletronHead	Skeletron	骷髅王	35	true	false	2
+36	SkeletronHand	Skeletron	骷髅王	36	false	false	2
+37	OldMan	Old Man	老人	37	false	false	21
+38	Demolitionist	Demolitionist	爆破专家	38	false	false	25
+39	BoneSerpentHead	Bone Serpent	骨蛇	39	false	false	1
+40	BoneSerpentBody	Bone Serpent	骨蛇	40	false	false	1
+41	BoneSerpentTail	Bone Serpent	骨蛇	41	false	false	1
+42	Hornet	Hornet	黄蜂	42	false	false	3
+43	ManEater	Man Eater	食人怪	43	false	false	3
+44	UndeadMiner	Undead Miner	不死矿工	44	false	false	15
+45	Tim	Tim	蒂姆	45	false	false	3
+46	Bunny	Bunny	兔兔	46	false	false	7
+47	CorruptBunny	Corrupt Bunny	腐化兔兔	47	false	false	7
+48	Harpy	Harpy	鸟妖	48	false	false	6
+49	CaveBat	Cave Bat	洞穴蝙蝠	49	false	false	5
+50	KingSlime	King Slime	史莱姆王	50	true	false	6
+51	JungleBat	Jungle Bat	丛林蝙蝠	51	false	false	5
+52	DoctorBones	Doctor Bones	骷髅博士	52	false	false	3
+53	TheGroom	The Groom	僵尸新郎	53	false	false	3
+54	Clothier	Clothier	服装商	54	false	false	23
+55	Goldfish	Goldfish	金鱼	55	false	false	6
+56	Snatcher	Snatcher	抓人草	56	false	false	3
+57	CorruptGoldfish	Corrupt Goldfish	腐化金鱼	57	false	false	6
+58	Piranha	Piranha	食人鱼	58	false	false	6
+59	LavaSlime	Lava Slime	熔岩史莱姆	59	false	false	2
+60	Hellbat	Hellbat	地狱蝙蝠	60	false	false	5
+61	Vulture	Vulture	秃鹰	61	false	false	6
+62	Demon	Demon	恶魔	62	false	false	5
+63	BlueJellyfish	Blue Jellyfish	蓝水母	63	false	false	7
+64	PinkJellyfish	Pink Jellyfish	粉水母	64	false	false	7
+65	Shark	Shark	鲨鱼	65	false	false	4
+66	VoodooDemon	Voodoo Demon	巫毒恶魔	66	false	false	5
+67	Crab	Crab	螃蟹	67	false	false	8
+68	DungeonGuardian	Dungeon Guardian	地牢守卫	68	false	false	1
+69	Antlion	Antlion	蚁狮	69	false	false	5
+70	SpikeBall	Spike Ball	尖刺球	70	false	false	1
+71	DungeonSlime	Dungeon Slime	地牢史莱姆	71	false	false	2
+72	BlazingWheel	Blazing Wheel	烈焰火轮	72	false	false	4
+73	GoblinScout	Goblin Scout	哥布林侦察兵	73	false	false	16
+74	Bird	Bird	鸟	74	false	false	5
+75	Pixie	Pixie	妖精	75	false	false	4
+76	None2			76	false	false	4
+77	ArmoredSkeleton	Armored Skeleton	装甲骷髅	77	false	false	15
+78	Mummy	Mummy	木乃伊	78	false	false	16
+79	DarkMummy	Dark Mummy	暗黑木乃伊	79	false	false	16
+80	LightMummy	Light Mummy	光明木乃伊	80	false	false	16
+81	CorruptSlime	Corrupt Slime	腐化史莱姆	81	false	false	2
+82	Wraith	Wraith	幻灵	82	false	false	4
+83	CursedHammer	Cursed Hammer	诅咒锤	83	false	false	6
+84	EnchantedSword	Enchanted Sword	附魔剑	84	false	false	6
+85	Mimic	Mimic	宝箱怪	85	false	false	18
+86	Unicorn	Unicorn	独角兽	86	false	false	16
+87	WyvernHead	Wyvern	飞龙	87	false	false	1
+88	WyvernLegs	Wyvern	飞龙	88	false	false	1
+89	WyvernBody	Wyvern	飞龙	89	false	false	1
+90	WyvernBody2	Wyvern	飞龙	90	false	false	1
+91	WyvernBody3	Wyvern	飞龙	91	false	false	1
+92	WyvernTail	Wyvern	飞龙	92	false	false	1
+93	GiantBat	Giant Bat	巨型蝙蝠	93	false	false	4
+94	Corruptor	Corruptor	腐化者	94	false	false	3
+95	DiggerHead	Digger	挖掘怪	95	false	false	1
+96	DiggerBody	Digger	挖掘怪	96	false	false	1
+97	DiggerTail	Digger	挖掘怪	97	false	false	1
+98	SeekerHead	World Feeder	吞世怪	98	false	false	1
+99	SeekerBody	World Feeder	吞世怪	99	false	false	1
+100	SeekerTail	World Feeder	吞世怪	100	false	false	1
+101	Clinger	Clinger	爬藤怪	101	false	false	5
+102	AnglerFish	Angler Fish	琵琶鱼	102	false	false	6
+103	GreenJellyfish	Green Jellyfish	绿水母	103	false	false	7
+104	Werewolf	Werewolf	狼人	104	false	false	16
+105	BoundGoblin	Bound Goblin	受缚哥布林	105	false	false	1
+106	BoundWizard	Bound Wizard	受缚巫师	106	false	false	1
+107	GoblinTinkerer	Goblin Tinkerer	哥布林工匠	107	false	false	25
+108	Wizard	Wizard	巫师	108	false	false	23
+109	Clown	Clown	小丑	109	false	false	12
+110	SkeletonArcher	Skeleton Archer	骷髅弓箭手	110	false	false	20
+111	GoblinArcher	Goblin Archer	哥布林弓箭手	111	false	false	21
+112	VileSpit	Vile Spit	魔唾液	112	false	false	1
+113	WallofFlesh	Wall of Flesh	血肉墙	113	true	false	2
+114	WallofFleshEye	Wall of Flesh	血肉墙	114	false	false	2
+115	TheHungry	The Hungry	饿鬼	115	false	false	3
+116	TheHungryII	The Hungry	饿鬼	116	false	false	6
+117	LeechHead	Leech	血蛭	117	false	false	1
+118	LeechBody	Leech	血蛭	118	false	false	1
+119	LeechTail	Leech	血蛭	119	false	false	1
+120	ChaosElemental	Chaos Elemental	混沌精	120	false	false	15
+121	Slimer	Slimer	恶翅史莱姆	121	false	false	4
+122	Gastropod	Gastropod	腹足怪	122	false	false	11
+123	BoundMechanic	Bound Mechanic	受缚机械师	123	false	false	1
+124	Mechanic	Mechanic	机械师	124	false	false	23
+125	Retinazer	Retinazer	激光眼	125	true	false	6
+126	Spazmatism	Spazmatism	魔焰眼	126	true	false	6
+127	SkeletronPrime	Skeletron Prime	机械骷髅王	127	true	false	6
+128	PrimeCannon	Prime Cannon	机械炮	128	false	false	1
+129	PrimeSaw	Prime Saw	机械锯	129	false	false	2
+130	PrimeVice	Prime Vice	机械钳	130	false	false	2
+131	PrimeLaser	Prime Laser	机械激光	131	false	false	1
+132	BaldZombie	Zombie	僵尸	132	false	false	3
+133	WanderingEye	Wandering Eye	游荡眼球怪	133	false	false	4
+134	TheDestroyer	The Destroyer	毁灭者	134	true	false	1
+135	TheDestroyerBody	The Destroyer	毁灭者	135	false	false	2
+136	TheDestroyerTail	The Destroyer	毁灭者	136	false	false	1
+137	IlluminantBat	Illuminant Bat	夜明蝙蝠	137	false	false	4
+138	IlluminantSlime	Illuminant Slime	夜明史莱姆	138	false	false	2
+139	Probe	Probe	探测怪	139	false	false	1
+140	PossessedArmor	Possessed Armor	装甲幻影魔	140	false	false	15
+141	ToxicSludge	Toxic Sludge	毒泥	141	false	false	3
+142	SantaClaus	Santa Claus	圣诞老人	142	false	false	25
+143	SnowmanGangsta	Snowman Gangsta	雪人暴徒	143	false	false	4
+144	MisterStabby	Mister Stabby	戳刺先生	144	false	false	5
+145	SnowBalla	Snow Balla	巴拉雪人	145	false	false	7
+146	None3			146	false	false	3
+147	IceSlime	Ice Slime	冰雪史莱姆	147	false	false	2
+148	Penguin	Penguin	企鹅	148	false	false	12
+149	PenguinBlack	Penguin	企鹅	149	false	false	12
+150	IceBat	Ice Bat	冰雪蝙蝠	150	false	false	4
+151	Lavabat	Lava Bat	熔岩蝙蝠	151	false	false	4
+152	GiantFlyingFox	Giant Flying Fox	巨型飞狐	152	false	false	4
+153	GiantTortoise	Giant Tortoise	巨型陆龟	153	false	false	8
+154	IceTortoise	Ice Tortoise	冰雪陆龟	154	false	false	8
+155	Wolf	Wolf	狼	155	false	false	13
+156	RedDevil	Red Devil	红魔鬼	156	false	false	5
+157	Arapaima	Arapaima	巨骨舌鱼	157	false	false	6
+158	VampireBat	Vampire	吸血鬼	158	false	false	4
+159	Vampire	Vampire	吸血鬼	159	false	false	15
+160	Truffle	Truffle	松露人	160	false	false	23
+161	ZombieEskimo	Frozen Zombie	冰冻僵尸	161	false	false	3
+162	Frankenstein	Frankenstein	科学怪人	162	false	false	15
+163	BlackRecluse	Black Recluse	黑隐士	163	false	false	8
+164	WallCreeper	Wall Creeper	爬墙蜘蛛	164	false	false	5
+165	WallCreeperWall	Wall Creeper	爬墙蜘蛛	165	false	false	4
+166	SwampThing	Swamp Thing	沼泽怪	166	false	false	13
+167	UndeadViking	Undead Viking	亡灵维京海盗	167	false	false	15
+168	CorruptPenguin	Corrupt Penguin	腐化企鹅	168	false	false	12
+169	IceElemental	Ice Elemental	冰雪精	169	false	false	4
+170	PigronCorruption	Pigron	猪龙	170	false	false	14
+171	PigronHallow	Pigron	猪龙	171	false	false	14
+172	RuneWizard	Rune Wizard	符文巫师	172	false	false	3
+173	Crimera	Crimera	猩红喀迈拉	173	false	false	2
+174	Herpling	Herpling	蹦蹦兽	174	false	false	5
+175	AngryTrapper	Angry Trapper	愤怒捕手	175	false	false	3
+176	MossHornet	Moss Hornet	苔藓黄蜂	176	false	false	2
+177	Derpling	Derpling	跳跳兽	177	false	false	3
+178	Steampunker	Steampunker	蒸汽朋克人	178	false	false	23
+179	CrimsonAxe	Crimson Axe	猩红斧	179	false	false	5
+180	PigronCrimson	Pigron	猪龙	180	false	false	14
+181	FaceMonster	Face Monster	脸怪	181	false	false	16
+182	FloatyGross	Floaty Gross	恶心浮游怪	182	false	false	5
+183	Crimslime	Crimslime	猩红史莱姆	183	false	false	2
+184	SpikedIceSlime	Spiked Ice Slime	尖刺冰雪史莱姆	184	false	false	2
+185	SnowFlinx	Snow Flinx	小雪怪	185	false	false	12
+186	PincushionZombie	Zombie	僵尸	186	false	false	3
+187	SlimedZombie	Zombie	僵尸	187	false	false	3
+188	SwampZombie	Zombie	僵尸	188	false	false	3
+189	TwiggyZombie	Zombie	僵尸	189	false	false	3
+190	CataractEye	Demon Eye	恶魔眼	190	false	false	2
+191	SleepyEye	Demon Eye	恶魔眼	191	false	false	2
+192	DialatedEye	Demon Eye	恶魔眼	192	false	false	2
+193	GreenEye	Demon Eye	恶魔眼	193	false	false	2
+194	PurpleEye	Demon Eye	恶魔眼	194	false	false	2
+195	LostGirl	Lost Girl	迷失女孩	195	false	false	7
+196	Nymph	Nymph	宁芙	196	false	false	14
+197	ArmoredViking	Armored Viking	装甲维京海盗	197	false	false	15
+198	Lihzahrd	Lihzahrd	丛林蜥蜴	198	false	false	16
+199	LihzahrdCrawler	Lihzahrd	丛林蜥蜴	199	false	false	8
+200	FemaleZombie	Zombie	僵尸	200	false	false	3
+201	HeadacheSkeleton	Skeleton	骷髅	201	false	false	15
+202	MisassembledSkeleton	Skeleton	骷髅	202	false	false	15
+203	PantlessSkeleton	Skeleton	骷髅	203	false	false	16
+204	SpikedJungleSlime	Spiked Jungle Slime	尖刺丛林史莱姆	204	false	false	2
+205	Moth	Moth	蛾	205	false	false	3
+206	IcyMerman	Icy Merman	冰雪人鱼	206	false	false	20
+207	DyeTrader	Dye Trader	染料商	207	false	false	25
+208	PartyGirl	Party Girl	派对女孩	208	false	false	23
+209	Cyborg	Cyborg	机器侠	209	false	false	26
+210	Bee	Bee	蜜蜂	210	false	false	4
+211	BeeSmall	Bee	蜜蜂	211	false	false	4
+212	PirateDeckhand	Pirate Deckhand	海盗水手	212	false	false	16
+213	PirateCorsair	Pirate Corsair	私船海盗	213	false	false	16
+214	PirateDeadeye	Pirate Deadeye	海盗神射手	214	false	false	20
+215	PirateCrossbower	Pirate Crossbower	海盗弩手	215	false	false	20
+216	PirateCaptain	Pirate Captain	海盗船长	216	false	false	20
+217	CochinealBeetle	Cochineal Beetle	胭脂虫	217	false	false	2
+218	CyanBeetle	Cyan Beetle	青壳虫	218	false	false	2
+219	LacBeetle	Lac Beetle	紫胶虫	219	false	false	2
+220	SeaSnail	Sea Snail	海蜗牛	220	false	false	2
+221	Squid	Squid	乌贼	221	false	false	8
+222	QueenBee	Queen Bee	蜂王	222	true	false	12
+223	ZombieRaincoat	Raincoat Zombie	雨衣僵尸	223	false	false	3
+224	FlyingFish	Flying Fish	飞鱼	224	false	false	4
+225	UmbrellaSlime	Umbrella Slime	雨伞史莱姆	225	false	false	2
+226	FlyingSnake	Flying Snake	飞蛇	226	false	false	4
+227	Painter	Painter	油漆工	227	false	false	25
+228	WitchDoctor	Witch Doctor	巫医	228	false	false	26
+229	Pirate	Pirate	海盗	229	false	false	26
+230	GoldfishWalker	Goldfish	金鱼	230	false	false	6
+231	HornetFatty	Hornet	黄蜂	231	false	false	3
+232	HornetHoney	Hornet	黄蜂	232	false	false	3
+233	HornetLeafy	Hornet	黄蜂	233	false	false	3
+234	HornetSpikey	Hornet	黄蜂	234	false	false	3
+235	HornetStingy	Hornet	黄蜂	235	false	false	3
+236	JungleCreeper	Jungle Creeper	丛林蜘蛛	236	false	false	5
+237	JungleCreeperWall	Jungle Creeper	丛林蜘蛛	237	false	false	4
+238	BlackRecluseWall	Black Recluse	黑隐士	238	false	false	4
+239	BloodCrawler	Blood Crawler	血爬虫	239	false	false	5
+240	BloodCrawlerWall	Blood Crawler	血爬虫	240	false	false	4
+241	BloodFeeder	Blood Feeder	嗜血怪	241	false	false	6
+242	BloodJelly	Blood Jelly	血水母	242	false	false	7
+243	IceGolem	Ice Golem	冰雪巨人	243	false	false	15
+244	RainbowSlime	Rainbow Slime	彩虹史莱姆	244	false	false	4
+245	Golem	Golem	石巨人	245	true	false	7
+246	GolemHead	Golem Head	石巨人头	246	false	false	6
+247	GolemFistLeft	Golem Fist	石巨人之拳	247	false	false	1
+248	GolemFistRight	Golem Fist	石巨人之拳	248	false	false	1
+249	GolemHeadFree	Golem Head	石巨人头	249	false	false	2
+250	AngryNimbus	Angry Nimbus	愤怒雨云怪	250	false	false	4
+251	Eyezor	Eyezor	眼怪	251	false	false	3
+252	Parrot	Parrot	鹦鹉	252	false	false	5
+253	Reaper	Reaper	死神	253	false	false	3
+254	ZombieMushroom	Spore Zombie	孢子僵尸	254	false	false	3
+255	ZombieMushroomHat	Spore Zombie	孢子僵尸	255	false	false	3
+256	FungoFish	Fungo Fish	蘑菇鱼	256	false	false	4
+257	AnomuraFungus	Anomura Fungus	歪尾真菌	257	false	false	5
+258	MushiLadybug	Mushi Ladybug	蘑菇瓢虫	258	false	false	6
+259	FungiBulb	Fungi Bulb	真菌球怪	259	false	false	4
+260	GiantFungiBulb	Giant Fungi Bulb	巨型真菌球怪	260	false	false	2
+261	FungiSpore	Fungi Spore	真菌孢子	261	false	false	1
+262	Plantera	Plantera	世纪之花	262	true	false	8
+263	PlanterasHook	Plantera's Hook	世纪之花钩	263	false	false	4
+264	PlanterasTentacle	Plantera's Tentacle	世纪之花触手	264	false	false	4
+265	Spore	Spore	孢子	265	false	false	1
+266	BrainofCthulhu	Brain of Cthulhu	克苏鲁之脑	266	true	false	8
+267	Creeper	Creeper	飞眼怪	267	false	false	1
+268	IchorSticker	Ichor Sticker	灵液黏黏怪	268	false	false	4
+269	RustyArmoredBonesAxe	Rusty Armored Bones	生锈装甲骷髅	269	false	false	15
+270	RustyArmoredBonesFlail	Rusty Armored Bones	生锈装甲骷髅	270	false	false	15
+271	RustyArmoredBonesSword	Rusty Armored Bones	生锈装甲骷髅	271	false	false	15
+272	RustyArmoredBonesSwordNoArmor	Rusty Armored Bones	生锈装甲骷髅	272	false	false	15
+273	BlueArmoredBones	Blue Armored Bones	蓝装甲骷髅	273	false	false	15
+274	BlueArmoredBonesMace	Blue Armored Bones	蓝装甲骷髅	274	false	false	15
+275	BlueArmoredBonesNoPants	Blue Armored Bones	蓝装甲骷髅	275	false	false	16
+276	BlueArmoredBonesSword	Blue Armored Bones	蓝装甲骷髅	276	false	false	15
+277	HellArmoredBones	Hell Armored Bones	地狱装甲骷髅	277	false	false	15
+278	HellArmoredBonesSpikeShield	Hell Armored Bones	地狱装甲骷髅	278	false	false	15
+279	HellArmoredBonesMace	Hell Armored Bones	地狱装甲骷髅	279	false	false	15
+280	HellArmoredBonesSword	Hell Armored Bones	地狱装甲骷髅	280	false	false	15
+281	RaggedCaster	Ragged Caster	褴褛邪教徒法师	281	false	false	3
+282	RaggedCasterOpenCoat	Ragged Caster	褴褛邪教徒法师	282	false	false	3
+283	Necromancer	Necromancer	死灵法师	283	false	false	3
+284	NecromancerArmored	Necromancer	死灵法师	284	false	false	3
+285	DiabolistRed	Diabolist	魔教徒	285	false	false	3
+286	DiabolistWhite	Diabolist	魔教徒	286	false	false	3
+287	BoneLee	Bone Lee	骷髅李	287	false	false	16
+288	DungeonSpirit	Dungeon Spirit	地牢幽魂	288	false	false	3
+289	GiantCursedSkull	Giant Cursed Skull	巨型诅咒骷髅头	289	false	false	6
+290	Paladin	Paladin	圣骑士	290	false	false	12
+291	SkeletonSniper	Skeleton Sniper	骷髅狙击手	291	false	false	21
+292	TacticalSkeleton	Tactical Skeleton	骷髅特警	292	false	false	21
+293	SkeletonCommando	Skeleton Commando	骷髅突击手	293	false	false	20
+294	AngryBonesBig	Angry Bones	愤怒骷髅怪	294	false	false	16
+295	AngryBonesBigMuscle	Angry Bones	愤怒骷髅怪	295	false	false	15
+296	AngryBonesBigHelmet	Angry Bones	愤怒骷髅怪	296	false	false	15
+297	BirdBlue	Blue Jay	冠蓝鸦	297	false	false	5
+298	BirdRed	Cardinal	红雀	298	false	false	5
+299	Squirrel	Squirrel	松鼠	299	false	false	6
+300	Mouse	Mouse	老鼠	300	false	false	6
+301	Raven	Raven	乌鸦	301	false	false	5
+302	SlimeMasked	Slime	史莱姆	302	false	false	2
+303	BunnySlimed	Bunny	兔兔	303	false	false	7
+304	HoppinJack	Hoppin' Jack	弹跳杰克南瓜灯	304	false	false	2
+305	Scarecrow1	Scarecrow	稻草人	305	false	false	6
+306	Scarecrow2	Scarecrow	稻草人	306	false	false	6
+307	Scarecrow3	Scarecrow	稻草人	307	false	false	6
+308	Scarecrow4	Scarecrow	稻草人	308	false	false	6
+309	Scarecrow5	Scarecrow	稻草人	309	false	false	6
+310	Scarecrow6	Scarecrow	稻草人	310	false	false	15
+311	Scarecrow7	Scarecrow	稻草人	311	false	false	15
+312	Scarecrow8	Scarecrow	稻草人	312	false	false	15
+313	Scarecrow9	Scarecrow	稻草人	313	false	false	15
+314	Scarecrow10	Scarecrow	稻草人	314	false	false	15
+315	HeadlessHorseman	Headless Horseman	无头骑士	315	false	false	11
+316	Ghost	Ghost	鬼魂	316	false	false	4
+317	DemonEyeOwl	Demon Eye	恶魔眼	317	false	false	2
+318	DemonEyeSpaceship	Demon Eye	恶魔眼	318	false	false	2
+319	ZombieDoctor	Zombie	僵尸	319	false	false	3
+320	ZombieSuperman	Zombie	僵尸	320	false	false	3
+321	ZombiePixie	Zombie	僵尸	321	false	false	3
+322	SkeletonTopHat	Skeleton	骷髅	322	false	false	16
+323	SkeletonAstonaut	Skeleton	骷髅	323	false	false	15
+324	SkeletonAlien	Skeleton	骷髅	324	false	false	16
+325	MourningWood	Mourning Wood	哀木	325	false	false	10
+326	Splinterling	Splinterling	树精	326	false	false	14
+327	Pumpking	Pumpking	南瓜王	327	false	false	12
+328	PumpkingBlade	Pumpking	南瓜王	328	false	false	1
+329	Hellhound	Hellhound	地狱犬	329	false	false	10
+330	Poltergeist	Poltergeist	胡闹鬼	330	false	false	8
+331	ZombieXmas	Zombie	僵尸	331	false	false	3
+332	ZombieSweater	Zombie	僵尸	332	false	false	3
+333	SlimeRibbonWhite	Slime	史莱姆	333	false	false	2
+334	SlimeRibbonYellow	Slime	史莱姆	334	false	false	2
+335	SlimeRibbonGreen	Slime	史莱姆	335	false	false	2
+336	SlimeRibbonRed	Slime	史莱姆	336	false	false	2
+337	BunnyXmas	Bunny	兔兔	337	false	false	7
+338	ZombieElf	Zombie Elf	僵尸精灵	338	false	false	15
+339	ZombieElfBeard	Zombie Elf	僵尸精灵	339	false	false	15
+340	ZombieElfGirl	Zombie Elf	僵尸精灵	340	false	false	15
+341	PresentMimic	Present Mimic	礼物宝箱怪	341	false	false	6
+342	GingerbreadMan	Gingerbread Man	姜饼人	342	false	false	3
+343	Yeti	Yeti	雪兽	343	false	false	10
+344	Everscream	Everscream	常绿尖叫怪	344	false	false	10
+345	IceQueen	Ice Queen	冰雪女王	345	false	false	6
+346	SantaNK1	Santa-NK1	圣诞坦克	346	false	false	9
+347	ElfCopter	Elf Copter	精灵直升机	347	false	false	8
+348	Nutcracker	Nutcracker	胡桃夹士	348	false	false	9
+349	NutcrackerSpinning	Nutcracker	胡桃夹士	349	false	false	8
+350	ElfArcher	Elf Archer	精灵弓箭手	350	false	false	20
+351	Krampus	Krampus	坎卜斯	351	false	false	10
+352	Flocko	Flocko	雪花怪	352	false	false	6
+353	Stylist	Stylist	发型师	353	false	false	23
+354	WebbedStylist	Webbed Stylist	被网住的发型师	354	false	false	1
+355	Firefly	Firefly	萤火虫	355	false	false	4
+356	Butterfly	Butterfly	蝴蝶	356	false	false	24
+357	Worm	Worm	蠕虫	357	false	false	2
+358	LightningBug	Lightning Bug	荧光虫	358	false	false	4
+359	Snail	Snail	蜗牛	359	false	false	6
+360	GlowingSnail	Glowing Snail	发光蜗牛	360	false	false	6
+361	Frog	Frog	青蛙	361	false	false	13
+362	Duck	Duck	鸭	362	false	false	15
+363	Duck2	Duck	鸭	363	false	false	15
+364	DuckWhite	Duck	鸭	364	false	false	15
+365	DuckWhite2	Duck	鸭	365	false	false	15
+366	ScorpionBlack	Scorpion	蝎子	366	false	false	4
+367	Scorpion	Scorpion	蝎子	367	false	false	4
+368	TravellingMerchant	Traveling Merchant	旅商	368	false	false	26
+369	Angler	Angler	渔夫	369	false	false	23
+370	DukeFishron	Duke Fishron	猪龙鱼公爵	370	true	false	8
+371	DetonatingBubble	Detonating Bubble	爆炸泡泡	371	false	false	2
+372	Sharkron	Sharkron	鲨鱼龙	372	false	false	4
+373	Sharkron2	Sharkron	鲨鱼龙	373	false	false	4
+374	TruffleWorm	Truffle Worm	松露虫	374	false	false	4
+375	TruffleWormDigger	Truffle Worm	松露虫	375	false	false	4
+376	SleepingAngler	Sleeping Angler	沉睡渔夫	376	false	false	2
+377	Grasshopper	Grasshopper	蚱蜢	377	false	false	2
+378	ChatteringTeethBomb	Chattering Teeth Bomb	嗒嗒牙齿炸弹	378	false	false	4
+379	CultistArcherBlue	Cultist Archer	邪教徒弓箭手	379	false	false	12
+380	CultistArcherWhite	Cultist Archer	邪教徒弓箭手	380	false	false	12
+381	BrainScrambler	Brain Scrambler	扰脑怪	381	false	false	9
+382	RayGunner	Ray Gunner	激光枪手	382	false	false	9
+383	MartianOfficer	Martian Officer	火星军官	383	false	false	9
+384	ForceBubble	Bubble Shield	泡泡护盾	384	false	false	1
+385	GrayGrunt	Gray Grunt	灰咕噜	385	false	false	9
+386	MartianEngineer	Martian Engineer	火星工程师	386	false	false	11
+387	MartianTurret	Tesla Turret	特斯拉炮塔	387	false	false	2
+388	MartianDrone	Martian Drone	火星飞船	388	false	false	2
+389	GigaZapper	Gigazapper	电击怪	389	false	false	9
+390	ScutlixRider	Scutlix Gunner	鳞甲怪枪手	390	false	false	5
+391	Scutlix	Scutlix	鳞甲怪	391	false	false	6
+392	MartianSaucer	Martian Saucer	火星飞碟	392	false	false	4
+393	MartianSaucerTurret	Martian Saucer Turret	火星飞碟炮塔	393	false	false	18
+394	MartianSaucerCannon	Martian Saucer Cannon	火星飞碟炮	394	false	false	8
+395	MartianSaucerCore	Martian Saucer	火星飞碟	395	true	false	11
+396	MoonLordHead	Moon Lord	月亮领主	396	true	false	1
+397	MoonLordHand	Moon Lord's Hand	月亮领主手	397	true	false	4
+398	MoonLordCore	Moon Lord's Core	月亮领主心脏	398	true	false	5
+399	MartianProbe	Martian Probe	火星探测器	399	false	false	8
+400	MoonLordFreeEye	True Eye of Cthulhu	克苏鲁真眼	400	false	false	4
+401	MoonLordLeechBlob	Moon Leech Clot	月蛭凝块	401	false	false	1
+402	StardustWormHead	Milkyway Weaver	银河织妖	402	false	false	1
+403	StardustWormBody			403	false	false	1
+404	StardustWormTail			404	false	false	1
+405	StardustCellBig	Star Cell	星细胞	405	false	false	4
+406	StardustCellSmall	Mini Star Cell	迷你星细胞	406	false	false	2
+407	StardustJellyfishBig	Flow Invader	流体入侵怪	407	false	false	5
+408	StardustJellyfishSmall			408	false	false	4
+409	StardustSpiderBig	Twinkle Popper	闪耀炮手	409	false	false	11
+410	StardustSpiderSmall	Twinkle	闪耀怪	410	false	false	5
+411	StardustSoldier	Stargazer	观星怪	411	false	false	11
+412	SolarCrawltipedeHead	Crawltipede	千足蜈蚣	412	false	false	1
+413	SolarCrawltipedeBody	Crawltipede	千足蜈蚣	413	false	false	1
+414	SolarCrawltipedeTail	Crawltipede	千足蜈蚣	414	false	false	1
+415	SolarDrakomire	Drakomire	火龙怪	415	false	false	10
+416	SolarDrakomireRider	Drakomire Rider	火龙怪骑士	416	false	false	10
+417	SolarSroller	Sroller	火滚怪	417	false	false	15
+418	SolarCorite	Corite	流星火怪	418	false	false	8
+419	SolarSolenian	Selenian	火月怪	419	false	false	17
+420	NebulaBrain	Nebula Floater	星云浮怪	420	false	false	6
+421	NebulaHeadcrab	Brain Suckler	吮脑怪	421	false	false	6
+422	LunarTowerVortex	Vortex Pillar	星旋柱	422	false	true	1
+423	NebulaBeast	Evolution Beast	进化兽	423	false	false	12
+424	NebulaSoldier	Predictor	预言怪	424	false	false	12
+425	VortexRifleman	Storm Diver	漩泥怪	425	false	false	13
+426	VortexHornetQueen	Alien Queen	异星蜂王	426	false	false	15
+427	VortexHornet	Alien Hornet	异星黄蜂	427	false	false	9
+428	VortexLarva	Alien Larva	异星幼虫	428	false	false	5
+429	VortexSoldier	Vortexian	星旋怪	429	false	false	10
+430	ArmedZombie	Zombie	僵尸	430	false	false	7
+431	ArmedZombieEskimo	Frozen Zombie	冰冻僵尸	431	false	false	7
+432	ArmedZombiePincussion	Zombie	僵尸	432	false	false	7
+433	ArmedZombieSlimed	Zombie	僵尸	433	false	false	7
+434	ArmedZombieSwamp	Zombie	僵尸	434	false	false	7
+435	ArmedZombieTwiggy	Zombie	僵尸	435	false	false	7
+436	ArmedZombieCenx	Zombie	僵尸	436	false	false	7
+437	CultistTablet	Mysterious Tablet	神秘碑牌	437	false	false	4
+438	CultistDevote	Lunatic Devotee	拜月教忠教徒	438	false	false	4
+439	CultistBoss	Lunatic Cultist	拜月教邪教徒	439	true	false	16
+440	CultistBossClone	Lunatic Cultist	拜月教邪教徒	440	false	false	16
+441	TaxCollector	Tax Collector	税收官	441	false	false	25
+442	GoldBird	Gold Bird	金鸟	442	false	false	5
+443	GoldBunny	Gold Bunny	金兔	443	false	false	7
+444	GoldButterfly	Gold Butterfly	金蝴蝶	444	false	false	3
+445	GoldFrog	Gold Frog	金蛙	445	false	false	13
+446	GoldGrasshopper	Gold Grasshopper	金蚱蜢	446	false	false	2
+447	GoldMouse	Gold Mouse	金老鼠	447	false	false	6
+448	GoldWorm	Gold Worm	金蠕虫	448	false	false	2
+449	BoneThrowingSkeleton	Skeleton	骷髅	449	false	false	19
+450	BoneThrowingSkeleton2	Skeleton	骷髅	450	false	false	19
+451	BoneThrowingSkeleton3	Skeleton	骷髅	451	false	false	19
+452	BoneThrowingSkeleton4	Skeleton	骷髅	452	false	false	20
+453	SkeletonMerchant	Skeleton Merchant	骷髅商人	453	false	false	26
+454	CultistDragonHead	Phantasm Dragon	幻影龙	454	false	false	3
+455	CultistDragonBody1	Phantasm Dragon	幻影龙	455	false	false	1
+456	CultistDragonBody2	Phantasm Dragon	幻影龙	456	false	false	1
+457	CultistDragonBody3	Phantasm Dragon	幻影龙	457	false	false	1
+458	CultistDragonBody4	Phantasm Dragon	幻影龙	458	false	false	1
+459	CultistDragonTail	Phantasm Dragon	幻影龙	459	false	false	1
+460	Butcher	Butcher	屠夫	460	false	false	16
+461	CreatureFromTheDeep	Creature from the Deep	水月怪	461	false	false	21
+462	Fritz	Fritz	弗里茨	462	false	false	9
+463	Nailhead	Nailhead	钉头	463	false	false	16
+464	CrimsonBunny	Vicious Bunny	毒兔兔	464	false	false	7
+465	CrimsonGoldfish	Vicious Goldfish	毒金鱼	465	false	false	6
+466	Psycho	Psycho	变态人	466	false	false	18
+467	DeadlySphere	Deadly Sphere	致命球	467	false	false	13
+468	DrManFly	Dr. Man Fly	苍蝇人博士	468	false	false	20
+469	ThePossessed	The Possessed	攀爬魔	469	false	false	12
+470	CrimsonPenguin	Vicious Penguin	毒企鹅	470	false	false	12
+471	GoblinSummoner	Goblin Warlock	哥布林术士	471	false	false	20
+472	ShadowFlameApparition	Shadowflame Apparition	暗影焰幻鬼	472	false	false	6
+473	BigMimicCorruption	Corrupt Mimic	腐化宝箱怪	473	false	false	14
+474	BigMimicCrimson	Crimson Mimic	猩红宝箱怪	474	false	false	14
+475	BigMimicHallow	Hallowed Mimic	神圣宝箱怪	475	false	false	14
+476	BigMimicJungle	Jungle Mimic	丛林宝箱怪	476	false	false	14
+477	Mothron	Mothron	蛾怪	477	false	false	6
+478	MothronEgg	Mothron Egg	蛾怪蛋	478	false	false	1
+479	MothronSpawn	Baby Mothron	蛾怪宝宝	479	false	false	3
+480	Medusa	Medusa	蛇发女妖	480	false	false	25
+481	GreekSkeleton	Hoplite	装甲步兵	481	false	false	19
+482	GraniteGolem	Granite Golem	花岗岩巨人	482	false	false	20
+483	GraniteFlyer	Granite Elemental	花岗精	483	false	false	22
+484	EnchantedNightcrawler	Enchanted Nightcrawler	附魔夜行者	484	false	false	2
+485	Grubby	Grubby	蛆虫	485	false	false	4
+486	Sluggy	Sluggy	鼻涕虫	486	false	false	4
+487	Buggy	Buggy	蚜虫	487	false	false	4
+488	TargetDummy	Target Dummy	训练假人	488	false	false	11
+489	BloodZombie	Blood Zombie	血腥僵尸	489	false	false	9
+490	Drippler	Drippler	滴滴怪	490	false	false	8
+491	PirateShip	Flying Dutchman	荷兰飞盗船	491	false	false	1
+492	PirateShipCannon	Dutchman Cannon	荷兰大炮	492	false	false	9
+493	LunarTowerStardust	Stardust Pillar	星尘柱	493	false	true	1
+494	Crawdad	Crawdad	龙虾	494	false	false	8
+495	Crawdad2	Crawdad	龙虾	495	false	false	8
+496	GiantShelly	Giant Shelly	巨型卷壳怪	496	false	false	12
+497	GiantShelly2	Giant Shelly	巨型卷壳怪	497	false	false	12
+498	Salamander	Salamander	蝾螈	498	false	false	11
+499	Salamander2	Salamander	蝾螈	499	false	false	11
+500	Salamander3	Salamander	蝾螈	500	false	false	11
+501	Salamander4	Salamander	蝾螈	501	false	false	11
+502	Salamander5	Salamander	蝾螈	502	false	false	11
+503	Salamander6	Salamander	蝾螈	503	false	false	11
+504	Salamander7	Salamander	蝾螈	504	false	false	11
+505	Salamander8	Salamander	蝾螈	505	false	false	11
+506	Salamander9	Salamander	蝾螈	506	false	false	11
+507	LunarTowerNebula	Nebula Pillar	星云柱	507	false	true	1
+508	GiantWalkingAntlion	Giant Antlion Charger	巨型蚁狮马	508	false	false	6
+509	GiantFlyingAntlion	Giant Antlion Swarmer	巨型蚁狮蜂	509	false	false	9
+510	DuneSplicerHead	Dune Splicer	沙虫	510	false	false	1
+511	DuneSplicerBody	Dune Splicer	沙虫	511	false	false	1
+512	DuneSplicerTail	Dune Splicer	沙虫	512	false	false	1
+513	TombCrawlerHead	Tomb Crawler	墓穴爬虫	513	false	false	1
+514	TombCrawlerBody	Tomb Crawler	墓穴爬虫	514	false	false	1
+515	TombCrawlerTail	Tomb Crawler	墓穴爬虫	515	false	false	1
+516	SolarFlare	Solar Flare	耀斑	516	false	false	4
+517	LunarTowerSolar	Solar Pillar	日耀柱	517	false	true	1
+518	SolarSpearman	Drakanian	火龙战士	518	false	false	10
+519	SolarGoop	Solar Fragment	日耀碎片	519	false	false	1
+520	MartianWalker	Martian Walker	火星走妖	520	false	false	8
+521	AncientCultistSquidhead	Ancient Vision	远古幻影妖	521	false	false	4
+522	AncientLight	Ancient Light	远古光明妖	522	false	false	1
+523	AncientDoom	Ancient Doom	远古噩运妖	523	false	false	5
+524	DesertGhoul	Ghoul	食尸鬼	524	false	false	8
+525	DesertGhoulCorruption	Vile Ghoul	腐恶食尸鬼	525	false	false	8
+526	DesertGhoulCrimson	Tainted Ghoul	红染食尸鬼	526	false	false	8
+527	DesertGhoulHallow	Dreamer Ghoul	神梦食尸鬼	527	false	false	8
+528	DesertLamiaLight	Lamia	拉弥亚	528	false	false	9
+529	DesertLamiaDark	Lamia	拉弥亚	529	false	false	9
+530	DesertScorpionWalk	Sand Poacher	沙贼	530	false	false	5
+531	DesertScorpionWall	Sand Poacher	沙贼	531	false	false	4
+532	DesertBeast	Basilisk	蛇蜥怪	532	false	false	8
+533	DesertDjinn	Desert Spirit	沙漠幽魂	533	false	false	16
+534	DemonTaxCollector	Tortured Soul	痛苦亡魂	534	false	false	8
+535	SlimeSpiked	Spiked Slime	尖刺史莱姆	535	false	false	2
+536	TheBride	The Bride	僵尸新娘	536	false	false	3
+537	SandSlime	Sand Slime	沙史莱姆	537	false	false	3
+538	SquirrelRed	Red Squirrel	红松鼠	538	false	false	6
+539	SquirrelGold	Gold Squirrel	金松鼠	539	false	false	6
+540	PartyBunny	Bunny	兔兔	540	false	false	7
+541	SandElemental	Sand Elemental	沙尘精	541	false	false	13
+542	SandShark	Sand Shark	沙鲨	542	false	false	4
+543	SandsharkCorrupt	Bone Biter	噬骨沙鲨	543	false	false	4
+544	SandsharkCrimson	Flesh Reaver	戮血沙鲨	544	false	false	4
+545	SandsharkHallow	Crystal Thresher	水晶沙鲨	545	false	false	4
+546	Tumbleweed	Angry Tumbler	愤怒翻滚怪	546	false	false	1
+547	DD2AttackerTest	???	???	547	false	false	1
+548	DD2EterniaCrystal	Eternia Crystal	永恒水晶	548	false	false	1
+549	DD2LanePortal	Mysterious Portal	神秘传送门	549	false	false	8
+550	DD2Bartender	Tavernkeep	酒馆老板	550	false	false	25
+551	DD2Betsy	Betsy	双足翼龙	551	false	false	11
+552	DD2GoblinT1	Etherian Goblin	埃特尼亚哥布林	552	false	false	14
+553	DD2GoblinT2	Etherian Goblin	埃特尼亚哥布林	553	false	false	14
+554	DD2GoblinT3	Etherian Goblin	埃特尼亚哥布林	554	false	false	14
+555	DD2GoblinBomberT1	Etherian Goblin Bomber	埃特尼亚哥布林投弹手	555	false	false	17
+556	DD2GoblinBomberT2	Etherian Goblin Bomber	埃特尼亚哥布林投弹手	556	false	false	17
+557	DD2GoblinBomberT3	Etherian Goblin Bomber	埃特尼亚哥布林投弹手	557	false	false	17
+558	DD2WyvernT1	Etherian Wyvern	埃特尼亚飞龙	558	false	false	5
+559	DD2WyvernT2	Etherian Wyvern	埃特尼亚飞龙	559	false	false	5
+560	DD2WyvernT3	Etherian Wyvern	埃特尼亚飞龙	560	false	false	5
+561	DD2JavelinstT1	Etherian Javelin Thrower	埃特尼亚标枪投掷怪	561	false	false	14
+562	DD2JavelinstT2	Etherian Javelin Thrower	埃特尼亚标枪投掷怪	562	false	false	14
+563	DD2JavelinstT3	Etherian Javelin Thrower	埃特尼亚标枪投掷怪	563	false	false	14
+564	DD2DarkMageT1	Dark Mage	黑暗魔法师	564	false	false	9
+565	DD2DarkMageT3	Dark Mage	黑暗魔法师	565	false	false	9
+566	DD2SkeletonT1	Old One's Skeleton	撒旦骷髅	566	false	false	9
+567	DD2SkeletonT3	Old One's Skeleton	撒旦骷髅	567	false	false	9
+568	DD2WitherBeastT2	Wither Beast	枯萎兽	568	false	false	17
+569	DD2WitherBeastT3	Wither Beast	枯萎兽	569	false	false	17
+570	DD2DrakinT2	Drakin	德拉克龙	570	false	false	16
+571	DD2DrakinT3	Drakin	德拉克龙	571	false	false	16
+572	DD2KoboldWalkerT2	Kobold	小妖魔	572	false	false	18
+573	DD2KoboldWalkerT3	Kobold	小妖魔	573	false	false	18
+574	DD2KoboldFlyerT2	Kobold Glider	小妖魔滑翔怪	574	false	false	10
+575	DD2KoboldFlyerT3	Kobold Glider	小妖魔滑翔怪	575	false	false	10
+576	DD2OgreT2	Ogre	食人魔	576	false	false	10
+577	DD2OgreT3	Ogre	食人魔	577	false	false	10
+578	DD2LightningBugT3	Etherian Lightning Bug	埃特尼亚荧光虫	578	false	false	4
+579	BartenderUnconscious	Unconscious Man	昏迷男子	579	false	false	1
+580	WalkingAntlion	Antlion Charger	蚁狮马	580	false	false	6
+581	FlyingAntlion	Antlion Swarmer	蚁狮蜂	581	false	false	9
+582	LarvaeAntlion	Antlion Larva	蚁狮幼虫	582	false	false	6
+583	FairyCritterPink	Pink Fairy	粉仙灵	583	false	false	4
+584	FairyCritterGreen	Green Fairy	绿仙灵	584	false	false	4
+585	FairyCritterBlue	Blue Fairy	蓝仙灵	585	false	false	4
+586	ZombieMerman	Zombie Merman	僵尸人鱼	586	false	false	14
+587	EyeballFlyingFish	Wandering Eye Fish	游荡眼球怪鱼	587	false	false	4
+588	Golfer	Golfer	高尔夫球手	588	false	false	25
+589	GolferRescue	Golfer	高尔夫球手	589	false	false	13
+590	TorchZombie	Zombie	僵尸	590	false	false	3
+591	ArmedTorchZombie	Zombie	僵尸	591	false	false	7
+592	GoldGoldfish	Gold Goldfish	金金鱼	592	false	false	6
+593	GoldGoldfishWalker	Gold Goldfish	金金鱼	593	false	false	6
+594	WindyBalloon	Windy Balloon	大风气球怪	594	false	false	1
+595	BlackDragonfly	Dragonfly	蜻蜓	595	false	false	4
+596	BlueDragonfly	Dragonfly	蜻蜓	596	false	false	4
+597	GreenDragonfly	Dragonfly	蜻蜓	597	false	false	4
+598	OrangeDragonfly	Dragonfly	蜻蜓	598	false	false	4
+599	RedDragonfly	Dragonfly	蜻蜓	599	false	false	4
+600	YellowDragonfly	Dragonfly	蜻蜓	600	false	false	4
+601	GoldDragonfly	Gold Dragonfly	金蜻蜓	601	false	false	4
+602	Seagull	Seagull	海鸥	602	false	false	15
+603	Seagull2	Seagull	海鸥	603	false	false	15
+604	LadyBug	Ladybug	瓢虫	604	false	false	8
+605	GoldLadyBug	Gold Ladybug	金瓢虫	605	false	false	8
+606	Maggot	Maggot	蝇蛆	606	false	false	2
+607	Pupfish	Pupfish	鳉鱼	607	false	false	6
+608	Grebe	Grebe	䴙䴘	608	false	false	15
+609	Grebe2	Grebe	䴙䴘	609	false	false	15
+610	Rat	Rat	大鼠	610	false	false	6
+611	Owl	Owl	猫头鹰	611	false	false	13
+612	WaterStrider	Water Strider	水黾	612	false	false	5
+613	GoldWaterStrider	Gold Water Strider	金水黾	613	false	false	5
+614	ExplosiveBunny	Explosive Bunny	爆炸兔	614	false	false	7
+615	Dolphin	Dolphin	海豚	615	false	false	5
+616	Turtle	Turtle	龟	616	false	false	14
+617	TurtleJungle	Jungle Turtle	丛林龟	617	false	false	14
+618	BloodNautilus	Dreadnautilus	恐惧鹦鹉螺	618	false	false	4
+619	BloodSquid	Blood Squid	血乌贼	619	false	false	6
+620	GoblinShark	Hemogoblin Shark	血浆哥布林鲨鱼	620	false	false	21
+621	BloodEelHead	Blood Eel	血鳗鱼	621	false	false	1
+622	BloodEelBody	Blood Eel	血鳗鱼	622	false	false	1
+623	BloodEelTail	Blood Eel	血鳗鱼	623	false	false	1
+624	Gnome	Gnome	侏儒	624	false	false	11
+625	SeaTurtle	Sea Turtle	海龟	625	false	false	12
+626	Seahorse	Seahorse	海马	626	false	false	6
+627	GoldSeahorse	Gold Seahorse	金海马	627	false	false	6
+628	Dandelion	Angry Dandelion	愤怒蒲公英	628	false	false	17
+629	IceMimic	Ice Mimic	冰雪宝箱怪	629	false	false	6
+630	BloodMummy	Blood Mummy	血木乃伊	630	false	false	16
+631	RockGolem	Rock Golem	岩石巨人	631	false	false	21
+632	MaggotZombie	Maggot Zombie	蝇蛆僵尸	632	false	false	16
+633	BestiaryGirl	Zoologist	动物学家	633	false	false	23
+634	SporeBat	Spore Bat	孢子蝙蝠	634	false	false	5
+635	SporeSkeleton	Spore Skeleton	孢子骷髅	635	false	false	16
+636	HallowBoss	Empress of Light	光之女皇	636	true	false	2
+637	TownCat	Cat	猫咪	637	false	false	28
+638	TownDog	Dog	狗狗	638	false	false	28
+639	GemSquirrelAmethyst	Amethyst Squirrel	紫晶松鼠	639	false	false	6
+640	GemSquirrelTopaz	Topaz Squirrel	黄玉松鼠	640	false	false	6
+641	GemSquirrelSapphire	Sapphire Squirrel	蓝玉松鼠	641	false	false	6
+642	GemSquirrelEmerald	Emerald Squirrel	翡翠松鼠	642	false	false	6
+643	GemSquirrelRuby	Ruby Squirrel	红玉松鼠	643	false	false	6
+644	GemSquirrelDiamond	Diamond Squirrel	钻石松鼠	644	false	false	6
+645	GemSquirrelAmber	Amber Squirrel	琥珀松鼠	645	false	false	6
+646	GemBunnyAmethyst	Amethyst Bunny	紫晶兔兔	646	false	false	7
+647	GemBunnyTopaz	Topaz Bunny	黄玉兔兔	647	false	false	7
+648	GemBunnySapphire	Sapphire Bunny	蓝玉兔兔	648	false	false	7
+649	GemBunnyEmerald	Emerald Bunny	翡翠兔兔	649	false	false	7
+650	GemBunnyRuby	Ruby Bunny	红玉兔兔	650	false	false	7
+651	GemBunnyDiamond	Diamond Bunny	钻石兔兔	651	false	false	7
+652	GemBunnyAmber	Amber Bunny	琥珀兔兔	652	false	false	7
+653	HellButterfly	Hell Butterfly	地狱蝴蝶	653	false	false	3
+654	Lavafly	Lavafly	熔岩萤火虫	654	false	false	4
+655	MagmaSnail	Magma Snail	岩浆蜗牛	655	false	false	6
+656	TownBunny	Bunny	兔兔	656	false	false	27
+657	QueenSlimeBoss	Queen Slime	史莱姆皇后	657	true	false	16
+658	QueenSlimeMinionBlue	Crystal Slime	水晶史莱姆	658	false	false	2
+659	QueenSlimeMinionPink	Bouncy Slime	弹力史莱姆	659	false	false	2
+660	QueenSlimeMinionPurple	Heavenly Slime	飞翔史莱姆	660	false	false	4
+661	EmpressButterfly	Prismatic Lacewing	七彩草蛉	661	false	false	3
+662	PirateGhost	Pirate's Curse	海盗诅咒	662	false	false	4
+663	Princess	Princess	公主	663	false	false	23
+664	TorchGod	The Torch God	火把神	664	true	true	6
+665	ChaosBallTim	Chaos Ball	混沌球	665	false	false	1
+666	VileSpitEaterOfWorlds	Vile Spit	魔唾液	666	false	false	1
+667	GoldenSlime	Golden Slime	金史莱姆	667	false	false	2
+668	Deerclops	Deerclops	独眼巨鹿	668	true	false	8
+669	Stinkbug	Stinkbug	臭虫	669	false	false	8
+670	TownSlimeBlue	Nerdy Slime	书呆子史莱姆	670	false	false	14
+671	ScarletMacaw	Scarlet Macaw	绯红金刚鹦鹉	671	false	false	6
+672	BlueMacaw	Blue Macaw	蓝金刚鹦鹉	672	false	false	6
+673	Toucan	Toucan	巨嘴鸟	673	false	false	6
+674	YellowCockatiel	Yellow Cockatiel	黄玄凤鹦鹉	674	false	false	6
+675	GrayCockatiel	Gray Cockatiel	灰玄凤鹦鹉	675	false	false	6
+676	ShimmerSlime	Shimmer Slime	微光史莱姆	676	false	false	2
+677	Shimmerfly	Faeling	飞灵	677	false	false	4
+678	TownSlimeGreen	Cool Slime	酷酷史莱姆	678	false	false	14
+679	TownSlimeOld	Elder Slime	长者史莱姆	679	false	false	14
+680	TownSlimePurple	Clumsy Slime	笨拙史莱姆	680	false	false	14
+681	TownSlimeRainbow	Diva Slime	天后史莱姆	681	false	false	14
+682	TownSlimeRed	Surly Slime	暴躁史莱姆	682	false	false	14
+683	TownSlimeYellow	Mystic Slime	神秘史莱姆	683	false	false	14
+684	TownSlimeCopper	Squire Slime	侍卫史莱姆	684	false	false	14
+685	BoundTownSlimeOld	Old Shaking Chest	老旧摇摇箱	685	false	false	1
+686	BoundTownSlimePurple	Clumsy Balloon Slime	笨拙气球史莱姆	686	false	false	1
+687	BoundTownSlimeYellow	Mystic Frog	神秘青蛙	687	false	false	13
+688	Pufferfish	Pufferfish	河豚	688	false	false	6
+689	OwlMimic	Owl	猫头鹰	689	false	false	13
+690	StatueMimic	Statue	雕像	690	false	false	1
+691	MossZombie	Moss Zombie	苔藓僵尸	691	false	false	3
+692	Orca	Orca	虎鲸	692	false	false	16
+693	LibrarianSkeleton	Librarian Skeleton	图书管理员骷髅	693	false	false	3
+694	WaterBoltMimic	Water Bolt Mimic	水矢宝箱怪	694	false	false	30
+695	PalworldCattivaDistressed	Cattiva	捣蛋猫	695	false	false	3
+696	PalworldFoxsparksDistressed	Foxparks	火绒狐	696	false	false	1

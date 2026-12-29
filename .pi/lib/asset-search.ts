@@ -1,5 +1,16 @@
 import { basename } from "node:path";
 
+export function matchesAssetType(key: string, type: string) {
+  const file = basename(key).toLowerCase();
+  const prefix = type.trim().toLowerCase();
+  // Inventory_Back9 and Item_9 use different separators.
+  return (
+    file.startsWith(prefix + "_") ||
+    file === prefix ||
+    file.replace(/\d+$/, "") === prefix
+  );
+}
+
 // Adapted from victoria3-mod-repo 852ecb8, distanceWithin.
 function distanceWithin(a: string, b: string, max: number) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -60,8 +71,9 @@ export function searchAssets<T extends { key: string }>(
   for (const row of rows) {
     const key = row.key.toLowerCase();
     const file = basename(key);
-    if (type && file.split("_")[0] !== type.toLowerCase()) continue;
+    if (type && !matchesAssetType(key, type)) continue;
     let score = 0;
+    let matched: string | undefined;
     if (numeric) {
       if (!key.endsWith("_" + q)) continue;
       score = file === "item_" + q ? 2 : 1;
@@ -79,6 +91,7 @@ export function searchAssets<T extends { key: string }>(
         if (!name) continue;
         if (name.toLowerCase() === q) {
           score = 200;
+          matched = name;
           break;
         }
         const parts = words(name);
@@ -89,17 +102,31 @@ export function searchAssets<T extends { key: string }>(
             best = Math.max(best, wordScore(term, part));
           sum += best;
         }
-        score = Math.max(score, sum / terms.length);
+        if (sum / terms.length > score) {
+          score = sum / terms.length;
+          matched = name;
+        }
       }
     }
-    scored.push({ row, score });
+    // Keep a direct icon or character ahead of its equally named related sheets.
+    const direct = /^Images\/(Item|NPC|Projectile)_\d+$/.test(row.key);
+    scored.push({ row, score, matched, direct });
   }
   scored.sort(
-    (a, b) => b.score - a.score || a.row.key.localeCompare(b.row.key),
+    (a, b) =>
+      b.score - a.score ||
+      Number(b.direct) - Number(a.direct) ||
+      a.row.key.localeCompare(b.row.key),
   );
   // Normalize only after ranking. Numeric IDs use the raw score to prefer items.
-  return scored.slice(0, 10).map(({ row, score }) => ({
-    ...row,
-    score: numeric || score === 200 ? 100 : Math.min(99, Math.round(score)),
-  }));
+  return scored.slice(0, 10).map(({ row, score, matched }) => {
+    // A shared furniture sheet can be associated with hundreds of item names.
+    const names = aliases[row.key]?.slice(0, 5);
+    if (matched && names && !names.includes(matched)) names.push(matched);
+    return {
+      ...row,
+      names,
+      score: numeric || score === 200 ? 100 : Math.min(99, Math.round(score)),
+    };
+  });
 }

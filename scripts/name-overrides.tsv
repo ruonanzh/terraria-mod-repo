@@ -1,0 +1,132 @@
+type	key	en	zh
+tile	Grass	Grass	草地
+tile	Plants	Plants	植物
+tile	Chairs	Chair or Toilet	椅子或马桶
+tile	Platforms	Platform	平台
+tile	CorruptGrass	Corrupt Grass	腐化草
+tile	CorruptPlants	Corrupt Plants	腐化植物
+tile	DemonAltar	Demon or Crimson Altar	恶魔祭坛或猩红祭坛
+tile	ShadowOrbs	Shadow Orb or Crimson Heart	暗影珠或猩红之心
+tile	Spikes	Spike	尖刺
+tile	Vines	Vines	藤蔓
+tile	JungleGrass	Jungle Grass	丛林草
+tile	JunglePlants	Jungle Plants	丛林植物
+tile	JungleVines	Jungle Vines	丛林藤蔓
+tile	Sapphire	Sapphire	蓝玉
+tile	Ruby	Ruby	红玉
+tile	MushroomGrass	Mushroom Grass	蘑菇草
+tile	MushroomPlants	Mushroom Plants	蘑菇植物
+tile	Plants2	Tall Plants	高植株
+tile	JunglePlants2	Tall Jungle Plants	丛林高植株
+tile	ImmatureHerbs	Immature Herb	未成熟草药
+tile	MatureHerbs	Mature Herb	成熟草药
+tile	BloomingHerbs	Blooming Herb	开花草药
+tile	Benches	Bench	长椅
+tile	TrashCan	Trash Can	垃圾桶
+tile	Statues	Statue	雕像
+tile	HallowedGrass	Hallowed Grass	神圣草
+tile	HallowedPlants	Hallowed Plants	神圣植物
+tile	HallowedPlants2	Tall Hallowed Plants	神圣高植株
+tile	HallowedVines	Hallowed Vines	神圣藤蔓
+tile	MagicalIceBlock	Magical Ice Block	魔法冰块
+tile	Crystals	Crystal Shard	水晶碎块
+tile	AdamantiteForge	Adamantite or Titanium Forge	精金熔炉或钛金熔炉
+tile	MythrilAnvil	Mythril or Orichalcum Anvil	秘银砧或山铜砧
+tile	PressurePlates	Pressure Plate	压力板
+tile	Stalactite	Stalactite or Stalagmite	钟乳石或石笋
+tile	ExposedGems	Exposed Gem	裸露宝石
+tile	LongMoss	Long Moss	长苔藓
+tile	SmallPiles	Small Pile	小型杂物堆
+tile	LargePiles	Large Pile	大型杂物堆
+tile	LargePiles2	Large Pile (Variant)	大型杂物堆（变体）
+tile	Cloud	Cloud	云块
+tile	LeafBlock	Leaf Block	树叶块
+tile	BoneBlock	Bone Block	骨块
+tile	CrimsonGrass	Crimson Grass	猩红草
+tile	CrimsonPlants	Crimson Plants	猩红植物
+tile	CrimsonVines	Crimson Vines	猩红藤蔓
+tile	Hive	Hive	蜂巢
+tile	DyePlants	Dye Plant	染料植物
+tile	PlantDetritus	Plant Debris	植物残骸
+tile	Painting3X3	Painting (3 x 3)	绘画（3×3）
+tile	Painting6X4	Painting (6 x 4)	绘画（6×4）
+tile	AmethystGemsparkOff	Amethyst Gemspark Block (Off)	紫晶晶莹宝石块（关闭）
+tile	TopazGemsparkOff	Topaz Gemspark Block (Off)	黄玉晶莹宝石块（关闭）
+tile	SapphireGemsparkOff	Sapphire Gemspark Block (Off)	蓝玉晶莹宝石块（关闭）
+tile	EmeraldGemsparkOff	Emerald Gemspark Block (Off)	翡翠晶莹宝石块（关闭）
+tile	RubyGemsparkOff	Ruby Gemspark Block (Off)	红玉晶莹宝石块（关闭）
+tile	DiamondGemsparkOff	Diamond Gemspark Block (Off)	钻石晶莹宝石块（关闭）
+tile	AmberGemsparkOff	Amber Gemspark Block (Off)	琥珀晶莹宝石块（关闭）
+tile	BeachPiles	Beach Pile	海滩杂物堆
+tile	WeaponsRack	Weapon Rack	武器架
+tile	AlphabetStatues	Letter Statue	字母雕像
+tile	CrimsonThorns	Crimson Thorns	猩红荆棘
+tile	FishingCrate	Fishing Crate	钓鱼宝匣
+tile	PlanterBox	Planter Box	种植盆
+tile	VineFlowers	Flowering Vines	开花藤蔓
+tile	LivingMahogany	Living Mahogany	生命红木
+tile	LivingMahoganyLeaves	Mahogany Leaves	红木树叶
+tile	TrapdoorOpen	Open Trap Door	开启的机关门
+tile	TallGateOpen	Open Tall Gate	开启的高门
+tile	DesertFossil	Desert Fossil	沙漠化石
+tile	FossilOre	Fossil Ore	化石矿
+tile	LunarMonolith	Lunar Monolith	天界天塔柱
+tile	LogicGateLamp	Logic Gate Lamp	逻辑门灯
+tile	LogicGate	Logic Gate	逻辑门
+tile	LogicSensor	Logic Sensor	逻辑感应器
+tile	WeightedPressurePlate	Weighted Pressure Plate	加重压力板
+tile	GemLocks	Gem Lock	宝石锁
+tile	FakeContainers	Trapped Chest	机关宝箱
+tile	SillyBalloonTile	Silly Balloon	呆萌气球
+tile	FakeContainers2	Trapped Chest	机关宝箱
+tile	DisplayDoll	Mannequin	人体模型
+tile	GolfGrass	Golf Grass	高尔夫草地
+tile	PicnicTable	Picnic Table	野餐桌
+tile	GolfGrassHallowed	Hallowed Golf Grass	神圣高尔夫草地
+tile	GolfCupFlag	Golf Flag	高尔夫球旗
+tile	MysticSnakeRope	Mystic Snake Rope	神秘蛇绳
+tile	GreenMossBrick	Green Moss Brick	绿苔藓砖
+tile	BrownMossBrick	Brown Moss Brick	棕苔藓砖
+tile	RedMossBrick	Red Moss Brick	红苔藓砖
+tile	BlueMossBrick	Blue Moss Brick	蓝苔藓砖
+tile	PurpleMossBrick	Purple Moss Brick	紫苔藓砖
+tile	LavaMossBrick	Lava Moss Brick	熔岩苔藓砖
+tile	LilyPad	Lily Pad	睡莲
+tile	Cattail	Cattail	香蒲
+tile	MushroomVines	Mushroom Vines	蘑菇藤蔓
+tile	SeaOats	Sea Oats	海燕麦
+tile	OasisPlants	Oasis Plants	绿洲植物
+tile	KryptonMossBrick	Krypton Moss Brick	氪苔藓砖
+tile	XenonMossBrick	Xenon Moss Brick	氙苔藓砖
+tile	ArgonMossBrick	Argon Moss Brick	氩苔藓砖
+tile	PottedPlants1	Potted Plant	盆栽植物
+tile	PottedPlants2	Potted Plant (Variant)	盆栽植物（变体）
+tile	Seaweed	Seaweed	海草
+tile	Sandcastles	Sandcastle	沙堡
+tile	GrateClosed	Closed Grate	关闭的格栅
+tile	GolfTrophies	Golf Trophy	高尔夫奖杯
+tile	Bamboo	Bamboo	竹子
+tile	SoulBottles	Soul in a Bottle	瓶中魂
+tile	PotsSuspended	Hanging Pot	吊罐
+tile	TeleportationPylon	Pylon	晶塔
+tile	PottedLavaPlants	Potted Lava Plant	熔岩盆栽
+tile	PottedCrystalPlants	Potted Crystal Plant	水晶盆栽
+tile	VioletMossBrick	Violet Moss Brick	紫罗兰苔藓砖
+tile	RainbowMossBrick	Rainbow Moss Brick	彩虹苔藓砖
+tile	AshGrass	Ash Grass	白蜡草
+tile	CorruptVines	Corrupt Vines	腐化藤蔓
+tile	AshPlants	Ash Plants	白蜡植物
+tile	AshVines	Ash Vines	白蜡藤蔓
+tile	LargePilesEcho	Echo Large Pile	回声大型杂物堆
+tile	LargePiles2Echo	Echo Large Pile (Variant)	回声大型杂物堆（变体）
+tile	SmallPiles2x1Echo	Echo Small Pile (2 x 1)	回声小型杂物堆（2×1）
+tile	SmallPiles1x1Echo	Echo Small Pile (1 x 1)	回声小型杂物堆（1×1）
+tile	PlantDetritus3x2Echo	Echo Plant Debris (3 x 2)	回声植物残骸（3×2）
+tile	PlantDetritus2x2Echo	Echo Plant Debris (2 x 2)	回声植物残骸（2×2）
+tile	PlanteraThorns	Plantera Thorns	世纪之花荆棘
+tile	CorruptJungleGrass	Corrupt Jungle Grass	腐化丛林草
+tile	CrimsonJungleGrass	Crimson Jungle Grass	猩红丛林草
+tile	LifeCrystalBoulder	Life Crystal Boulder	生命水晶巨石
+tile	DirtiestBlock	The Dirtiest Block	最脏的块
+wall	MarbleEchoUnused	Marble Wall (Unused)	大理石墙（未使用）
+wall	GraniteEchoUnused	Granite Wall (Unused)	花岗岩墙（未使用）

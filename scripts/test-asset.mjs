@@ -107,3 +107,47 @@ test("chat preview targets preserve spaces, parentheses, hashes and percent sign
       ")",
   );
 });
+
+test("asset selection uses keys without an ID lookup", async () => {
+  const { default: register } =
+    await import("../.pi/extensions/find-game-asset.ts");
+  let tool;
+  register({
+    registerTool(value) {
+      tool = value;
+    },
+  });
+  const fields = tool.parameters.properties ?? tool.parameters;
+  assert.ok(!("id" in fields) && !("ids" in fields));
+  for (const action of ["preview", "info", "extract", "batch"]) {
+    await assert.rejects(
+      tool.execute("", { action }),
+      /INVALID_SELECTION: .*key/i,
+    );
+  }
+  assert.equal((fields.keys.inner ?? fields.keys).maxItems, 200);
+  assert.ok(fields.singleFrame && fields.offset);
+});
+
+test("type browsing includes numbered variants with and without a separator", () => {
+  const rows = [
+    "Inventory_Back",
+    "Inventory_Back9",
+    "Inventory_Back20",
+    "Inventory_Background",
+    "Inventory_Tick_On",
+    "Item_1",
+    "Item_10",
+  ].map((k) => ({ key: "Images/" + k }));
+  const byType = (type) =>
+    searchAssets(rows, {}, "", type)
+      .map((row) => row.key)
+      .sort();
+  assert.deepEqual(byType("inventory_back"), [
+    "Images/Inventory_Back",
+    "Images/Inventory_Back20",
+    "Images/Inventory_Back9",
+  ]);
+  assert.deepEqual(byType("Item"), ["Images/Item_1", "Images/Item_10"]);
+  assert.deepEqual(byType("Item_1"), ["Images/Item_1"]);
+});

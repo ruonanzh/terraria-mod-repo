@@ -7,7 +7,7 @@ import { decodePng } from "../.pi/lib/art-png.ts";
 import { readPaths } from "../.pi/lib/game-paths.ts";
 import { catalog } from "../.pi/lib/asset-table.ts";
 test(
-  "Windows assets on build 27049944",
+  "Terraria assets on build 27049944",
   { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
   async () => {
     const { default: register } =
@@ -68,36 +68,46 @@ test(
     assert(localized, "Dirt Block must have a Chinese alias in this build");
     for (const q of [localized, "Dirt Block", "2"])
       assert((await search(q)).some((r) => r.key === "Images/Item_2"));
-    assert((await search("Images/Acc_neck_6"))[0].caseMismatch);
+    const [neck] = await search("Images/Acc_neck_6");
+    assert((await call("info", { key: neck.key })).item.caseMismatch);
     assert.equal((await search("Images/Item_1543 (1)")).length, 0);
     const key = "Images/Inventory_Back";
     const rows = (await search(key)).filter((r) => r.key === key);
-    assert.deepEqual(rows.map((r) => r.source).sort(), [
-      "2448259079",
-      "vanilla",
-    ]);
-    const originals = rows.map((r) => hash(r.path));
-    const ids = rows.map((r) => r.id);
-    const preview = await call("preview", { ids });
     assert.deepEqual(
-      preview.items.map((r) => r.id),
-      ids,
+      rows.map((r) => r.source),
+      ["vanilla"],
+    );
+    const item = (await call("info", { key })).item;
+    const original = hash(item.path);
+    const slots = await call("preview", {
+      type: "Inventory_Back",
+      singleFrame: true,
+    });
+    assert.equal(slots.total, 25);
+    assert.equal(slots.success, 25);
+    assert.equal(slots.items[8].key, "Images/Inventory_Back9");
+    assert(slots.items.every((slot) => !slot.previewRect));
+    const keys = [key, "Images/Item_75"];
+    const preview = await call("preview", { keys, singleFrame: true });
+    assert.deepEqual(
+      preview.items.map((r) => r.key),
+      keys,
     );
     assert(preview.scales.every((s) => s > 1));
-    for (const r of rows) {
-      const item = (await call("info", { id: r.id })).item;
-      assert.equal(item.path, r.path);
-      const out = (await call("extract", { id: r.id })).item;
-      assert.equal(dirname(out.png), join(cwd, ".preview", "terraria-assets-v1"));
-      assert(out.cacheHit);
-      assert.equal(out.sha256, hash(out.png));
-      assert.deepEqual(out.size, { width: 52, height: 52 });
-      if (r.source !== "vanilla") assert.equal(hash(r.path), hash(out.png));
-    }
-    assert.deepEqual(
-      rows.map((r) => hash(r.path)),
-      originals,
-    );
+    const star = (await call("info", { key: keys[1] })).item;
+    assert.deepEqual(star.layout, {
+      frameCount: 8,
+      frameWidth: 22,
+      frameHeight: 24,
+      strideY: 26,
+    });
+    assert.deepEqual(star.size, { width: 22, height: 208 });
+    const out = (await call("extract", { key })).item;
+    assert.equal(dirname(out.png), join(cwd, ".preview", "terraria-assets-v1"));
+    assert(out.cacheHit);
+    assert.equal(out.sha256, hash(out.png));
+    assert.deepEqual(out.size, { width: 52, height: 52 });
+    assert.equal(hash(item.path), original);
     const extract = async (key) =>
       (await call("extract", { source: "vanilla", key })).item;
     const glow = await extract("Images/Glow_1");

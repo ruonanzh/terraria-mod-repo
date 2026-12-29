@@ -1,0 +1,196 @@
+prefix	en	zh
+Item	Item	物品
+ItemFlame	Item flame	物品火焰
+NPC	NPC	角色
+NPC_Head	NPC head	角色头像
+NPC_Head_Boss	Boss head	首领头像
+TownNPCs	Town NPC	城镇居民
+TownNPCs/Portraits	Portrait	肖像
+Projectile	Projectile	弹射物
+Buff	Buff	状态效果
+Tiles	Tile	方块
+Wall	Wall	背景墙
+Armor/Armor	Body armor	胸甲
+Armor_Head	Headgear	头盔
+Armor_Legs	Leg armor	护腿
+Acc_Back	Back accessory	背饰
+Acc_Balloon	Balloon	气球
+Acc_Beard	Beard	胡须
+Acc_Face	Face accessory	面饰
+Acc_Front	Front accessory	前饰
+Acc_HandsOn Accessories/Acc_HandsOn	Front glove	前手手套
+Acc_HandsOff Accessories/Acc_HandsOff	Back glove	后手手套
+Acc_Neck	Neck accessory	项链
+Acc_Shield	Shield	盾牌
+Acc_Shoes	Shoes	鞋子
+Acc_Waist	Waist accessory	腰饰
+Wings	Wings	翅膀
+Mount Rudolph	Mount	坐骑
+Player_Hair	Hair	发型
+Player_HairAlt	Hat hair	帽下发型
+Player	Player	玩家
+Tree_Tops	Tree top	树冠
+Tree_Branches	Tree branches	树枝
+TreeFace	Tree face	树脸
+Shroom_Tops	Mushroom cap	蘑菇伞盖
+Liquid	Liquid	液体
+LiquidSlope	Liquid slope	斜坡液体
+Waterfall	Waterfall	瀑布
+Cloud	Cloud	云
+Rain	Rain	雨
+Background Backgrounds	Background	背景
+MapBG	Map background	地图背景
+MapBGOverlay	Map overlay	地图叠层
+UI	User interface	界面
+UI/Bestiary	Bestiary	怪物图鉴
+UI/Minimap	Minimap	小地图
+UI/CharCreation	Character creation	角色创建
+UI/Creative	Journey mode	旅行模式
+UI/WorldCreation UI/WorldGen	World creation	世界创建
+UI/Workshop	Workshop	创意工坊
+UI/MultiplayerLobby	Multiplayer lobby	多人大厅
+UI/PlayerResourceSets	Resource bar	资源条
+Misc	Miscellaneous	杂项
+Misc/TileOutlines	Tile outline	方块轮廓
+SplashScreens	Splash screen	启动画面
+Extra	Extra texture	附加贴图
+Glow	Glow mask	发光遮罩
+Gore	Gore	碎块
+Flame FlameRing	Flame	火焰
+Chain Chains	Chain	链条
+Dust	Dust	粒子
+Inventory_Back	Inventory slot	背包栏|背包格子|物品栏格子
+Inventory_Tick_Off Inventory_Tick_On	Inventory toggle	背包开关
+BackPack	Backpack	背包
+Wires WiresNew	Wire	电线
+Moon Moon_Pumpkin Moon_Smiley Moon_Snow	Moon	月亮
+Sun	Sun	太阳
+Star	Star	星星
+Gem	Gem	宝石
+Coin	Coin	钱币
+Clothes	Clothing	服饰
+Map MapDeath	Map	地图
+Logo logo OneDropLogo	Logo	标志
+HealthBar	Health bar	生命条
+Heart	Heart	心
+Mana	Mana	魔力
+Chat Chat_Back Text_Back	Chat	聊天
+Lock	Lock	锁
+House House_Banner	Housing	房屋
+ChestStack	Quick stack	快速堆叠
+CageTop	Cage top	笼顶
+Xmas XmasLight	Christmas decoration	圣诞装饰
+NPC_125 NPC_126 NPC_Head_Boss_15 NPC_Head_Boss_16 NPC_Head_Boss_20 NPC_Head_Boss_21	The Twins	双子魔眼
+Mount_Bunny	Bunny	兔子坐骑
+Actuator	Actuator	制动器
+AntlionBody	Antlion body	蚁狮身体
+Arm_Bone	Arm bone	手臂骨
+BeetleOrb	Beetle orb	甲虫球
+Black_Tile	Black tile	黑色方块
+Bone_Eyes	Bone eyes	骷髅眼睛
+Bone_Laser	Bone laser	骷髅激光
+Bubble	Bubble	气泡
+Chaos	Chaos	混沌
+ClothesStyleBack	Clothing style background	服装样式背景
+ColorBar ColorBlip ColorSlider Hue	Color picker	调色器
+Confuse	Confusion	困惑
+CoolDown	Cooldown	冷却
+Crimson_Cactus	Crimson cactus	猩红仙人掌
+DSTNoise NoirNoise	Noise	噪声
+Evil_Cactus	Corrupt cactus	腐化仙人掌
+Eye_Laser Eye_Laser_Small	Eye laser	眼睛激光
+Firefly	Firefly	萤火虫
+FireflyJar	Firefly in a bottle	萤火虫瓶
+FishingLine	Fishing line	钓鱼线
+FlyingCarpet	Flying carpet	飞毯
+Frozen	Frozen	冰冻
+GemChain gemChain-	Gem chain	宝石链
+Ghost	Ghost	幽灵
+GlowSnail	Glowing snail	发光蜗牛
+Good_Cactus	Hallowed cactus	神圣仙人掌
+Grid	Grid	网格
+HairStyleBack	Hairstyle background	发型背景
+IceBarrier	Ice barrier	冰障
+JackHat	Jack hat	杰克帽
+Light_Disc	Light disc	光辉飞盘
+LightningBug	Lightning bug	荧光虫
+LightningBugJar	Lightning bug in a bottle	荧光虫瓶
+MagicPixel	Magic pixel	魔法像素
+Ninja	Ninja	忍者
+PlayerPulley	Pulley	滑轮
+Probe	Probe	探测怪
+Reaper_Eyes	Reaper eyes	死神眼睛
+RecDown RecLeft RecRight RecUp	Direction marker	方向标记
+Reforge	Reforge	重铸
+Silver	Silver	银
+SmartDig	Smart cursor	智能光标
+Spike_Base	Spike base	尖刺底座
+SunAltar	Sun altar	太阳祭坛
+SunOrb	Sun orb	太阳球
+Team	Team	队伍
+TileCracks	Tile cracks	方块裂纹
+Tiles_199-gross Tiles_2_Beach Tiles_59.bak	Terrain variant	地形变体
+Timer	Timer	计时器
+Trash	Trash	垃圾桶
+Wall_Outline	Wall outline	背景墙轮廓
+WaterCandle	Water candle	水蜡烛
+Wraith_Eyes	Wraith eyes	幻灵眼睛
+fade-out	Fade out	淡出
+jellyfishBowl	Jellyfish bowl	水母缸
+MiniMinotaur	Mini Minotaur	迷你牛头怪
+Boss	Boss	首领
+UI/UI_BossBar	Boss health bar	首领血条
+UI/Cursor	Cursor	光标
+UI/Achievement UI/Achievements	Achievements	成就
+UI/ButtonDelete	Delete button	删除按钮
+UI/ButtonPlay	Play button	开始按钮
+UI/ButtonFavoriteActive UI/ButtonFavoriteInactive	Favorite button	收藏按钮
+UI/ButtonCloudActive UI/ButtonCloudInactive	Cloud button	云存档按钮
+UI/ButtonRename	Rename button	重命名按钮
+UI/ButtonSeed	Seed button	种子按钮
+UI/Camera	Camera	相机
+UI/ChestStack	Quick stack	快速堆叠
+UI/Craft	Crafting	制作
+UI/Emotes UI/EmoteBubbleBorder	Emotes	表情
+UI/HotbarRadial	Hotbar	快捷栏
+UI/House	Housing	房屋
+UI/LockOn	Lock on	锁定
+UI/MapPing	Map ping	地图标记
+UI/NPCHappiness	NPC happiness	居民幸福度
+UI/PlayerBackground	Player background	玩家背景
+UI/Reforge	Reforge	重铸
+UI/Scrollbar UI/ScrollbarInner	Scrollbar	滚动条
+UI/Settings	Settings	设置
+UI/Slider	Slider	滑块
+UI/Sort	Sort	整理
+UI/SpawnPoint UI/SpawnBed	Spawn point	出生点
+UI/Sunflower	Sunflower	向日葵
+UI/Wires	Wires	电线
+Misc/GolfBallOutline	Golf ball outline	高尔夫球轮廓
+Misc/Perlin Misc/noise	Noise	噪声
+Misc/Ripples	Ripples	波纹
+Misc/water	Water	水
+Misc/MoonExplosion	Moon explosion	月亮爆炸
+Misc/NebulaSky	Nebula sky	星云天空
+Misc/SolarSky	Solar sky	日耀天空
+Misc/StarDustSky	Stardust sky	星尘天空
+Misc/Sunflare	Sun flare	太阳光晕
+Misc/Sunrise	Sunrise	日出
+Misc/Sunset	Sunset	日落
+Misc/VortexSky	Vortex sky	星旋天空
+PlayerPart_0	Player head	玩家头部
+PlayerPart_1	Eye whites	眼白
+PlayerPart_2	Eyes	眼睛
+PlayerPart_3	Torso skin	躯干皮肤
+PlayerPart_4	Undershirt	内衬
+PlayerPart_5	Hands	手部
+PlayerPart_6	Shirt	上衣
+PlayerPart_7	Arm skin	手臂皮肤
+PlayerPart_8	Undershirt sleeves	内衬衣袖
+PlayerPart_9	Arm and hand	手臂与手
+PlayerPart_10	Leg skin	腿部皮肤
+PlayerPart_11	Pants	裤子
+PlayerPart_12	Shoes	鞋子
+PlayerPart_13	Shirt sleeves	上衣袖子
+PlayerPart_14	Extra clothing	额外服饰
+PlayerPart_15	Eye blink	眨眼

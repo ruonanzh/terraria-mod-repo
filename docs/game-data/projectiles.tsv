@@ -1,0 +1,1137 @@
+id	key	en	zh	aiStyle	projFrames
+1	WoodenArrowFriendly	Wooden Arrow	木箭	1	1
+2	FireArrow	Fire Arrow	烈火箭	1	1
+3	Shuriken	Shuriken	手里剑	2	1
+4	UnholyArrow	Unholy Arrow	邪箭	1	1
+5	JestersArrow	Jester's Arrow	小丑之箭	1	1
+6	EnchantedBoomerang	Enchanted Boomerang	附魔回旋镖	3	1
+7	VilethornBase	Vilethorn	魔刺	4	1
+8	VilethornTip	Vilethorn	魔刺	4	1
+9	Starfury	Starfury	星怒	5	1
+10	PurificationPowder	Purification Powder	净化粉	6	1
+11	VilePowder	Vile Powder	魔粉	6	1
+12	FallingStar	Falling Star	陨星	5	1
+13	Hook	Hook	爪钩	7	1
+14	Bullet	Bullet	子弹	1	1
+15	BallofFire	Ball of Fire	火球	8	1
+16	MagicMissile	Magic Missile	魔法飞弹	9	1
+17	DirtBall	Dirt Ball	土球	10	1
+18	ShadowOrb	Shadow Orb	暗影珠	11	1
+19	Flamarang	Flamarang	烈焰回旋镖	3	1
+20	GreenLaser	Green Laser	绿激光	1	1
+21	Bone	Bone	骨头	2	1
+22	WaterStream	Water Stream	水流	12	1
+23	Harpoon	Harpoon	鱼叉枪	13	1
+24	SpikyBall	Spiky Ball	尖球	14	1
+25	BallOHurt	Ball 'O Hurt	链球	15	1
+26	BlueMoon	Blue Moon	蓝月	15	1
+27	WaterBolt	Water Bolt	水矢	8	1
+28	Bomb	Bomb	炸弹	16	1
+29	Dynamite	Dynamite	雷管	16	1
+30	Grenade	Grenade	手榴弹	16	1
+31	SandBallFalling	Sand Ball	沙球	10	1
+32	IvyWhip	Ivy Whip	常春藤鞭	7	1
+33	ThornChakram	Thorn Chakram	荆棘旋刃	3	1
+34	Flamelash	Flamelash	烈焰火鞭	9	6
+35	Sunfury	Sunfury	阳炎之怒	15	1
+36	MeteorShot	Meteor Shot	流星弹	1	1
+37	StickyBomb	Sticky Bomb	粘性炸弹	16	1
+38	HarpyFeather	Harpy Feather	鸟妖之羽	1	1
+39	MudBall	Mud Ball	泥球	10	1
+40	AshBallFalling	Ash Ball	灰烬球	10	1
+41	HellfireArrow	Hellfire Arrow	狱炎箭	1	1
+42	SandBallGun	Sand Ball	沙球	10	1
+43	Tombstone	Tombstone	墓石	17	1
+44	DemonSickle	Demon Sickle	恶魔镰刀	18	1
+45	DemonScythe	Demon Scythe	恶魔之镰	18	1
+46	DarkLance	Dark Lance	暗黑长枪	19	1
+47	Trident	Trident	三叉戟	19	1
+48	ThrowingKnife	Throwing Knife	投刀	2	1
+49	Spear	Spear	长矛	19	1
+50	Glowstick	Glowstick	荧光棒	14	1
+51	Seed	Seed	种子	1	1
+52	WoodenBoomerang	Wooden Boomerang	木回旋镖	3	1
+53	StickyGlowstick	Sticky Glowstick	粘性荧光棒	14	1
+54	PoisonedKnife	Poisoned Knife	毒刀	2	1
+55	Stinger	Stinger	毒刺	1	1
+56	EbonsandBallFalling	Ebonsand Ball	黑檀沙球	10	1
+57	CobaltChainsaw	Cobalt Chainsaw	钴链锯	20	1
+58	MythrilChainsaw	Mythril Chainsaw	秘银链锯	20	1
+59	CobaltDrill	Cobalt Drill	钴钻头	20	1
+60	MythrilDrill	Mythril Drill	秘银钻头	20	1
+61	AdamantiteChainsaw	Adamantite Chainsaw	精金链锯	20	1
+62	AdamantiteDrill	Adamantite Drill	精金钻头	20	1
+63	TheDaoofPow	The Dao of Pow	太极连枷	15	1
+64	MythrilHalberd	Mythril Halberd	秘银长戟	19	1
+65	EbonsandBallGun	Ebonsand Ball	黑檀沙球	10	1
+66	AdamantiteGlaive	Adamantite Glaive	精金关刀	19	1
+67	PearlSandBallFalling	Pearl Sand Ball	珍珠沙球	10	1
+68	PearlSandBallGun	Pearl Sand Ball	珍珠沙球	10	1
+69	HolyWater	Holy Water	圣水	2	1
+70	UnholyWater	Unholy Water	邪水	2	1
+71	SiltBall	Silt Ball	泥沙球	10	1
+72	BlueFairy	Blue Fairy	蓝仙灵	11	4
+73	DualHookBlue	Hook	爪钩	7	1
+74	DualHookRed	Hook	爪钩	7	1
+75	HappyBomb	Happy Bomb	快乐炸弹	16	1
+76	QuarterNote	Note	音符	21	1
+77	EighthNote	Note	音符	21	1
+78	TiedEighthNote	Note	音符	21	1
+79	RainbowRodBullet	Rainbow	彩虹	9	1
+80	IceBlock	Ice Block	冰雪块	22	1
+81	WoodenArrowHostile	Wooden Arrow	木箭	1	1
+82	FlamingArrow	Flaming Arrow	烈焰箭	1	1
+83	EyeLaser	Eye Laser	魔眼激光	1	1
+84	PinkLaser	Pink Laser	粉激光	1	1
+85	Flames	Flames	火焰	193	1
+86	PinkFairy	Pink Fairy	粉仙灵	11	4
+87	GreenFairy	Pink Fairy	粉仙灵	11	4
+88	PurpleLaser	Purple Laser	紫激光	1	1
+89	CrystalBullet	Crystal Bullet	水晶子弹	1	1
+90	CrystalShard	Crystal Shard	水晶碎块	24	1
+91	HolyArrow	Holy Arrow	圣箭	1	1
+92	HallowStar	Hallow Star	神圣之星	5	1
+93	MagicDagger	Magic Dagger	魔法飞刀	2	1
+94	CrystalStorm	Crystal Storm	水晶风暴	24	1
+95	CursedFlameFriendly	Cursed Flame	诅咒焰	8	1
+96	CursedFlameHostile	Cursed Flame	诅咒焰	8	1
+97	CobaltNaginata	Cobalt Naginata	钴薙刀	19	1
+98	PoisonDart	Poison Dart	毒镖	1	1
+99	Boulder	Boulder	巨石	25	1
+100	DeathLaser	Death Laser	死亡激光	1	1
+101	EyeFire	Eye Fire	魔眼烈火	23	1
+102	BombSkeletronPrime	Bomb	炸弹	16	2
+103	CursedArrow	Cursed Arrow	诅咒箭	1	1
+104	CursedBullet	Cursed Bullet	诅咒弹	1	1
+105	Gungnir	Gungnir	永恒之枪	19	1
+106	LightDisc	Light Disc	光辉飞盘	3	1
+107	Hamdrax	Drax	斧钻	20	1
+108	Explosives	Explosives	炸药	16	1
+109	SnowBallHostile	Snow Ball	雪球	10	1
+110	BulletSnowman	Bullet	子弹	1	1
+111	Bunny	Bunny	兔兔	26	8
+112	Penguin	Penguin	企鹅	26	6
+113	IceBoomerang	Ice Boomerang	冰雪回旋镖	3	1
+114	UnholyTridentFriendly	Unholy Trident	邪恶三叉戟	27	1
+115	UnholyTridentHostile	Unholy Trident	邪恶三叉戟	27	1
+116	SwordBeam	Sword Beam	剑束	27	1
+117	BoneArrow	Bone Arrow	骨箭	1	1
+118	IceBolt	Ice Bolt	冰雪矢	28	1
+119	FrostBoltSword	Frost Bolt	寒霜矢	28	1
+120	FrostArrow	Frost Arrow	寒霜箭	1	1
+121	AmethystBolt	Amethyst Bolt	紫晶矢	29	1
+122	TopazBolt	Topaz Bolt	黄玉矢	29	1
+123	SapphireBolt	Sapphire Bolt	蓝玉矢	29	1
+124	EmeraldBolt	Emerald Bolt	翡翠矢	29	1
+125	RubyBolt	Ruby Bolt	红玉矢	29	1
+126	DiamondBolt	Diamond Bolt	钻石矢	29	1
+127	Turtle	Turtle	海龟	26	16
+128	FrostBlastHostile	Frost Blast	寒霜冲击	28	1
+129	RuneBlast	Rune Blast	符文爆破弹	28	1
+130	MushroomSpear	Mushroom Spear	蘑菇长矛	19	1
+131	Mushroom	Mushroom	蘑菇	30	1
+132	TerraBeam	Terra Beam	泰拉光束	27	1
+133	GrenadeI	Grenade	榴弹	16	1
+134	RocketI	Rocket	火箭	16	1
+135	ProximityMineI	Proximity Mine	感应雷	16	1
+136	GrenadeII	Grenade	榴弹	16	1
+137	RocketII	Rocket	火箭	16	1
+138	ProximityMineII	Proximity Mine	感应雷	16	1
+139	GrenadeIII	Grenade	榴弹	16	1
+140	RocketIII	Rocket	火箭	16	1
+141	ProximityMineIII	Proximity Mine	感应雷	16	1
+142	GrenadeIV	Grenade	榴弹	16	1
+143	RocketIV	Rocket	火箭	16	1
+144	ProximityMineIV	Proximity Mine	感应雷	16	1
+145	PureSpray	Pure Spray	纯净喷射	31	1
+146	HallowSpray	Hallow Spray	神圣喷射	31	1
+147	CorruptSpray	Corrupt Spray	腐化喷射	31	1
+148	MushroomSpray	Mushroom Spray	蘑菇喷射	31	1
+149	CrimsonSpray	Crimson Spray	猩红喷射	31	1
+150	NettleBurstRight	Nettle Burst	爆裂藤蔓	4	1
+151	NettleBurstLeft	Nettle Burst	爆裂藤蔓	4	1
+152	NettleBurstEnd	Nettle Burst	爆裂藤蔓	4	1
+153	TheRottedFork	The Rotted Fork	腐叉	19	1
+154	TheMeatball	The Meatball	血肉之球	15	1
+155	BeachBall	Beach Ball	沙滩球	32	1
+156	LightBeam	Light Beam	光明光束	27	1
+157	NightBeam	Night Beam	永夜光束	27	1
+158	CopperCoin	Copper Coin	铜币	1	1
+159	SilverCoin	Silver Coin	银币	1	1
+160	GoldCoin	Gold Coin	金币	1	1
+161	PlatinumCoin	Platinum Coin	铂金币	1	1
+162	CannonballFriendly	Cannonball	炮弹	2	1
+163	Flare	Flare	照明弹	33	1
+164	Landmine	Landmine	地雷	16	1
+165	WebSlingerHook			7	1
+166	SnowBallFriendly	Snow Ball	雪球	2	1
+167	RocketFireworkRed	Rocket	火箭	34	1
+168	RocketFireworkGreen	Rocket	火箭	34	1
+169	RocketFireworkBlue	Rocket	火箭	34	1
+170	RocketFireworkYellow	Rocket	火箭	34	1
+171	RopeCoil	Rope Coil	绳圈	35	1
+172	FrostburnArrow	Frostburn Arrow	霜冻箭	1	1
+173	EnchantedBeam	Enchanted Beam	附魔光束	27	1
+174	IceSpike	Ice Spike	冰雪尖刺	1	1
+175	BabyEater	Baby Eater	吞噬怪宝宝	26	2
+176	JungleSpike	Jungle Spike	丛林尖刺	1	1
+177	IcewaterSpit	Icewater Spit	冰水唾液	28	1
+178	ConfettiGun	Confetti	彩纸	1	1
+179	SlushBall	Slush Ball	雪泥球	10	1
+180	BulletDeadeye	Bullet	子弹	1	1
+181	Bee	Bee	蜜蜂	36	4
+182	PossessedHatchet	Possessed Hatchet	疯狂飞斧	3	1
+183	Beenade	Beenade	蜜蜂手榴弹	14	1
+184	PoisonDartTrap	Poison Dart	毒镖	1	1
+185	SpikyBallTrap	Spiky Ball	尖球	14	1
+186	SpearTrap	Spear	长矛	37	1
+187	FlamethrowerTrap	Flamethrower	火焰喷射器	38	1
+188	FlamesTrap	Flames	火焰	23	1
+189	Wasp	Wasp	胡蜂	36	4
+190	MechanicalPiranha	Mechanical Piranha	机械食人鱼	39	4
+191	Pygmy	Pygmy	矮人	26	18
+192	Pygmy2	Pygmy	矮人	26	18
+193	Pygmy3	Pygmy	矮人	26	18
+194	Pygmy4	Pygmy	矮人	26	18
+195	PygmySpear	Pygmy	矮人	1	1
+196	SmokeBomb	Smoke Bomb	烟雾弹	14	1
+197	BabySkeletronHead	Baby Skeletron Head	骷髅王头宝宝	26	1
+198	BabyHornet	Baby Hornet	黄蜂宝宝	26	4
+199	TikiSpirit	Tiki Spirit	提基幽魂	26	8
+200	PetLizard	Pet Lizard	宠物蜥蜴	26	10
+201	GraveMarker	Tombstone	墓石	17	1
+202	CrossGraveMarker	Tombstone	墓石	17	1
+203	Headstone	Tombstone	墓石	17	1
+204	Gravestone	Tombstone	墓石	17	1
+205	Obelisk	Tombstone	墓石	17	1
+206	Leaf	Leaf	树叶	40	5
+207	ChlorophyteBullet	Bullet	子弹	1	1
+208	Parrot	Parrot	鹦鹉	26	5
+209	Truffle	Truffle	松露人	26	12
+210	Sapling	Sapling	树苗	26	12
+211	Wisp	Wisp	妖灵	26	10
+212	PalladiumPike	Palladium Pike	钯金刺矛	19	1
+213	PalladiumDrill	Palladium Drill	钯金钻头	20	1
+214	PalladiumChainsaw	Palladium Chainsaw	钯金链锯	20	1
+215	OrichalcumHalberd	Orichalcum Halberd	山铜长戟	19	1
+216	OrichalcumDrill	Orichalcum Drill	山铜钻头	20	1
+217	OrichalcumChainsaw	Orichalcum Chainsaw	山铜链锯	20	1
+218	TitaniumTrident	Titanium Trident	钛金三叉戟	19	1
+219	TitaniumDrill	Titanium Drill	钛金钻头	20	1
+220	TitaniumChainsaw	Titanium Chainsaw	钛金链锯	20	1
+221	FlowerPetal	Flower Petal	花瓣	41	3
+222	ChlorophytePartisan	Chlorophyte Partisan	叶绿镋	19	1
+223	ChlorophyteDrill	Chlorophyte Drill	叶绿钻头	20	1
+224	ChlorophyteChainsaw	Chlorophyte Chainsaw	叶绿链锯	20	1
+225	ChlorophyteArrow	Chlorophyte Arrow	叶绿箭	1	1
+226	CrystalLeaf	Crystal Leaf	水晶叶	42	1
+227	CrystalLeafShot	Crystal Leaf	水晶叶	43	1
+228	SporeCloud	Spore Cloud	孢子云	44	5
+229	ChlorophyteOrb	Chlorophyte Orb	叶绿珠	44	4
+230	GemHookAmethyst	Gem Hook	宝石钩	7	1
+231	GemHookTopaz	Gem Hook	宝石钩	7	1
+232	GemHookSapphire	Gem Hook	宝石钩	7	1
+233	GemHookEmerald	Gem Hook	宝石钩	7	1
+234	GemHookRuby	Gem Hook	宝石钩	7	1
+235	GemHookDiamond	Gem Hook	宝石钩	7	1
+236	BabyDino	Baby Dino	恐龙宝宝	26	13
+237	RainCloudMoving	Rain Cloud	雨云	45	4
+238	RainCloudRaining	Rain Cloud	雨云	45	6
+239	RainFriendly	Rain	雨	45	1
+240	CannonballHostile	Cannonball	炮弹	2	1
+241	CrimsandBallFalling	Crimsand Ball	猩红沙球	10	1
+242	BulletHighVelocity	Bullet	子弹	1	1
+243	BloodCloudMoving	Blood Cloud	血云	45	4
+244	BloodCloudRaining	Blood Cloud	血云	45	6
+245	BloodRain	Blood Rain	血雨	45	1
+246	Stynger	Stynger	毒刺发射器	1	1
+247	FlowerPow	Flower Pow	花之力	15	1
+248	FlowerPowPetal	Flower Pow	花之力	1	1
+249	StyngerShrapnel	Stynger	毒刺发射器	2	5
+250	RainbowFront	Rainbow	彩虹	46	1
+251	RainbowBack	Rainbow	彩虹	46	1
+252	ChlorophyteJackhammer	Chlorophyte Jackhammer	叶绿手提钻	20	4
+253	BallofFrost	Ball of Frost	寒霜球	8	1
+254	MagnetSphereBall	Magnet Sphere	磁球	47	5
+255	MagnetSphereBolt	Magnet Sphere	磁球	48	1
+256	SkeletronHand	Skeletron Hand	骷髅王之手	7	1
+257	FrostBeam	Frost Beam	寒霜光束	1	1
+258	Fireball	Fireball	火球	8	1
+259	EyeBeam	Eye Beam	魔眼光束	1	1
+260	HeatRay	Heat Ray	高温射线枪	48	1
+261	BoulderStaffOfEarth	Boulder	巨石	14	1
+262	GolemFist	Golem Fist	石巨人之拳	13	1
+263	IceSickle	Ice Sickle	冰雪镰刀	18	1
+264	RainNimbus	Rain	雨	45	1
+265	PoisonFang	Poison Fang	毒牙	1	1
+266	BabySlime	Baby Slime	史莱姆宝宝	26	12
+267	PoisonDartBlowgun	Poison Dart	毒镖	1	1
+268	EyeSpring	Eye Spring	弹簧眼	26	8
+269	BabySnowman	Baby Snowman	雪人宝宝	26	7
+270	Skull	Skull	骷髅头	1	3
+271	BoxingGlove	Boxing Glove	拳击手套	13	1
+272	Bananarang	Bananarang	香蕉回旋镖	3	1
+273	ChainKnife	Chain Knife	链刀	13	1
+274	DeathSickle	Death Sickle	死神镰刀	18	1
+275	SeedPlantera	Seed	种子	1	2
+276	PoisonSeedPlantera	Poison Seed	毒种子	1	2
+277	ThornBall	Thorn Ball	刺球	14	1
+278	IchorArrow	Ichor Arrow	灵液箭	1	1
+279	IchorBullet	Ichor Bullet	灵液弹	1	1
+280	GoldenShowerFriendly	Golden Shower	黄金雨	12	1
+281	ExplosiveBunny	Explosive Bunny	爆炸兔	49	1
+282	VenomArrow	Venom Arrow	毒液箭	1	1
+283	VenomBullet	Venom Bullet	毒液弹	1	1
+284	PartyBullet	Party Bullet	派对弹	1	1
+285	NanoBullet	Nano Bullet	纳米弹	1	1
+286	ExplosiveBullet	Explosive Bullet	爆炸子弹	1	1
+287	GoldenBullet	Golden Bullet	金子弹	1	1
+288	GoldenShowerHostile	Golden Shower	黄金雨	12	1
+289	ConfettiMelee	Confetti	彩纸	1	1
+290	ShadowBeamHostile	Shadow Beam	暗影光束	48	1
+291	InfernoHostileBolt	Inferno	狱火	50	1
+292	InfernoHostileBlast	Inferno	狱火	50	1
+293	LostSoulHostile	Lost Soul	亡魂	51	1
+294	ShadowBeamFriendly	Shadow Beam	暗影光束	48	1
+295	InfernoFriendlyBolt	Inferno	狱火	50	1
+296	InfernoFriendlyBlast	Inferno	狱火	50	1
+297	LostSoulFriendly	Lost Soul	亡魂	51	1
+298	SpiritHeal	Spirit Heal	幽灵治愈	52	1
+299	Shadowflames	Shadowflames	暗影焰	1	1
+300	PaladinsHammerHostile	Paladin's Hammer	圣骑士锤	2	1
+301	PaladinsHammerFriendly	Paladin's Hammer	圣骑士锤	3	1
+302	SniperBullet	Sniper Bullet	狙击弹	1	1
+303	RocketSkeleton	Rocket	火箭	16	1
+304	VampireKnife	Vampire Knife	吸血鬼飞刀	2	1
+305	VampireHeal	Vampire Heal	吸血鬼灵飞刀	52	1
+306	EatersBite	Eater's Bite	吞噬怪咬刺	2	1
+307	TinyEater	Tiny Eater	小吞噬怪	36	2
+308	FrostHydra	Frost Hydra	寒霜九头蛇	53	10
+309	FrostBlastFriendly	Frost Blast	寒霜冲击	28	1
+310	BlueFlare	Blue Flare	蓝照明弹	33	1
+311	CandyCorn	Candy Corn	玉米糖	1	1
+312	JackOLantern	Jack O' Lantern	杰克南瓜灯	1	1
+313	Spider	Spider	蜘蛛	26	12
+314	Squashling	Squashling	南瓜娃娃	26	13
+315	BatHook	Bat Hook	蝙蝠钩	7	1
+316	Bat	Bat	蝙蝠	36	4
+317	Raven	Raven	乌鸦	54	8
+318	RottenEgg	Rotten Egg	臭蛋	2	1
+319	BlackCat	Black Cat	黑猫	26	11
+320	BloodyMachete	Bloody Machete	血腥砍刀	3	1
+321	FlamingJack	Flaming Jack	烈焰杰克南瓜	55	3
+322	WoodHook	Wood Hook	木钩	7	1
+323	Stake	Stake	尖桩	1	1
+324	CursedSapling	Cursed Sapling	诅咒树苗	26	10
+325	FlamingWood	Flaming Wood	烈焰木	1	1
+326	GreekFire1	Greek Fire	希腊烈火	14	1
+327	GreekFire2	Greek Fire	希腊烈火	14	1
+328	GreekFire3	Greek Fire	希腊烈火	14	1
+329	FlamingScythe	Flaming Scythe	烈焰镰刀	56	1
+330	StarAnise	Star Anise	星形茴香	2	1
+331	CandyCaneHook	Candy Cane Hook	糖棒钩	7	1
+332	ChristmasHook	Christmas Hook	圣诞钩	7	1
+333	FruitcakeChakram	Fruitcake Chakram	水果蛋糕旋刃	3	1
+334	Puppy	Puppy	小狗	26	11
+335	OrnamentFriendly	Ornament	装饰	30	4
+336	PineNeedleFriendly	Pine Needle	松针	1	1
+337	Blizzard	Blizzard	暴雪	1	5
+338	RocketSnowmanI	Rocket	火箭	16	1
+339	RocketSnowmanII	Rocket	火箭	16	1
+340	RocketSnowmanIII	Rocket	火箭	16	1
+341	RocketSnowmanIV	Rocket	火箭	16	1
+342	NorthPoleWeapon	North Pole	北极	19	1
+343	NorthPoleSpear	North Pole	北极	57	1
+344	NorthPoleSnowflake	North Pole	北极	1	3
+345	PineNeedleHostile	Pine Needle	松针	1	1
+346	OrnamentHostile	Ornament	装饰	14	2
+347	OrnamentHostileShrapnel	Ornament	装饰	2	2
+348	FrostWave	Frost Wave	寒霜波	1	1
+349	FrostShard	Frost Shard	寒霜碎块	1	5
+350	Missile	Missile	导弹	1	1
+351	Present	Present	礼物	58	2
+352	Spike	Spike	尖刺	14	1
+353	BabyGrinch	Baby Grinch	格林奇宝宝	26	14
+354	CrimsandBallGun	Crimsand Ball	猩红沙球	10	1
+355	VenomFang	Venom Fang	毒液尖牙	1	1
+356	SpectreWrath	Spectre Wrath	幽灵怒气	59	1
+357	PulseBolt	Pulse Bolt	脉冲矢	1	1
+358	WaterGun	Water Gun	水枪	60	1
+359	FrostBoltStaff	Frost Bolt	寒霜矢	28	1
+360	BobberWooden	Bobber	浮标	61	1
+361	BobberReinforced	Bobber	浮标	61	1
+362	BobberFiberglass	Bobber	浮标	61	1
+363	BobberFisherOfSouls	Bobber	浮标	61	1
+364	BobberGolden	Bobber	浮标	61	1
+365	BobberMechanics	Bobber	浮标	61	1
+366	BobbersittingDuck	Bobber	浮标	61	1
+367	ObsidianSwordfish	Obsidian Swordfish	黑曜石剑鱼	19	1
+368	Swordfish	Swordfish	剑鱼	19	1
+369	SawtoothShark	Sawtooth Shark	锯齿鲨	20	1
+370	LovePotion	Love Potion	爱情药水	2	1
+371	FoulPotion	Foul Potion	恶臭药水	2	1
+372	FishHook	Fish Hook	鱼钩	7	1
+373	Hornet	Hornet	黄蜂	62	3
+374	HornetStinger	Hornet Stinger	黄蜂毒刺	1	1
+375	FlyingImp	Flying Imp	飞行小鬼	62	8
+376	ImpFireball	Imp Fireball	小鬼火球	1	1
+377	SpiderHiver	Spider Turret	蜘蛛炮塔	53	9
+378	SpiderEgg	Spider Egg	蜘蛛卵	14	1
+379	BabySpider	Baby Spider	蜘蛛宝宝	63	4
+380	ZephyrFish	Zephyr Fish	和风鱼	26	4
+381	BobberFleshcatcher	Bobber	浮标	61	1
+382	BobberHotline	Bobber	浮标	61	1
+383	Anchor	Anchor	锚	3	1
+384	Sharknado	Sharknado	鲨鱼旋风	64	6
+385	SharknadoBolt	Sharknado Bolt	鲨鱼旋风矢	65	3
+386	Cthulunado	Cthulunado	克苏鲁旋风	64	6
+387	Retanimini	Retanimini	小激光眼	66	3
+388	Spazmamini	Spazmamini	小魔焰眼	66	3
+389	MiniRetinaLaser	Mini Retina Laser	迷你视网膜激光	1	1
+390	VenomSpider	Venom Spider	毒液蜘蛛	26	11
+391	JumperSpider	Jumper Spider	跳跃蜘蛛	26	11
+392	DangerousSpider	Dangerous Spider	危险蜘蛛	26	11
+393	OneEyedPirate	One Eyed Pirate	独眼海盗	67	15
+394	SoulscourgePirate	Soulscourge Pirate	恶魂海盗	67	15
+395	PirateCaptain	Pirate Captain	海盗船长	67	15
+396	SlimeHook	Slime Hook	史莱姆钩	7	1
+397	StickyGrenade	Sticky Grenade	粘性手榴弹	16	1
+398	MiniMinotaur	Faun	福恩	26	11
+399	MolotovCocktail	Molotov Cocktail	莫洛托夫鸡尾酒	68	1
+400	MolotovFire	Molotov Fire	莫洛托夫之火	14	1
+401	MolotovFire2	Molotov Fire	莫洛托夫之火	14	1
+402	MolotovFire3	Molotov Fire	莫洛托夫之火	14	1
+403	TrackHook	Track Hook	轨道爪钩	7	1
+404	Flairon	Flairon	猪龙鱼链球	69	1
+405	FlaironBubble	Flairon Bubble	猪龙鱼链球泡泡	70	1
+406	SlimeGun	Slime Gun	史莱姆枪	60	1
+407	Tempest	Tempest	暴风雨	62	6
+408	MiniSharkron	Mini Sharkron	迷你鲨鱼龙	1	2
+409	Typhoon	Typhoon	台风	71	3
+410	Bubble	Bubble	泡泡	72	1
+411	CopperCoinsFalling	Copper Coins	铜币	10	1
+412	SilverCoinsFalling	Silver Coins	银币	10	1
+413	GoldCoinsFalling	Gold Coins	金币	10	1
+414	PlatinumCoinsFalling	Platinum Coins	铂金币	10	1
+415	RocketFireworksBoxRed	Rocket	火箭	34	1
+416	RocketFireworksBoxGreen	Rocket	火箭	34	1
+417	RocketFireworksBoxBlue	Rocket	火箭	34	1
+418	RocketFireworksBoxYellow	Rocket	火箭	34	1
+419	FireworkFountainYellow	Firework Fountain	烟花喷泉	73	1
+420	FireworkFountainRed	Firework Fountain	烟花喷泉	73	1
+421	FireworkFountainBlue	Firework Fountain	烟花喷泉	73	1
+422	FireworkFountainRainbow	Firework Fountain	烟花喷泉	73	1
+423	UFOMinion	UFO	UFO	62	4
+424	Meteor1	Meteor	流星	1	1
+425	Meteor2	Meteor	流星	1	1
+426	Meteor3	Meteor	流星	1	1
+427	VortexChainsaw	Vortex Chainsaw	星旋链锯	20	1
+428	VortexDrill	Vortex Drill	星旋钻头	20	1
+429	NebulaChainsaw	Nebula Chainsaw	星云链锯	20	1
+430	NebulaDrill	Nebula Drill	星云钻头	20	1
+431	SolarFlareChainsaw	Solar Flare Chainsaw	耀斑链锯	20	1
+432	SolarFlareDrill	Solar Flare Drill	耀斑钻头	20	1
+433	UFOLaser	UFO Ray	UFO射线	48	1
+434	ScutlixLaserFriendly	Scutlix Laser	鳞甲怪激光	74	1
+435	MartianTurretBolt	Electric Bolt	电击矢	1	4
+436	BrainScramblerBolt	Brain Scrambling Bolt	扰脑矢	1	4
+437	GigaZapperSpear	Gigazapper Spearhead	电击怪矛尖	1	1
+438	RayGunnerLaser	Laser Ray	激光射线	1	1
+439	LaserMachinegun	Laser Machinegun	激光机枪	75	6
+440	LaserMachinegunLaser	Laser	激光	1	1
+441	ScutlixLaserCrosshair	Scutlix Crosshair	鳞甲怪准星	76	1
+442	ElectrosphereMissile	Electrosphere Missile	电圈导弹	1	1
+443	Electrosphere	Electrosphere	电圈	77	4
+444	Xenopopper	Xenopopper	外星霰弹枪	78	1
+445	LaserDrill	Laser Drill	激光钻头	75	1
+446	AntiGravityHook	Anti-Gravity Hook	反重力钩	7	1
+447	SaucerDeathray	Martian Deathray	火星死亡射线	79	4
+448	SaucerMissile	Martian Rocket	火星火箭	80	3
+449	SaucerLaser	Saucer Laser	飞碟激光	1	1
+450	SaucerScrap	Saucer Scrap	飞碟残片	14	5
+451	InfluxWaver	Influx Waver	波涌之刃	81	1
+452	PhantasmalEye	Phantasmal Eye	幻影眼	82	1
+453	DrillMountCrosshair	Drill Crosshair	钻头准星	76	1
+454	PhantasmalSphere	Phantasmal Sphere	幻影球	83	2
+455	PhantasmalDeathray	Phantasmal Deathray	幻影死亡射线	84	1
+456	MoonLeech	Moon Leech	月蛭	85	4
+457	PhasicWarpEjector			0	1
+458	PhasicWarpDisc			0	1
+459	ChargedBlasterOrb	Charged Blaster Orb	充能爆破珠	1	3
+460	ChargedBlasterCannon	Charged Blaster Cannon	充能爆破炮	75	1
+461	ChargedBlasterLaser	Charged Blaster Laser	充能爆破激光	84	1
+462	PhantasmalBolt	Phantasmal Bolt	幻影矢	1	5
+463	ViciousPowder	Vicious Powder	毒粉	6	1
+464	CultistBossIceMist	Ice Mist	冰雪雾	86	1
+465	CultistBossLightningOrb	Lightning Orb	闪电珠	88	4
+466	CultistBossLightningOrbArc	Lightning Orb Arc	闪电珠弧	88	1
+467	CultistBossFireBall	Fireball	火球	1	4
+468	CultistBossFireBallClone	Shadow Fireball	暗影火球	1	4
+469	BeeArrow	Bee Arrow	蜜蜂箭	1	1
+470	StickyDynamite	Sticky Dynamite	粘性雷管	16	1
+471	SkeletonBone	Bone	骨头	2	1
+472	WebSpit	Web Spit	蛛丝唾液	1	1
+473	SpelunkerGlowstick	Spelunker Glowstick	洞穴探险荧光棒	14	1
+474	BoneArrowFromMerchant	Bone Arrow	骨箭	1	1
+475	VineRopeCoil	Vine Rope Coil	藤蔓绳圈	35	1
+476	SoulDrain	Life Drain	夺命弹	185	1
+477	CrystalDart	Crystal Dart	水晶镖	1	1
+478	CursedDart	Cursed Dart	诅咒镖	1	1
+479	IchorDart	Ichor Dart	灵液镖	1	1
+480	CursedDartFlame	Cursed Flame	诅咒焰	14	1
+481	ChainGuillotine	Chain Guillotine	铁链血滴子	13	1
+482	ClingerStaff	Cursed Flames	诅咒焰	87	1
+483	SeedlerNut	Seedler	种子弯刀	14	1
+484	SeedlerThorn	Seedler	种子弯刀	1	1
+485	Hellwing	Hellwing	地狱之翼	1	5
+486	TendonHook	Hook	爪钩	7	1
+487	ThornHook	Hook	爪钩	7	1
+488	IlluminantHook	Hook	爪钩	7	1
+489	WormHook	Hook	爪钩	7	1
+490	CultistRitual	Lightning Ritual	闪电祭礼	89	1
+491	FlyingKnife	Flying Knife	飞刀	9	1
+492	MagicLantern	Magic Lantern	魔法灯笼	90	8
+493	CrystalVileShardHead	Crystal Vile Shard	魔晶碎块	4	1
+494	CrystalVileShardShaft	Crystal Vile Shard	魔晶碎块	4	1
+495	ShadowFlameArrow	Shadowflame Arrow	暗影焰箭	1	1
+496	ShadowFlame	Shadowflame	暗影焰	91	1
+497	ShadowFlameKnife	Shadowflame Knife	暗影焰刀	2	1
+498	Nail	Nail	钉子	1	1
+499	BabyFaceMonster	Baby Face Monster	脸怪宝宝	26	12
+500	CrimsonHeart	Crimson Heart	猩红之心	67	4
+501	DrManFlyFlask	Flask	烧瓶	2	1
+502	Meowmere	Meowmere	彩虹猫之刃	8	1
+503	StarWrath	Star Wrath	狂星之怒	5	1
+504	Spark	Spark	火花	2	1
+505	SilkRopeCoil	Rope Coil	绳圈	35	1
+506	WebRopeCoil	Rope Coil	绳圈	35	1
+507	JavelinFriendly	Javelin	标枪	1	1
+508	JavelinHostile	Javelin	标枪	1	1
+509	ButchersChainsaw	Butcher's Chainsaw	屠夫链锯	20	2
+510	ToxicFlask	Toxic Flask	毒气瓶	2	1
+511	ToxicCloud	Toxic Cloud	毒云	92	1
+512	ToxicCloud2	Toxic Cloud	毒云	92	1
+513	ToxicCloud3	Toxic Cloud	毒云	92	1
+514	NailFriendly	Nail	钉子	93	1
+515	BouncyGlowstick	Bouncy Glowstick	弹力荧光棒	14	1
+516	BouncyBomb	Bouncy Bomb	弹力炸弹	16	1
+517	BouncyGrenade	Bouncy Grenade	弹力手榴弹	16	1
+518	CoinPortal	Coin Portal	钱币传送门	94	4
+519	BombFish	Bomb Fish	炸弹鱼	16	4
+520	FrostDaggerfish	Frost Daggerfish	寒霜飞鱼	2	1
+521	CrystalPulse	Crystal Charge	爆炸水晶	29	1
+522	CrystalPulse2	Crystal Charge	爆炸水晶	29	1
+523	ToxicBubble	Toxic Bubble	毒泡	95	1
+524	IchorSplash	Ichor Splash	灵液溅弹	96	1
+525	FlyingPiggyBank	Flying Piggy Bank	飞猪存钱罐	97	5
+526	CultistBossParticle	Energy	能量	98	1
+527	RichGravestone1	Tombstone	墓石	17	1
+528	RichGravestone2	Tombstone	墓石	17	1
+529	RichGravestone3	Tombstone	墓石	17	1
+530	RichGravestone4	Tombstone	墓石	17	1
+531	RichGravestone5	Tombstone	墓石	17	1
+532	BoneGloveProj	XBone	交叉骨头	1	1
+533	DeadlySphere	Deadly Sphere	致命球	66	21
+534	Code1	Yoyo	悠悠球	99	1
+535	MedusaHead	Medusa Ray	蛇发女妖射线	100	12
+536	MedusaHeadRay	Medusa Ray	蛇发女妖射线	101	1
+537	StardustSoldierLaser	Stardust Laser	星尘激光	84	1
+538	Twinkle	Twinkle	闪耀	14	1
+539	StardustJellyfishSmall	Flow Invader	流体入侵怪	102	4
+540	StardustTowerMark	Starmark	星标	103	1
+541	WoodYoyo	Yoyo	悠悠球	99	1
+542	CorruptYoyo	Yoyo	悠悠球	99	1
+543	CrimsonYoyo	Yoyo	悠悠球	99	1
+544	JungleYoyo	Yoyo	悠悠球	99	1
+545	Cascade	Yoyo	悠悠球	99	1
+546	Chik	Yoyo	悠悠球	99	1
+547	Code2	Yoyo	悠悠球	99	1
+548	Rally	Yoyo	悠悠球	99	1
+549	Yelets	Yoyo	悠悠球	99	1
+550	RedsYoyo	Yoyo	悠悠球	99	1
+551	ValkyrieYoyo	Yoyo	悠悠球	99	1
+552	Amarok	Yoyo	悠悠球	99	1
+553	HelFire	Yoyo	悠悠球	99	1
+554	Kraken	Yoyo	悠悠球	99	1
+555	TheEyeOfCthulhu	Yoyo	悠悠球	99	1
+556	BlackCounterweight	Counterweight	平衡锤	99	1
+557	BlueCounterweight	Counterweight	平衡锤	99	1
+558	GreenCounterweight	Counterweight	平衡锤	99	1
+559	PurpleCounterweight	Counterweight	平衡锤	99	1
+560	RedCounterweight	Counterweight	平衡锤	99	1
+561	YellowCounterweight	Counterweight	平衡锤	99	1
+562	FormatC	Yoyo	悠悠球	99	1
+563	Gradient	Yoyo	悠悠球	99	1
+564	Valor	Yoyo	悠悠球	99	1
+565	BrainOfConfusion	Brain of Confusion	混乱之脑	104	4
+566	GiantBee	Bee	蜜蜂	36	4
+567	SporeTrap	Spore	孢子	105	1
+568	SporeTrap2	Spore	孢子	105	1
+569	SporeGas	Spore	孢子	106	1
+570	SporeGas2	Spore	孢子	106	1
+571	SporeGas3	Spore	孢子	106	1
+572	SalamanderSpit	Poison Spit	毒唾液	1	1
+573	NebulaBolt	Nebula Piercer	星云针弹	102	1
+574	NebulaEye	Nebula Eye	星云之眼	102	2
+575	NebulaSphere	Nebula Sphere	星云球	107	4
+576	NebulaLaser	Nebula Laser	星云激光	1	1
+577	VortexLaser	Vortex Laser	星旋激光	1	1
+578	VortexVortexLightning	Vortex	星旋	108	1
+579	VortexVortexPortal	Vortex	星旋	108	1
+580	VortexLightning	Vortex Lightning	星旋闪电	88	1
+581	VortexAcid	Alien Goop	异星粘液	1	1
+582	MechanicWrench	Mechanic's Wrench	机械师扳手	109	1
+583	NurseSyringeHurt	Syringe	注射器	2	1
+584	NurseSyringeHeal	Syringe	注射器	110	1
+585	ClothiersCurse	Skull	骷髅头	1	4
+586	DryadsWardCircle	Dryad's ward	树妖庇护	111	1
+587	PainterPaintball	Paintball	彩弹	1	1
+588	PartyGirlGrenade	Confetti Grenade	彩纸手榴弹	16	1
+589	SantaBombs	Christmas Ornament	圣诞装饰	2	1
+590	TruffleSpore	Truffle Spore	松露孢子	112	1
+591	MinecartMechLaser	Minecart Laser	矿车激光	101	1
+592	MartianWalkerLaser	Laser Ray	激光射线	1	1
+593	AncientDoomProjectile	Prophecy's End	预言之末	1	4
+594	BlowupSmoke	Blowup Smoke	爆炸烟	1	1
+595	Arkhalis	Arkhalis	Arkhalis剑	75	28
+596	DesertDjinnCurse	Desert Spirit's Curse	沙漠幽魂诅咒	107	4
+597	AmberBolt	Amber Bolt	琥珀矢	29	1
+598	BoneJavelin	Bone Javelin	骨头标枪	113	1
+599	BoneDagger	Bone Dagger	骨刀	2	1
+600	PortalGun	Portal Gun	传送枪	75	1
+601	PortalGunBolt	Portal Bolt	传送矢	1	2
+602	PortalGunGate	Portal Gate	传送通道	114	4
+603	Terrarian	Terrarian	泰拉悠悠球	99	1
+604	TerrarianBeam	Terrarian	泰拉悠悠球	115	1
+605	SpikedSlimeSpike	Slime Spike	史莱姆尖刺	1	1
+606	ScutlixLaser	Laser	激光	1	1
+607	SolarFlareRay	Solar Flare	耀斑	116	1
+608	SolarCounter	Solar Radiance	日耀辐射	117	1
+609	StardustDrill	Stardust Drill	星尘钻头	20	1
+610	StardustChainsaw	Stardust Chainsaw	星尘链锯	20	1
+611	SolarWhipSword	Solar Eruption	日耀喷发剑	75	1
+612	SolarWhipSwordExplosion	Solar Explosion	日耀爆炸	117	5
+613	StardustCellMinion	Stardust Cell	星尘细胞	62	4
+614	StardustCellMinionShot	Stardust Cell	星尘细胞	113	4
+615	VortexBeater	Vortex Beater	星旋机枪	75	7
+616	VortexBeaterRocket	Vortex Rocket	星旋火箭	1	1
+617	NebulaArcanum	Nebula Arcanum	星云奥秘	118	1
+618	NebulaArcanumSubshot	Nebula Arcanum	星云奥秘	119	1
+619	NebulaArcanumExplosionShot	Nebula Arcanum	星云奥秘	29	1
+620	NebulaArcanumExplosionShotShard	Nebula Arcanum	星云奥秘	29	1
+621	BloodWater	Blood Water	血水	2	1
+622	BlowupSmokeMoonlord	Blowup Smoke	爆炸烟	1	1
+623	StardustGuardian	Stardust Guardian	星尘守卫	120	19
+624	StardustGuardianExplosion	Starburst	爆星	117	1
+625	StardustDragon1	Stardust Dragon	星尘之龙	121	1
+626	StardustDragon2	Stardust Dragon	星尘之龙	121	1
+627	StardustDragon3	Stardust Dragon	星尘之龙	121	1
+628	StardustDragon4	Stardust Dragon	星尘之龙	121	1
+629	TowerDamageBolt	Released Energy	释能	122	1
+630	Phantasm	Phantasm	幻影弓	75	1
+631	PhantasmArrow	Phantasm	幻影弓	122	1
+632	LastPrismLaser	Last Prism	终极棱镜	84	1
+633	LastPrism	Last Prism	终极棱镜	75	5
+634	NebulaBlaze1	Nebula Blaze	星云烈焰	1	4
+635	NebulaBlaze2	Nebula Blaze Ex	星云烈焰·爆	1	4
+636	Daybreak	Daybreak	破晓之光	113	1
+637	BouncyDynamite	Bouncy Dynamite	弹力雷管	16	1
+638	MoonlordBullet	Luminite Bullet	夜明弹	1	1
+639	MoonlordArrow	Luminite Arrow	夜明箭	1	1
+640	MoonlordArrowTrail	Luminite Arrow	夜明箭	1	1
+641	MoonlordTurret	Lunar Portal	月亮传送门	123	1
+642	MoonlordTurretLaser	Lunar Portal Laser	月亮传送门激光	84	1
+643	RainbowCrystal	Rainbow Crystal	七彩水晶	123	8
+644	RainbowCrystalExplosion	Rainbow Explosion	七彩爆炸	112	1
+645	LunarFlare	Lunar Flare	月耀	1	7
+646	LunarHookSolar	Lunar Hook	月钩	7	1
+647	LunarHookVortex	Lunar Hook	月钩	7	1
+648	LunarHookNebula	Lunar Hook	月钩	7	1
+649	LunarHookStardust	Lunar Hook	月钩	7	1
+650	SuspiciousTentacle	Suspicious Looking Tentacle	可疑触手	124	4
+651	WireKite	Wire Kite	线路蓝图	125	1
+652	StaticHook	Static Hook	静止钩	7	6
+653	CompanionCube	Companion Cube	同伴方块	67	1
+654	GeyserTrap	Geyser	热喷泉	126	1
+655	BeeHive	Bee Hive	蜂巢	25	1
+656	SandnadoFriendly	Ancient Storm	远古风暴	127	1
+657	SandnadoHostile	Ancient Storm	远古风暴	127	1
+658	SandnadoHostileMark	Ancient Storm	远古风暴	128	1
+659	SpiritFlame	Spirit Flame	神灯烈焰	129	4
+660	SkyFracture	Sky Fracture	裂天剑	1	1
+661	BlackBolt	Onyx Blaster	玛瑙爆破枪	1	1
+662	DD2JavelinHostile	Javelin	标枪	1	1
+663	DD2FlameBurstTowerT1	Flameburst Tower	爆炸烈焰塔	130	7
+664	DD2FlameBurstTowerT1Shot	Flameburst Tower	爆炸烈焰塔	131	1
+665	DD2FlameBurstTowerT2	Flameburst Tower	爆炸烈焰塔	130	9
+666	DD2FlameBurstTowerT2Shot	Flameburst Tower	爆炸烈焰塔	131	1
+667	DD2FlameBurstTowerT3	Flameburst Tower	爆炸烈焰塔	130	9
+668	DD2FlameBurstTowerT3Shot	Flameburst Tower	爆炸烈焰塔	131	1
+669	Ale	Ale	麦芽酒	68	1
+670	DD2OgreStomp	Ogre's Stomp	食人魔重踏	126	1
+671	DD2DrakinShot	Drakin	德拉克龙	1	1
+672	DD2ElderWins	Grim End	残酷末日	132	1
+673	DD2DarkMageRaise	Dark Sigil	暗黑魔符	133	1
+674	DD2DarkMageHeal	Dark Sigil	暗黑魔符	133	1
+675	DD2DarkMageBolt	Dark Energy	暗黑能量	1	1
+676	DD2OgreSpit	Ogre Spit	食人魔唾液	1	1
+677	DD2BallistraTowerT1	Ballista	弩车	134	6
+678	DD2BallistraTowerT2	Ballista	弩车	134	6
+679	DD2BallistraTowerT3	Ballista	弩车	134	6
+680	DD2BallistraProj	Ballista	弩车	1	1
+681	DD2GoblinBomb	Goblin Bomb	哥布林炸弹	16	1
+682	DD2LightningBugZap	Withering Bolt	枯萎矢	1	4
+683	DD2OgreSmash	Ogre's Stomp	食人魔重踏	135	1
+684	DD2SquireSonicBoom	Hearty Slash	畅快猛斩	1	1
+685	DD2JavelinHostileT3	Javelin	标枪	1	1
+686	DD2BetsyFireball	Betsy's Fireball	双足翼龙火球	1	1
+687	DD2BetsyFlameBreath	Betsy's Breath	双足翼龙吐息	136	1
+688	DD2LightningAuraT1	Lightning Aura	闪电光环	137	6
+689	DD2LightningAuraT2	Lightning Aura	闪电光环	137	6
+690	DD2LightningAuraT3	Lightning Aura	闪电光环	137	8
+691	DD2ExplosiveTrapT1	Explosive Trap	爆炸机关	138	4
+692	DD2ExplosiveTrapT2	Explosive Trap	爆炸机关	138	4
+693	DD2ExplosiveTrapT3	Explosive Trap	爆炸机关	138	4
+694	DD2ExplosiveTrapT1Explosion	Explosive Trap	爆炸机关	139	4
+695	DD2ExplosiveTrapT2Explosion	Explosive Trap	爆炸机关	139	4
+696	DD2ExplosiveTrapT3Explosion	Explosive Trap	爆炸机关	139	5
+697	MonkStaffT1	Sleepy Octopod	瞌睡章鱼	140	1
+698	MonkStaffT1Explosion	Pole Smash	长棍猛击	141	1
+699	MonkStaffT2	Ghastly Glaive	恐怖关刀	142	1
+700	MonkStaffT2Ghast	Ghast	恶魂	143	4
+701	DD2PetDragon	Hoardagron	Hoardagron	144	3
+702	DD2PetGhost	Flickerwick	闪烁灯芯	144	4
+703	DD2PetGato	Propeller Gato	飞翔Gato	144	8
+704	DD2ApprenticeStorm	Whirlwind of Infinite Wisdom	无限智慧旋风	145	1
+705	DD2PhoenixBow	Phantom Phoenix	幽灵凤凰	75	1
+706	DD2PhoenixBowShot	Phantom Phoenix	幽灵凤凰	1	8
+707	MonkStaffT3	Sky Dragon's Fury	天龙之怒	140	1
+708	MonkStaffT3_Alt	Sky Dragon's Fury	天龙之怒	142	1
+709	MonkStaffT3_AltShot	Sky Dragon's Fury	天龙之怒	1	3
+710	DD2BetsyArrow	Aerial Bane	空中祸害	1	1
+711	ApprenticeStaffT3Shot	Betsy's Wrath	双足翼龙怒气	1	1
+712	BookStaffShot	Tome of Infinite Wisdom	无限智慧巨著	1	8
+713	DD2Win	Victory!	胜利！	146	1
+714	Celeb2Weapon	Celebration Mk2	喜庆弹射器Mk2	75	7
+715	Celeb2Rocket	Celebration Mk2	喜庆弹射器Mk2	147	1
+716	Celeb2RocketExplosive	Celebration Mk2	喜庆弹射器Mk2	147	1
+717	Celeb2RocketLarge	Celebration Mk2	喜庆弹射器Mk2	147	1
+718	Celeb2RocketExplosiveLarge	Celebration Mk2	喜庆弹射器Mk2	147	1
+719	QueenBeeStinger	Queen Bee's Stinger	蜂王毒刺	1	1
+720	FallingStarSpawner	Falling Star	陨星	148	1
+721	DirtGolfBall	Golf Ball	高尔夫球	149	1
+722	GolfClubHelper	Golf Club	高尔夫球杆	150	1
+723	ManaCloakStar	Mana Cloak	魔力斗篷	5	1
+724	BeeCloakStar	Bee Cloak	蜜蜂斗篷	5	1
+725	StarVeilStar	Star Veil	星星面纱	5	1
+726	StarCloakStar	Star Cloak	星星斗篷	5	1
+727	RollingCactus	Rolling Cactus	仙人球	25	1
+728	SuperStar	Super Star Cannon	超级星星炮	151	1
+729	SuperStarSlash	Super Star Cannon	超级星星炮	152	1
+730	ThunderSpear	Storm Spear	风暴长矛	19	1
+731	ThunderStaffShot	Thunder Zapper	霹雳法杖	29	4
+732	ThunderSpearShot	Storm Spear	风暴长矛	44	4
+733	ToiletEffect			153	1
+734	VoidLens			154	8
+735	Terragrim	Terragrim	泰拉魔刃	75	28
+736	BlueDungeonDebris	Debris	残骸	10	3
+737	GreenDungeonDebris	Debris	残骸	10	3
+738	PinkDungeonDebris	Debris	残骸	10	3
+739	GolfBallDyedBlack	Golf Ball	高尔夫球	149	1
+740	GolfBallDyedBlue	Golf Ball	高尔夫球	149	1
+741	GolfBallDyedBrown	Golf Ball	高尔夫球	149	1
+742	GolfBallDyedCyan	Golf Ball	高尔夫球	149	1
+743	GolfBallDyedGreen	Golf Ball	高尔夫球	149	1
+744	GolfBallDyedLimeGreen	Golf Ball	高尔夫球	149	1
+745	GolfBallDyedOrange	Golf Ball	高尔夫球	149	1
+746	GolfBallDyedPink	Golf Ball	高尔夫球	149	1
+747	GolfBallDyedPurple	Golf Ball	高尔夫球	149	1
+748	GolfBallDyedRed	Golf Ball	高尔夫球	149	1
+749	GolfBallDyedSkyBlue	Golf Ball	高尔夫球	149	1
+750	GolfBallDyedTeal	Golf Ball	高尔夫球	149	1
+751	GolfBallDyedViolet	Golf Ball	高尔夫球	149	1
+752	GolfBallDyedYellow	Golf Ball	高尔夫球	149	1
+753	AmberHook			7	1
+754	MysticSnakeCoil			155	1
+755	BatOfLight	Sanguine Bat	血红蝙蝠	156	5
+756	SharpTears	Blood Thorn	血荆棘	157	1
+757	DripplerFlail	Drippler Crippler	滴滴怪致残者	15	1
+758	VampireFrog	Vampire Frog	吸血鬼青蛙	67	24
+759	BabyBird	Finch	雀	158	5
+760	BobberBloody			61	1
+761	PaperAirplaneA	Paper Airplane	纸飞机	159	1
+762	PaperAirplaneB	Paper Airplane	纸飞机	159	1
+763	RollingCactusSpike	Rolling Cactus Spike	仙人球尖刺	1	1
+764	UpbeatStar			144	1
+765	SugarGlider			26	10
+766	KiteBlue			160	4
+767	KiteBlueAndYellow			160	4
+768	KiteRed			160	4
+769	KiteRedAndYellow			160	4
+770	KiteYellow			160	4
+771	KiteWyvern			160	1
+772	Geode			1	1
+773	ScarabBomb	Scarab Bomb	甲虫炸弹	16	4
+774	SharkPup	Shark Pup	小鲨鱼	26	8
+775	BobberScarab			61	1
+776	ClusterRocketI	Rocket	火箭	16	1
+777	ClusterGrenadeI	Grenade	榴弹	16	1
+778	ClusterMineI	Proximity Mine	感应雷	16	1
+779	ClusterFragmentsI	Cluster Fragment	集束破片	16	4
+780	ClusterRocketII	Rocket	火箭	16	1
+781	ClusterGrenadeII	Grenade	榴弹	16	1
+782	ClusterMineII	Proximity Mine	感应雷	16	1
+783	ClusterFragmentsII	Cluster Fragment	集束破片	16	4
+784	WetRocket	Rocket	火箭	16	1
+785	WetGrenade	Grenade	榴弹	16	1
+786	WetMine	Proximity Mine	感应雷	16	1
+787	LavaRocket	Rocket	火箭	16	1
+788	LavaGrenade	Grenade	榴弹	16	1
+789	LavaMine	Proximity Mine	感应雷	16	1
+790	HoneyRocket	Rocket	火箭	16	1
+791	HoneyGrenade	Grenade	榴弹	16	1
+792	HoneyMine	Proximity Mine	感应雷	16	1
+793	MiniNukeRocketI	Rocket	火箭	16	1
+794	MiniNukeGrenadeI	Grenade	榴弹	16	1
+795	MiniNukeMineI	Proximity Mine	感应雷	16	1
+796	MiniNukeRocketII	Rocket	火箭	16	1
+797	MiniNukeGrenadeII	Grenade	榴弹	16	1
+798	MiniNukeMineII	Proximity Mine	感应雷	16	1
+799	DryRocket	Rocket	火箭	16	1
+800	DryGrenade	Grenade	榴弹	16	1
+801	DryMine	Proximity Mine	感应雷	16	1
+802	GladiusStab	Gladius	罗马短剑	161	1
+803	ClusterSnowmanRocketI	Rocket	火箭	16	1
+804	ClusterSnowmanRocketII	Rocket	火箭	16	1
+805	WetSnowmanRocket	Rocket	火箭	16	1
+806	LavaSnowmanRocket	Rocket	火箭	16	1
+807	HoneySnowmanRocket	Rocket	火箭	16	1
+808	MiniNukeSnowmanRocketI	Rocket	火箭	16	1
+809	MiniNukeSnowmanRocketII	Rocket	火箭	16	1
+810	DrySnowmanRocket	Rocket	火箭	16	1
+811	BloodShot	Blood Shot	血弹	1	1
+812	ShellPileFalling	Shell Pile	贝壳堆	10	1
+813	BloodNautilusTears	Blood Tears	血泪	108	1
+814	BloodNautilusShot	Blood Shot	血弹	1	1
+815	LilHarpy	Lil' Harpy	小鸟妖	26	10
+816	FennecFox	Fennec Fox	耳廓狐	26	17
+817	GlitteryButterfly	Glittery Butterfly	闪光蝴蝶	26	18
+818	WhiteTigerPounce	Desert Tiger	沙漠虎	162	1
+819	BloodArrow	Blood Rain	血雨	1	1
+820	ChumBucket			163	4
+821	BabyImp			26	23
+822	KiteBoneSerpent			160	1
+823	KiteWorldFeeder			160	1
+824	KiteBunny			160	4
+825	BabyRedPanda			26	26
+826	KitePigron			160	3
+827	KiteManEater			160	1
+828	KiteJellyfishBlue			160	2
+829	KiteJellyfishPink			160	2
+830	KiteShark			160	1
+831	StormTigerGem	Desert Tiger	沙漠虎	164	6
+832	StormTigerAttack	Desert Tiger	沙漠虎	0	1
+833	StormTigerTier1	Desert Tiger	沙漠虎	67	10
+834	StormTigerTier2	Desert Tiger	沙漠虎	67	12
+835	StormTigerTier3	Desert Tiger	沙漠虎	67	12
+836	DandelionSeed	Dandelion Seed	蒲公英种子	112	4
+837	BookOfSkullsSkull	Skull	骷髅头	1	3
+838	KiteSandShark			160	1
+839	KiteBunnyCorrupt			160	4
+840	KiteBunnyCrimson			160	4
+841	BlandWhip	Leather Whip	皮鞭	165	1
+842	RulerStab	Ruler	标尺	161	1
+843	KiteGoldfish			160	1
+844	KiteAngryTrapper			160	1
+845	KiteKoi			160	1
+846	KiteCrawltipede			160	1
+847	SwordWhip	Durendal	迪朗达尔	165	1
+848	MaceWhip	Morning Star	晨星	165	1
+849	ScytheWhip	Dark Harvest	暗黑收割	165	1
+850	KiteSpectrum			160	1
+851	ReleaseDoves			166	4
+852	KiteWanderingEye			160	1
+853	KiteUnicorn			160	4
+854	Plantero			26	19
+855	ReleaseLantern			166	4
+856	SparkleGuitar	Stellar Tune	星星吉他	167	1
+857	FirstFractal	First Fractal	第一分形	168	1
+858	DynamiteKitten	Dynamite Kitten	雷管小猫	26	14
+859	BabyWerewolf	Baby Werewolf	狼人宝宝	26	24
+860	ShadowMimic	Shadow Mimic	暗影宝箱怪	26	14
+861	Football			2	4
+862	ClusterSnowmanFragmentsI	Cluster Fragment	集束破片	16	4
+863	ClusterSnowmanFragmentsII	Cluster Fragment	集束破片	16	4
+864	Smolstar	Enchanted Dagger	附魔飞刀	169	2
+865	SquirrelHook			7	1
+866	BouncingShield	Sergeant United Shield	中士联盾	3	4
+867	Shroomerang	Shroomerang	蘑菇回旋镖	3	1
+868	TreeGlobe			2	1
+869	WorldGlobe			2	1
+870	FairyGlowstick	Fairy Glowstick	仙灵荧光棒	14	4
+871	HallowBossSplitShotCore			172	1
+872	HallowBossLastingRainbow	Everlasting Rainbow	永恒彩虹	173	1
+873	HallowBossRainbowStreak	Prismatic Bolt	七彩矢	171	1
+874	HallowBossDeathAurora			0	1
+875	VoltBunny	Volt Bunny	伏特兔	26	11
+876	ZapinatorLaser	Zapinator	冲击枪	1	1
+877	JoustingLance	Jousting Lance	骑枪	19	1
+878	ShadowJoustingLance	Shadow Jousting Lance	暗影骑枪	19	1
+879	HallowJoustingLance	Hallowed Jousting Lance	神圣骑枪	19	1
+880	ZoologistStrikeGreen			183	8
+881	KingSlimePet			26	12
+882	EyeOfCthulhuPet			124	20
+883	EaterOfWorldsPet			174	3
+884	BrainOfCthulhuPet			26	14
+885	SkeletronPet			26	10
+886	QueenBeePet			26	8
+887	DestroyerPet			174	3
+888	TwinsPet			124	36
+889	SkeletronPrimePet			26	11
+890	PlanteraPet			26	12
+891	GolemPet			26	15
+892	DukeFishronPet			26	6
+893	LunaticCultistPet			174	4
+894	MoonLordPet			26	8
+895	FairyQueenPet			124	6
+896	PumpkingPet			124	16
+897	EverscreamPet			26	11
+898	IceQueenPet			124	16
+899	MartianPet			26	14
+900	DD2OgrePet			26	14
+901	DD2BetsyPet			26	12
+902	CombatWrench	Combat Wrench	战斗扳手	3	1
+903	WetBomb	Wet Bomb	湿炸弹	16	1
+904	LavaBomb	Lava Bomb	熔岩炸弹	16	1
+905	HoneyBomb	Honey Bomb	蜂蜜炸弹	16	1
+906	DryBomb	Dry Bomb	干炸弹	16	1
+907	OrnamentStar	Ornament	装饰	30	1
+908	TitaniumStormShard	Titanium Shard	钛金碎片	175	12
+909	RockGolemRock	Rock	岩石	2	6
+910	DirtBomb	Dirt Bomb	土炸弹	16	1
+911	DirtStickyBomb	Sticky Dirt Bomb	粘性土炸弹	16	1
+912	CoolWhip	Cool Whip	冷鞭	165	1
+913	FireWhip	Firecracker	鞭炮	165	1
+914	ThornWhip	Snapthorn	荆鞭	165	1
+915	RainbowWhip	Kaleidoscope	万花筒	165	1
+916	ScytheWhipProj	Reaping	收割	176	6
+917	CoolWhipProj	Cool Flake	冷鞭雪花	177	1
+918	FireWhipProj	Firecracker	鞭炮	178	1
+919	FairyQueenLance	Ethereal Lance	空灵长枪	179	1
+920	QueenSlimeMinionBlueSpike	Crystal Spike	水晶尖刺	1	3
+921	QueenSlimeMinionPinkBall	Bouncy Gel	弹力凝胶	1	1
+922	QueenSlimeSmash	Queenly Smash	皇后猛击	135	1
+923	FairyQueenSunDance	Sun Dance	太阳舞	180	1
+924	FairyQueenHymn			0	1
+925	StardustPunch	Stardust Guardian	星尘守卫	0	1
+926	QueenSlimeGelAttack	Regal Gel	皇家凝胶	1	1
+927	PiercingStarlight	Starlight	星光	75	1
+928	DripplerFlailExtraBall	Drippler Crippler	滴滴怪致残者	14	1
+929	ZoologistStrikeRed			183	8
+930	SantankMountRocket	Rocket	火箭	16	1
+931	FairyQueenMagicItemShot	Nightglow	夜光	171	1
+932	FairyQueenRangedItemShot	Twilight Lance	暮光长枪	181	1
+933	FinalFractal	Zenith	天顶剑	182	1
+934	QueenSlimePet			26	12
+935	QueenSlimeHook			7	1
+936	GelBalloon	Sparkle Slime Balloon	闪耀史莱姆气球	2	1
+937	VolatileGelatinBall	Volatile Gelatin	挥发明胶	1	1
+938	CopperShortswordStab	Copper Shortsword	铜短剑	161	1
+939	TinShortswordStab	Tin Shortsword	锡短剑	161	1
+940	IronShortswordStab	Iron Shortsword	铁短剑	161	1
+941	LeadShortswordStab	Lead Shortsword	铅短剑	161	1
+942	SilverShortswordStab	Silver Shortsword	银短剑	161	1
+943	TungstenShortswordStab	Tungsten Shortsword	钨短剑	161	1
+944	GoldShortswordStab	Gold Shortsword	金短剑	161	1
+945	PlatinumShortswordStab	Platinum Shortsword	铂金短剑	161	1
+946	EmpressBlade	Terraprisma	泰拉棱镜	156	1
+947	Mace	Mace	链锤	15	1
+948	FlamingMace	Flaming Mace	烈焰链锤	15	1
+949	TorchGod	The Torch God	火把神	184	1
+950	PrincessWeapon	Royal Resonance	皇家共鸣	186	1
+951	FlinxMinion	Flinx	小雪怪	67	12
+952	BoneWhip	Spinal Tap	脊柱骨鞭	165	1
+953	DaybreakExplosion	Solar Explosion	日耀爆炸	117	5
+954	WandOfSparkingSpark	Spark	火花	2	1
+955	StarCannonStar	Falling Star	陨星	5	1
+956	BerniePet			26	11
+957	GlommerPet			124	12
+958	DeerclopsPet			26	17
+959	PigPet			26	12
+960	ChesterPet			26	20
+961	DeerclopsIceSpike	Ice Spike	冰雪尖刺	157	1
+962	DeerclopsRangedProjectile	Debris	残骸	1	3
+963	AbigailMinion	Abigail	阿比盖尔	62	13
+964	InsanityShadowFriendly	Shadow Hand	暗影之手	187	1
+965	InsanityShadowHostile	Shadow Hand	暗影之手	187	1
+966	HoundiusShootius	Houndius Shootius	眼球激光塔	53	3
+967	HoundiusShootiusFireball	Houndius Shootius	眼球激光塔	28	8
+968	PewMaticHornShot	Pew-Matic Stuff	气喇叭投射物	2	24
+969	WeatherPainShot	Hurtnado	苦痛旋风	177	8
+970	AbigailCounter			164	6
+971	TentacleSpike	Tentacle Spike	触手钉锤	113	1
+972	NightsEdge	Night's Edge	永夜刃	190	1
+973	TrueNightsEdge	True Night's Edge	真永夜刃	191	1
+974	LightsBane	Light's Bane	魔光剑	188	1
+975	BloodButcherer	Blood Butcherer	血腥屠刀	113	1
+976	BladeOfGrass	Leaf Blade	叶刃	152	1
+977	Muramasa	Muramasa	村正	152	1
+978	Volcano	Volcano	火山	189	5
+979	WandOfFrostingFrost	Frost	霜	2	1
+980	VenomDartTrap	Venom Dart	毒液飞镖	1	1
+981	SilverBullet	Bullet	子弹	1	1
+982	Excalibur	Excalibur	断钢剑	190	1
+983	TrueExcalibur	True Excalibur	真断钢剑	190	1
+984	TerraBlade2	Terra Blade	泰拉刃	190	1
+985	TerraBlade2Shot	Terra Beam	泰拉光束	191	1
+986	FishingBobber			61	1
+987	FishingBobberGlowingStar			61	1
+988	FishingBobberGlowingLava			61	1
+989	FishingBobberGlowingKrypton			61	1
+990	FishingBobberGlowingXenon			61	1
+991	FishingBobberGlowingArgon			61	1
+992	FishingBobberGlowingViolet			61	1
+993	FishingBobberGlowingRainbow			61	1
+994	JunimoPet			26	16
+995	JuminoStardropAnimation			192	20
+996	MoonGlobe			2	1
+997	TheHorsemansBlade	The Horseman's Blade	无头骑士剑	190	1
+998	BlueChickenPet			26	10
+999	HiveFive	Hive-Five	蜂巢球	99	1
+1000	Trimarang	Trimarang	三尖回旋镖	3	1
+1001	HorsemanPumpkin	Pumpkin Head	南瓜头	194	1
+1002	TNTBarrel	TNT Barrel	TNT桶	16	1
+1003	Spiffo			26	16
+1004	CavelingGardener			26	15
+1005	MiniBoulder	Boulder	巨石	25	1
+1006	ShimmerArrow	Shimmer Arrow	微光箭	1	1
+1007	GasTrap	Gas Trap	毒气机关	92	1
+1008	SpelunkerFlare	Spelunker Flare	洞穴探险照明弹	33	1
+1009	CursedFlare	Cursed Flare	诅咒照明弹	33	1
+1010	RainbowFlare	Rainbow Flare	彩虹照明弹	33	1
+1011	ShimmerFlare	Shimmer Flare	微光照明弹	33	1
+1012	Waffle	Waffle	华夫饼	2	1
+1013	BouncyBoulder	Bouncy Boulder	弹力巨石	25	1
+1014	LifeCrystalBoulder	Life Crystal Boulder	生命水晶巨石	25	11
+1015	SandSpray			31	1
+1016	SnowSpray			31	1
+1017	DirtSpray			31	1
+1018	DirtiestBlock			67	1
+1019	Fertilizer			6	1
+1020	JimsDrone			195	1
+1021	MoonBoulder	Moon Boulder	月亮巨石	25	1
+1022	DeadCellsMushroomBoiMinion	Mushroom Boi	蘑菇小伙伴	67	16
+1023	DeadCellsBarrel	Barrel	炸药桶	1	1
+1024	DeadCellsKillingDeckCard	Killing Card	击杀纸牌	113	8
+1025	DeadCellsBarnacle	Barnacle	藤壶	197	4
+1026	DeadCellsBarnacleShot	Barnacle	藤壶	28	4
+1027	DeadCellsSwarmBiter	Swarm Worm	虫群蠕虫	26	5
+1028	CobWhip	Cobwhip	锥鞭	165	1
+1029	CorruptWhip	Soulscourge	魂笞	165	1
+1030	CrimsonWhip	Vasculash	脉鞭	165	1
+1031	MeteorWhip	Starcrash	星坠	165	1
+1032	FlowerWhip	Vulgar Display of Flower	花之粗鄙展示	165	1
+1033	EelWhip	Electric Eel	电鳗	165	1
+1034	ConstellationWhip	Constellation	星座	165	1
+1035	MoonLordWhip	Possession	私有物	165	1
+1036	CobWhipSpider	Tiny Spider	微型蜘蛛	67	4
+1037	MeteorWhipMeteor	Asteroid	小行星	5	1
+1038	FlowerWhipPetal	Violent Petal	狂暴花瓣	196	8
+1039	ConstellationStar	Shooting Star	流星	171	1
+1040	DeadCellsFlint	Flint	燧石	198	1
+1041	DeadCellsFlintShot	Flint	燧石	157	1
+1042	ShimmerGunStream	Shimmer Stream	微光流	60	1
+1043	DeadCellsFlintSlash	Flint	燧石	190	1
+1044	DeadCellsMushroomBoiMinionExplosion	Mushroom Boi Explosion	蘑菇小伙伴爆炸	117	1
+1045	MoonLordWhipProc	Possession	私有物	152	1
+1046	Pufferfish	Pufferfish	河豚	26	12
+1047	RainbowBoulder	Rainbow Boulder	彩虹巨石	25	1
+1048	Poulder	Poo Boulder	便便巨石	25	1
+1049	MeteorStormMeteor	Meteor	流星	5	1
+1050	AxeFairyPet	Cenaxe	塞纳克斯	144	16
+1051	SuperFertilizer	Infused Fertilizer	浸渍肥料	6	1
+1052	Axearang	Axearang	斧头回旋镖	3	1
+1053	LavaBoulder	Lava Boulder	熔岩巨石	25	1
+1054	SpiderBoulder	Spider Boulder	蜘蛛巨石	25	1
+1055	Ghoulder	Ghoulder	鬼石	25	10
+1056	BoulderPet			67	1
+1057	BoulderThatSpawnsPet	Boulder	巨石	25	1
+1058	FlaironFlail	Flairon	猪鲨链球	15	1
+1059	BluePhaseblade	Blue Phaseblade	蓝陨石光剑	3	1
+1060	RedPhaseblade	Red Phaseblade	红陨石光剑	3	1
+1061	GreenPhaseblade	Green Phaseblade	绿陨石光剑	3	1
+1062	PurplePhaseblade	Purple Phaseblade	紫陨石光剑	3	1
+1063	WhitePhaseblade	White Phaseblade	白陨石光剑	3	1
+1064	YellowPhaseblade	Yellow Phaseblade	黄陨石光剑	3	1
+1065	BluePhasesaber	Blue Phasesaber	蓝晶光刃	3	1
+1066	RedPhasesaber	Red Phasesaber	红晶光刃	3	1
+1067	GreenPhasesaber	Green Phasesaber	绿晶光刃	3	1
+1068	PurplePhasesaber	Purple Phasesaber	紫晶光刃	3	1
+1069	WhitePhasesaber	White Phasesaber	白晶光刃	3	1
+1070	YellowPhasesaber	Yellow Phasesaber	黄晶光刃	3	1
+1071	OrangePhaseblade	Orange Phaseblade	橙陨石光剑	3	1
+1072	OrangePhasesaber	Orange Phasesaber	橙晶光刃	3	1
+1073	PoisonDartShotFromSlimes	Poison Dart	毒镖	1	1
+1074	Keybrand	Keybrand	钥匙剑	3	1
+1075	PinkPhaseblade	Pink Phaseblade	粉陨石光剑	3	1
+1076	PinkPhasesaber	Pink Phasesaber	粉晶光刃	3	1
+1077	FreezeBomb	Freeze Bomb	冻结炸弹	16	1
+1078	MeteorOre	Meteor	流星	199	3
+1079	PinkCounterweight	Counterweight	平衡锤	99	1
+1080	BirdDroppings	Bird Droppings	鸟粪	200	1
+1081	MudBallPlayer	Mud Ball	泥球	10	1
+1082	AntlionClaw	Mandible Blade	颌骨剑	201	1
+1083	StylistKilLaKillScissorsIWish	Stylish Scissors	时尚剪刀	201	1
+1084	TorchGodHelper	The Torch God	火把神	202	1
+1085	PrettyMirror	Pretty Mirror	漂亮镜子	2	1
+1086	SuperBomb	Power Bomb	力量炸弹	16	1
+1087	SuperStickyBomb	Sticky Power Bomb	粘性力量炸弹	16	1
+1088	AcornSlingshotAcorn	Acorn	橡实	16	2
+1089	RainbowGlowstick	Rainbow Glowstick	彩虹荧光棒	14	1
+1090	RainbowBoulderPet	Rainbow Boulder	彩虹巨石	67	1
+1091	StormLightning	Lightning	闪电	203	1
+1092	LibrarianSkeletonBook	Book	书籍	18	54
+1093	PalworldMinionCattiva	Cattiva	捣蛋猫	67	28
+1094	PalworldMinionFoxsparks	Foxparks	火绒狐	26	1
+1095	PalworldPetChillet			26	12
+1096	PalworldPetChilletIgnis			26	12
+1097	PalworldMinionFoxsparksFireball	Foxparks' Fireball	火绒狐的火球	1	1
+1098	PalworldDigtoise			204	11
+1099	SoundGun	RHRRRAAAAAAGGHHH!!!	呃啊啊啊啊啊啊啊啊啊！！！	1	1
+1100	TrueCopperShortsword	True Copper Shortsword	真铜短剑	182	1
+1101	RainbowPhaseblade	Rainbow Phaseblade	彩虹相位剑	3	1
+1102	RainbowPhasesaber	Rainbow Phasesaber	彩虹相位刃	3	1
+1103	SlimeSpear	Slime Spear	史莱姆长矛	19	1
+1104	SlimeWhip	Slime Whip	史莱姆鞭子	165	1
+1105	RemoteControlCar	Wall Racer Car	墙上飞车	205	7
+1106	PalworldMinionFoxsparksFlames	Foxparks' Flames	火绒狐的烈焰	193	1
+1107	ObsidianFire	Obsidian Fire	黑曜石之火	14	1
+1108	ObsidianFire2	Obsidian Fire	黑曜石之火	14	1
+1109	ObsidianFire3	Obsidian Fire	黑曜石之火	14	1
+1110	SkyDragonsFuryElectrosphere	Electrosphere	电圈	77	4
+1111	MeleeBone	Bone	骨头	2	1
+1112	PalworldMinionTrustyCattiva	Cattiva	捣蛋猫	67	28
+1113	PalworldMinionTrustyFoxsparks	Foxparks	火绒狐	26	1
+1114	DaybloomStaffShot	Daybloom Pellet	太阳花弹丸	24	1
+1115	GlacierFangShot	Glacier Fang	冰川之牙	208	3
+1116	PetalstormShot	Mystic Petal	神秘花瓣	196	8
+1117	LightningStrikeShot	Lightning Strike	闪电之击	203	1
+1118	ClayPotMinion	Clay Bud	黏土蓓蕾	67	20
+1119	ForbiddenMinion	Forbidden Ruin	禁戒遗迹	206	9
+1120	ForbiddenMinionShot	Forbidden Bolt	禁戒弹	29	1
+1121	SnappingStoneEffect	Snapping Stone	碎裂之石	0	1
+1122	ArcSurge	Arc Surge	电弧涌动	203	1
+1123	PalworldTrustyDigtoise	Digtoise	碎岩龟	204	11
+1124	BoneShard	Bone Shard	碎骨片	1	2
+1125	CascadeExplosion	Cascade	喷流球	189	1
+1126	ChlorophyteClaymoreBlade	Chlorophyte Claymore	叶绿双刃刀	190	1
+1127	ChlorophyteSaberStab	Chlorophyte Saber	叶绿军刀	161	1
+1128	ChlorophyteClaymoreSporeCloud	Chlorophyte Spore	叶绿孢子	92	5
+1129	ChlorophyteClaymoreBladeSlam	Chlorophyte Claymore	叶绿双刃刀	209	1
+1130	TheEyeOfCthulhuDash	The Eye of Cthulhu	克苏鲁之眼	210	6
+1131	SnappingStoneMeleeEffect	Pyroclastic Stone	火山碎屑石	0	1
+1132	SnappingStoneSummonEffect	Armlet Of Ruin	毁灭臂环	0	1
+1133	SnakeBandStarCloakTinkerStar	Druidic Serpent Cloak	德鲁伊蛇纹斗篷	5	1
+1134	CrystalShardMelee	Chik	吉克球	24	1
+1135	KrakenWave	Kraken	克拉肯球	210	1
+1136	TrapBomb	Bomb	炸弹	16	1

@@ -1,0 +1,132 @@
+// Maintenance only. Adapted from tmodloader-mod-repo/scripts/export-game-tables.mjs.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
+import { assetFrames } from "./asset-frames.mjs";
+import { terrainNames } from "./terrain-names.mjs";
+
+const root = resolve(import.meta.dirname, "..");
+const destination = join(root, "docs/game-data");
+const read = (name) =>
+  readFileSync(join(destination, name), "utf8").replaceAll("\r\n", "\n");
+const { gameAssembly, gameDir, gameBuild } = readPaths(root);
+if (!gameAssembly || !gameDir)
+  throw Error("Configure Terraria in this workspace first.");
+const content = vanillaContentDir(gameDir, gameAssembly);
+
+function collect() {
+  const dir = mkdtempSync(join(tmpdir(), "terraria-tables-"));
+  try {
+    const path = join(dir, "tables.json");
+    execFileSync(
+      "dotnet",
+      [
+        "run",
+        "--project",
+        join(import.meta.dirname, "GameTables"),
+        "--",
+        gameAssembly,
+        path,
+      ],
+      { cwd: dir, stdio: "inherit", windowsHide: true },
+    );
+    return JSON.parse(readFileSync(path, "utf8"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function tsv(rows) {
+  const columns = Object.keys(rows[0]);
+  return [
+    columns.join("\t"),
+    ...rows.map((row) =>
+      columns
+        .map((k) => String(row[k] ?? "").replace(/[\r\n\t]+/g, " "))
+        .join("\t"),
+    ),
+    "",
+  ].join("\n");
+}
+
+const data = collect();
+function localized(table) {
+  return data[table].map(({ id, key, ...fields }) => {
+    const label = (locale) => {
+      const name = data[locale][table][id] ?? "";
+      return /^(ItemName|NPCName|ProjectileName|BuffName)\./.test(name)
+        ? ""
+        : name;
+    };
+    return { id, key, en: label("en"), zh: label("zh"), ...fields };
+  });
+}
+const equipment = [];
+const items = localized("items").map(({ accessorySlots, ...item }) => {
+  if (
+    item.accessory ||
+    item.mountType >= 0 ||
+    Object.entries(item).some(([k, v]) => k.endsWith("Slot") && v >= 0) ||
+    Object.values(accessorySlots).some((slot) => slot >= 0)
+  )
+    equipment.push({ ...item, ...accessorySlots });
+  return item;
+});
+const files = new Map(
+  readdirSync(join(content, "Images"), { recursive: true })
+    .filter((path) => path.endsWith(".xnb"))
+    .sort()
+    .map((path) => [path.slice(0, -4).replaceAll("\\", "/"), path]),
+);
+// These two small dictionaries describe alternate textures and search terms.
+const links = read("asset-links.tsv");
+const frames = await assetFrames(root, content, data, files, links);
+const tables = {
+  items: tsv(items),
+  npcs: tsv(localized("npcs")),
+  projectiles: tsv(localized("projectiles")),
+  equipment: tsv(equipment),
+  buffs: tsv(localized("buffs")),
+  ...Object.fromEntries(
+    Object.entries(terrainNames(data, items)).map(([name, rows]) => [
+      name,
+      tsv(rows),
+    ]),
+  ),
+  "asset-frames": tsv(frames),
+  "asset-links": links,
+  "asset-groups": read("asset-groups.tsv"),
+};
+const manifest = { game: data.game, build: gameBuild, tables: {} };
+const check = process.argv.includes("--check");
+function publish(name, text) {
+  if (check) {
+    if (read(name) !== text) throw Error("Out of date: " + name);
+  } else writeFileSync(join(destination, name), text);
+}
+for (const [name, text] of Object.entries(tables)) {
+  const rows = text.trimEnd().split("\n").length - 1;
+  manifest.tables[name] = {
+    rows,
+    sha256: createHash("sha256").update(text).digest("hex"),
+  };
+  if (name !== "asset-links" && name !== "asset-groups")
+    publish(name + ".tsv", text);
+}
+publish("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+console.log(
+  data.game,
+  check ? "verified" : "exported",
+  manifest.build,
+  frames.length,
+  "representative frames",
+);

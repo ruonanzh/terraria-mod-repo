@@ -1,0 +1,367 @@
+id	key	en	zh	housing
+1	Stone	Stone Wall	石墙	true
+2	DirtUnsafe	Natural Dirt Wall	天然土墙	false
+3	EbonstoneUnsafe	Natural Ebonstone Wall	天然黑檀石墙	false
+4	Wood	Wood Wall	木墙	true
+5	GrayBrick	Gray Brick Wall	灰砖墙	true
+6	RedBrick	Red Brick Wall	红砖墙	true
+7	BlueDungeonUnsafe	Cursed Blue Brick Wall	诅咒蓝砖墙	false
+8	GreenDungeonUnsafe	Cursed Green Brick Wall	诅咒绿砖墙	false
+9	PinkDungeonUnsafe	Cursed Pink Brick Wall	诅咒粉砖墙	false
+10	GoldBrick	Gold Brick Wall	金砖墙	true
+11	SilverBrick	Silver Brick Wall	银砖墙	true
+12	CopperBrick	Copper Brick Wall	铜砖墙	true
+13	HellstoneBrickUnsafe	Natural Hellstone Brick Wall	天然狱石砖墙	false
+14	ObsidianBrickUnsafe	Natural Obsidian Brick Wall	天然黑曜石砖墙	false
+15	MudUnsafe	Natural Mud Wall	天然泥墙	false
+16	Dirt	Dirt Wall	土墙	true
+17	BlueDungeon	Blue Brick Wall	蓝砖墙	true
+18	GreenDungeon	Green Brick Wall	绿砖墙	true
+19	PinkDungeon	Pink Brick Wall	粉砖墙	true
+20	ObsidianBrick	Obsidian Brick Wall	黑曜石砖墙	true
+21	Glass	Glass Wall	玻璃墙	true
+22	PearlstoneBrick	Pearlstone Brick Wall	珍珠石砖墙	true
+23	IridescentBrick	Iridescent Brick Wall	荧光砖墙	true
+24	MudstoneBrick	Mudstone Brick Wall	泥石砖墙	true
+25	CobaltBrick	Cobalt Brick Wall	钴砖墙	true
+26	MythrilBrick	Mythril Brick Wall	秘银砖墙	true
+27	Planked	Planked Wall	板条墙	true
+28	PearlstoneBrickUnsafe	Natural Pearlstone Brick Wall	天然珍珠石砖墙	false
+29	CandyCane	Candy Cane Wall	糖棒墙	true
+30	GreenCandyCane	Green Candy Cane Wall	绿糖棒墙	true
+31	SnowBrick	Snow Brick Wall	雪砖墙	true
+32	AdamantiteBeam	Adamantite Beam Wall	精金梁墙	true
+33	DemoniteBrick	Demonite Brick Wall	魔矿砖墙	true
+34	SandstoneBrick	Sandstone Brick Wall	沙岩砖墙	true
+35	EbonstoneBrick	Ebonstone Brick Wall	黑檀石砖墙	true
+36	RedStucco	Red Stucco Wall	红泥灰墙	true
+37	YellowStucco	Yellow Stucco Wall	黄泥灰墙	true
+38	GreenStucco	Green Stucco Wall	绿泥灰墙	true
+39	Gray	Gray Stucco Wall	灰泥灰墙	true
+40	SnowWallUnsafe	Natural Snow Wall	天然雪墙	false
+41	Ebonwood	Ebonwood Wall	乌木墙	true
+42	RichMaogany	Rich Mahogany Wall	红木墙	true
+43	Pearlwood	Pearlwood Wall	珍珠木墙	true
+44	RainbowBrick	Rainbow Brick Wall	彩虹砖墙	true
+45	TinBrick	Tin Brick Wall	锡砖墙	true
+46	TungstenBrick	Tungsten Brick Wall	钨砖墙	true
+47	PlatinumBrick	Platinum Brick Wall	铂金砖墙	true
+48	AmethystUnsafe	Natural Amethyst Stone Wall	天然紫晶石墙	false
+49	TopazUnsafe	Natural Topaz Stone Wall	天然黄玉石墙	false
+50	SapphireUnsafe	Natural Sapphire Stone Wall	天然蓝玉石墙	false
+51	EmeraldUnsafe	Natural Emerald Stone Wall	天然翡翠石墙	false
+52	RubyUnsafe	Natural Ruby Stone Wall	天然红玉石墙	false
+53	DiamondUnsafe	Natural Diamond Stone Wall	天然钻石石墙	false
+54	CaveUnsafe	Natural Green Mossy Wall	天然绿苔藓墙	false
+55	Cave2Unsafe	Natural Brown Mossy Wall	天然棕苔藓墙	false
+56	Cave3Unsafe	Natural Red Mossy Wall	天然红苔藓墙	false
+57	Cave4Unsafe	Natural Blue Mossy Wall	天然蓝苔藓墙	false
+58	Cave5Unsafe	Natural Purple Mossy Wall	天然紫苔藓墙	false
+59	Cave6Unsafe	Natural Rocky Dirt Wall	天然岩石土墙	false
+60	LivingLeaf	Living Leaf Wall	生命树叶墙	true
+61	Cave7Unsafe	Natural Old Stone Wall	天然古老石墙	false
+62	SpiderUnsafe	Infested Spider Wall	蜘蛛栖息墙	false
+63	GrassUnsafe	Natural Grass Wall	天然草墙	false
+64	JungleUnsafe	Natural Jungle Wall	天然丛林墙	false
+65	FlowerUnsafe	Natural Flower Wall	天然花墙	false
+66	Grass	Grass Wall	草墙	true
+67	Jungle	Jungle Wall	丛林墙	true
+68	Flower	Flower Wall	花墙	true
+69	CorruptGrassUnsafe	Natural Corrupt Grass Wall	天然腐化草墙	false
+70	HallowedGrassUnsafe	Natural Hallowed Grass Wall	天然神圣草墙	false
+71	IceUnsafe	Natural Ice Wall	天然冰雪墙	false
+72	Cactus	Cactus Wall	仙人掌墙	true
+73	Cloud	Cloud Wall	云墙	true
+74	Mushroom	Mushroom Wall	蘑菇墙	true
+75	Bone	Bone Block Wall	骨块墙	true
+76	Slime	Slime Block Wall	史莱姆块墙	true
+77	Flesh	Flesh Block Wall	血肉块墙	true
+78	LivingWood	Living Wood Wall	生命木墙	true
+79	ObsidianBackUnsafe	Natural Obsidian Wall	天然黑曜石墙	false
+80	MushroomUnsafe	Natural Mushroom Wall	天然蘑菇墙	false
+81	CrimsonGrassUnsafe	Natural Crimson Grass Wall	天然猩红草墙	false
+82	DiscWall	Disc Wall	飞盘墙	true
+83	CrimstoneUnsafe	Natural Crimstone Wall	天然猩红石墙	false
+84	IceBrick	Ice Brick Wall	冰雪砖墙	true
+85	Shadewood	Shadewood Wall	暗影木墙	true
+86	HiveUnsafe	Natural Hive Wall	天然蜂巢墙	false
+87	LihzahrdBrickUnsafe	Forbidden Lihzahrd Brick Wall	禁戒丛林蜥蜴砖墙	false
+88	PurpleStainedGlass	Purple Stained Glass	紫花窗玻璃	true
+89	YellowStainedGlass	Yellow Stained Glass	黄花窗玻璃	true
+90	BlueStainedGlass	Blue Stained Glass	蓝花窗玻璃	true
+91	GreenStainedGlass	Green Stained Glass	绿花窗玻璃	true
+92	RedStainedGlass	Red Stained Glass	红花窗玻璃	true
+93	RainbowStainedGlass	Multicolored Stained Glass	五彩花窗玻璃	true
+94	BlueDungeonSlabUnsafe	Cursed Blue Slab Wall	诅咒蓝板墙	false
+95	BlueDungeonTileUnsafe	Cursed Blue Tiled Wall	诅咒蓝瓷砖墙	false
+96	PinkDungeonSlabUnsafe	Cursed Pink Slab Wall	诅咒粉板墙	false
+97	PinkDungeonTileUnsafe	Cursed Pink Tiled Wall	诅咒粉瓷砖墙	false
+98	GreenDungeonSlabUnsafe	Cursed Green Slab Wall	诅咒绿板墙	false
+99	GreenDungeonTileUnsafe	Cursed Green Tiled Wall	诅咒绿瓷砖墙	false
+100	BlueDungeonSlab	Blue Slab Wall	蓝板墙	true
+101	BlueDungeonTile	Blue Tiled Wall	蓝瓷砖墙	true
+102	PinkDungeonSlab	Pink Slab Wall	粉板墙	true
+103	PinkDungeonTile	Pink Tiled Wall	粉瓷砖墙	true
+104	GreenDungeonSlab	Green Slab Wall	绿板墙	true
+105	GreenDungeonTile	Green Tiled Wall	绿瓷砖墙	true
+106	WoodenFence	Wooden Fence	木栅栏	true
+107	MetalFence	Lead Fence	铅栅栏	true
+108	Hive	Hive Wall	蜂巢墙	true
+109	PalladiumColumn	Palladium Column Wall	钯金柱墙	true
+110	BubblegumBlock	Bubblegum Block Wall	泡泡糖块墙	true
+111	TitanstoneBlock	Titanstone Block Wall	钛石块墙	true
+112	LihzahrdBrick	Lihzahrd Brick Wall	丛林蜥蜴砖墙	true
+113	Pumpkin	Pumpkin Wall	南瓜墙	true
+114	Hay	Hay Wall	干草墙	true
+115	SpookyWood	Spooky Wood Wall	阴森木墙	true
+116	ChristmasTreeWallpaper	Christmas Tree Wallpaper	圣诞树壁纸	true
+117	OrnamentWallpaper	Ornament Wallpaper	装饰壁纸	true
+118	CandyCaneWallpaper	Candy Cane Wallpaper	糖棒壁纸	true
+119	FestiveWallpaper	Festive Wallpaper	节日壁纸	true
+120	StarsWallpaper	Stars Wallpaper	星星壁纸	true
+121	SquigglesWallpaper	Squiggles Wallpaper	波浪条纹壁纸	true
+122	SnowflakeWallpaper	Snowflake Wallpaper	雪花壁纸	true
+123	KrampusHornWallpaper	Krampus Horn Wallpaper	坎卜斯犄角壁纸	true
+124	BluegreenWallpaper	Bluegreen Wallpaper	蓝绿壁纸	true
+125	GrinchFingerWallpaper	Grinch Finger Wallpaper	格林奇手指壁纸	true
+126	FancyGrayWallpaper	Fancy Gray Wallpaper	别致灰壁纸	true
+127	IceFloeWallpaper	Ice Floe Wallpaper	浮冰壁纸	true
+128	MusicWallpaper	Music Wallpaper	音符壁纸	true
+129	PurpleRainWallpaper	Purple Rain Wallpaper	紫雨壁纸	true
+130	RainbowWallpaper	Rainbow Wallpaper	彩虹壁纸	true
+131	SparkleStoneWallpaper	Sparkle Stone Wallpaper	烁石壁纸	true
+132	StarlitHeavenWallpaper	Starlit Heaven Wallpaper	星光天堂壁纸	true
+133	BubbleWallpaper	Bubble Wallpaper	泡泡壁纸	true
+134	CopperPipeWallpaper	Copper Pipe Wallpaper	铜管壁纸	true
+135	DuckyWallpaper	Ducky Wallpaper	黄鸭壁纸	true
+136	Waterfall	Waterfall Wall	瀑布墙	true
+137	Lavafall	Lavafall Wall	熔岩瀑布墙	true
+138	EbonwoodFence	Ebonwood Fence	乌木栅栏	true
+139	RichMahoganyFence	Rich Mahogany Fence	红木栅栏	true
+140	PearlwoodFence	Pearlwood Fence	珍珠木栅栏	true
+141	ShadewoodFence	Shadewood Fence	暗影木栅栏	true
+142	WhiteDynasty	White Dynasty Wall	白王朝墙	true
+143	BlueDynasty	Blue Dynasty Wall	蓝王朝墙	true
+144	ArcaneRunes	Arcane Rune Wall	奥术神符墙	true
+145	IronFence	Iron Fence	铁栅栏	true
+146	CopperPlating	Copper Plating Wall	铜护板墙	true
+147	StoneSlab	Stone Slab Wall	石板墙	true
+148	Sail	Sail	船帆	true
+149	BorealWood	Boreal Wood Wall	针叶木墙	true
+150	BorealWoodFence	Boreal Wood Fence	针叶木栅栏	true
+151	PalmWood	Palm Wood Wall	棕榈木墙	true
+152	PalmWoodFence	Palm Wood Fence	棕榈木栅栏	true
+153	AmberGemspark	Amber Gemspark Wall	琥珀晶莹宝石墙	true
+154	AmethystGemspark	Amethyst Gemspark Wall	紫晶晶莹宝石墙	true
+155	DiamondGemspark	Diamond Gemspark Wall	钻石晶莹宝石墙	true
+156	EmeraldGemspark	Emerald Gemspark Wall	翡翠晶莹宝石墙	true
+157	AmberGemsparkOff	Offline Amber Gemspark Wall	黯淡琥珀晶莹宝石墙	true
+158	AmethystGemsparkOff	Offline Amethyst Gemspark Wall	黯淡紫晶晶莹宝石墙	true
+159	DiamondGemsparkOff	Offline Diamond Gemspark Wall	黯淡钻石晶莹宝石墙	true
+160	EmeraldGemsparkOff	Offline Emerald Gemspark Wall	黯淡翡翠晶莹宝石墙	true
+161	RubyGemsparkOff	Offline Ruby Gemspark Wall	黯淡红玉晶莹宝石墙	true
+162	SapphireGemsparkOff	Offline Sapphire Gemspark Wall	黯淡蓝玉晶莹宝石墙	true
+163	TopazGemsparkOff	Offline Topaz Gemspark Wall	黯淡黄玉晶莹宝石墙	true
+164	RubyGemspark	Ruby Gemspark Wall	红玉晶莹宝石墙	true
+165	SapphireGemspark	Sapphire Gemspark Wall	蓝玉晶莹宝石墙	true
+166	TopazGemspark	Topaz Gemspark Wall	黄玉晶莹宝石墙	true
+167	TinPlating	Tin Plating Wall	锡护板墙	true
+168	Confetti	Confetti Wall	彩纸墙	true
+169	ConfettiBlack	Midnight Confetti Wall	午夜彩纸墙	true
+170	CaveWall	Natural Cave Dirt Wall	天然洞穴土墙	false
+171	CaveWall2	Natural Rough Dirt Wall	天然粗糙土墙	false
+172	Honeyfall	Honeyfall Wall	蜂蜜瀑布墙	true
+173	ChlorophyteBrick	Chlorophyte Brick Wall	叶绿砖墙	true
+174	CrimtaneBrick	Crimtane Brick Wall	猩红矿砖墙	true
+175	ShroomitePlating	Shroomite Plating Wall	蘑菇矿护板墙	true
+176	MartianConduit	Martian Conduit Wall	火星管道墙	true
+177	HellstoneBrick	Hellstone Brick Wall	狱石砖墙	true
+178	MarbleUnsafe	Natural Marble Wall	天然大理石墙	false
+179	MarbleBlock	Smooth Marble Wall	光面大理石墙	true
+180	GraniteUnsafe	Natural Granite Wall	天然花岗岩墙	false
+181	GraniteBlock	Smooth Granite Wall	光面花岗岩墙	true
+182	MeteoriteBrick	Meteorite Brick Wall	陨石砖墙	true
+183	Marble	Marble Wall	大理石墙	true
+184	Granite	Granite Wall	花岗岩墙	true
+185	Cave8Unsafe	Natural Craggy Stone Wall	天然崎岖石墙	false
+186	Crystal	Crystal Block Wall	水晶块墙	true
+187	Sandstone	Treacherous Sandstone Wall	危险沙岩墙	false
+188	CorruptionUnsafe1	Natural Corrupt Growth Wall	天然腐化赘生墙	false
+189	CorruptionUnsafe2	Natural Corrupt Mass Wall	天然腐化团块墙	false
+190	CorruptionUnsafe3	Natural Corrupt Pustule Wall	天然腐化脓疱墙	false
+191	CorruptionUnsafe4	Natural Corrupt Tendril Wall	天然腐化卷须墙	false
+192	CrimsonUnsafe1	Natural Crimson Crust Wall	天然猩红硬皮墙	false
+193	CrimsonUnsafe2	Natural Crimson Scab Wall	天然猩红疮痂墙	false
+194	CrimsonUnsafe3	Natural Crimson Teeth Wall	天然猩红尖牙墙	false
+195	CrimsonUnsafe4	Natural Crimson Blister Wall	天然猩红水疱墙	false
+196	DirtUnsafe1	Natural Layered Dirt Wall	天然分层土墙	false
+197	DirtUnsafe2	Natural Crumbling Dirt Wall	天然剥落土墙	false
+198	DirtUnsafe3	Natural Cracked Dirt Wall	天然破裂土墙	false
+199	DirtUnsafe4	Natural Wavy Dirt Wall	天然皱曲土墙	false
+200	HallowUnsafe1	Natural Hallowed Prism Wall	天然神圣棱柱墙	false
+201	HallowUnsafe2	Natural Hallowed Cavern Wall	天然神圣洞穴墙	false
+202	HallowUnsafe3	Natural Hallowed Shard Wall	天然神圣碎块墙	false
+203	HallowUnsafe4	Natural Hallowed Crystalline Wall	天然神圣结晶墙	false
+204	JungleUnsafe1	Natural Lichen Stone Wall	天然地衣石墙	false
+205	JungleUnsafe2	Natural Leafy Jungle Wall	天然多叶丛林墙	false
+206	JungleUnsafe3	Natural Ivy Stone Wall	天然常春藤石墙	false
+207	JungleUnsafe4	Natural Jungle Vine Wall	天然丛林藤蔓墙	false
+208	LavaUnsafe1	Natural Ember Wall	天然余烬墙	false
+209	LavaUnsafe2	Natural Cinder Wall	天然灰渣墙	false
+210	LavaUnsafe3	Natural Magma Wall	天然岩浆墙	false
+211	LavaUnsafe4	Natural Smouldering Stone Wall	天然阴燃石墙	false
+212	RocksUnsafe1	Natural Worn Stone Wall	天然破旧石墙	false
+213	RocksUnsafe2	Natural Stalactite Stone Wall	天然钟乳石墙	false
+214	RocksUnsafe3	Natural Mottled Stone Wall	天然斑驳石墙	false
+215	RocksUnsafe4	Natural Fractured Stone Wall	天然断裂石墙	false
+216	HardenedSand	Treacherous Hardened Sand Wall	危险硬化沙墙	false
+217	CorruptHardenedSand	Natural Hardened Ebonsand Wall	天然硬化黑檀沙墙	false
+218	CrimsonHardenedSand	Natural Hardened Crimsand Wall	天然硬化猩红沙墙	false
+219	HallowHardenedSand	Natural Hardened Pearlsand Wall	天然硬化珍珠沙墙	false
+220	CorruptSandstone	Natural Ebonsandstone Wall	天然黑檀沙岩墙	false
+221	CrimsonSandstone	Natural Crimsandstone Wall	天然猩红沙岩墙	false
+222	HallowSandstone	Natural Pearlsandstone Wall	天然珍珠沙岩墙	false
+223	DesertFossil	Natural Desert Fossil Wall	天然沙漠化石墙	false
+224	LunarBrickWall	Luminite Brick Wall	夜明砖墙	true
+225	CogWall	Cog Wall	齿轮墙	true
+226	SandFall	Sandfall Wall	落沙墙	true
+227	SnowFall	Snowfall Wall	降雪墙	true
+228	SillyBalloonPinkWall	Silly Pink Balloon Wall	呆萌粉气球墙	true
+229	SillyBalloonPurpleWall	Silly Purple Balloon Wall	呆萌紫气球墙	true
+230	SillyBalloonGreenWall	Silly Green Balloon Wall	呆萌绿气球墙	true
+231	IronBrick	Iron Brick Wall	铁砖墙	true
+232	LeadBrick	Lead Brick Wall	铅砖墙	true
+233	LesionBlock	Lesion Block Wall	病变块墙	true
+234	CrimstoneBrick	Crimstone Brick Wall	猩红石砖墙	true
+235	SmoothSandstone	Smooth Sandstone Wall	光面沙岩墙	true
+236	Spider	Spider Nest Wall	蜘蛛窝墙	true
+237	SolarBrick	Solar Brick Wall	日耀砖墙	true
+238	VortexBrick	Vortex Brick Wall	星旋砖墙	true
+239	NebulaBrick	Nebula Brick Wall	星云砖墙	true
+240	StardustBrick	Stardust Brick Wall	星尘砖墙	true
+241	OrangeStainedGlass	Orange Stained Glass	橙花窗玻璃	true
+242	GoldStarryGlassWall	Gold Starry Wall	金星墙	true
+243	BlueStarryGlassWall	Blue Starry Wall	蓝星墙	true
+244	LivingWoodUnsafe	Overgrown Living Wood Wall	杂草丛生的生命木墙	false
+245	WroughtIronFence	Wrought Iron Fence	铁艺栅栏	true
+246	EbonstoneEcho	Ebonstone Wall	黑檀石墙	true
+247	MudWallEcho	Mud Wall	泥墙	true
+248	PearlstoneEcho	Pearlstone Wall	珍珠石墙	true
+249	SnowWallEcho	Snow Wall	雪墙	true
+250	AmethystEcho	Amethyst Stone Wall	紫晶石墙	true
+251	TopazEcho	Topaz Stone Wall	黄玉石墙	true
+252	SapphireEcho	Sapphire Stone Wall	蓝玉石墙	true
+253	EmeraldEcho	Emerald Stone Wall	翡翠石墙	true
+254	RubyEcho	Ruby Stone Wall	红玉石墙	true
+255	DiamondEcho	Diamond Stone Wall	钻石石墙	true
+256	Cave1Echo	Green Mossy Wall	绿苔藓墙	true
+257	Cave2Echo	Brown Mossy Wall	棕苔藓墙	true
+258	Cave3Echo	Red Mossy Wall	红苔藓墙	true
+259	Cave4Echo	Blue Mossy Wall	蓝苔藓墙	true
+260	Cave5Echo	Purple Mossy Wall	紫苔藓墙	true
+261	Cave6Echo	Rocky Dirt Wall	岩石土墙	true
+262	Cave7Echo	Old Stone Wall	古老石墙	true
+263	SpiderEcho	Spider Wall	蜘蛛墙	true
+264	CorruptGrassEcho	Corrupt Grass Wall	腐化草墙	true
+265	HallowedGrassEcho	Hallowed Grass Wall	神圣草墙	true
+266	IceEcho	Ice Wall	冰雪墙	true
+267	ObsidianBackEcho	Obsidian Wall	黑曜石墙	true
+268	CrimsonGrassEcho	Crimson Grass Wall	猩红草墙	true
+269	CrimstoneEcho	Crimstone Wall	猩红石墙	true
+270	CaveWall1Echo	Cave Dirt Wall	洞穴土墙	true
+271	CaveWall2Echo	Rough Dirt Wall	粗糙土墙	true
+272	MarbleEchoUnused	Marble Wall (Unused)	大理石墙（未使用）	true
+273	GraniteEchoUnused	Granite Wall (Unused)	花岗岩墙（未使用）	true
+274	Cave8Echo	Craggy Stone Wall	崎岖石墙	true
+275	SandstoneEcho	Sandstone Wall	沙岩墙	true
+276	Corruption1Echo	Corrupt Growth Wall	腐化赘生墙	true
+277	Corruption2Echo	Corrupt Mass Wall	腐化团块墙	true
+278	Corruption3Echo	Corrupt Pustule Wall	腐化脓疱墙	true
+279	Corruption4Echo	Corrupt Tendril Wall	腐化卷须墙	true
+280	Crimson1Echo	Crimson Crust Wall	猩红硬皮墙	true
+281	Crimson2Echo	Crimson Scab Wall	猩红疮痂墙	true
+282	Crimson3Echo	Crimson Teeth Wall	猩红尖牙墙	true
+283	Crimson4Echo	Crimson Blister Wall	猩红水疱墙	true
+284	Dirt1Echo	Layered Dirt Wall	分层土墙	true
+285	Dirt2Echo	Crumbling Dirt Wall	剥落土墙	true
+286	Dirt3Echo	Cracked Dirt Wall	破裂土墙	true
+287	Dirt4Echo	Wavy Dirt Wall	皱曲土墙	true
+288	Hallow1Echo	Hallowed Prism Wall	神圣棱柱墙	true
+289	Hallow2Echo	Hallowed Cavern Wall	神圣洞穴墙	true
+290	Hallow3Echo	Hallowed Shard Wall	神圣碎块墙	true
+291	Hallow4Echo	Hallowed Crystalline Wall	神圣结晶墙	true
+292	Jungle1Echo	Lichen Stone Wall	地衣石墙	true
+293	Jungle2Echo	Leafy Jungle Wall	多叶丛林墙	true
+294	Jungle3Echo	Ivy Stone Wall	常春藤石墙	true
+295	Jungle4Echo	Jungle Vine Wall	丛林藤蔓墙	true
+296	Lava1Echo	Ember Wall	余烬墙	true
+297	Lava2Echo	Cinder Wall	灰渣墙	true
+298	Lava3Echo	Magma Wall	岩浆墙	true
+299	Lava4Echo	Smouldering Stone Wall	阴燃石墙	true
+300	Rocks1Echo	Worn Stone Wall	破旧石墙	true
+301	Rocks2Echo	Stalactite Stone Wall	钟乳石墙	true
+302	Rocks3Echo	Mottled Stone Wall	斑驳石墙	true
+303	Rocks4Echo	Fractured Stone Wall	断裂石墙	true
+304	HardenedSandEcho	Hardened Sand Wall	硬化沙墙	true
+305	CorruptHardenedSandEcho	Hardened Ebonsand Wall	硬化黑檀沙墙	true
+306	CrimsonHardenedSandEcho	Hardened Crimsand Wall	硬化猩红沙墙	true
+307	HallowHardenedSandEcho	Hardened Pearlsand Wall	硬化珍珠沙墙	true
+308	CorruptSandstoneEcho	Ebonsandstone Wall	黑檀沙岩墙	true
+309	CrimsonSandstoneEcho	Crimsandstone Wall	猩红沙岩墙	true
+310	HallowSandstoneEcho	Pearlsandstone Wall	珍珠沙岩墙	true
+311	DesertFossilEcho	Desert Fossil Wall	沙漠化石墙	true
+312	BambooBlockWall	Bamboo Wall	竹墙	true
+313	LargeBambooBlockWall	Large Bamboo Wall	大竹墙	true
+314	AmberStoneWallEcho	Amber Stone Wall	琥珀石墙	true
+315	BambooFence	Bamboo Fence	竹栅栏	true
+316	AshWood	Ash Wood Wall	灰烬木墙	true
+317	AshWoodFence	Ash Wood Fence	灰烬木栅栏	true
+318	EchoWall	Echo Wall	回声墙	true
+319	ReefWall	Reef Wall	珊瑚礁墙	true
+320	PoopWall	Poo Wall	臭臭墙	true
+321	ShimmerBlockWall	Aetherium Wall	以太墙	true
+322	ShimmerBrickWall	Aetherium Brick Wall	以太砖墙	true
+323	LunarRustBrickWall	Lunar Rust Brick Wall	月锈砖墙	true
+324	DarkCelestialBrickWall	Dark Celestial Brick Wall	暗黑天界砖墙	true
+325	AstraBrickWall	Astra Brick Wall	星芒砖墙	true
+326	CosmicEmberBrickWall	Cosmic Ember Brick Wall	宇宙余烬砖墙	true
+327	CryocoreBrickWall	Cryocore Brick Wall	冷核砖墙	true
+328	MercuryBrickWall	Mercury Brick Wall	水星砖墙	true
+329	StarRoyaleBrickWall	Star Royale Brick Wall	星星皇家砖墙	true
+330	HeavenforgeBrickWall	Heavenforge Brick Wall	天熔砖墙	true
+331	AncientBlueBrickWall	Ancient Blue Brick Wall	远古蓝砖墙	true
+332	AncientGreenBrickWall	Ancient Green Brick Wall	远古绿砖墙	true
+333	AncientPinkBrickWall	Ancient Pink Brick Wall	远古粉砖墙	true
+334	AncientGoldBrickWall	Ancient Gold Brick Wall	远古金砖墙	true
+335	AncientSilverBrickWall	Ancient Silver Brick Wall	远古银砖墙	true
+336	AncientCopperBrickWall	Ancient Copper Brick Wall	远古铜砖墙	true
+337	AncientObsidianBrickWall	Ancient Obsidian Brick Wall	远古黑曜石砖墙	true
+338	AncientHellstoneBrickWall	Ancient Hellstone Brick Wall	远古狱石砖墙	true
+339	AncientCobaltBrickWall	Ancient Cobalt Brick Wall	远古钴砖墙	true
+340	AncientMythrilBrickWall	Ancient Mythril Brick Wall	远古秘银砖墙	true
+341	LavaMossBlockWall	Lava Moss Brick Wall	熔岩苔藓砖墙	true
+342	ArgonMossBlockWall	Argon Moss Brick Wall	氩苔藓砖墙	true
+343	KryptonMossBlockWall	Krypton Moss Brick Wall	氪苔藓砖墙	true
+344	XenonMossBlockWall	Xenon Moss Brick Wall	氙苔藓砖墙	true
+345	VioletMossBlockWall	Neon Moss Brick Wall	氖苔藓砖墙	true
+346	RainbowMossBlockWall	Helium Moss Brick Wall	氦苔藓砖墙	true
+347	Shimmerfall	Shimmerfall Wall	微光瀑布墙	true
+348	FallenStarWall	Fallen Star Wall	坠落之星墙	true
+349	StoneUnsafe	Natural Stone Wall	天然石墙	false
+350	UnbreakableBlockWall			false
+351	FeywoodWall	Feywood Wall	仙林墙	true
+352	HallowedBrickWall	Hallowed Brick Wall	神圣砖墙	true
+353	PineTreeBlockWall	Pine Tree Wall	松树墙	true
+354	EasterBlockWall	Easter Wall	复活节墙	true
+355	GothicBrickWall	Gothic Brick Wall	哥特砖墙	true
+356	FlinxFurBlockWall	Flinx Fur Wall	小雪怪皮墙	true
+357	JellyfishBlockWall	Jellyfish Wall	水母墙	true
+358	PineWoodBlockWall	Pine Wood Wall	松木墙	true
+359	HarpyBlockWall	Harpy Wall	鹰身女妖墙	true
+360	MoonplateBlockWall	Crescent Wall	新月墙	true
+361	LibrarianBlockWall	Librarian Wall	图书管理员墙	true
+362	SpikeBlockWall	Spike Wall	尖刺墙	true
+363	OfficeBlockWall	Office Wall	办公墙	true
+364	ForbiddenBlockWall	Forbidden Wall	禁戒墙	true
+365	WaterBlockWall	Aquarium Wall	水族墙	true
+366	BoulderBlockWall	Boulder Wall	巨石墙	true

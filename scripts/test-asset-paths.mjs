@@ -16,8 +16,15 @@ test("extracted references stay inside the current workspace cache", (t) => {
   const png = join(cache, "a".repeat(64) + ".png");
   writeFileSync(png, "fixture");
   assert.equal(readArtReference(root, mod, png).toString(), "fixture");
+  assert.equal(readArtReference(root, mod, ".preview/terraria-assets-v1/" + "a".repeat(64) + ".png").toString(), "fixture");
   assert.throws(() => readArtReference(mod, mod, png));
   assert.throws(() => readArtReference(root, mod, join(cache, "preview.png")));
+  for (const path of [
+    ".preview/terraria-assets-v1/preview.png",
+    ".preview/terraria-assets-v1/subdir/Inventory_Back_93d43559.png",
+    ".preview/terraria-assets-v1/../terraria-assets-v1/Inventory_Back_93d43559.png",
+    "your_mods/Other/Inventory_Back_93d43559.png",
+  ]) assert.throws(() => readArtReference(root, mod, path), /INVALID_PATH/);
   for (const [key, names, expected] of [
     ["Images/Item_4032", ["RoastedDuck", "Roasted Duck"], "Item_4032_RoastedDuck"],
     ["Images/Projectile_1", ["WoodenArrowFriendly", "Wooden Arrow"], "Projectile_1_WoodenArrow"],
@@ -30,6 +37,9 @@ test("extracted references stay inside the current workspace cache", (t) => {
     const path = join(cache, stem + ".png");
     writeFileSync(path, "fixture");
     assert.equal(readArtReference(root, mod, path).toString(), "fixture");
+    const relative = ".preview/terraria-assets-v1/" + stem + ".png";
+    assert.equal(readArtReference(root, mod, relative).toString(), "fixture");
+    assert.equal(readArtReference(root, mod, relative.replaceAll("/", "\\")).toString(), "fixture");
   }
 });
 
@@ -87,7 +97,10 @@ for (const [name, assemblyPath, contentPath] of [
     assert.equal("page" in result, false);
     assert.deepEqual(result.items[0].names, ["Dirt Block"]);
     assert.equal(result.items[0].score, 100);
-    assert.equal(result.items[0].path, image);
+    assert.equal(result.items[0].key, "Images/Item_2");
+    assert.equal(result.items[0].source, "vanilla");
+    assert.equal("path" in result.items[0], false);
+    assert.equal("id" in result.items[0], false);
     assert.deepEqual(result.items[0].size, { width: 16, height: 16 });
   });
 }

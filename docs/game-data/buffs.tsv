@@ -1,0 +1,401 @@
+id	key	en	zh
+1	ObsidianSkin	Obsidian Skin	黑曜石皮
+2	Regeneration	Regeneration	再生
+3	Swiftness	Swiftness	敏捷
+4	Gills	Gills	鱼鳃
+5	Ironskin	Ironskin	铁皮
+6	ManaRegeneration	Mana Regeneration	魔力再生
+7	MagicPower	Magic Power	魔能
+8	Featherfall	Featherfall	羽落
+9	Spelunker	Spelunker	洞穴探险
+10	Invisibility	Invisibility	隐身
+11	Shine	Shine	光芒
+12	NightOwl	Night Owl	夜猫子
+13	Battle	Battle	战斗
+14	Thorns	Thorns	荆棘
+15	WaterWalking	Water Walking	水上漂
+16	Archery	Archery	箭术
+17	Hunter	Hunter	猎人
+18	Gravitation	Gravitation	重力
+19	ShadowOrb	Shadow Orb	暗影珠
+20	Poisoned	Poisoned	中毒
+21	PotionSickness	Potion Sickness	耐药性
+22	Darkness	Darkness	黑暗
+23	Cursed	Cursed	诅咒
+24	OnFire	On Fire!	着火了！
+25	Tipsy	Tipsy	踉跄
+26	WellFed	Well Fed	吃得好
+27	FairyBlue	Fairy	仙灵
+28	Werewolf	Werewolf	狼人
+29	Clairvoyance	Clairvoyance	灵视
+30	Bleeding	Bleeding	流血
+31	Confused	Confused	困惑
+32	Slow	Slow	缓慢
+33	Weak	Weak	虚弱
+34	Merfolk	Merfolk	人鱼
+35	Silenced	Silenced	沉默
+36	BrokenArmor	Broken Armor	破损盔甲
+37	Horrified	Horrified	惊恐
+38	TheTongue	The Tongue	狂卷之舌
+39	CursedInferno	Cursed Inferno	诅咒狱火
+40	PetBunny	Pet Bunny	宠物兔兔
+41	BabyPenguin	Baby Penguin	企鹅宝宝
+42	PetTurtle	Pet Turtle	宠物海龟
+43	PaladinsShield	Paladin's Shield	圣骑士护盾
+44	Frostburn	Frostburn	霜冻
+45	BabyEater	Baby Eater	吞噬怪宝宝
+46	Chilled	Chilled	冷冻
+47	Frozen	Frozen	冰冻
+48	Honey	Honey	蜂蜜
+49	Pygmies	Pygmies	矮人
+50	BabySkeletronHead	Baby Skeletron Head	骷髅王头宝宝
+51	BabyHornet	Baby Hornet	黄蜂宝宝
+52	TikiSpirit	Tiki Spirit	提基幽魂
+53	PetLizard	Pet Lizard	宠物蜥蜴
+54	PetParrot	Pet Parrot	宠物鹦鹉
+55	BabyTruffle	Baby Truffle	松露人宝宝
+56	PetSapling	Pet Sapling	宠物树苗
+57	Wisp	Wisp	妖灵
+58	RapidHealing	Rapid Healing	快速治疗
+59	ShadowDodge	Holy Protection	神圣防护
+60	LeafCrystal	Leaf Crystal	叶状水晶
+61	BabyDinosaur	Baby Dinosaur	恐龙宝宝
+62	IceBarrier	Ice Barrier	冰障
+63	Panic	Panic!	恐慌！
+64	BabySlime	Baby Slime	史莱姆宝宝
+65	EyeballSpring	Eyeball Spring	弹簧眼
+66	BabySnowman	Baby Snowman	雪人宝宝
+67	Burning	Burning	燃烧
+68	Suffocation	Suffocation	窒息
+69	Ichor	Ichor	灵液
+70	Venom	Acid Venom	酸性毒液
+71	WeaponImbueVenom	Weapon Imbue: Potent Venom	武器灌注：酸性毒液
+72	Midas	Midas	迈达斯
+73	WeaponImbueCursedFlames	Weapon Imbue: Cursed Flames	武器灌注：诅咒焰
+74	WeaponImbueFire	Weapon Imbue: Fire	武器灌注：火焰
+75	WeaponImbueGold	Weapon Imbue: Gold	武器灌注：金
+76	WeaponImbueIchor	Weapon Imbue: Ichor	武器灌注：灵液
+77	WeaponImbueNanites	Weapon Imbue: Nanites	武器灌注：纳米机器人
+78	WeaponImbueConfetti	Weapon Imbue: Confetti	武器灌注：彩纸
+79	WeaponImbuePoison	Weapon Imbue: Poison	武器灌注：毒药
+80	Blackout	Blackout	黑视
+81	PetSpider	Pet Spider	宠物蜘蛛
+82	Squashling	Squashling	南瓜娃娃
+83	Ravens	Ravens	乌鸦
+84	BlackCat	Black Cat	黑猫
+85	CursedSapling	Cursed Sapling	诅咒树苗
+86	WaterCandle	Water Candle	水蜡烛
+87	Campfire	Cozy Fire	温馨之火
+88	ChaosState	Chaos State	混沌状态
+89	HeartLamp	Heart Lamp	心灯
+90	Rudolph	Rudolph	鲁道夫
+91	Puppy	Puppy	小狗
+92	BabyGrinch	Baby Grinch	格林奇宝宝
+93	AmmoBox	Ammo Box	弹药箱
+94	ManaSickness	Mana Sickness	耐魔性
+95	BeetleEndurance1	Beetle Endurance	甲虫耐力
+96	BeetleEndurance2	Beetle Endurance	甲虫耐力
+97	BeetleEndurance3	Beetle Endurance	甲虫耐力
+98	BeetleMight1	Beetle Might	甲虫力量
+99	BeetleMight2	Beetle Might	甲虫力量
+100	BeetleMight3	Beetle Might	甲虫力量
+101	FairyRed	Fairy	仙灵
+102	FairyGreen	Fairy	仙灵
+103	Wet	Wet	潮湿
+104	Mining	Mining	挖矿
+105	Heartreach	Heartreach	拾心
+106	Calm	Calm	冷静
+107	Builder	Builder	建筑工
+108	Titan	Titan	泰坦
+109	Flipper	Flipper	脚蹼
+110	Summoning	Summoning	召唤
+111	Dangersense	Dangersense	危险感
+112	AmmoReservation	Ammo Reservation	弹药储备
+113	Lifeforce	Lifeforce	生命力
+114	Endurance	Endurance	耐力
+115	Rage	Rage	暴怒
+116	Inferno	Inferno	狱火
+117	Wrath	Wrath	怒气
+118	Minecart	Minecart	矿车
+119	Lovestruck	Lovestruck	热恋
+120	Stinky	Stinky	恶臭
+121	Fishing	Fishing	钓鱼
+122	Sonar	Sonar	声呐
+123	Crate	Crate	宝匣
+124	Warmth	Warmth	温暖
+125	HornetMinion	Hornet	黄蜂
+126	ImpMinion	Imp	小鬼
+127	ZephyrFish	Zephyr Fish	和风鱼
+128	BunnyMount	Bunny Mount	兔兔坐骑
+129	PigronMount	Pigron Mount	猪龙坐骑
+130	SlimeMount	Slime Mount	史莱姆坐骑
+131	TurtleMount	Turtle Mount	海龟坐骑
+132	BeeMount	Bee Mount	蜜蜂坐骑
+133	SpiderMinion	Spider	蜘蛛
+134	TwinEyesMinion	Twins	双子魔眼
+135	PirateMinion	Pirate	海盗
+136	MiniMinotaur	Faun	福恩
+137	Slimed	Slime	黏液
+138	MinecartLegacyUnused		
+139	SharknadoMinion	Sharknado	鲨鱼旋风
+140	UFOMinion	UFO	UFO
+141	UFOMount	UFO Mount	UFO坐骑
+142	DrillMount	Drill Mount	钻头坐骑
+143	ScutlixMount	Scutlix Mount	鳞甲怪坐骑
+144	Electrified	Electrified	带电
+145	MoonLeech	Moon Bite	月噬
+146	Sunflower	Happy!	快乐！
+147	MonsterBanner	Banner	旗帜
+148	Rabies	Feral Bite	野性咬噬
+149	Webbed	Webbed	被网住
+150	Bewitched	Bewitched	着魔
+151	SoulDrain	Life Drain	夺命杖
+152	MagicLantern	Magic Lantern	魔法灯笼
+153	ShadowFlame	Shadowflame	暗影焰
+154	BabyFaceMonster	Baby Face Monster	脸怪宝宝
+155	CrimsonHeart	Crimson Heart	猩红之心
+156	Stoned	Stoned	石化
+157	PeaceCandle	Peace Candle	和平蜡烛
+158	StarInBottle	Star in a Bottle	星星瓶
+159	Sharpened	Sharpened	锋利
+160	Dazed	Dazed	眩晕
+161	DeadlySphere	Deadly Sphere	致命球
+162	UnicornMount	Unicorn Mount	独角兽坐骑
+163	Obstructed	Obstructed	遮挡
+164	VortexDebuff	Distorted	扭曲
+165	DryadsWard	Dryad's Blessing	树妖祝福
+166	MinecartMech	Minecart	矿车
+167	MinecartMechLegacyUnused		
+168	CuteFishronMount	Cute Fishron Mount	可爱猪龙鱼坐骑
+169	BoneJavelin	Penetrated	穿透
+170	SolarShield1	Solar Blaze	日耀烈焰
+171	SolarShield2	Solar Blaze	日耀烈焰
+172	SolarShield3	Solar Blaze	日耀烈焰
+173	NebulaUpLife1	Life Nebula	生命星云
+174	NebulaUpLife2	Life Nebula	生命星云
+175	NebulaUpLife3	Life Nebula	生命星云
+176	NebulaUpMana1	Mana Nebula	魔力星云
+177	NebulaUpMana2	Mana Nebula	魔力星云
+178	NebulaUpMana3	Mana Nebula	魔力星云
+179	NebulaUpDmg1	Damage Nebula	伤害星云
+180	NebulaUpDmg2	Damage Nebula	伤害星云
+181	NebulaUpDmg3	Damage Nebula	伤害星云
+182	StardustMinion	Stardust Cell	星尘细胞
+183	StardustMinionBleed	Celled	细胞附着
+184	MinecartWood	Minecart	矿车
+185	MinecartWoodLegacyUnused		
+186	DryadsWardDebuff	Dryad's Bane	树妖祸害
+187	StardustGuardianMinion	Stardust Guardian	星尘守卫
+188	StardustDragonMinion	Stardust Dragon	星尘之龙
+189	Daybreak	Daybroken	破晓
+190	SuspiciousTentacle	Suspicious Looking Eye	可疑眼球
+191	CompanionCube	Companion Cube	同伴方块
+192	SugarRush	Sugar Rush	糖果冲刺
+193	BasiliskMount	Basilisk Mount	蛇蜥怪坐骑
+194	WindPushed	Mighty Wind	强风
+195	WitheredArmor	Withered Armor	枯萎盔甲
+196	WitheredWeapon	Withered Weapon	枯萎武器
+197	OgreSpit	Oozed	分泌物
+198	ParryDamageBuff	Striking Moment	惊人一刻
+199	NoBuilding	Creative Shock	创意震撼
+200	PetDD2Gato	Propeller Gato	飞翔Gato
+201	PetDD2Ghost	Flickerwick	闪烁灯芯
+202	PetDD2Dragon	Hoardagron	Hoardagron
+203	BetsysCurse	Betsy's Curse	双足翼龙诅咒
+204	Oiled	Oiled	涂油
+205	BallistaPanic	Ballista Panic!	弩车恐慌！
+206	WellFed2	Plenty Satisfied	很满意
+207	WellFed3	Exquisitely Stuffed	酒足饭饱
+208	DesertMinecart	Minecart	矿车
+209	DesertMinecartLegacyUnused		
+210	FishMinecart	Minecart	矿车
+211	FishMinecartLegacyUnused		
+212	GolfCartMount	Golf Cart	高尔夫球车
+213	BatOfLight	Sanguine Bat	血红蝙蝠
+214	VampireFrog	Vampire Frog	吸血鬼青蛙
+215	CatBast	The Bast Defense	巴斯特防御
+216	BabyBird	Baby Finch	雀宝宝
+217	UpbeatStar	Estee	埃斯蒂
+218	SugarGlider	Sugar Glider	蜜袋鼯
+219	SharkPup	Shark Pup	小鲨鱼
+220	BeeMinecart	Minecart	矿车
+221	BeeMinecartLegacyUnused		
+222	LadybugMinecart	Minecart	矿车
+223	LadybugMinecartLegacyUnused		
+224	PigronMinecart	Minecart	矿车
+225	PigronMinecartLegacyUnused		
+226	SunflowerMinecart	Minecart	矿车
+227	SunflowerMinecartLegacyUnused		
+228	HellMinecart	Minecart	矿车
+229	HellMinecartLegacyUnused		
+230	WitchBroom	Witch's Broom	女巫扫帚
+231	ShroomMinecart	Minecart	矿车
+232	ShroomMinecartLegacyUnused		
+233	AmethystMinecart	Minecart	矿车
+234	AmethystMinecartLegacyUnused		
+235	TopazMinecart	Minecart	矿车
+236	TopazMinecartLegacyUnused		
+237	SapphireMinecart	Minecart	矿车
+238	SapphireMinecartLegacyUnused		
+239	EmeraldMinecart	Minecart	矿车
+240	EmeraldMinecartLegacyUnused		
+241	RubyMinecart	Minecart	矿车
+242	RubyMinecartLegacyUnused		
+243	DiamondMinecart	Minecart	矿车
+244	DiamondMinecartLegacyUnused		
+245	AmberMinecart	Minecart	矿车
+246	AmberMinecartLegacyUnused		
+247	BeetleMinecart	Minecart	矿车
+248	BeetleMinecartLegacyUnused		
+249	MeowmereMinecart	Minecart	矿车
+250	MeowmereMinecartLegacyUnused		
+251	PartyMinecart	Minecart	矿车
+252	PartyMinecartLegacyUnused		
+253	PirateMinecart	Minecart	矿车
+254	PirateMinecartLegacyUnused		
+255	SteampunkMinecart	Minecart	矿车
+256	SteampunkMinecartLegacyUnused		
+257	Lucky	Lucky	幸运
+258	LilHarpy	Lil' Harpy	小鸟妖
+259	FennecFox	Fennec Fox	耳廓狐
+260	GlitteryButterfly	Glittery Butterfly	闪光蝴蝶
+261	BabyImp	Baby Imp	小鬼宝宝
+262	BabyRedPanda	Baby Red Panda	小熊猫宝宝
+263	StormTiger	Desert Tiger	沙漠虎
+264	Plantero	Plantero	微型世纪之花
+265	Flamingo	Flamingo	火烈鸟
+266	DynamiteKitten	Dynamite Kitten	雷管小猫
+267	BabyWerewolf	Baby Werewolf	狼人宝宝
+268	ShadowMimic	Shadow Mimic	暗影宝箱怪
+269	CoffinMinecart	Minecart	矿车
+270	CoffinMinecartLegacyUnused		
+271	Smolstar	Enchanted Daggers	附魔飞刀
+272	DiggingMoleMinecart	Digging Molecart	挖掘鼹鼠矿车
+273	DiggingMoleMinecartLegacyUnused		
+274	VoltBunny	Volt Bunny	伏特兔
+275	PaintedHorseMount	Painted Horse Mount	花马坐骑
+276	MajesticHorseMount	Majestic Horse Mount	骏马坐骑
+277	DarkHorseMount	Dark Horse Mount	黑马坐骑
+278	PogoStickMount	Pogo Stick Mount	蹦蹦跷坐骑
+279	PirateShipMount	Pirate Ship Mount	海盗船坐骑
+280	SpookyWoodMount	Tree Mount	阴森树坐骑
+281	SantankMount	Santank Mount	圣诞老人坦克坐骑
+282	WallOfFleshGoatMount	Goat Mount	山羊坐骑
+283	DarkMageBookMount	Book Mount	书坐骑
+284	KingSlimePet	Slime Prince	史莱姆王子
+285	EyeOfCthulhuPet	Suspicious Eye	可疑眼睛
+286	EaterOfWorldsPet	Eater of Worms	蠕虫吞噬怪
+287	BrainOfCthulhuPet	Spider Brain	蜘蛛脑
+288	SkeletronPet	Skeletron Jr.	小骷髅王
+289	QueenBeePet	Honey Bee	宝贝蜜蜂
+290	DestroyerPet	Destroyer-Lite	微型毁灭者
+291	TwinsPet	Rez and Spaz	激光眼和魔焰眼
+292	SkeletronPrimePet	Mini Prime	小机械骷髅王
+293	PlanteraPet	Plantera Seedling	世纪之花幼苗
+294	GolemPet	Toy Golem	玩具石巨人
+295	DukeFishronPet	Tiny Fishron	小猪龙鱼
+296	LunaticCultistPet	Phantasmal Dragon	小幻影龙
+297	MoonLordPet	Moonling	月精灵
+298	FairyQueenPet	Fairy Princess	仙灵公主
+299	PumpkingPet	Jack O' Lantern	杰克南瓜灯
+300	EverscreamPet	Everscream Sapling	常绿尖叫怪树苗
+301	IceQueenPet	Ice Queen	冰雪女王
+302	MartianPet	Alien Skater	异星滑板小子
+303	DD2OgrePet	Baby Ogre	食人魔宝宝
+304	DD2BetsyPet	Itsy Betsy	小双足翼龙
+305	LavaSharkMount	Lava Shark Mount	熔岩鲨坐骑
+306	TitaniumStorm	Titanium Barrier	钛金屏障
+307	BlandWhipEnemyDebuff		
+308	SwordWhipPlayerBuff	Durendal's Blessing	迪朗达尔祝福
+309	SwordWhipNPCDebuff		
+310	ScytheWhipEnemyDebuff		
+311	ScytheWhipPlayerBuff	Harvest Time	收割时刻
+312	CoolWhipPlayerBuff	A Nice Buff	一种不错的增益
+313	FlameWhipEnemyDebuff		
+314	ThornWhipPlayerBuff	Jungle's Fury	丛林之怒
+315	ThornWhipNPCDebuff		
+316	RainbowWhipNPCDebuff		
+317	QueenSlimePet	Slime Princess	史莱姆公主
+318	QueenSlimeMount	Winged Slime Mount	羽翼史莱姆坐骑
+319	MaceWhipNPCDebuff		
+320	GelBalloonBuff	Sparkle Slime	闪耀史莱姆
+321	BrainOfConfusionBuff	Cerebral Mindtrick	控脑术
+322	EmpressBlade	Terraprisma	泰拉棱镜
+323	OnFire3	Hellfire	狱炎
+324	Frostburn2	Frostbite	冻伤
+325	FlinxMinion	Flinx	小雪怪
+326	BoneWhipNPCDebuff		
+327	BerniePet	Bernie	伯尼
+328	GlommerPet	Glommer	咕噜咪
+329	DeerclopsPet	Tiny Deerclops	小独眼巨鹿
+330	PigPet	Pig	猪
+331	ChesterPet	Chester	切斯特
+332	NeutralHunger	Peckish	稍饿
+333	Hunger	Hungry	饥饿
+334	Starving	Starving	极饿
+335	AbigailMinion	Abigail	阿比盖尔
+336	HeartyMeal	Hearty Meal	丰盛大餐
+337	TentacleSpike		
+338	FartMinecart	Fart Kart	臭屁卡丁车
+339	FartMinecartLegacyUnused		
+340	CoolWhipNPCDebuff		
+341	DualSlimePet	Slime Royals	皇家史莱姆
+342	WolfMount	Blessing of the Moon	月亮祝福
+343	BiomeSight	Biome Sight	生物群系视觉
+344	BloodButcherer	Blood Butchered	血腥屠宰
+345	JunimoPet	Junimo	祝尼魔
+346	TerraFartMinecart	Terra Fart Kart	泰拉臭屁卡丁车
+347	TerraFartMinecartLegacyUnused		
+348	WarTable	Strategist	战略家
+349	BlueChickenPet	Blue Chicken	蓝鸡
+350	ShadowCandle	Shadow Candle	暗影蜡烛
+351	Spiffo	Spiffo	Spiffo
+352	CavelingGardener	Caveling Gardener	洞穴园丁
+353	Shimmer	Shimmering	微光闪烁
+354	DirtiestBlock	The Dirtiest Block	最土的块
+355	DeadCellsMushroomBoiMinion	Mushroom Boi!	蘑菇小伙伴！
+356	DeadCellsSwarmBiter	Swarm Biter	虫群啃噬者
+357	CobWhipNPCDebuff		
+358	CorruptWhipNPCDebuff		
+359	CrimsonWhipNPCDebuff		
+360	MeteorWhipNPCDebuff		
+361	FlowerWhipNPCDebuff		
+362	EelWhipNPCDebuff		
+363	ConstellationWhipNPCDebuff		
+364	MoonLordWhipNPCDebuff		
+365	CobWhipPlayerBuff	Whip Spider	鞭蜘蛛
+366	DeadCellsPotionStation	Alchemic Enhancement	炼金强化
+367	FlowerWhipNPCDebuffProc		
+368	MoonLordWhipNPCDebuffProc		
+369	MeteorWhipNPCDebuffProc		
+370	VelociraptorMount	Instinct of the Raptor	猛禽本能
+371	Pufferfish	Pufferfish	河豚
+372	AxeFairyPet	Cenaxe	塞纳克斯
+373	BoulderPet	Friendly Boulder	友好巨石
+374	RatMount	Nature of the Rat	大鼠本性
+375	Hemorrhage	Hemorrhage	出血
+376	TorchGodPotion	Torch Blessing	火把祝福
+377	BatMount	Curse of the Bat	蝙蝠诅咒
+378	RollerSkatesMount	Blue Roller Skates	蓝溜冰鞋
+379	RollerSkatesGreenMount	Green Roller Skates	绿溜冰鞋
+380	RollerSkatesWhiteMount	Classic Roller Skates	经典溜冰鞋
+381	RollerSkatesPinkMount	Party Roller Skates	派对溜冰鞋
+382	RainbowBoulderPet	Friendly Rainbow Boulder	友好彩虹巨石
+383	Kite	High Spirits	腾灵
+384	PixieMount	Form of the Fae	法埃的形态
+385	PalworldMinionCattiva	Cattiva	捣蛋猫
+386	PalworldMinionFoxsparks	Foxparks	火绒狐
+387	PalworldPetChillet	Chillet	疾旋鼬
+388	PalworldPetChilletIgnis	Chillet Ignis	疾旋火鼬
+389	PalworldMinionTrustyCattiva	Trusty Cattiva	可靠的捣蛋猫
+390	PalworldMinionTrustyFoxsparks	Trusty Foxparks	可靠的火绒狐
+391	PalworldMountTrustyChillet	Trusty Chillet	可靠的疾旋鼬
+392	PalworldMountTrustyChilletIgnis	Trusty Chillet Ignis	可靠的疾旋火鼬
+393	ClayPotMinion	Clay Bud	黏土蓓蕾
+394	ForbiddenMinion	Forbidden Ruin	禁戒遗迹
+395	PotentAcid	Potent Acid	烈性酸液
+396	ManaHeat	Mana Surge	魔力涌动
+397	ChlorophyteSpore	Spored	孢子侵染
+398	AcceleratePoisons	Accelerated Afflictions	加速负面效果
+399	BlueLightning	Zapped	电击
+400	RedLightning	Zapped	电击

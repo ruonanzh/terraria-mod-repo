@@ -1,0 +1,46 @@
+{
+  "game": "v1.4.6.2",
+  "build": "27049944",
+  "tables": {
+    "items": {
+      "rows": 6195,
+      "sha256": "ab5ace9998498e37901bc3c96fb336cfc9c68e0a8064bc413878e6940ccfcdd2"
+    },
+    "npcs": {
+      "rows": 696,
+      "sha256": "b7c7ac0415b894f96f0759ba8c418181cf4069c385b63a0a7d7cee98089b2c69"
+    },
+    "projectiles": {
+      "rows": 1136,
+      "sha256": "575b8f96b1d7a871b298be6f162597538be5b6869447d73604cd3fc8d853ef5d"
+    },
+    "equipment": {
+      "rows": 1227,
+      "sha256": "360c7d4377e66a5ece44ac110733667184fa010f36abe0448dc040e1210a5e11"
+    },
+    "buffs": {
+      "rows": 400,
+      "sha256": "5f02380e83dfe644d8a38f9b908472d2ee7fff5c8e02c02b83ffdb33c7db1acc"
+    },
+    "tiles": {
+      "rows": 754,
+      "sha256": "d0534d2d1bb043d57d1f2ae14a9f82c2ddb933cc538c3649d437c14708cb4307"
+    },
+    "walls": {
+      "rows": 366,
+      "sha256": "3f704f20cc76644642c627357e0c17c8d516af3f7d2ac8b03aed2236eaeb2cca"
+    },
+    "asset-frames": {
+      "rows": 2278,
+      "sha256": "61c9c424e3ef4a01a83da795c84189c35df0ee0beff61452ae8138662abbd6a8"
+    },
+    "asset-links": {
+      "rows": 236,
+      "sha256": "a9f6de1c16f8f3c940d11bf249ecf28067bfc27f96b80fb421c17f81dbcfc8d9"
+    },
+    "asset-groups": {
+      "rows": 195,
+      "sha256": "25d39cd44cad7300442b6d4674f8339cd54f36e9bce565f37d44f0d546abef09"
+    }
+  }
+}
