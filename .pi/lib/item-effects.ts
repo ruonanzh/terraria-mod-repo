@@ -7,6 +7,7 @@ export function itemEffects(
   frames: number,
   strength = 0.65,
   block?: number,
+  fixedCanvas = false,
 ): { frames: PngImage[]; issues: string[] } {
   if (!["pulse", "glow", "shine", "twinkle"].includes(animation))
     throw Error("INVALID_ANIMATION: Choose pulse, glow, shine or twinkle.");
@@ -73,10 +74,15 @@ export function itemEffects(
     pulse ? Math.max(1, Math.round(size * strength * 0.12)) : 0;
   const dx = growth(w),
     dy = growth(h);
-  const px =
-    Math.max(0, dx - Math.floor(Math.min(left, width - right) / b)) * b;
-  const py =
-    Math.max(0, dy - Math.floor(Math.min(top, height - bottom) / b)) * b;
+  let px = Math.max(0, dx - Math.floor(Math.min(left, width - right) / b)) * b;
+  let py = Math.max(0, dy - Math.floor(Math.min(top, height - bottom) / b)) * b;
+  // A replacement cannot grow into a neighboring frame. Pulse inward when
+  // the available margins cannot accommodate the full outward motion.
+  const inward = fixedCanvas && (px > 0 || py > 0);
+  if (inward) px = py = 0;
+  // Leave at least one logical cell on each axis, including tiny icons.
+  const offsetX = inward ? -Math.min(dx, Math.floor((w - 1) / 2)) : dx;
+  const offsetY = inward ? -Math.min(dy, Math.floor((h - 1) / 2)) : dy;
   const fw = width + 2 * px,
     fh = height + 2 * py;
   if (fw * fh * frames > MAX_IMAGE_PIXELS) throw limit();
@@ -92,8 +98,8 @@ export function itemEffects(
     const frame = pulse
       ? newImage(fw, fh)
       : { width, height, rgba: Buffer.from(rgba) };
-    const gx = Math.round(dx * wave),
-      gy = Math.round(dy * wave);
+    const gx = Math.round(offsetX * wave),
+      gy = Math.round(offsetY * wave);
     // Stretch the visible bounds equally on both sides. Sample logical cell centers.
     for (let y = -gy; y < h + gy; y++)
       for (let x = -gx; x < w + gx; x++) {

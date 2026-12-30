@@ -64,14 +64,19 @@ export function validateItemPreview(
 export async function itemCardScenes(
   workspace: string,
   mod: string,
-  p: ArtParams,
+  p: Pick<ArtParams, "type" | "itemPreview">,
   original: Buffer | PngImage,
   finished: Buffer | PngImage,
   signal?: AbortSignal,
   table?: Table,
 ) {
   if (!p.itemPreview && !(table && p.type === "item_sheet")) return;
-  const stage = await loadItemStage(workspace, mod, signal);
+  const stage = await loadItemStage(
+    workspace,
+    mod,
+    signal,
+    table?.template === "food" ? "food" : undefined,
+  );
   signal?.throwIfAborted();
   if (!stage) return null;
   try {

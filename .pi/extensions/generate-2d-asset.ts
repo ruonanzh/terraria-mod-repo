@@ -19,7 +19,7 @@ export default function register(pi: ExtensionAPI) {
     name: "generate_2d_asset",
     label: "Generate Terraria artwork",
     description:
-      "Generate an image or video with Ark after paid confirmation. Finish a saved job offline or resume a submitted video. Returns file paths and task information.",
+      "Generate an image or video with Ark after paid confirmation. Finish a saved job offline or resume a submitted video. Returns file paths and task information. Use preview_2d_asset to inspect the finished artwork or create an Art Card.",
     promptSnippet:
       "Generate Terraria images and videos or finish saved artwork.",
     promptGuidelines: [
@@ -33,12 +33,6 @@ export default function register(pi: ExtensionAPI) {
         Type.Literal("resume"),
       ]),
       type: Type.Union([Type.Literal("image"), Type.Literal("video")]),
-      preview: Type.Optional(
-        Type.Literal("item", {
-          description:
-            "Set item to generate an HTML Art Card for an inventory icon.",
-        }),
-      ),
       prompt: Type.Optional(
         Type.String({
           description:

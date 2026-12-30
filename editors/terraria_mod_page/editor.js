@@ -33,6 +33,7 @@ let savedSinceLoad = false;
 let selectedId = null;
 let lastRange = null;
 let seq = 0;
+let currentStatus = () => translate("Loading page…");
 const waiting = new Map();
 
 function post(message) {
@@ -56,7 +57,37 @@ function settle(requestId, value) {
 }
 
 function say(text) {
-  state.textContent = text;
+  currentStatus = typeof text === "function" ? text : () => translate(text);
+  state.textContent = currentStatus();
+}
+
+function applyLanguage(locale) {
+  language = ["zh-CN", "zh-TW"].includes(locale) ? locale : "en-US";
+  document.documentElement.lang = language;
+  document.title = translate("Terraria mod page");
+  for (const button of document.querySelectorAll("body > :is(#bar,#prompt) [data-label], #toolbar [data-label]")) {
+    button.dataset.original ??= button.textContent;
+    button.textContent = translate(button.dataset.original);
+  }
+  promptLabel.textContent = translate(pending?.kind === "replace" ? "Replace with" : "Comment text");
+  saveButton.title = writable ? "" : translate("Files outside the mod are read-only.");
+  state.textContent = currentStatus();
+  translateCard();
+  updateBar();
+}
+
+// Only translate renderer labels. Keep the title, custom actions and player input intact.
+function translateCard() {
+  const card = page.querySelector(":scope > .art-card");
+  if (!card) return;
+  const labels = card.matches(".comparison") ? "[data-label]" : "h2, th, p, label";
+  for (const node of card.querySelectorAll(labels)) {
+    if (node.querySelector("mark")) continue;
+    const text = Array.from(node.childNodes).find(child => child.nodeType === Node.TEXT_NODE && child.nodeValue.trim());
+    if (!text) continue;
+    node.dataset.original ??= text.nodeValue;
+    text.nodeValue = translate(node.dataset.original);
+  }
 }
 
 /** Reload from disk. Discard unsent comments by convention. */
@@ -104,6 +135,20 @@ function renderPage(content) {
   page.replaceChildren();
   doc.head.querySelectorAll("style").forEach((element) => page.append(element.cloneNode(true)));
   Array.from(doc.body.childNodes).forEach((node) => page.append(node.cloneNode(true)));
+  if (!doc.body.classList.contains("art-document")) return;
+  const frames = page.querySelector(".comparison .frames");
+  if (frames) {
+    for (const [step, title] of [[-1, "Previous frame"], [1, "Next frame"]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.step = step;
+      button.dataset.label = "";
+      button.textContent = title;
+      if (step < 0) frames.prepend(button);
+      else frames.append(button);
+    }
+  }
+  translateCard();
 }
 
 /* ---------- Form controls ---------- */
@@ -112,6 +157,7 @@ function renderPage(content) {
 function readControls() {
   const values = {};
   page.querySelectorAll("input[name], select[name], textarea[name]").forEach((element) => {
+    if (element.closest("[data-preview-only]")) return;
     const name = element.getAttribute("name");
     if (!name) return;
     if (element.type === "checkbox" || element.type === "radio") {
@@ -127,6 +173,7 @@ function readControls() {
 function applyControls(values) {
   if (!values) return;
   page.querySelectorAll("input[name], select[name], textarea[name]").forEach((element) => {
+    if (element.closest("[data-preview-only]")) return;
     const name = element.getAttribute("name");
     if (!name || !(name in values)) return;
     const saved = values[name];
@@ -237,7 +284,7 @@ function paintComments() {
 }
 
 function updateBar() {
-  count.textContent = comments.length === 0 ? "" : `${comments.length} ${comments.length === 1 ? "comment" : "comments"}`;
+  count.textContent = comments.length === 0 ? "" : `${comments.length} ${translate(comments.length === 1 ? "comment" : "comments")}`;
   // Keep the button enabled for empty feedback unless the file is read-only.
   saveButton.disabled = !writable;
   removeButton.hidden = selectedId === null;
@@ -363,7 +410,7 @@ function askForText(kind) {
   if (!lastRange) return;
   pending = { kind, quote: lastRange.toString(), occurrence: occurrenceFor(lastRange) };
   if (!pending.quote) return;
-  promptLabel.textContent = kind === "replace" ? "Replace with" : "Comment text";
+  promptLabel.textContent = translate(kind === "replace" ? "Replace with" : "Comment text");
   promptText.value = "";
   promptForm.hidden = false;
   promptText.focus();
@@ -396,17 +443,36 @@ document.addEventListener("selectionchange", () => {
   showToolbar();
 });
 
-page.addEventListener("change", () => {
+page.addEventListener("change", (event) => {
+  if (event.target.closest("[data-preview-only]")) {
+    if (event.target.name === "action") {
+      const play = page.querySelector(".comparison [name=pose][value=play]");
+      if (play) play.checked = true;
+    }
+    return;
+  }
   updateBar();
   if (comments.length === 0) say("Options changed. Click Send to agent to share them.");
 });
 
 page.addEventListener("click", (event) => {
+  const step = event.target.closest(".comparison button[data-step]");
+  if (step) {
+    const card = step.closest(".comparison");
+    const current = Number(getComputedStyle(card).getPropertyValue("--cell"));
+    const frames = card.querySelectorAll(".frames input");
+    const frame = frames[(current + Number(step.dataset.step) + frames.length) % frames.length];
+    if (frame) {
+      frame.checked = true;
+      frame.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    return;
+  }
   const mark = event.target.closest?.("mark[data-comment]");
   selectedId = mark ? mark.dataset.comment : null;
   if (selectedId) {
     const found = comments.find((item) => item.id === selectedId);
-    say(found ? `${{ comment: "Comment", delete: "Delete", replace: "Replace" }[found.kind] ?? found.kind}: ${found.text || found.quote}` : "");
+    say(() => found ? `${translate({ comment: "Comment", delete: "Delete", replace: "Replace" }[found.kind] ?? found.kind)}: ${found.text || found.quote}` : "");
   }
   updateBar();
 });
@@ -471,12 +537,13 @@ window.addEventListener("message", (event) => {
     writable = data.writable === true;
     pagePath = typeof data.file?.path === "string" ? data.file.path : "";
     setTheme(data);
-    if (!writable) saveButton.title = "Files outside the mod are read-only.";
+    applyLanguage(data.language);
     post({ type: "editor:readFile", requestId: `r${++seq}` });
     return;
   }
   if (data.type === "editor:theme") {
     setTheme(data);
+    if (data.language && language !== data.language) applyLanguage(data.language);
     return;
   }
   if (data.type === "editor:fileContent") {
@@ -497,7 +564,7 @@ window.addEventListener("message", (event) => {
     paintComments();
     if (reload) {
       const head = reload === "changed" ? "Page updated" : "Page reloaded";
-      say(dropped ? `${head}. Unsent comments were discarded.` : `${head}. You have the latest version.`);
+      say(() => translate(head) + translate(dropped ? ". Unsent comments were discarded." : ". You have the latest version."));
     } else {
       say(comments.length ? "Showing previous comments." : "Select text to add a comment.");
     }

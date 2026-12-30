@@ -16,6 +16,18 @@ import {
   useArkImageCredential,
 } from "./fixtures/ark-image.mjs";
 
+async function previewTool(ctx) {
+  const { default: register } =
+    await import("../.pi/extensions/preview-2d-asset.ts");
+  let api;
+  register({
+    registerTool(tool) {
+      api = tool;
+    },
+  });
+  return (input) => api.execute("card", input, undefined, undefined, ctx);
+}
+
 async function fixture(t, toolName) {
   const cwd = mkdtempSync(join(tmpdir(), "split-art-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
@@ -61,53 +73,78 @@ async function fixture(t, toolName) {
 }
 
 for (const action of ["recolor", "animate"]) {
-  test(action + " writes one PNG and only the requested card", async (t) => {
-    const { cwd, file, reference, run, bytes } = await fixture(t, "process");
-    const options =
-      action === "recolor"
-        ? { mode: "hue", targetColor: "#9933FF" }
-        : { animation: "twinkle", frames: 6, duration: 1 };
-    const request = {
-      action,
-      source: reference,
-      out: file("star.png"),
-      ...options,
-    };
-    const plain = await run(request);
-    assert.equal(plain.content.length, 1);
-    assert.equal(plain.details.card, undefined);
-    assert.equal(plain.details.preview, undefined);
-    assert.match(plain.content[0].text, /^PASS\nPNG: .*star\.png/);
-    assert.deepEqual(readdirSync(join(cwd, file(""))).sort(), [
-      "ref.png",
-      "star.png",
-    ]);
-    const item = await run({ ...request, preview: "item" });
-    const png = item.details.output ?? item.details.path;
-    assert.notEqual(png, request.out);
-    assert.deepEqual(bytes(png), bytes(request.out));
-    assert.equal(item.details.card, png.replace(/\.png$/, ".modpage.html"));
-    assert.equal(item.content.length, 1);
-    assert.ok(
-      item.content[0].text.includes("[Art Card](" + item.details.card + ")"),
-    );
-    assert.ok(item.content[0].text.includes("[Finished PNG](" + png + ")"));
-    assert.doesNotMatch(
-      item.content[0].text,
-      /Send |Show |preview\.png|comparison\.png/,
-    );
-    const html = bytes(item.details.card).toString();
-    assert.ok(html.includes(bytes(png).toString("base64")));
-    if (action === "animate") {
-      assert.match(item.content[0].text, /Frames: 6\nTicks per frame: 10/);
-      assert.match(html, /loop/);
-    }
-    assert.equal(readdirSync(join(cwd, file(""))).length, 4);
-  });
+  test(
+    action + " writes a PNG and preview creates a separate card",
+    async (t) => {
+      const { cwd, ctx, file, reference, run, bytes } = await fixture(
+        t,
+        "process",
+      );
+      const options =
+        action === "recolor"
+          ? { mode: "hue", targetColor: "#9933FF" }
+          : { animation: "twinkle", frames: 6, duration: 1 };
+      const request = {
+        action,
+        source: reference,
+        out: file("star.png"),
+        ...options,
+      };
+      const plain = await run(request);
+      assert.equal(plain.content.length, 1);
+      assert.equal(plain.details.card, undefined);
+      assert.equal(plain.details.preview, undefined);
+      assert.match(plain.content[0].text, /^PASS\nPNG: .*star\.png/);
+      assert.deepEqual(readdirSync(join(cwd, file(""))).sort(), [
+        "ref.png",
+        "star.png",
+      ]);
+      const second = await run(request);
+      const png = second.details.output ?? second.details.path;
+      assert.equal(second.details.card, undefined);
+      const inspect = await previewTool(ctx);
+      const item = await inspect(
+        action === "recolor"
+          ? { type: "item", source: png }
+          : { type: "animated_item", source: png, frames: 6, duration: 1 },
+      );
+      assert.notEqual(png, request.out);
+      assert.deepEqual(bytes(png), bytes(request.out));
+      assert.equal(item.details.card, png.replace(/\.png$/, ".modpage.html"));
+      assert.deepEqual(
+        item.content.map((x) => x.type),
+        ["text", "image", "text"],
+      );
+      assert.ok(
+        item.content[2].text.includes("[Art Card](" + item.details.card + ")"),
+      );
+      assert.ok(item.content[2].text.includes("[Finished PNG](" + png + ")"));
+      assert.doesNotMatch(
+        item.content[0].text,
+        /Send |Show |preview\.png|comparison\.png/,
+      );
+      const html = bytes(item.details.card).toString();
+      assert.ok(html.includes(bytes(png).toString("base64")));
+      if (action === "animate") {
+        assert.match(second.content[0].text, /Frames: 6\nTicks per frame: 10/);
+        assert.match(item.content[0].text, /Frames: 6/);
+        assert.match(html, /FPS/);
+      }
+      assert.equal(readdirSync(join(cwd, file(""))).length, 4);
+    },
+  );
 }
 
 test("an existing card stays intact and a packaged PNG keeps its card outside the package", async (t) => {
-  const { cwd, file, reference, call, bytes } = await fixture(t, "process");
+  const { cwd, ctx, file, reference, call, bytes } = await fixture(
+    t,
+    "process",
+  );
+  mkdirSync(join(cwd, "tools"));
+  writeFileSync(
+    join(cwd, "tools/find-game-asset-worker.ts"),
+    'import {parentPort} from "node:worker_threads"; parentPort.postMessage({});',
+  );
   const target = "your_mods/Star/pack/Content/Images/Item_75.png";
   const previous = file("Item_75.modpage.html");
   writeFileSync(join(cwd, previous), "prior card");
@@ -117,9 +154,11 @@ test("an existing card stays intact and a packaged PNG keeps its card outside th
     out: target,
     mode: "hue",
     targetColor: "#6789ab",
-    preview: "item",
   };
-  const result = await call(params);
+  const png = await call(params);
+  assert.equal(png.path, target);
+  const inspect = await previewTool(ctx);
+  const { details: result } = await inspect({ type: "item", source: target });
   assert.equal(result.path, target);
   assert.equal(bytes(previous).toString(), "prior card");
   assert.match(result.card, /\.preview\/Item_75_[\da-f-]{36}\.modpage\.html$/);
@@ -130,22 +169,25 @@ test("an existing card stays intact and a packaged PNG keeps its card outside th
 });
 
 test("preview publishes only the card and links the existing PNG", async (t) => {
-  const { cwd, ctx, file, run, bytes, png } = await fixture(t, "process");
+  const { cwd, ctx, file, run, bytes, png } = await fixture(t, "preview");
   t.mock.method(globalThis, "fetch", () => assert.fail("network"));
   const source = "your_mods/Star/src/Star/Red (A)#1.png";
   const original = png(22, 30);
   mkdirSync(join(cwd, "your_mods/Star/src/Star"), { recursive: true });
   writeFileSync(join(cwd, source), original);
-  const input = { action: "preview", source, preview: "item" };
+  const input = { type: "item", source };
   const { details, content } = await run(input);
   assert.equal(details.path, source);
   assert.equal(details.card, file("Red (A)#1.modpage.html"));
-  assert.deepEqual(content, [
-    {
-      type: "text",
-      text: "PASS\n[Art Card](your_mods/Star/.preview/Red%20%28A%29%231.modpage.html)\n\n[Finished PNG](your_mods/Star/src/Star/Red%20%28A%29%231.png)",
-    },
-  ]);
+  assert.deepEqual(
+    content.map((x) => x.type),
+    ["text", "image", "text"],
+  );
+  assert.match(content[0].text, /^PASS/);
+  assert.equal(
+    content[2].text,
+    "[Art Card](your_mods/Star/.preview/Red%20%28A%29%231.modpage.html)\n\n[Finished PNG](your_mods/Star/src/Star/Red%20%28A%29%231.png)",
+  );
   const html = bytes(details.card).toString();
   assert.ok(html.includes(original.toString("base64")));
   assert.doesNotMatch(html, />Original</);
@@ -172,12 +214,9 @@ test("preview publishes only the card and links the existing PNG", async (t) => 
     run({ ...input, source: "your_mods/Other/icon.png" }),
     /INVALID_PATH/,
   );
-  await assert.rejects(
-    run({ ...input, preview: undefined }),
-    /INVALID_PREVIEW/,
-  );
+  const { run: processPNG } = await fixture(t, "process");
   for (const action of ["recolor", "animate"])
-    await assert.rejects(run({ action, source }), /INVALID_PATH/);
+    await assert.rejects(processPNG({ action, source }), /INVALID_PATH/);
 });
 
 test("offline edits chain by output path in the bound project", async (t) => {

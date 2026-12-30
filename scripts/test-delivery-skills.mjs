@@ -47,7 +47,7 @@ test("Delivery traces final textures and excludes unused alternatives", () => {
   const page = section("mod-page", "Finished mod summary");
   assert.match(page, /Embed each final preview as an image data URL/);
   for (const name of ["2d-static", "2d-art", "mod-page"])
-    assert.doesNotMatch(skill(name), /Art Card|design_card_path|"preview":"item"/i);
+    assert.doesNotMatch(skill(name), /design_card_path|"preview":"item"/i);
 });
 
 test("Item card instructions close the item skill", () => {
@@ -80,7 +80,7 @@ test("the item skill connects vanilla extraction, food and bound cards", () => {
 test("item art delegates local effects and uses actual frame timing", () => {
   const art = skill("2d-item");
   assert.match(art, /process_2d_asset/);
-  assert.match(art, /"preview"\s*:\s*"item"/);
+  assert.match(art, /preview_2d_asset/);
   assert.match(art, /modder\/assets/);
   assert.doesNotMatch(art, /SetStaticDefaults|RegisterItemAnimation/);
   assert.match(art, /frame count/i);

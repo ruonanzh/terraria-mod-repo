@@ -63,10 +63,14 @@ Example: check the Dark Caster animation.
 {"action":"info","key":"Images/NPC_32"}
 ```
 
-Use the known frame layout when available.
+Use the layout returned by `find_game_asset`.
+
+`frameWidth` and `frameHeight` describe the sampled rectangle.
+`strideY` is the distance between frame starts.
 
 A representative frame helps you choose a texture. It does not describe the complete sheet.
 
+For food, follow the three state layouts in [item art](../2d-item/SKILL.md#item-as-food-in-the-game).
 Check `inspect_game_api` or `inspect_game_code` when the layout or draw call is unclear. Do not infer the frame count from the image shape.
 
 For a Resource Pack, preserve the complete sheet, frame order and gaps.
@@ -80,4 +84,60 @@ Keep the original intact. Write a new PNG in the bound project and compare chang
 
 Item_75 has eight cells. Each cell is 22 by 26 pixels. The visible area is 22 by 24.
 With a 26-pixel stride, cell 3 begins at y=78. Preserve the two gap rows.
+Example: [replace one Fallen Star frame](../../../reference/art/replace-frames.mjs) and keep the other seven frames unchanged.
+
+```js
+const sheet = {
+  columns: 1,
+  rows: 8,
+  step: [22, 26],
+  sample: [22, 24],
+  mapping: [{ to: 3, source: "frame_3.png" }]
+}
+
+const result = assemble("item_sheet", sheet, original, undefined, loadPng)
+```
+
+Use the original PNG as the base. Adapt the mapping to the requested frames.
+Keep the other cells, gaps and unrelated styles unchanged.
+
 For layered previews, composite from back to front. For an approved client test, check timing, dyes, alignment and occlusion.
+
+## Preview an animation
+
+Example: compare the original and replacement Dark Caster.
+
+`preview_2d_asset`
+
+```json
+{"type":"animation","source":"your_mods/ice/.preview/caster_v1.png","key":"Images/NPC_32","actions":{"Normal":[0,1,2],"Alternate":[3,4,5]}}
+```
+
+Example: preview the Guide's walking frames.
+
+`preview_2d_asset`
+
+```json
+{"type":"animation","source":"your_mods/forest/.preview/guide_v1.png","key":"Images/TownNPCs/Guide_Default","actions":{"Standing":[0],"Walking":[2,3,4,5,6,7,8,9,10,11,12,13,14,15]}}
+```
+
+Example: preview a custom vertical sprite sheet.
+
+`preview_2d_asset`
+
+```json
+{"type":"animation","source":"your_mods/forest/.preview/fox_v1.png","frames":8,"duration":0.8}
+```
+
+Example: check the bottom margin of a standing character.
+
+`preview_2d_asset`
+
+```json
+{"type":"on_ground","source":"your_mods/forest/.preview/guide_v1.png","key":"Images/TownNPCs/Guide_Default","frame":0}
+```
+
+Check the animation against the requested movement.
+The preview can show frames in sheet order when the game sequence is unknown.
+
+Share the Animation Art Card and the finished sprite sheet.

@@ -9,10 +9,15 @@ import type { ItemStage } from "./item-stage.ts";
 import { type ArtCrop, validCrop } from "./static-art.ts";
 
 export type ItemPreview = { held?: boolean; grip?: [number, number] };
-export type ScenePair = { original: Buffer; finished: Buffer };
+export type ScenePair = {
+  original: Buffer;
+  finished: Buffer;
+  strip?: { original: Buffer; finished: Buffer };
+};
 export type ItemScenes = {
   slot: ScenePair;
   world: ScenePair;
+  plate?: ScenePair;
   right?: ScenePair;
   left?: ScenePair;
   held: "shown" | "hidden" | "pending";
@@ -21,8 +26,9 @@ export type ItemScenes = {
 type Table = ReturnType<typeof layout> & {
   template?: string;
   staticOriginal?: boolean;
+  sceneStrip?: boolean;
 };
-type View = "inventory" | "world" | "held";
+type View = "inventory" | "world" | "held" | "plate";
 
 // AOTA's mountScroll with source-over extended to translucent backgrounds.
 function overlay(dst: Buffer, d: number, src: Buffer, i: number) {
@@ -62,6 +68,13 @@ function defaultGrip(source: PngImage, cells: ArtCrop[]): [number, number] {
   return [Math.min(left + 2, right), top + Math.round((bottom - top) * 0.6)];
 }
 
+function sceneBase(stage: ItemStage, view: View) {
+  if (view === "inventory") return stage.slot;
+  if (view === "held") return stage.player;
+  if (view === "plate" && stage.platter) return stage.platter;
+  return stage.world;
+}
+
 function mount(
   stage: ItemStage,
   view: View,
@@ -70,12 +83,7 @@ function mount(
   grip?: [number, number],
   mirror = false,
 ) {
-  const base =
-    view === "inventory"
-      ? stage.slot
-      : view === "world"
-        ? stage.world
-        : stage.player;
+  const base = sceneBase(stage, view);
   const { width, height } = base;
   const rgba = Buffer.from(base.rgba);
   const [sx, sy, w, h] = cell;
@@ -85,6 +93,7 @@ function mount(
   let x0 = Math.floor((width - dw) / 2),
     y0 = Math.floor((height - dh) / 2);
   if (view === "world") y0 = stage.groundY - dh;
+  if (view === "plate") y0 = stage.groundY + 2 - dh;
   if (view === "held" && grip) {
     const [gx, gy] = grip;
     if (
@@ -146,27 +155,30 @@ export function composeItemScenes(
     const ticks = state.threshold
       ? Math.ceil(state.threshold / (state.counterStep ?? 1))
       : 1;
+    const strips = table?.sceneStrip && table.cells.length > 1;
     function render(source: PngImage) {
       const staticOriginal = table?.staticOriginal && source === original;
-      const indices = staticOriginal
-        ? [0]
-        : rate
-          ? state.frames
-          : state.frames.slice(0, 1);
+      const indices = strips
+        ? table.cells.map((_, i) => i)
+        : staticOriginal
+          ? [0]
+          : rate
+            ? state.frames
+            : state.frames.slice(0, 1);
       const cells = indices.map((index) => {
         const cell: [number, number, number, number] =
           table && !staticOriginal
             ? [...table.cells[index]]
             : [0, 0, source.width, source.height];
-        if (table?.template === "food" && view !== "held") cell[3] -= 2;
+        if (
+          table?.template === "food" &&
+          (view === "inventory" || view === "world") &&
+          cell[3] === table.step[1]
+        )
+          cell[3] -= 2;
         if (!validCrop(cell, [source.width, source.height]))
           throw Error("INVALID_ITEM_FRAME");
-        const base =
-          view === "inventory"
-            ? stage.slot
-            : view === "world"
-              ? stage.world
-              : stage.player;
+        const base = sceneBase(stage, view);
         pixels += base.width * base.height + cell[2] * cell[3];
         if (pixels > MAX_IMAGE_PIXELS) throw Error("STATE_PREVIEW_TOO_LARGE");
         return cell;
@@ -193,16 +205,39 @@ export function composeItemScenes(
         clipped ||= result.clipped;
         return result.image;
       }
-      if (!rate || cells.length === 1) return encodePng(frame(cells[0]));
-      return encodeApng(
-        cells.map((cell) => ({
-          image: frame(cell),
-          delay: [ticks, rate] as const,
-        })),
-        true,
-      );
+      if (strips) {
+        // The card plays both scenes from the same cell index, including repeated poses.
+        const images = cells.map(frame);
+        const first = images[0];
+        const strip = encodePng({
+          width: first.width,
+          height: first.height * images.length,
+          rgba: Buffer.concat(images.map((image) => image.rgba)),
+        });
+        return { png: encodePng(first), strip };
+      }
+      if (!rate || cells.length === 1)
+        return { png: encodePng(frame(cells[0])) };
+      return {
+        png: encodeApng(
+          cells.map((cell) => ({
+            image: frame(cell),
+            delay: [ticks, rate] as const,
+          })),
+          true,
+        ),
+      };
     }
-    return { original: render(original), finished: render(finished) };
+    const before = render(original);
+    const after = original === finished ? before : render(finished);
+    return {
+      original: before.png,
+      finished: after.png,
+      ...(before.strip &&
+        after.strip && {
+          strip: { original: before.strip, finished: after.strip },
+        }),
+    };
   }
   const slot = pair("inventory"),
     world = pair("world");
@@ -211,5 +246,7 @@ export function composeItemScenes(
   const hands = options.held
     ? { right: pair("held"), left: pair("held", true) }
     : {};
-  return { slot, world, ...hands, held, clipped };
+  const plate =
+    table?.template === "food" && stage.platter ? pair("plate") : undefined;
+  return { slot, world, ...hands, plate, held, clipped };
 }

@@ -52,41 +52,52 @@ If the item uses several frames, follow [sprite sheets](../2d-sheet/SKILL.md).
 ## Item with a static icon
 
 Use a single PNG for an item whose icon stays the same, such as a sword or pendant.
-If the reference contains several frames, select the frame you want to use as the icon.
+For a replacement, recolor the complete original icon.
+Use a single frame from a sprite sheet only when making a separate static icon.
 
-Use `process_2d_asset` for recoloring.
-For a single icon from a sheet, crop the verified frame before changing its hue.
-Replace the example input paths with the selected PNG paths. Save outputs in the bound project.
+Example: recolor the Wooden Chair inventory icon.
 
 `process_2d_asset`
 
 ```json
-{"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#3366FF","out":"your_mods/star/.preview/star_v1.png"}
+{"action":"recolor","source":"<wooden_chair_png>","mode":"gradient","gradient":["#211310","#603825","#B57C50"],"out":"your_mods/walnut/.preview/chair_v1.png"}
 ```
 
+Example: compare a darker version.
+
 `process_2d_asset`
 
 ```json
-{"action":"recolor","preview":"item","source":"your_mods/star/.preview/original.png","crop":[0,0,22,26],"mode":"hue","targetColor":"#9933FF","out":"your_mods/star/.preview/star_v2.png"}
+{"action":"recolor","source":"<wooden_chair_png>","mode":"gradient","gradient":["#160D09","#46291C","#936040"],"out":"your_mods/walnut/.preview/chair_v2.png"}
 ```
 
 ## Item with an animated icon
 
 An animated icon cycles through frames stacked vertically in one PNG.
 
-For simple effects, animate a single approved icon.
-For distinct poses, use [sprite sheets](../2d-sheet/SKILL.md).
+For a color change, recolor the complete original sheet.
+This preserves the original poses, frame order and gaps.
 
-For a new vertical item animation, add two transparent pixel rows after each frame.
-For a Resource Pack, preserve the original layout and playback.
+For a new effect, use the original item layout.
+Terraria controls the playback speed of a replacement.
 
-Use `process_2d_asset` to animate one approved PNG offline.
+Example: recolor all eight Fallen Star frames.
 
 `process_2d_asset`
 
 ```json
-{"action":"animate","preview":"item","source":"your_mods/star/.preview/star_v2.png","animation":"twinkle","frames":8,"duration":1,"out":"your_mods/star/.preview/star_loop.png"}
+{"action":"recolor","source":"<fallen_star_png>","mode":"hue","targetColor":"#9933FF","out":"your_mods/star/.preview/star_v1.png"}
 ```
+
+Example: animate a separate 22 × 24 icon with the Fallen Star layout.
+
+`process_2d_asset`
+
+```json
+{"action":"animate","key":"Images/Item_75","source":"your_mods/star/.preview/star_icon.png","animation":"twinkle","out":"your_mods/star/.preview/star_v2.png"}
+```
+
+Default frame counts and durations for new animations
 
 | Effect | Motion | Frames | Seconds |
 | --- | --- | --- | --- |
@@ -107,6 +118,14 @@ The rows do not play in sequence.
 | Middle | In the player's hand | Full row |
 | Bottom | On a food platter | Full row |
 
+Example: recolor all three Roasted Duck states.
+
+`process_2d_asset`
+
+```json
+{"action":"recolor","source":"<roasted_duck_png>","mode":"hue","targetColor":"#C86024","out":"your_mods/duck/.preview/duck_v1.png"}
+```
+
 ## Item art generation
 
 Use AI-generated artwork only when the player explicitly requests AI image generation.
@@ -114,10 +133,12 @@ Use AI-generated artwork only when the player explicitly requests AI image gener
 Follow [static images](../2d-static/SKILL.md) for AI-generated artwork.
 Call `generate_2d_asset` after paid confirmation.
 
+Example: generate a new item icon.
+
 `generate_2d_asset`
 
 ```json
-{"action":"generate","type":"image","preview":"item","reference":"your_mods/star/.preview/original.png","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/star_v1.png"}
+{"action":"generate","type":"image","reference":"<vanilla_icon_png>","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/pendant_v1.png"}
 ```
 
 ## Integrate item art
@@ -132,14 +153,38 @@ An animated preview alone does not change playback in the game.
 Before delivery, check the finished icon against the player's requested item and design.
 Direct reuse of an unchanged vanilla texture requires no Art Card.
 
-Set `"preview":"item"` when generating, finishing, recoloring or animating an item icon.
-The art tool returns the finished PNG and its HTML Art Card.
-For an existing custom icon without a card, call `process_2d_asset` on the finished PNG.
+Use `preview_2d_asset` on the selected PNG to create an Art Card.
 
-`process_2d_asset`
+Example: compare a static inventory icon.
+
+`preview_2d_asset`
 
 ```json
-{"action":"preview","source":"your_mods/star/.preview/star_v1.png","preview":"item"}
+{"type":"item","source":"your_mods/walnut/.preview/chair_v2.png","key":"Images/Item_34"}
+```
+
+Example: compare an animated item.
+
+`preview_2d_asset`
+
+```json
+{"type":"animated_item","source":"your_mods/star/.preview/star_v1.png","key":"Images/Item_75"}
+```
+
+Example: compare food in the inventory, in the player's hand and on a platter.
+
+`preview_2d_asset`
+
+```json
+{"type":"food","source":"your_mods/duck/.preview/duck_v1.png","key":"Images/Item_4032"}
+```
+
+Example: preview a new item icon.
+
+`preview_2d_asset`
+
+```json
+{"type":"item","source":"your_mods/star/.preview/pendant_v1.png"}
 ```
 
 Check the finished icon and Art Card against the player's requested design.

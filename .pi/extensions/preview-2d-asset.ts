@@ -7,27 +7,85 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Check the pixel grid without changing the source PNG. Use image for a single PNG or a complete sprite sheet. It returns one inline preview with a target short side of 256 pixels. The longest side is at most 1600 pixels. The grid check uses the original PNG. Use out to save an exact copy of the original PNG in the bound project.",
+      "Preview Terraria artwork offline. Use image to inspect a PNG or a complete sprite sheet. Use out to save an exact copy of the original PNG. Use on_ground to compare a sprite with the Guide NPC and check its bottom transparent margin. Create an Art Card for a static item icon, an animated item icon, a food sheet or a character animation. For a replacement, use the vanilla resource key to compare the original and finished artwork. A Resource Pack path provides the key automatically. Use the original frame layout when available. Preview timing does not change playback in Terraria. Inline previews target a short side of 256 pixels. The longest side is at most 1600 pixels. The grid check uses the original PNG.",
     promptSnippet:
-      "Preview PNGs and sprite sheets, check the pixel grid and save original PNGs offline.",
+      "Inspect PNGs, compare vanilla and replacement textures, preview animations and create Art Cards offline.",
     promptGuidelines: [
-      "Use preview_2d_asset with image to inspect a PNG or sprite sheet. Use out to keep a copy of a player attachment.",
+      "Use preview_2d_asset with image to inspect a PNG or sprite sheet. Use out to keep a copy of a player attachment. Use the matching art type to create an Art Card.",
     ],
     parameters: Type.Object({
-      type: Type.Literal("image"),
+      type: Type.Union(
+        [
+          Type.Literal("image"),
+          Type.Literal("on_ground"),
+          Type.Literal("item"),
+          Type.Literal("animated_item"),
+          Type.Literal("food"),
+          Type.Literal("animation"),
+        ],
+        {
+          description:
+            "Use item for a static inventory icon, animated_item for an animated item sheet, food for the three food states and animation for other sprite sheets.",
+        },
+      ),
+      key: Type.Optional(
+        Type.String({
+          description:
+            "Optional. Vanilla resource key for comparison. Defaults to the key in a Resource Pack source path.",
+        }),
+      ),
+      frames: Type.Optional(
+        Type.Integer({
+          minimum: 1,
+          description:
+            "Optional. Frame count for a vertical sprite sheet when the original layout is unavailable.",
+        }),
+      ),
+      frame: Type.Optional(
+        Type.Integer({
+          minimum: 0,
+          description:
+            "Optional. Zero-based frame index for on_ground. Defaults to 0.",
+        }),
+      ),
+      duration: Type.Optional(
+        Type.Number({
+          exclusiveMinimum: 0,
+          description:
+            "Optional. Seconds per preview loop. Use the original timing when available.",
+        }),
+      ),
+      actions: Type.Optional(
+        Type.Object(
+          {},
+          {
+            additionalProperties: Type.Array(Type.Integer({ minimum: 0 }), {
+              minItems: 1,
+            }),
+            description:
+              "Optional. Named animation sequences in display order. Use zero-based frame numbers.",
+          },
+        ),
+      ),
       source: Type.String({
         description:
-          "A project PNG, an extracted game texture or an absolute path to a local PNG or chat attachment.",
+          "A project PNG or an extracted game PNG. For image and on_ground, you can also supply an absolute path to a local PNG or chat attachment.",
       }),
       out: Type.Optional(
         Type.String({
           description:
-            "Optional. Workspace-relative path in the bound project. Save the original PNG without resizing or re-encoding it. Use the returned path.",
+            "Optional. For image only. Save an exact copy of the original PNG in the bound project. Use the returned path.",
         }),
       ),
     }),
     async execute(_id, params, signal, _update, ctx) {
-      return artReply(params.out, () => previewArtwork(params, ctx, signal));
+      return artReply(params.out, () =>
+        previewArtwork(
+          params as Parameters<typeof previewArtwork>[0],
+          ctx,
+          signal,
+        ),
+      );
     },
   });
 }

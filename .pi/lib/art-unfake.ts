@@ -83,6 +83,7 @@ export async function unfakePixels(
   palette?: readonly string[],
   signal?: AbortSignal,
   reserveColor?: string,
+  method: "nearest" | "dominant" = "nearest",
 ): Promise<PngImage> {
   signal?.throwIfAborted();
   if (scale === 1 && !palette) return image;
@@ -117,7 +118,7 @@ export async function unfakePixels(
         "-s",
         String(scale),
         "-m",
-        "nearest",
+        method,
         "--no-align",
         "--no-elastic",
         "-o",
@@ -127,4 +128,78 @@ export async function unfakePixels(
     }
     return decodePng(await readFile(result, { signal }));
   });
+}
+
+// Adapted from tmodloader-mod-repo. Process a single frame in place.
+// Count the shorter opaque span through an edge pixel, in logical blocks.
+// Darkening rises exponentially from 16% at one block to 80% at eight.
+function edgeShade(image: PngImage, x: number, y: number, block: number) {
+  const { width, height, rgba } = image;
+  const maxThickness = 8;
+  function span(dx: number, dy: number) {
+    let length = 1;
+    for (const sign of [-1, 1]) {
+      for (let n = 1; length < maxThickness; n++) {
+        const px = x + sign * n * dx;
+        const py = y + sign * n * dy;
+        if (
+          px < 0 ||
+          py < 0 ||
+          px >= width ||
+          py >= height ||
+          !rgba[4 * (py * width + px) + 3]
+        )
+          break;
+        length++;
+      }
+    }
+    return length;
+  }
+  const thickness = Math.min(span(block, 0), span(0, block));
+  return 1 - 0.16 * 5 ** ((thickness - 1) / (maxThickness - 1));
+}
+
+function shadeEdge(
+  frame: PngImage,
+  x: number,
+  y: number,
+  block: number,
+  outline: "uniform" | "adaptive",
+  color: Buffer,
+  offset: number,
+) {
+  const shade = outline === "adaptive" ? edgeShade(frame, x, y, block) : 0.52;
+  for (let c = offset; c < offset + 3; c++)
+    color[c] = Math.round(color[c] * shade);
+}
+
+// Sample one logical pixel away. Process each physical pixel separately so
+// partial blocks and translucent edges retain their original alpha.
+export function outlineFrame(
+  image: PngImage,
+  outline: "adaptive" | "uniform" = "adaptive",
+) {
+  const { width, height, rgba } = image;
+  const block = 2,
+    step = block * 4,
+    row = width * step;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const alpha = (y * width + x) * 4 + 3;
+      if (!rgba[alpha]) continue;
+      if (
+        x < block ||
+        x + block >= width ||
+        y < block ||
+        y + block >= height ||
+        !rgba[alpha - step] ||
+        !rgba[alpha + step] ||
+        !rgba[alpha - row] ||
+        !rgba[alpha + row]
+      ) {
+        shadeEdge(image, x, y, block, outline, rgba, alpha - 3);
+      }
+    }
+  }
+  return image;
 }

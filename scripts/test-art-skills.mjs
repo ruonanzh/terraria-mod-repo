@@ -10,11 +10,11 @@ test('Static art separates paid jobs and offline operations', () => {
 test('Versioned recolors use a common source and different destinations',()=>{
  for(const page of ['static','item']){
   const colors=examples(read('2d-'+page)).filter(p=>p.action==='recolor')
-  assert.equal(colors.length,2)
+  assert.ok(colors.length>=2)
   assert.equal(colors[0].source,colors[1].source)
   assert.equal(colors[0].out.replace('_v1','_v2'),colors[1].out)
   assert.notEqual(colors[0].out,colors[1].out)
-  assert.notDeepEqual(colors[0].map??colors[0].targetColor,colors[1].map??colors[1].targetColor)
+  assert.notDeepEqual(colors[0].map??colors[0].targetColor??colors[0].gradient,colors[1].map??colors[1].targetColor??colors[1].gradient)
  }
 })
 import register from '../.pi/extensions/generate-2d-asset.ts'
@@ -80,7 +80,7 @@ test('Item art distinguishes replacements from searches for new references', () 
 })
 test('Item review covers in-game visuals and stays within art scope', () => {
   const text = read('2d-item').toLowerCase()
-  for (const term of ['inventory', 'world', 'held', 'resource pack', 'modder/assets']) {
+  for (const term of ['inventory', 'world', 'held', 'pack/content/images/', 'modder/assets']) {
     assert.ok(text.includes(term), term)
   }
   assert.doesNotMatch(text, /\b(crafting|recipes?|stacking|locali[sz]\w*|player saves?|save files?)\b/)
@@ -112,10 +112,12 @@ test('Item generation shows only the paid generation step', () => {
   assert.match(generation, /\bpaid\s+(?:confirmation|approval)\b/i)
   assert.doesNotMatch(generation, /process_2d_asset|\bfinish\b/i)
 })
-test('Only item examples explicitly request a card',()=>{
-  assert.match(read('2d-item'), /"preview":"item"/)
-  for (const p of examples(read('2d-item'))) assert.equal(p.preview, ['search','extract'].includes(p.action) ? undefined : 'item')
-  for (const p of examples(read('2d-static'))) assert.equal(p.preview,undefined)
+test('Card requests use the preview tool on selected PNGs',()=>{
+ for (const name of ['2d-art','2d-sheet','2d-static','2d-item'])
+  for (const p of examples(read(name))) assert.equal(p.preview,undefined)
+ const previews=examples(read('2d-item')).filter(p=>!p.action)
+ for(const type of ['item','food','animated_item'])assert.ok(previews.some(p=>p.type===type&&p.key&&p.source))
+ assert.ok(previews.some(p=>p.type==='item'&&!p.key&&p.source))
 })
 test('Item cards distinguish simulation from client checks',()=>{
  const text=read('2d-item')
@@ -163,9 +165,11 @@ test('All examples use public tool parameters',()=>{
  }
 })
 
-test('Existing item icons have a card-only example',()=>{
-  const p=examples(read('2d-item')).find(p=>p.action==='preview')
-  assert.deepEqual(p,{action:'preview',source:'your_mods/star/.preview/star_v1.png',preview:'item'})
+test('Animation examples include known and custom layouts',()=>{
+ const calls=examples(read('2d-sheet')).filter(p=>p.type==='animation')
+ assert.ok(calls.some(p=>p.key && p.actions && !p.frames))
+ assert.ok(calls.some(p=>!p.key && p.frames && p.duration))
+ assert.ok(examples(read('2d-sheet')).some(p=>p.type==='on_ground' && p.frame===0))
 })
 
 test('Vendor instructions match cached video selection and sheet previews', async () => {
@@ -177,11 +181,12 @@ test('Vendor instructions match cached video selection and sheet previews', asyn
   assert.doesNotMatch(usage, /type=battle_video|\bGIF\b/i)
   assert.match(readFileSync(new URL('../vendor/unfake/README.md', import.meta.url), 'utf8'), /^# unfake pixel art/)
 })
-test('The animation example consumes a local PNG and records timing',()=>{
+test('A replacement uses the item key instead of a second set of frame counts or timings',()=>{
  const effect=examples(read('2d-item')).find(p=>p.action==='animate')
  assert.equal(effect.animation,'twinkle')
- assert.equal(effect.frames,8)
- assert.equal(effect.duration,1)
+ assert.equal(effect.key,'Images/Item_75')
+ assert.equal(effect.frames,undefined)
+ assert.equal(effect.duration,undefined)
  assert.ok(effect.out.endsWith('.png'))
 })
 test('Video submission, recovery and selection share one task',()=>{

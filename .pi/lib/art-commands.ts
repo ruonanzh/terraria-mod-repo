@@ -1,18 +1,12 @@
 import { createHash } from "node:crypto";
 import { readdirSync, realpathSync } from "node:fs";
-import {
-  basename,
-  dirname,
-  extname,
-  isAbsolute,
-  join,
-  resolve,
-  sep,
-} from "node:path";
-import { renderArtCard } from "../../tools/art-card/render.ts";
+import { dirname, join } from "node:path";
+import { previewComparison, type ComparisonInput } from "./art-comparison.ts";
+import { previewScale, zoomLabel } from "./art-context.ts";
+import { processReplacement } from "./art-processing.ts";
+import { vanillaKey } from "./replacement-layout.ts";
 import { decodePng, encodePng } from "./art-png.ts";
 import { gridNotes, resizeNearest } from "./static-art.ts";
-import { itemCardScenes } from "./art-item-preview.ts";
 import { markdownPath } from "./asset-worker.ts";
 import { runArtGeneration } from "./art-generation.ts";
 import { runArtSheet } from "./art-sheet.ts";
@@ -25,8 +19,7 @@ import {
   modFile,
   portablePath,
   publishArtOutput,
-  readArtReference,
-  readRequired,
+  readPreviewPng,
   readChecked,
   type ArtSettingsSource,
   type ArtToolContext,
@@ -41,50 +34,26 @@ function binding(ctx: ArtToolContext) {
   return { root, mod, modDir: portablePath(root, mod) };
 }
 
-function zoomLabel(scale: number) {
-  if (scale >= 1) return scale + "×";
-  const percent = Math.round(scale * 100);
-  return percent === 100 ? "<100%" : percent === 0 ? "<1%" : percent + "%";
-}
-
 export async function previewArtwork(
-  input: { type: "image"; source: string; out?: string },
+  input: (ComparisonInput | { type: "image"; source: string }) & {
+    out?: string;
+  },
   ctx: ArtToolContext,
   signal?: AbortSignal,
 ): Promise<Result> {
-  if (input.type !== "image") throw Error("INVALID_ACTION");
-  if (
-    typeof input.source !== "string" ||
-    extname(input.source).toLowerCase() !== ".png"
-  )
-    throw Error("INVALID_PATH");
-  const root = realpathSync.native(ctx.cwd);
-  const mod = () => findBoundMod(ctx, root, {});
+  if (input.type !== "image") {
+    if (input.out !== undefined) throw Error("INVALID_ACTION");
+    return previewComparison(input, ctx, signal);
+  }
+  const { root, bytes, path } = readPreviewPng(ctx, input.source);
   const target =
     input.out === undefined
       ? undefined
-      : modFile(root, mod(), input.out, ".png");
-  // The workspace and extracted PNG can use different aliases of the same Mac directory.
-  const source = input.source.startsWith(resolve(ctx.cwd) + sep)
-    ? portablePath(resolve(ctx.cwd), input.source)
-    : input.source;
-  const bytes = isAbsolute(input.source)
-    ? readRequired(
-        isAbsolute(source) ? dirname(source) : root,
-        resolve(root, source),
-      )
-    : readArtReference(root, mod, source);
+      : modFile(root, findBoundMod(ctx, root, {}), input.out, ".png");
   const image = decodePng(bytes);
   const { width, height } = image;
-  const path = isAbsolute(source)
-    ? source
-    : portablePath(root, resolve(root, source));
   const notes = gridNotes(path, image);
-  const fit = 1600 / Math.max(width, height);
-  const scale =
-    fit < 1
-      ? fit
-      : Math.min(Math.floor(fit), Math.ceil(256 / Math.min(width, height)));
+  const scale = previewScale(width, height);
   const previewWidth = Math.max(1, Math.round(width * scale));
   const previewHeight = Math.max(1, Math.round(height * scale));
   const imagePreview =
@@ -111,7 +80,8 @@ export async function processArtwork(
     action: string;
     source: string;
     out?: string;
-    preview?: "item";
+    key?: string;
+    outline?: "adaptive" | "uniform";
     crop?: number[];
     mode?: ArtParams["mode"];
     map?: object;
@@ -142,52 +112,26 @@ export async function processArtwork(
     duration,
     strength,
   } = input;
-  if (action === "preview") {
-    if (input.preview !== "item") throw Error("INVALID_PREVIEW");
-    if (
-      Object.entries(input).some(
-        ([key, value]) =>
-          value !== undefined && !["action", "source", "preview"].includes(key),
-      )
-    )
-      throw Error("INVALID_ACTION");
-    signal?.throwIfAborted();
-    const path = modFile(root, mod, source, ".png");
-    const bytes = readRequired(root, path);
-    const image = decodePng(bytes);
-    const scenes = await itemCardScenes(
-      root,
-      mod,
-      {
-        action,
-        modDir,
-        reference: source,
-        type: "static",
-        itemPreview: {},
-      },
-      image,
-      image,
-      signal,
-    );
-    signal?.throwIfAborted();
-    const name = basename(path, extname(path));
-    const html = renderArtCard(name, undefined, bytes, 4, undefined, scenes);
-    const card = publishArtOutput(
-      root,
-      join(mod, ".preview", name + ".modpage.html"),
-      Buffer.from(html),
-    );
-    return { ok: true, path: portablePath(root, path), card };
-  }
   if (!source || !out) throw Error("INVALID_PATH");
   if (crop && crop.length !== 4) throw Error("INVALID_CROP");
+  const key = vanillaKey(out, input.key);
+  if (
+    action === "pixelate" ||
+    action === "outline" ||
+    (action === "animate" && key)
+  )
+    return processReplacement(
+      { ...input, out, key, crop: crop as ArtParams["crop"] },
+      ctx,
+      signal,
+    );
   const base: ArtParams = {
     action,
     modDir,
     reference: source,
     out,
     type: "static",
-    delivery: input.preview ?? "png",
+    delivery: "png",
     crop: crop as ArtParams["crop"],
   };
   if (action === "recolor") {
@@ -260,10 +204,7 @@ export async function generateArtwork(
     frames,
   } = input;
   if (type === "video") {
-    if (input.preview !== undefined)
-      throw Error(
-        "INVALID_PREVIEW: Use preview=item for image generation or finishing.",
-      );
+    if (input.preview !== undefined) throw Error("INVALID_PREVIEW");
     const submit = action === "generate";
     if (
       !["generate", "resume", "finish"].includes(action) ||
@@ -402,10 +343,16 @@ export async function artReply(
   const output = details.output ?? details.path;
   const png =
     details.ok && typeof output === "string" && /\.png$/i.test(output);
-  const lines = [status];
+  const views = details.artPreview as
+    { caption: string; image: Buffer }[] | undefined;
+  const lines: string[] = views?.length ? [] : [status];
   const inline = details.imagePreview;
   delete details.imagePreview;
-  if (Buffer.isBuffer(inline)) {
+  delete details.artPreview;
+  if (Array.isArray(details.groundInfo)) {
+    lines.push(...details.groundInfo);
+    delete details.groundInfo;
+  } else if (Buffer.isBuffer(inline)) {
     const size = `${details.previewWidth} × ${details.previewHeight} px`;
     lines.push(
       "Image: " + (details.source ?? output),
@@ -450,19 +397,18 @@ export async function artReply(
     text += "\n" + details.notes.join("\n");
   if (status !== "PASS")
     text += "\nNEXT: " + (details.next || recovery(code, details));
-  return {
-    content: [
-      { type: "text" as const, text },
-      ...(Buffer.isBuffer(inline)
-        ? [
-            {
-              type: "image" as const,
-              mimeType: "image/png",
-              data: inline.toString("base64"),
-            },
-          ]
-        : []),
-    ],
-    details,
-  };
+  const message = (text: string) => ({ type: "text" as const, text });
+  const image = (bytes: Buffer) => ({
+    type: "image" as const,
+    mimeType: "image/png",
+    data: bytes.toString("base64"),
+  });
+  const content = views?.length
+    ? views.flatMap((view, i) => [
+        message((i ? "" : status + "\n") + view.caption),
+        image(view.image),
+      ])
+    : [message(text), ...(Buffer.isBuffer(inline) ? [image(inline)] : [])];
+  if (views?.length && text) content.push(message(text));
+  return { content, details };
 }

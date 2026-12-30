@@ -3,12 +3,15 @@ import { basename, dirname } from "node:path";
 import { assetCacheDir, runAssetWorker } from "./asset-worker.ts";
 import { readArtReference, readRequired } from "./art-tool-files.ts";
 import { decodePng, type PngImage } from "./art-png.ts";
-import { cropPixels } from "./static-art.ts";
+import { cropPixels, newImage, blitNearest } from "./static-art.ts";
+import { inspectFrame } from "./battle-art.ts";
 
 export type ItemStage = {
   slot: PngImage;
   world: PngImage;
   player: PngImage;
+  platter?: PngImage;
+  guide?: PngImage;
   groundY: number;
   hand: [number, number];
 };
@@ -113,15 +116,22 @@ function render([
 
 export async function loadItemStage(
   workspace: string,
-  mod: string,
+  mod: string | (() => string),
   signal?: AbortSignal,
+  extra?: "food" | "guide",
 ): Promise<ItemStage | undefined> {
   try {
+    const requested = extra
+      ? [...keys, extra === "food" ? "Images/Tiles_520" : "Images/NPC_22"]
+      : keys;
     const { manifest, success } = await runAssetWorker<{
       manifest: string;
       success: number;
     }>(
-      { cwd: workspace, params: { action: "batch", source: "vanilla", keys } },
+      {
+        cwd: workspace,
+        params: { action: "batch", source: "vanilla", keys: requested },
+      },
       signal,
     );
     if (
@@ -135,15 +145,66 @@ export async function loadItemStage(
     const data = readRequired(workspace, manifest).toString("utf8");
     await unlink(manifest).catch(() => undefined);
     signal?.throwIfAborted();
-    if (success !== keys.length) return;
+    if (success < keys.length) return;
     const { items } = JSON.parse(data);
-    return render(
+    const stage = render(
       keys.map((_, i) =>
         decodePng(readArtReference(workspace, mod, items[i].png)),
       ),
     );
+    const file = items[keys.length]?.png;
+    if (extra && file) {
+      const texture = decodePng(readArtReference(workspace, mod, file));
+      if (extra === "guide") {
+        // NPC_22 uses a 40 x 56 standing frame.
+        const pose = cropPixels(texture, [0, 0, texture.width, 56]);
+        const bounds = inspectFrame(pose).bounds;
+        if (bounds) {
+          const [x, y, w, h] = bounds;
+          stage.guide = cropPixels(pose, [x, y, w, h]);
+        }
+      } else {
+        stage.platter = { ...stage.world, rgba: Buffer.from(stage.world.rgba) };
+        paint(
+          stage.platter,
+          cropPixels(texture, [18, 0, 16, 16]),
+          48,
+          stage.groundY - 16,
+        );
+      }
+    }
+    return stage;
   } catch {
     signal?.throwIfAborted();
     return undefined;
   }
+}
+
+// Keep the same pixel scale for both sprites, including large bosses.
+export function guideScene(stage: ItemStage, character: PngImage) {
+  const { guide, world, groundY } = stage;
+  if (!guide) return;
+  const width = Math.max(world.width, guide.width + character.width + 36);
+  const sky = Math.max(
+    0,
+    Math.max(guide.height, character.height) + 14 - groundY,
+  );
+  const scene = newImage(width, world.height + sky);
+  const floor = groundY + sky;
+  scene.rgba.fill(world.rgba.subarray(0, 4), 0, sky * width * 4);
+  for (let x = 0; x < width; x += world.width) {
+    const tile =
+      x + world.width <= width
+        ? world
+        : cropPixels(world, [0, 0, width - x, world.height]);
+    blitNearest(scene, tile, x, sky, 1);
+  }
+  paint(scene, guide, 10, floor - guide.height);
+  paint(
+    scene,
+    character,
+    width - character.width - 11,
+    floor - character.height,
+  );
+  return scene;
 }

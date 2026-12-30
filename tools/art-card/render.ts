@@ -1,5 +1,6 @@
 import type { ItemScenes, ScenePair } from "../../.pi/lib/item-scenes.ts";
 import { readPngSize } from "../../.pi/lib/art-png.ts";
+export { renderComparisonCard, type ComparisonCard } from "./comparison.ts";
 const escape = (text: string) =>
   text
     .replaceAll("&", "&amp;")

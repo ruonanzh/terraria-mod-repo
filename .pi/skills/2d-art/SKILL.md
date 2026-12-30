@@ -106,10 +106,13 @@ Example: find a texture in a Workshop resource pack.
 
 ## Choose a tool
 
-Use the extracted `item.png` directly as `source` for recoloring or `reference` for image generation.
-Use `preview_2d_asset` to inspect a PNG or a complete sprite sheet.
-Use `process_2d_asset` for offline recoloring and item animation.
-Use `generate_2d_asset` for requested AI artwork, offline finishing of generated files and video recovery.
+Use the extracted `item.png` as the original texture.
+
+Use `generate_2d_asset` for requested AI artwork.
+Use `process_2d_asset` for recoloring, optional pixel grid repair, outlines and item animation.
+Use `preview_2d_asset` to inspect artwork or create an Art Card.
+
+For a Resource Pack, preserve the original canvas, frame layout and transparent gaps. Keep unrelated sprites unchanged.
 For custom layouts, use local scripts with the PNG helpers in [sprite sheets](../2d-sheet/SKILL.md).
 Use the same selected PNG for scene previews and packaging.
 
@@ -143,15 +146,20 @@ Example: inspect a recolored inventory slot.
 }
 ```
 
-Example: inspect a complete NPC replacement sheet.
+Example: compare a replacement with the original Dark Caster.
 
 `preview_2d_asset`
 
 ```json
-{
-  "type":"image",
-  "source":"your_mods/forest/pack/Content/Images/NPC_32.png"
-}
+{"type":"animation","source":"your_mods/forest/pack/Content/Images/NPC_32.png"}
+```
+
+Example: compare a draft before packaging.
+
+`preview_2d_asset`
+
+```json
+{"type":"animation","source":"your_mods/forest/.preview/caster_v1.png","key":"Images/NPC_32"}
 ```
 
 Check the original dimensions and the zoom shown in the preview.

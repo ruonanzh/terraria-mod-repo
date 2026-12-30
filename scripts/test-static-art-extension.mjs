@@ -30,7 +30,7 @@ function assertDelivery({ content, details }) {
   );
 }
 
-test("desktop TypeBox exposes only the generation and offline editing schemas", async (t) => {
+test("desktop TypeBox keeps generation, processing and preview parameters separate", async (t) => {
   const deps = new URL("../../pi-desktop/node_modules/", import.meta.url);
   const loader = new URL("jiti/lib/jiti.mjs", deps);
   if (!existsSync(loader))
@@ -42,7 +42,7 @@ test("desktop TypeBox exposes only the generation and offline editing schemas", 
     alias: { typebox: fileURLToPath(new URL("typebox/build/index.mjs", deps)) },
   });
   const schemas = {};
-  for (const name of ["generate", "process"]) {
+  for (const name of ["generate", "process", "preview"]) {
     const extension = await jiti.import(
       "../.pi/extensions/" + name + "-2d-asset.ts",
     );
@@ -55,11 +55,12 @@ test("desktop TypeBox exposes only the generation and offline editing schemas", 
   const gen = schemas.generate.properties,
     local = schemas.process.properties;
   assert.deepEqual(schemas.generate.required, ["action", "type"]);
-  assert.deepEqual(schemas.process.required, ["action", "source"]);
+  assert.deepEqual(schemas.process.required, ["action", "source", "out"]);
+  assert.deepEqual(schemas.preview.required, ["type", "source"]);
+  assert.equal(schemas.preview.properties.actions.additionalProperties.items.minimum, 0);
   assert.deepEqual(Object.keys(gen), [
     "action",
     "type",
-    "preview",
     "prompt",
     "reference",
     "playerRef",
@@ -74,7 +75,8 @@ test("desktop TypeBox exposes only the generation and offline editing schemas", 
   ]);
   assert.deepEqual(Object.keys(local), [
     "action",
-    "preview",
+    "key",
+    "outline",
     "source",
     "out",
     "crop",
@@ -93,8 +95,9 @@ test("desktop TypeBox exposes only the generation and offline editing schemas", 
   assert.equal(local.crop.minItems, 4);
   assert.match(local.out.description, /UUID/);
   assert.equal(local.map.additionalProperties.pattern, "^#[0-9A-Fa-f]{6}$");
-  for (const schema of Object.values(schemas))
-    assert.ok(Object.hasOwn(schema.properties, "action"));
+  assert.equal(schemas.preview.properties.action, undefined);
+  assert.ok(local.action && gen.action);
+  assert.deepEqual(local.action.anyOf.map((a) => a.const), ["recolor", "pixelate", "outline", "animate"]);
 });
 test("a regular sheet needs only row and column counts, and a frame needs only a crop", async (t) => {
   let tool;

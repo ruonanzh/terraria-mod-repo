@@ -49,6 +49,26 @@ export type ArtToolContext = Pick<
   ExtensionContext,
   "cwd" | "hasUI" | "sessionManager" | "ui"
 >;
+export function readPreviewPng(ctx: ArtToolContext, input: string) {
+  if (typeof input !== "string" || extname(input).toLowerCase() !== ".png")
+    throw Error("INVALID_PATH");
+  const root = realpathSync.native(ctx.cwd);
+  // The workspace and extracted PNG can use different aliases of the same Mac directory.
+  const source = input.startsWith(resolve(ctx.cwd) + sep)
+    ? portablePath(resolve(ctx.cwd), input)
+    : input;
+  const bytes = isAbsolute(input)
+    ? readRequired(
+        isAbsolute(source) ? dirname(source) : root,
+        resolve(root, source),
+      )
+    : readArtReference(root, () => findBoundMod(ctx, root, {}), source);
+  const path = isAbsolute(source)
+    ? source
+    : portablePath(root, resolve(root, source));
+  return { root, bytes, path };
+}
+
 export type ArtSettingsSource = Pick<ExtensionAPI, "getSettings">;
 export const ART_REPOSITORY = realpathSync(
   fileURLToPath(new URL("../../", import.meta.url)),

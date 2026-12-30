@@ -10,38 +10,45 @@ export default function register(pi: ExtensionAPI) {
     name: "process_2d_asset",
     label: "Process Terraria artwork",
     description:
-      'Recolor a PNG or animate a single item icon offline. Returns the finished PNG path. Animation also returns frame timing. Use preview with `preview="item"` to create an HTML Art Card from an existing project PNG.',
-    promptSnippet: "Recolor PNGs or create item animations offline.",
+      "Process PNGs and sprite sheets offline. Recolor artwork, restore a consistent 2 × 2 pixel grid with pixelate, or add a colored inner outline. Animate a static item icon. Recolor, pixelate and outline keep the original canvas dimensions when processing a complete PNG. For an item replacement, use the vanilla resource key to preserve the original animation layout. Use preview_2d_asset to inspect the result or create an Art Card.",
+    promptSnippet:
+      "Recolor, pixelate or outline PNGs and animate item icons offline.",
     promptGuidelines: [
-      "Use process_2d_asset for local recoloring and item animation. Reuse the returned PNG for packaging.",
+      "Use process_2d_asset for offline recoloring, pixel grid repair, optional outlines and item animation. Use the selected PNG for packaging.",
     ],
     parameters: Type.Object({
       action: Type.Union([
         Type.Literal("recolor"),
+        Type.Literal("pixelate"),
+        Type.Literal("outline"),
         Type.Literal("animate"),
-        Type.Literal("preview"),
       ]),
-      preview: Type.Optional(
-        Type.Literal("item", {
+      key: Type.Optional(
+        Type.String({
           description:
-            "Set item to generate an HTML Art Card for an inventory icon.",
+            "Optional. Vanilla resource key without the file extension. Defaults to the key in a Resource Pack output path. Use the original frame layout when available.",
+        }),
+      ),
+      outline: Type.Optional(
+        Type.Union([Type.Literal("adaptive"), Type.Literal("uniform")], {
+          description:
+            "Optional. Defaults to adaptive. Adaptive darkens thick edges more than thin details. Uniform applies the same shading to all edges.",
         }),
       ),
       source: Type.String({
         description:
           "Project PNG or the extracted PNG returned by find_game_asset.",
       }),
-      out: Type.Optional(
-        Type.String({
-          description:
-            "Workspace-relative PNG in the bound project. If the file exists, the tool appends a UUID. Use the returned path.",
-        }),
-      ),
+      out: Type.String({
+        description:
+          "Workspace-relative PNG in the bound project. If the file exists, the tool appends a UUID. Use the returned path.",
+      }),
       crop: Type.Optional(
         Type.Array(Type.Integer({ minimum: 0 }), {
           minItems: 4,
           maxItems: 4,
-          description: "Source rectangle [x,y,width,height] in PNG pixels.",
+          description:
+            "Optional. Source rectangle [x,y,width,height] in PNG pixels. The output contains only this rectangle.",
         }),
       ),
       mask: Type.Optional(
@@ -93,11 +100,16 @@ export default function register(pi: ExtensionAPI) {
         Type.Integer({
           minimum: 2,
           maximum: 64,
-          description: "Number of frames from 2 to 64.",
+          description:
+            "Optional. Number of frames for a new item animation, from 2 to 64. A known vanilla animation uses its original frame count.",
         }),
       ),
       duration: Type.Optional(
-        Type.Number({ exclusiveMinimum: 0, description: "Seconds per loop." }),
+        Type.Number({
+          exclusiveMinimum: 0,
+          description:
+            "Optional. Seconds per loop for a new item animation. A Resource Pack cannot change the game's playback speed.",
+        }),
       ),
       strength: Type.Optional(
         Type.Number({

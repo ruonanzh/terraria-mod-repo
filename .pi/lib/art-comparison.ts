@@ -1,0 +1,265 @@
+import { realpathSync } from "node:fs";
+import { basename, extname, join, resolve, sep } from "node:path";
+import { renderComparisonCard } from "../../tools/art-card/render.ts";
+import { comparisonImage, marginRange } from "./art-context.ts";
+import { itemCardScenes } from "./art-item-preview.ts";
+import { layout } from "./art-layout.ts";
+import { decodePng, type PngImage } from "./art-png.ts";
+import {
+  findBoundMod,
+  portablePath,
+  publishArtOutput,
+  readArtReference,
+  readPreviewPng,
+  type ArtToolContext,
+} from "./art-tool-files.ts";
+import { inspectFrame } from "./battle-art.ts";
+import { comparisonCaption } from "./comparison-caption.ts";
+import { guideScene, loadItemStage } from "./item-stage.ts";
+import { vanillaKey, vanillaSheet } from "./replacement-layout.ts";
+import { cropPixels, gridNotes } from "./static-art.ts";
+
+export type ComparisonInput = {
+  type: "item" | "animated_item" | "food" | "animation" | "on_ground";
+  source: string;
+  key?: string;
+  frames?: number;
+  frame?: number;
+  duration?: number;
+  actions?: Record<string, number[]>;
+};
+
+type Table = ReturnType<typeof layout> & { template?: string };
+
+function customTable(
+  input: ComparisonInput,
+  { width, height }: PngImage,
+): Table {
+  if (input.type === "food") {
+    const table = layout("item_sheet", { template: "food" }, width, height);
+    const sample = height / 3 - 2;
+    if (sample <= 0) throw Error("INVALID_PREVIEW");
+    table.cells[0] = [0, 0, width, sample];
+    return { ...table, template: "food" };
+  }
+  const animated = input.type === "animation" || input.type === "animated_item";
+  const count = input.frames ?? (animated ? 0 : 1);
+  const stride = height / count;
+  const sample = stride - (input.type === "animated_item" ? 2 : 0);
+  if (
+    !Number.isSafeInteger(count) ||
+    count < 1 ||
+    !Number.isSafeInteger(stride) ||
+    sample < 1
+  )
+    throw Error("INVALID_PREVIEW");
+  return layout(
+    "static",
+    { columns: 1, rows: count, step: [width, stride], sample: [width, sample] },
+    width,
+    height,
+  );
+}
+
+// One pose, using the visible frame rectangle rather than the row stride.
+async function groundPreview(
+  root: string,
+  ctx: ArtToolContext,
+  source: PngImage,
+  table: Table,
+  frame = 0,
+  signal?: AbortSignal,
+) {
+  if (!Number.isSafeInteger(frame) || !table.cells[frame])
+    throw Error("INVALID_PREVIEW");
+  const pose = cropPixels(source, table.cells[frame]);
+  const { width, height } = pose;
+  const frames = table.cells.length;
+  const info = [
+    `Frame index: ${frame}`,
+    `Frame count: ${frames}`,
+    `Frame size: ${width} × ${height} px`,
+  ];
+  const result = { ok: true, width, height, frames, frame, groundInfo: info };
+  const bounds = inspectFrame(pose).bounds;
+  if (!bounds) {
+    info.push("NOTE: The selected frame has no visible pixels.");
+    return result;
+  }
+  const [x, y, visibleWidth, visibleHeight] = bounds;
+  const bottomMargin = height - y - visibleHeight;
+  const stage = await loadItemStage(
+    root,
+    () => findBoundMod(ctx, root, {}),
+    signal,
+    "guide",
+  );
+  const scene = stage?.guide
+    ? guideScene(stage, cropPixels(pose, [x, y, visibleWidth, visibleHeight]))
+    : undefined;
+  const { image, zoom } = comparisonImage([[scene ?? pose]]);
+  info.push(
+    `Visible size: ${visibleWidth} × ${visibleHeight} px`,
+    `Bottom transparent margin: ${bottomMargin} px`,
+    "",
+  );
+  if (scene)
+    info.push(
+      `Ground comparison at ${zoom} zoom.`,
+      "Left: the vanilla Guide NPC.",
+      "Right: the selected frame without mirroring.",
+      "Both sprites are aligned to the ground for comparison.",
+      "This preview does not apply your mod's drawing code.",
+    );
+  else
+    info.push(
+      "NOTE: The Guide comparison is unavailable.",
+      `Showing the selected frame at ${zoom}.`,
+    );
+  return {
+    ...result,
+    visibleWidth,
+    visibleHeight,
+    bottomMargin,
+    imagePreview: image,
+  };
+}
+
+export async function previewComparison(
+  input: ComparisonInput,
+  ctx: ArtToolContext,
+  signal?: AbortSignal,
+) {
+  signal?.throwIfAborted();
+  const root = realpathSync.native(ctx.cwd);
+  const { source } = input;
+  const path = source.startsWith(resolve(ctx.cwd) + sep)
+    ? portablePath(resolve(ctx.cwd), source)
+    : source.replaceAll("\\", "/");
+  const project =
+    input.type === "on_ground" ? undefined : findBoundMod(ctx, root, {});
+  const bytes = project
+    ? readArtReference(root, project, path)
+    : readPreviewPng(ctx, source).bytes;
+  const image = decodePng(bytes);
+  const { width, height } = image;
+  const key = vanillaKey(path, input.key);
+  const original = key
+    ? await vanillaSheet(root, key, signal).catch((error) => {
+        signal?.throwIfAborted();
+        if (input.key || error.message !== "INPUT_NOT_FOUND") throw error;
+        return undefined;
+      })
+    : undefined;
+  if (
+    original &&
+    (width !== original.image.width || height !== original.image.height)
+  )
+    throw Error("SHEET_SIZE_MISMATCH");
+  const table = original?.table ?? customTable(input, image);
+  if (input.type === "on_ground" || !project)
+    return groundPreview(root, ctx, image, table, input.frame, signal);
+
+  const { cells } = table;
+  const type =
+    table.template === "food"
+      ? "food"
+      : input.type === "item" && cells.length > 1
+        ? "animated_item"
+        : input.type;
+  const actions = Object.entries(input.actions ?? {}).map(([name, frames]) => ({
+    name,
+    frames,
+  }));
+  if (
+    actions.some(
+      (a) =>
+        !Array.isArray(a.frames) ||
+        !a.frames.length ||
+        a.frames.some((i) => !Number.isSafeInteger(i) || !cells[i]),
+    ) ||
+    (input.duration !== undefined &&
+      (!Number.isFinite(input.duration) || input.duration <= 0))
+  )
+    throw Error("INVALID_PREVIEW");
+  const states = actions.length ? actions : table.states;
+  const scenes =
+    type === "animation"
+      ? undefined
+      : await itemCardScenes(
+          root,
+          project,
+          { type: "item_sheet" },
+          original?.image ?? image,
+          image,
+          signal,
+          { ...table, sceneStrip: type === "animated_item" },
+        );
+  const sample = (sheet: PngImage) =>
+    cells.map((cell) => cropPixels(sheet, cell));
+  const finished = sample(image);
+  const parts =
+    type === "item" && scenes
+      ? [scenes.slot, scenes.world]
+      : type === "food" && scenes?.right && scenes.plate
+        ? [scenes.slot, scenes.right, scenes.plate]
+        : undefined;
+  const groups = [parts ? parts.map((p) => decodePng(p.finished)) : finished];
+  if (original)
+    groups.unshift(
+      parts ? parts.map((p) => decodePng(p.original)) : sample(original.image),
+    );
+  const grid = comparisonImage(groups);
+  const bottomMargin =
+    type === "animation" || type === "animated_item"
+      ? marginRange(finished)
+      : undefined;
+  const [, , frameWidth, frameHeight] = cells[0];
+  const caption = comparisonCaption({
+    type,
+    key: original ? key : undefined,
+    width,
+    height,
+    zoom: grid.zoom,
+    frames: cells.length,
+    frameWidth,
+    frameHeight,
+    wrapped: grid.wrapped,
+    scenes: !!parts,
+    original: !!original,
+    bottomMargin,
+    actions: input.actions,
+    strideY: table.step[1],
+  });
+  const name = basename(path, extname(path));
+  const html = renderComparisonCard({
+    type,
+    name,
+    key: original ? key : undefined,
+    original: original?.bytes,
+    finished: bytes,
+    cells,
+    states,
+    scenes,
+    duration: input.duration,
+  });
+  signal?.throwIfAborted();
+  const card = publishArtOutput(
+    root,
+    join(project, ".preview", name + ".modpage.html"),
+    Buffer.from(html),
+  );
+  return {
+    ok: true,
+    path,
+    card,
+    width,
+    height,
+    frameWidth,
+    frameHeight,
+    frameCount: cells.length,
+    bottomMargin,
+    artPreview: [{ image: grid.image, caption }],
+    notes: gridNotes(path, image),
+  };
+}

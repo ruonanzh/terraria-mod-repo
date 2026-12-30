@@ -11,18 +11,18 @@
       <span id="state" role="status">Loading page…</span>
       <span class="spacer"></span>
       <span id="count"></span>
-      <button id="reload" type="button">Reload</button>
-      <button id="remove" type="button" hidden>Remove comment</button>
-      <button id="save" type="button" disabled>Send to agent</button>
+      <button data-label id="reload" type="button">Reload</button>
+      <button data-label id="remove" type="button" hidden>Remove comment</button>
+      <button data-label id="save" type="button" disabled>Send to agent</button>
     </header>
 
     <main id="scroll">
       <article id="page" class="page"></article>
 
       <div id="toolbar" hidden>
-        <button type="button" data-kind="comment">Comment</button>
-        <button type="button" data-kind="delete">Delete</button>
-        <button type="button" data-kind="replace">Replace</button>
+        <button type="button" data-label data-kind="comment">Comment</button>
+        <button type="button" data-label data-kind="delete">Delete</button>
+        <button type="button" data-label data-kind="replace">Replace</button>
       </div>
     </main>
 
@@ -30,11 +30,12 @@
       <label id="promptLabel" for="promptText">Comment text</label>
       <input id="promptText" type="text" autocomplete="off" />
       <div id="promptButtons">
-        <button type="button" id="promptAdd">Add comment</button>
-        <button type="button" id="promptCancel">Cancel</button>
+        <button type="button" data-label id="promptAdd">Add comment</button>
+        <button type="button" data-label id="promptCancel">Cancel</button>
       </div>
     </div>
 
+    <script src="locale.js"></script>
     <script src="editor.js"></script>
   </body>
 </html>

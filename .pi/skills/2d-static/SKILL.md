@@ -59,6 +59,30 @@ Example: compare a second shade.
 
 `<inventory_back_png>` is the `item.png` returned by `find_game_asset`.
 
+## Optional finishing
+
+Use pixel grid repair when the image has inconsistent pixel blocks.
+
+Example: restore a 2 × 2 pixel grid.
+
+`process_2d_asset`
+
+```json
+{"action":"pixelate","source":"your_mods/star/.preview/star_v1.png","out":"your_mods/star/.preview/star_v2.png"}
+```
+
+Use an inner outline when the silhouette needs more contrast.
+
+Example: add an adaptive outline.
+
+`process_2d_asset`
+
+```json
+{"action":"outline","source":"your_mods/star/.preview/star_v2.png","out":"your_mods/star/.preview/star_v3.png"}
+```
+
+Compare the results and keep the version that best fits the requested design.
+
 ## Generate a new static image
 
 Use `generate_2d_asset` after design approval. Confirm each paid request separately.
