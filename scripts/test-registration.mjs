@@ -43,6 +43,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "set_game_dir",
     "try_set_game_dir",
     "validate_mod",
+    "view_world",
   ]);
   const skills = readdirSync(".pi/skills").sort();
   assert.deepEqual(skills, [
@@ -72,7 +73,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
         "name: " + name,
       ),
     );
-  assert.deepEqual(readdirSync("editors"), ["terraria_mod_page"]);
+  assert.deepEqual(readdirSync("editors").sort(), ["terraria_mod_page", "world_editor"]);
 });
 
 const skill = (name) =>
@@ -141,6 +142,7 @@ test("registered tools expose English discovery hints and name their own workflo
   )) {
     const { default: register } = await import("../.pi/extensions/" + file);
     register({
+      registerCommand() {},
       registerTool(tool) {
         if (!tool.promptSnippet?.trim())
           issues.push(tool.name + " missing snippet");
