@@ -156,7 +156,7 @@ export async function validate(path: string, signal?: AbortSignal) {
         warnings,
         errors: ["Missing game assembly"],
       };
-    const loaderHash = sha(gameAssembly);
+    const loaderHash = kind === "modder" ? sha(gameAssembly) : undefined;
     if (kind === "pack") {
       const meta = json(join(root, "pack.json"));
       if (
@@ -286,14 +286,14 @@ export async function verified(path: string) {
     r.inputHash !== source.inputHash
   )
     throw Error("Revalidate changed input");
-  if (r.build !== paths.gameBuild) throw Error("Build changed");
-  if (
-    !paths.gameAssembly ||
-    paths.gameAssembly !== r.gameAssembly ||
-    sha(paths.gameAssembly) !== r.loaderHash
-  )
-    throw Error("Game changed");
   if (r.kind === "modder") {
+    if (r.build !== paths.gameBuild) throw Error("Build changed");
+    if (
+      !paths.gameAssembly ||
+      paths.gameAssembly !== r.gameAssembly ||
+      sha(paths.gameAssembly) !== r.loaderHash
+    )
+      throw Error("Game changed");
     if (
       r.platform !== process.platform ||
       modderEnvironment(cwd).commit !== r.commit

@@ -26,7 +26,8 @@ test(
           return {
             shortCircuit: true,
             format: "module",
-            source: 'export const dotnetToolPathEnv = {}; export async function dotnetPath(cwd) { return cwd + "/sdk/dotnet" }',
+            source:
+              'export const dotnetToolPathEnv = {}; export async function dotnetPath(cwd) { return cwd + "/sdk/dotnet" }',
           };
         }
         if (!url.endsWith("/modder-runtime.ts")) return next(url, ctx);
@@ -40,7 +41,8 @@ test(
       },
     });
     t.after(() => hooks.deregister());
-    const { validate, verified } = await import("../.pi/lib/mod-artifacts.ts");
+    const { validate, verified, treeHash } =
+      await import("../.pi/lib/mod-artifacts.ts");
     const { install, verifiedInstallation } =
       await import("../.pi/lib/mod-installation.ts");
     const gameAssembly = join(cwd, "Terraria.exe");
@@ -105,34 +107,60 @@ cp "$src/X.cs" "$dest/X.dll"
     await check(a);
     mkdirSync(join(cwd, "other"));
     symlinkSync(join(cwd, "other"), join(cwd, "branch"));
-    await assert.rejects(install(a, "install"), /LINK:/);
+    await assert.rejects(install(a), /LINK:/);
     assert.ok(!existsSync(join(cwd, "other", "parent")));
     rmSync(join(cwd, "branch"));
-    await install(a, "install");
+    await install(a);
     await Promise.all([check(b), check(c)]);
-    await install(b, "install");
-    await assert.rejects(install(c, "install"), /Internal name taken/);
+    await install(b);
+    await assert.rejects(install(c), /Internal name taken/);
     const aa = await verifiedInstallation(a),
       bb = await verifiedInstallation(b);
     const receiptFile = join(a, ".pi-mod.json");
     const receipt = JSON.parse(readFileSync(receiptFile, "utf8"));
-    assert.equal(receipt.commit, "fixture");
-    assert.equal(receipt.platform, process.platform);
-    assert.equal(receipt.build, "27049944");
-    for (const change of [
-      { commit: "previous" },
-      { platform: "other" },
-      { build: "previous" },
-      { inputHash: "old" },
-    ]) {
-      writeFileSync(receiptFile, JSON.stringify({ ...receipt, ...change }));
-      await assert.rejects(verifiedInstallation(a), /Receipt mismatch/);
-    }
+    assert.equal(receipt.installedDir, "first");
+    // A legacy receipt can refer to a previous build of the same package.
+    writeFileSync(
+      receiptFile,
+      JSON.stringify({
+        ...receipt,
+        commit: "previous",
+        platform: "other",
+        build: "previous",
+        inputHash: "old",
+        loaderHash: "old",
+      }),
+    );
+    await verifiedInstallation(a);
+    await t.test(
+      "an upgrade replaces the entry DLL from a legacy installation",
+      async () => {
+        const file = join(aa.root, "manifest.json");
+        const previous = join(aa.root, "Previous.dll");
+        const meta = JSON.parse(readFileSync(file, "utf8"));
+        writeFileSync(
+          file,
+          JSON.stringify({ ...meta, entry_dll: "Previous.dll" }),
+        );
+        rmSync(join(aa.root, "X.dll"));
+        writeFileSync(previous, "previous");
+        // Receipts from the old installer contain a digest but no file list.
+        const legacy = JSON.parse(readFileSync(receiptFile, "utf8"));
+        delete legacy.files;
+        legacy.hash = treeHash(aa.root);
+        writeFileSync(receiptFile, JSON.stringify(legacy));
+        await install(a);
+        assert(!existsSync(previous));
+        assert.equal((await verifiedInstallation(a)).root, aa.root);
+      },
+    );
+    writeFileSync(receiptFile, JSON.stringify({ ...receipt, name: "b" }));
+    await assert.rejects(verifiedInstallation(a));
     writeFileSync(receiptFile, JSON.stringify(receipt));
     assert.equal(aa.root, join(cwd, "branch", "parent", "library", "first"));
     assert.deepEqual(aa.list, ["X.dll", "manifest.json"]);
     await assert.rejects(
-      install(a, "install", {
+      install(a, {
         beforeReceipt() {
           throw Error("injected");
         },
@@ -169,13 +197,65 @@ cp "$src/X.cs" "$dest/X.dll"
     writeFileSync(join(a, "modder", "X.cs"), "a");
     await assert.rejects(verified(a));
     assert.ok(existsSync(old.artifact));
-    await install(a, "uninstall");
-    assert.ok(!existsSync(aa.root));
-    await verifiedInstallation(b);
-    writeFileSync(join(bb.root, "X.dll"), "changed");
-    await assert.rejects(install(b, "uninstall"), /Installed copy changed/);
-    writeFileSync(join(bb.root, "X.dll"), "b");
-    await install(b, "uninstall");
-    assert.ok(!existsSync(bb.root));
+    const library = join(cwd, "branch", "parent", "library");
+    for (const [project, suffix] of [
+      ["garden", "_pimod"],
+      ["castle", "_pimod1"],
+    ]) {
+      await t.test(
+        "code mod install and update in " + project + suffix,
+        async () => {
+          const mod = create(project, project);
+          const occupied = [join(library, project)];
+          if (suffix === "_pimod1")
+            occupied.push(join(library, project + "_pimod"));
+          for (const path of occupied) {
+            mkdirSync(path);
+            writeFileSync(join(path, "owner"), "other");
+          }
+          await check(mod);
+          await install(
+            mod,
+            process.platform === "darwin" ? { target: "modder" } : {},
+          );
+          const dest = join(library, project + suffix);
+          assert.equal((await verifiedInstallation(mod)).root, dest);
+          for (const path of occupied)
+            assert.equal(readFileSync(join(path, "owner"), "utf8"), "other");
+          rmSync(occupied[0], { recursive: true });
+          writeFileSync(join(dest, "X.dll"), "changed");
+          await assert.rejects(verifiedInstallation(mod));
+          await install(mod);
+          assert.equal((await verifiedInstallation(mod)).root, dest);
+          assert.equal(readFileSync(join(dest, "X.dll"), "utf8"), project);
+          assert(!existsSync(occupied[0]));
+          rmSync(dest, { recursive: true });
+          await install(mod);
+          assert.equal((await verifiedInstallation(mod)).root, dest);
+        },
+      );
+    }
+    await t.test(
+      "a different installed mod may declare dependencies",
+      async () => {
+        const neighbor = join(library, "neighbor");
+        mkdirSync(neighbor);
+        const entry = JSON.parse(
+          readFileSync(join(bb.root, "manifest.json"), "utf8"),
+        );
+        writeFileSync(
+          join(neighbor, "manifest.json"),
+          JSON.stringify({
+            ...entry,
+            id: "neighbor",
+            dependencies: ["b"],
+          }),
+        );
+        writeFileSync(join(neighbor, "X.dll"), "neighbor");
+        await install(b);
+        await verifiedInstallation(b);
+        assert.equal(readFileSync(join(neighbor, "X.dll"), "utf8"), "neighbor");
+      },
+    );
   },
 );

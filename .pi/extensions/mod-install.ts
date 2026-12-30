@@ -21,12 +21,11 @@ export default function register(pi: ExtensionAPI) {
     name: "install_mod",
     label: "install mod",
     description:
-      "Install a world, a Resource Pack or a TerrariaModder code mod. Use target to select the client. Each world installation creates a new save. Resource Packs and code mods also support updates and removal. The player controls Resource Pack activation and priority in the game.",
+      "Install a world, a Resource Pack or a TerrariaModder code mod. Each world installation creates a new save. Reinstalling a pack or code mod updates its recorded directory. For a first install, use the project directory name. If it is taken, try _pimod, _pimod1, _pimod2 and so on. Return the actual install path.",
     promptSnippet: "Install worlds, Resource Packs and code mods",
     promptGuidelines: [
-      "Use install_mod with action=install only when the player explicitly requests installation or an update to the game copy. First ensure validate_mod passed for this version.",
+      "Use install_mod only when the player explicitly requests installation or an update to the game copy. First ensure validate_mod passed for this version.",
       "Design approval alone does not authorize install_mod. Keep the validated project in the workspace unless the player requested installation.",
-      "Use install_mod with action=uninstall to remove a Resource Pack or code mod at the player's request.",
       "Use install_mod with world to create a new save. Tell the player its name in the world selection screen.",
     ],
     parameters: Type.Object({
@@ -46,15 +45,13 @@ export default function register(pi: ExtensionAPI) {
         description:
           "Player mod directory under your_mods/. Relative paths start at the workspace root.",
       }),
-      action: Type.Optional(
-        Type.Union([Type.Literal("install"), Type.Literal("uninstall")]),
-      ),
     }),
     async execute(_id, p, signal, _update, ctx) {
       const mod = project(ctx.cwd, p.modDir);
-      const action = p.action ?? "install";
-      if (action !== "install" && action !== "uninstall")
-        throw new Error("INVALID_ACTION: Choose install or uninstall.");
+      if ("action" in p && p.action !== "install")
+        throw new Error(
+          "INVALID_ACTION: install_mod only installs or updates.",
+        );
       const { target } = p;
       if (
         "packTarget" in p ||
@@ -62,11 +59,11 @@ export default function register(pi: ExtensionAPI) {
       )
         throw Error("INVALID_TARGET: target");
       if (p.world !== undefined)
-        return worldTool(ctx, mod, p.world, action, signal, target);
+        return worldTool(ctx, mod, p.world, "install", signal, target);
       const missing = needsWorld(mod);
       if (missing) return missing;
       try {
-        const result = await install(mod, action, { target });
+        const result = await install(mod, { target });
         return {
           content: [{ type: "text" as const, text: result.text }],
           details: result,

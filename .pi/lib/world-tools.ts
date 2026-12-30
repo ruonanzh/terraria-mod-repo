@@ -48,7 +48,7 @@ export async function worldTool(
   ctx: ExtensionContext,
   mod: string,
   world: string,
-  action: "validate" | "install" | "uninstall",
+  action: "validate" | "install",
   signal?: AbortSignal,
   target: "vanilla" | "modder" = "vanilla",
 ) {
@@ -56,11 +56,6 @@ export async function worldTool(
   if (root !== mod) throw Error("WRONG_MOD");
   if (action !== "validate") findBoundMod(ctx, workspace, { modDir: portablePath(workspace, mod) });
   signal?.throwIfAborted();
-  if (action === "uninstall")
-    return result(
-      false,
-      "FAIL: Installed worlds are player saves.\nNEXT: Ask the player to delete the world in the game.",
-    );
 
   const execute = async (save?: string) => {
     let checked: Inspection & { path?: string; installError?: string };

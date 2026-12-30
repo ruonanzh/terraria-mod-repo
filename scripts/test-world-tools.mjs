@@ -95,5 +95,4 @@ test("world tools respect the selected project and cancellation", async (t) => {
   assert(!existsSync(join(mod, ".pi-mod.json")));
   ctx.sessionManager.getEntries = () => [];
   await assert.rejects(run("install_mod", { world }), /NO_BOUND_MOD/);
-  await assert.rejects(run("install_mod", { world, action: "uninstall" }), /NO_BOUND_MOD/);
 });

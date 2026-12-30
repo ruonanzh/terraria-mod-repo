@@ -42,6 +42,14 @@ export function labPaths(home = homedir()) {
   checkLab(data);
   return paths;
 }
+// Recursive readdir can follow a link before the caller can reject it.
+function hasLink(dir: string): boolean {
+  return readdirSync(dir, { withFileTypes: true }).some(
+    (entry) =>
+      entry.isSymbolicLink() ||
+      (entry.isDirectory() && hasLink(join(dir, entry.name))),
+  );
+}
 export function checkLab(data: string) {
   const state = join(data, ".mintlab"),
     marker = join(state, "version"),
@@ -52,12 +60,7 @@ export function checkLab(data: string) {
       throw Error("INVALID_LAB: " + data);
     if (plain(lock) && alive(Number(readFileSync(lock, "utf8").trim())))
       throw Error("LAB_BUSY: " + data);
-    if (
-      readdirSync(data, { recursive: true, withFileTypes: true }).some(
-        (entry) => entry.isSymbolicLink(),
-      )
-    )
-      throw Error("INVALID_LAB: " + data);
+    if (hasLink(data)) throw Error("INVALID_LAB: " + data);
   }
 }
 

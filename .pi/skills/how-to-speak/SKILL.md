@@ -69,7 +69,6 @@ For a read-only comparison without a bound project, use the actual preview path 
 | A world passes validation | The file is readable. Report any gameplay checks separately. |
 | A world is installed | Give the client and the actual world name. Tell the player where to select it. |
 | A pack or code mod is installed | The files are installed. Enable the pack or mod and check the change in the game. |
-| A pack or code mod is removed | The game copy is gone. Restart the game. You can install it again from the workspace. |
 | The loader is missing | Code mods use the pinned TerrariaModder fork in an isolated offline session. Vanilla packs work without it. |
 | A code mod loaded | Name the platform, runtime and mod version. State which effects you observed. |
 

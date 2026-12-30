@@ -78,8 +78,7 @@ test("each installation adds a playable save, preserving the working copy, progr
   const third = await install();
   assert.equal(third.name, name + " (3)");
   assert.equal(third.data.header.skyblockWorld, true);
-  const removal = await run({ action: "uninstall" });
-  assert.match(removal.content[0].text, /^FAIL: Installed worlds are player saves\.\nNEXT: .*delete the world/);
+  await assert.rejects(run({ action: "uninstall" }), /INVALID_ACTION/);
   assert.deepEqual(readFileSync(first.path), played);
   assert.equal(readdirSync(worlds).length, 3);
   assert(!existsSync(join(root, ".world-install.json")));

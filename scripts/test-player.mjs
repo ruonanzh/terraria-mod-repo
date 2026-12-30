@@ -17,7 +17,9 @@ function put(path, value = "test") {
   writeFileSync(path, value);
 }
 function fixture(t) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), "player \u4e2d\u6587 ")));
+  const home = realpathSync(
+    mkdtempSync(join(tmpdir(), "player \u4e2d\u6587 ")),
+  );
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const root = join(home, ".gamer-agent-pi/terraria-modder");
   const sourceDir = join(home, "source");
@@ -117,61 +119,6 @@ test("legacy copy excludes preferences and refuses incomplete or occupied saves"
   await assert.rejects(copyProgress(root), /INVALID_LAB/);
 });
 
-test(
-  "uninstall respects player lock and rolls back the ID selection with receipt",
-  { skip: process.platform === "win32" },
-  async (t) => {
-    const { install } = await import("../.pi/lib/mod-installation.ts");
-    const { treeHash } = await import("../.pi/lib/mod-artifacts.ts");
-    const { home, root } = fixture(t);
-    const prior = process.env.HOME;
-    process.env.HOME = home;
-    t.after(() => (process.env.HOME = prior));
-    const mod = join(home, "your_mods/example"),
-      target = join(root, "TerrariaModder/mods/example");
-    const gameAssembly = join(home, "Terraria.exe");
-    put(gameAssembly);
-    put(
-      join(home, ".gamer-agent.local.json"),
-      JSON.stringify({ gameAssembly }),
-    );
-    put(
-      join(target, "manifest.json"),
-      readFileSync("reference/example_mod/mint_ping/modder/manifest.json"),
-    );
-    put(
-      join(mod, ".pi-mod.json"),
-      JSON.stringify({
-        project: "example",
-        installedDir: "example",
-        name: "mint-ping",
-        kind: "modder",
-        hash: treeHash(target),
-      }),
-    );
-    const state = join(root, "player/.mintlab"),
-      prefs = join(state, "enabled-mods.client.json");
-    put(join(state, "version"), "1");
-    put(join(state, "running"), String(process.pid));
-    const original = '["mint-ping","other"]';
-    put(prefs, original);
-    await assert.rejects(install(mod, "uninstall"), /LAB_BUSY/);
-    rmSync(join(state, "running"));
-    await assert.rejects(
-      install(mod, "uninstall", {
-        beforeReceipt() {
-          throw Error("fault");
-        },
-      }),
-      /fault/,
-    );
-    assert.equal(readFileSync(prefs, "utf8"), original);
-    assert(existsSync(target));
-    assert((await install(mod, "uninstall")).ok);
-    assert.deepEqual(JSON.parse(readFileSync(prefs)), ["other"]);
-  },
-);
-
 test("path check targets player and ignores stale legacy data", async (t) => {
   const { home, root } = fixture(t);
   const { labPaths } = await import("../.pi/lib/modder-run.ts");
@@ -182,7 +129,7 @@ test("path check targets player and ignores stale legacy data", async (t) => {
 });
 
 test(
-  "new ID starts disabled, same-ID upgrade preserves choice, removal clears only this ID, reinstall stays disabled",
+  "installation respects the player lock and preserves the F6 selection on failure and same-ID updates",
   { skip: process.platform === "win32" },
   async (t) => {
     const { registerHooks } = await import("node:module");
@@ -236,21 +183,28 @@ test(
     put(join(state, "version"), "1");
     const chosen = '["mint-ping","other"]';
     put(prefs, chosen);
-    const assertChoice = async (action, expected) => {
-      assert((await install(mod, action)).ok);
-      assert.equal(readFileSync(prefs, "utf8"), expected);
-    };
-    await assertChoice("install", '["other"]');
+    const target = join(root, "TerrariaModder/mods/example/manifest.json");
+    put(join(state, "running"), String(process.pid));
+    await assert.rejects(install(mod), /LAB_BUSY/);
+    rmSync(join(state, "running"));
+    assert(!existsSync(target));
+    assert.equal(readFileSync(prefs, "utf8"), chosen);
+    await assert.rejects(
+      install(mod, {
+        beforeReceipt() {
+          throw Error("fault");
+        },
+      }),
+      /fault/,
+    );
+    assert(!existsSync(target));
+    assert.equal(readFileSync(prefs, "utf8"), chosen);
+    assert((await install(mod)).ok);
+    assert.deepEqual(JSON.parse(readFileSync(prefs)), ["other"]);
     put(prefs, chosen);
     put(source, JSON.stringify({ ...manifest, version: "1.2.0" }));
-    await assertChoice("install", chosen);
-    assert.equal(
-      JSON.parse(
-        readFileSync(join(root, "TerrariaModder/mods/example/manifest.json")),
-      ).version,
-      "1.2.0",
-    );
-    await assertChoice("uninstall", '["other"]');
-    await assertChoice("install", '["other"]');
+    assert((await install(mod)).ok);
+    assert.equal(readFileSync(prefs, "utf8"), chosen);
+    assert.equal(JSON.parse(readFileSync(target)).version, "1.2.0");
   },
 );

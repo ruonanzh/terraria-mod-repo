@@ -118,32 +118,33 @@ test("creation separates questions, proposals, implementation and game evidence"
   assert.match(text, /approval.*not authorize installation/i);
 });
 
-test("installation distinguishes loader counts, project identity and behavior after removal", () => {
+test("installation reports the actual directory and distinguishes loader counts from project identity", () => {
   const text = skill("mod-installer");
   assert.match(text, /current launch log/i);
-  assert.match(text, /receipt/i);
-  assert.match(text, /after removal, ask the player to restart/i);
+  assert.match(text, /_pimod1/);
+  assert.doesNotMatch(text, /uninstall/i);
   assert.match(
     text,
     /without a writable bound mod directory|otherwise, summarize in text/i,
   );
 });
 
-test("install_mod examples select both clients and only remove packages", () => {
+test("install_mod examples select both clients without an action parameter", () => {
   const examples = [...skill("mod-installer").matchAll(/^\x60install_mod\x60\s*\x60{3}json\n([\s\S]*?)\x60{3}/gm)]
     .map(([, json]) => JSON.parse(json));
-  const actions = new Set();
-  for (const { world, target = "vanilla", modDir, action = "install" } of examples) {
+  const cases = new Set();
+  for (const example of examples) {
+    const { world, target = "vanilla", modDir } = example;
+    assert.ok(!("action" in example));
     assert.match(modDir, /^your_mods\/[^/]+$/);
     if (world !== undefined) {
       assert.ok(world.startsWith(modDir + "/worlds/"));
       assert.match(world, /\/worlds\/[^/]+\/project\.world\.json$/);
-      assert.equal(action, "install");
     }
-    actions.add(`${world ? "world" : "pack"}:${target}:${action}`);
+    cases.add(`${world ? "world" : "pack"}:${target}`);
   }
-  for (const example of ["world:vanilla:install", "world:modder:install", "pack:vanilla:install", "pack:modder:install", "pack:modder:uninstall"])
-    assert.ok(actions.has(example), example);
+  for (const example of ["world:vanilla", "world:modder", "pack:vanilla", "pack:modder"])
+    assert.ok(cases.has(example), example);
 });
 
 test("skills do not direct players to another game's loader or maintainer scripts", () => {
