@@ -7,7 +7,7 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Preview Terraria artwork offline. Use image to inspect a PNG or a complete sprite sheet. Use out to save an exact copy of the original PNG. Use on_ground to compare a sprite with the Guide NPC and check its bottom transparent margin. Create an Art Card for a static item icon, an animated item icon, a food sheet or a character animation. For a replacement, use the vanilla resource key to compare the original and finished artwork. A Resource Pack path provides the key automatically. Use the original frame layout when available. Preview timing does not change playback in Terraria. Inline previews target a short side of 256 pixels. The longest side is at most 1600 pixels. The grid check uses the original PNG.",
+      "Preview Terraria artwork offline. Use image to inspect a PNG or a complete sprite sheet. Use compareKey to display another texture alongside the input PNG at the same scale. The images can have different dimensions. Use out to save an exact copy of the input PNG. Use on_ground to compare a sprite with the Guide NPC and check its bottom transparent margin. Create an Art Card for a static item icon, an animated item icon, a food sheet or a character animation. For an Art Card, use key to identify the original texture and its frame layout. A Resource Pack path provides the vanilla resource key automatically. Use the original frame layout when available. Preview timing does not change playback in Terraria. Inline previews target a short side of 256 pixels. The longest side is at most 1600 pixels. The grid check uses the original PNG.",
     promptSnippet:
       "Inspect PNGs, compare vanilla and replacement textures, preview animations and create Art Cards offline.",
     promptGuidelines: [
@@ -28,10 +28,16 @@ export default function register(pi: ExtensionAPI) {
             "Use item for a static inventory icon, animated_item for an animated item sheet, food for the three food states and animation for other sprite sheets.",
         },
       ),
+      compareKey: Type.Optional(
+        Type.String({
+          description:
+            "Optional. For image only. Resource key of the texture to compare with the input PNG. Defaults to the key in a Resource Pack source path.",
+        }),
+      ),
       key: Type.Optional(
         Type.String({
           description:
-            "Optional. Vanilla resource key for comparison. Defaults to the key in a Resource Pack source path.",
+            "Optional. For Art Cards and on_ground. Vanilla resource key for the original texture and frame layout. Defaults to the key in a Resource Pack source path.",
         }),
       ),
       frames: Type.Optional(

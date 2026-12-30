@@ -41,7 +41,7 @@ Example: extract the selected background.
 Use `map` for exact colors, `hue` to preserve shading or `gradient` for a new color ramp.
 Use a same-size PNG mask to select pixels. Use `crop` for a single rectangle.
 
-Example: change the blue inventory slot background to mint green. Keep the border.
+Example: recolor the inventory slot background.
 
 `process_2d_asset`
 

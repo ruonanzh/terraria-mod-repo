@@ -4,11 +4,53 @@ import { blitNearest, newImage, resizeNearest } from "./static-art.ts";
 
 const edge = 1600;
 
-export function previewScale(width: number, height: number) {
-  const fit = edge / Math.max(width, height);
+export function previewScale(
+  width: number,
+  height: number,
+  maxWidth = edge,
+  maxHeight = edge,
+) {
+  const fit = Math.min(maxWidth / width, maxHeight / height);
   return fit < 1
     ? fit
     : Math.min(Math.floor(fit), Math.ceil(256 / Math.min(width, height)));
+}
+
+// Both complete PNGs use the same scale. Reduce large inputs before allocating the strip.
+export function imagePair(left: PngImage, right: PngImage) {
+  const gap = 8;
+  const scale = previewScale(
+    left.width + right.width,
+    Math.max(left.height, right.height),
+    edge - gap,
+    edge,
+  );
+  const fit = (image: PngImage) =>
+    scale < 1
+      ? resizeNearest(
+          image,
+          Math.max(1, Math.floor(image.width * scale)),
+          Math.max(1, Math.floor(image.height * scale)),
+        )
+      : image;
+  const a = fit(left),
+    b = fit(right);
+  const zoom = Math.max(1, scale);
+  const previewWidth = (a.width + b.width) * zoom + gap;
+  const previewHeight = Math.max(a.height, b.height) * zoom;
+  const strip = newImage(previewWidth, previewHeight);
+  for (const [part, x] of [
+    [a, 0],
+    [b, a.width * zoom + gap],
+  ] as const)
+    blitNearest(
+      strip,
+      part,
+      x,
+      Math.floor((previewHeight - part.height * zoom) / 2),
+      zoom,
+    );
+  return { scale, previewWidth, previewHeight, imagePreview: encodePng(strip) };
 }
 
 export function zoomLabel(scale: number) {

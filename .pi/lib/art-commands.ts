@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import { readdirSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { previewComparison, type ComparisonInput } from "./art-comparison.ts";
-import { previewScale, zoomLabel } from "./art-context.ts";
+import { imagePair, previewScale, zoomLabel } from "./art-context.ts";
 import { processReplacement } from "./art-processing.ts";
-import { vanillaKey } from "./replacement-layout.ts";
+import { vanillaImage, vanillaKey } from "./replacement-layout.ts";
 import { decodePng, encodePng } from "./art-png.ts";
 import { gridNotes, resizeNearest } from "./static-art.ts";
 import { markdownPath } from "./asset-worker.ts";
@@ -35,7 +35,9 @@ function binding(ctx: ArtToolContext) {
 }
 
 export async function previewArtwork(
-  input: (ComparisonInput | { type: "image"; source: string }) & {
+  input: (
+    ComparisonInput | { type: "image"; source: string; compareKey?: string }
+  ) & {
     out?: string;
   },
   ctx: ArtToolContext,
@@ -53,13 +55,41 @@ export async function previewArtwork(
   const image = decodePng(bytes);
   const { width, height } = image;
   const notes = gridNotes(path, image);
-  const scale = previewScale(width, height);
-  const previewWidth = Math.max(1, Math.round(width * scale));
-  const previewHeight = Math.max(1, Math.round(height * scale));
-  const imagePreview =
-    scale === 1
-      ? bytes
-      : encodePng(resizeNearest(image, previewWidth, previewHeight));
+  const compareKey = vanillaKey(path, input.compareKey);
+  let comparison;
+  if (compareKey) {
+    try {
+      comparison = (await vanillaImage(root, compareKey, signal)).image;
+    } catch (error) {
+      signal?.throwIfAborted();
+      if (!(error instanceof Error) || error.message !== "INPUT_NOT_FOUND")
+        throw error;
+    }
+  }
+  let preview;
+  if (comparison) {
+    preview = {
+      ...imagePair(comparison, image),
+      compareKey,
+      comparisonWidth: comparison.width,
+      comparisonHeight: comparison.height,
+    };
+  } else {
+    const scale = previewScale(width, height);
+    const previewWidth = Math.max(1, Math.round(width * scale));
+    const previewHeight = Math.max(1, Math.round(height * scale));
+    const imagePreview =
+      scale === 1
+        ? bytes
+        : encodePng(resizeNearest(image, previewWidth, previewHeight));
+    preview = {
+      scale,
+      previewWidth,
+      previewHeight,
+      imagePreview,
+      ...(compareKey ? { missingComparison: true } : {}),
+    };
+  }
   signal?.throwIfAborted();
   return {
     ok: true,
@@ -67,11 +97,8 @@ export async function previewArtwork(
     ...(target ? { source: path } : {}),
     width,
     height,
-    scale,
-    previewWidth,
-    previewHeight,
+    ...preview,
     notes,
-    imagePreview,
   };
 }
 
@@ -354,14 +381,29 @@ export async function artReply(
     delete details.groundInfo;
   } else if (Buffer.isBuffer(inline)) {
     const size = `${details.previewWidth} × ${details.previewHeight} px`;
+    const source = details.source ?? output;
+    if (details.compareKey)
+      lines.push(
+        `Left: Comparison texture (${details.compareKey})`,
+        "Right: " + source,
+        `Comparison size: ${details.comparisonWidth} × ${details.comparisonHeight} px`,
+      );
+    else lines.push("Image: " + source);
     lines.push(
-      "Image: " + (details.source ?? output),
-      `Original size: ${details.width} × ${details.height} px`,
+      `Input size: ${details.width} × ${details.height} px`,
       `Preview: ${zoomLabel(Number(details.scale))} nearest-neighbor (${size})`,
     );
     if (Array.isArray(details.notes) && !details.notes.length)
-      lines.push("Pixel grid: Consistent 2 × 2");
+      lines.push(
+        details.compareKey
+          ? "Input pixel grid: Consistent 2 × 2"
+          : "Pixel grid: Consistent 2 × 2",
+      );
     if (out !== undefined) lines.push("Saved original PNG: " + output);
+    if (details.missingComparison)
+      lines.push(
+        "NOTE: Vanilla texture unavailable. Showing the input PNG only.",
+      );
   } else if (png) {
     if (typeof details.card === "string") {
       lines.push(

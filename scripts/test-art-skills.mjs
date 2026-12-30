@@ -51,15 +51,24 @@ test('Art overview links to the game data and specialized pages', () => {
     assert.ok(text.includes('](../' + name + '/SKILL.md)'), name)
   }
 })
+test('Image examples cover optional comparison and ordinary previews', () => {
+  const images = examples(read('2d-art')).filter(p => p.type === 'image' && !p.action)
+  assert.ok(images.some(p => p.compareKey?.startsWith('Images/') && p.source))
+  assert.ok(images.some(p => !p.compareKey && p.source.includes('/pack/Content/Images/')))
+  assert.ok(images.every(p => !p.key))
+})
+
 test('Art overview covers design approval, integration and review', () => {
   const text = read('2d-art').toLowerCase()
   assert.match(text, /player's confirmation before implementation or paid generation/)
   assert.match(read('2d-projectile'), /player's approval for poses 0, 4, 6 and 7/)
   assert.match(read('2d-town-npc'), /player's approval for one representative pose/)
   for (const term of ['request', 'design', 'confirm', 'paid', 'cancel', 'resource pack', 'modder/assets',
-    'original dimensions', 'silhouette', 'shading', 'pixel scale', 'transparency', 'animation', 'restore', 'validate_mod']) {
+    'original dimensions', 'silhouette', 'animation', 'restore', 'validate_mod']) {
     assert.ok(text.includes(term), term)
   }
+  const review = read('2d-static').toLowerCase()
+  for (const term of ['shading','pixel scale','transparency']) assert.ok(review.includes(term), term)
 })
 test('Item art explains shared textures', () => {
   const text = read('2d-item')

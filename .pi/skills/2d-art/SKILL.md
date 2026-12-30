@@ -133,16 +133,29 @@ If generation is unavailable, use an approved local image or report the missing 
 
 ## Review the artwork
 
-Compare the result with the original. Check silhouette, shading, pixel scale and transparency.
+Compare the artwork with the player's request.
+For a replacement, compare the finished PNG with the original vanilla texture.
 
-Example: inspect a recolored inventory slot.
+Example: compare an inventory slot with the vanilla texture.
 
 `preview_2d_asset`
 
 ```json
 {
   "type":"image",
-  "source":"your_mods/mint/.preview/slot_v1.png"
+  "source":"your_mods/mint/.preview/slot_v1.png",
+  "compareKey":"Images/Inventory_Back"
+}
+```
+
+Example: inspect a replacement in a Resource Pack.
+
+`preview_2d_asset`
+
+```json
+{
+  "type":"image",
+  "source":"your_mods/mint/pack/Content/Images/Inventory_Back.png"
 }
 ```
 

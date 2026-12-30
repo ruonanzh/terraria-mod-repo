@@ -81,7 +81,7 @@ function isFood(root: string, key: string) {
   );
 }
 
-export async function vanillaSheet(
+export async function vanillaImage(
   root: string,
   key: string,
   signal?: AbortSignal,
@@ -94,13 +94,21 @@ export async function vanillaSheet(
   );
   if (!item?.png) throw Error("INPUT_NOT_FOUND");
   const bytes = readRequired(root, item.png);
-  const image = decodePng(bytes);
+  return { bytes, image: decodePng(bytes), layout: item.layout };
+}
+
+export async function vanillaSheet(
+  root: string,
+  key: string,
+  signal?: AbortSignal,
+) {
+  const { bytes, image, layout } = await vanillaImage(root, key, signal);
   const table = replacementTable(
     key,
     image.width,
     image.height,
-    item.layout,
-    item.layout?.frameCount === 3 && isFood(root, key),
+    layout,
+    layout?.frameCount === 3 && isFood(root, key),
   );
   return { bytes, image, table };
 }
