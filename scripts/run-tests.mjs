@@ -2,6 +2,18 @@ import { readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 const cwd = resolve(import.meta.dirname, "..");
+// In a developer checkout, use the same tools that Desktop injects into Agent Host.
+const core = resolve(
+  cwd,
+  "../pi-desktop/build/toolchains/core",
+  process.platform + "-" + process.arch,
+);
+process.env.PI_DESKTOP_DOTNET ??= resolve(
+  core,
+  "dotnet",
+  process.platform === "win32" ? "dotnet.exe" : "dotnet",
+);
+process.env.PI_DESKTOP_CSC ??= resolve(core, "roslyn/csc.dll");
 const tests = readdirSync(import.meta.dirname)
   .filter((f) => /^(test-.*|.*\.test)\.mjs$/.test(f))
   .map((f) => "scripts/" + f);

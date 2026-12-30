@@ -17,7 +17,7 @@ import {
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
-import { dotnetToolPathEnv, dotnetPath } from "../.pi/lib/runtime.ts";
+import { desktopDotnet, desktopEnv, ToolchainError } from "../.pi/lib/desktop-dotnet.ts";
 import { catalog, reader } from "../.pi/lib/asset-table.ts";
 import { matchesAssetType, searchAssets } from "../.pi/lib/asset-search.ts";
 import { decodePng, encodePng, readPngSize } from "../.pi/lib/art-png.ts";
@@ -66,11 +66,11 @@ function scan(root: string, source: string, version: unknown) {
   }
   if (dir(root)) walk("Images");
 }
-async function openReader() {
-  const dotnet = await dotnetPath(cwd);
-  const engine = spawn(dotnet, [await reader(cwd, dotnet)], {
+function openReader() {
+  const dotnet = desktopDotnet();
+  const engine = spawn(dotnet, [reader(cwd)], {
     windowsHide: true,
-    env: { ...process.env, ...dotnetToolPathEnv },
+    env: desktopEnv(dotnet),
     stdio: ["pipe", "pipe", "ignore"],
   });
   const lines = createInterface({ input: engine.stdout })[
@@ -91,7 +91,7 @@ async function openReader() {
     },
   };
 }
-let engine: Awaited<ReturnType<typeof openReader>> | undefined;
+let engine: ReturnType<typeof openReader> | undefined;
 async function run() {
   const content =
     gameDir && gameAssembly && vanillaContentDir(gameDir, gameAssembly);
@@ -272,7 +272,7 @@ async function run() {
     let image: Buffer = bytes,
       lost = 0;
     if (r.source === "vanilla") {
-      const data = await (engine ??= await openReader()).read(r.path);
+      const data = await (engine ??= openReader()).read(r.path);
       if (data.sha256 !== digest) throw Error("Source changed. Retry.");
       const rgba = Buffer.from(data.rgba, "base64");
       lost = straightAlpha(rgba);
@@ -325,6 +325,7 @@ async function run() {
       }
       items.push(item);
     } catch (e) {
+      if (e instanceof ToolchainError) throw e;
       failed++;
       items.push({ ...r, error: (e as Error).message });
     }
@@ -398,8 +399,9 @@ async function run() {
   return page;
 }
 run()
-  .finally(() => engine?.close())
-  .then((data) => parentPort!.postMessage(data))
   .catch((e) => {
+    if (e instanceof ToolchainError) return { status: "FAIL", text: e.message };
     throw e;
-  });
+  })
+  .finally(() => engine?.close())
+  .then((data) => parentPort!.postMessage(data));

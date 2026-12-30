@@ -1,41 +1,13 @@
-import { readFile } from "node:fs/promises";
-import { dotnetToolPathEnv, dotnetPath } from "./runtime.ts";
+import { desktopDotnet, desktopEnv } from "./desktop-dotnet.ts";
+import { bundledReader as reader } from "./desktop-helpers.ts";
 import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { existsSync, statSync, readdirSync } from "node:fs";
+import { promisify } from "node:util";
 import { readPaths } from "./game-paths.ts";
 
 const run = promisify(execFile);
-export async function reader(cwd: string, dotnet?: string) {
-  const dir = join(cwd, "tools", "xnb-reader"),
-    dll = join(dir, "bin/Release/net8.0/reader.dll");
-  if (
-    !existsSync(dll) ||
-    readdirSync(dir).some(
-      (name) =>
-        /\.(cs|csproj)$/.test(name) &&
-        statSync(join(dir, name)).mtimeMs > statSync(dll).mtimeMs,
-    )
-  )
-    await run(
-      dotnet ?? (await dotnetPath(cwd)),
-      [
-        "build",
-        join(dir, "reader.csproj"),
-        "-c",
-        "Release",
-        "-p:NuGetAudit=false",
-      ],
-      {
-        cwd,
-        windowsHide: true,
-        timeout: 120000,
-        env: { ...process.env, ...dotnetToolPathEnv },
-      },
-    );
-  return dll;
-}
+export { reader };
 
 const slots = {
   headSlot: ["Armor_Head"],
@@ -183,10 +155,10 @@ export async function catalog(
   assembly: string,
   keys?: Iterable<string>,
 ) {
-  const dotnet = await dotnetPath(cwd);
-  const { stdout } = await run(dotnet, [await reader(cwd, dotnet), assembly], {
+  const dotnet = desktopDotnet();
+  const { stdout } = await run(dotnet, [reader(cwd), assembly], {
     windowsHide: true,
-    env: { ...process.env, ...dotnetToolPathEnv },
+    env: desktopEnv(dotnet),
     maxBuffer: 16 * 1024 * 1024,
     timeout: 30000,
   });

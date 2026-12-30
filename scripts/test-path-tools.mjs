@@ -1,5 +1,6 @@
 import test from "node:test";
 import {
+  cpSync,
   existsSync,
   mkdtempSync,
   mkdirSync,
@@ -19,6 +20,8 @@ test("register and execute path and runtime tools in an isolated workspace", (t)
     TERRARIA_TEST_SAVE: join(cwd, "save"),
     TERRARIA_TEST_STEAM: cwd,
   };
+  for (const dir of ["tools/xnb-reader/dist", "tools/modder-compiler/dist"])
+    cpSync(dir, join(cwd, dir), { recursive: true });
   const dir = join(cwd, "steamapps/common/Terraria");
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "Terraria.exe"), "");

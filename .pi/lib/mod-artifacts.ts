@@ -18,6 +18,7 @@ const isExcludedInput = (file: string) =>
   );
 import { decodePng } from "./art-png.ts";
 import { readDimensions } from "./asset-table.ts";
+import { ToolchainError } from "./desktop-dotnet.ts";
 
 export function toolFailure(e: unknown) {
   if (e instanceof Error && e.cause && e.cause !== e) toolFailure(e.cause);
@@ -260,6 +261,8 @@ export async function validate(path: string, signal?: AbortSignal) {
     };
   } catch (e) {
     signal?.throwIfAborted();
+    if (e instanceof ToolchainError)
+      return { ok: false, text: e.message, warnings, errors: [e.message] };
     toolFailure(e);
     const message = String(e).slice(-5000);
     return {

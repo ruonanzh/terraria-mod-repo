@@ -4,8 +4,9 @@ The first target is offline single-player Terraria 1.4.6.2, Steam build 27049944
 The [fork](https://github.com/ruonanzh/terraria-modder/tree/a7b34ca72b20c57346a808feea00bad475948dbf) supplies the compiler, Core and Mac host.
 A Core version alone cannot identify this build. Windows client verification is pending.
 
-Use .NET SDK 8 or later to build the fork against the installed game's assemblies.
-If no compatible SDK is available, install the .NET 10 LTS SDK.
+The workspace builds TerrariaModder and code mods with the compiler
+from Pi Desktop and assemblies from the installed game.
+No system .NET SDK is required.
 
 ## MintPing
 

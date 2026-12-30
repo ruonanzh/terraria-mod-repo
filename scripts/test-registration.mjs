@@ -99,8 +99,9 @@ test("setup checks paths before the selected runtime and rechecks after guidance
   assert.match(text, /wait for its result/i);
   assert.match(text, /Repeat the affected checks after a change or a failed lookup/i);
   assert.match(text, /pack[\s\S]*modder[\s\S]*code/);
-  assert.match(text, /inspection.*runtime.*probe/i);
-  assert.match(text, /pack.*mod builds.*SDK 8/i);
+  assert.match(text, /text-only Resource Pack.*does not require a runtime check/i);
+  assert.match(text, /Pi Desktop/);
+  assert.doesNotMatch(text, /(?:install|use) (?:a compatible |the )?\.NET SDK/i);
 });
 
 test("creation separates questions, proposals, implementation and game evidence", () => {

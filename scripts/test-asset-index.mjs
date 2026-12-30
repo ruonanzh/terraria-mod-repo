@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   copyFileSync,
+  cpSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -95,6 +96,32 @@ test("bilingual names link items, worn layers, furniture, pets, bosses and UI to
     assert.deepEqual(hits(text), ["Images/Inventory_Back"]);
 });
 
+test("asset lookup reports missing Desktop and workspace tools with one recovery step", async (t) => {
+  const { cwd, write } = workspace(t);
+  const gameDir = join(cwd, "game");
+  write("game/Terraria.exe", "fixture");
+  write("game/Content/Images/Item_2.xnb", "fixture");
+  write(".gamer-agent.local.json", JSON.stringify({ gameDir, gameAssembly: join(gameDir, "Terraria.exe") }));
+  for (const file of [".pi/lib", "tools/find-game-asset-worker.ts", "tools/asset-image.ts"])
+    cpSync(file, join(cwd, file), { recursive: true });
+  let tool;
+  register({ registerTool(t) { tool = t; } });
+  const host = process.env.PI_DESKTOP_DOTNET;
+  t.after(() => {
+    if (host) process.env.PI_DESKTOP_DOTNET = host;
+    else delete process.env.PI_DESKTOP_DOTNET;
+  });
+  delete process.env.PI_DESKTOP_DOTNET;
+  const call = (params) => tool.execute("", params, undefined, undefined, { cwd });
+  const search = await call({ action: "search", query: "Dirt" });
+  assert.equal(search.details.status, "FAIL");
+  assert.match(search.content[0].text, /^FAIL: .*\.NET runtime.*\nNEXT: .*Pi Desktop/);
+  process.env.PI_DESKTOP_DOTNET = process.execPath;
+  const preview = await call({ action: "preview", keys: ["Images/Item_2"] });
+  assert.equal(preview.details.status, "FAIL");
+  assert.match(preview.content[0].text, /^FAIL: .*XNB Reader.*\nNEXT: Update the workspace/);
+});
+
 test("preview selects representative frames and pages by type without cropping extraction", async (t) => {
   const { cwd, write } = workspace(t);
   const gameDir = join(cwd, "game");
@@ -119,6 +146,7 @@ test("preview selects representative frames and pages by type without cropping e
     "tools/asset-image.ts",
     ".pi/lib/asset-worker.ts",
     ".pi/lib/asset-search.ts",
+    ".pi/lib/desktop-dotnet.ts",
     ".pi/lib/game-paths.ts",
     ".pi/lib/art-png.ts",
   ]) {
@@ -138,10 +166,6 @@ test("preview selects representative frames and pages by type without cropping e
       ])};
     }
   `,
-  );
-  write(
-    ".pi/lib/runtime.ts",
-    "export const dotnetToolPathEnv={}; export function dotnetPath(){throw Error('Unexpected decoder startup');}",
   );
   const rgba = Buffer.alloc(16 * 32 * 4);
   for (let i = 0; i < 16 * 32; i++)

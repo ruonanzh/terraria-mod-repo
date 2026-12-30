@@ -62,7 +62,7 @@ export async function assetFrames(root, content, data, files, links) {
       if (/^TownNPCs\/(?!Portraits\/)/.test(target))
         counts.set(target, counts.get(source));
   }
-  const child = spawn("dotnet", [await reader(root, "dotnet")], {
+  const child = spawn("dotnet", [reader(root)], {
     windowsHide: true,
   });
   const closed = new Promise((done) => child.once("close", done));

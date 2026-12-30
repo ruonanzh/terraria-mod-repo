@@ -24,7 +24,9 @@ Reuse a recorded path when available. If the location is unknown, try automatic 
 | Item | Default |
 |---|---|
 | Game directory | Run `try_set_game_dir` with no arguments. It scans the Steam libraries. |
-| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for Resource Pack creation, `modder` for code mods or installation into TerrariaModder, and `code` for inspection. |
+| Runtime | Use `pack` for texture tools, `modder` for code mods or installation into TerrariaModder, and `code` for inspection. |
+
+A text-only Resource Pack does not require a runtime check.
 
 ## 2. Steps
 
@@ -37,15 +39,32 @@ Reuse successful checks only for the same workspace and target in the current se
 1. If a path is already recorded, go to step 2. Otherwise, run `try_set_game_dir`. If discovery fails, ask for the missing directory and record it with `set_game_dir`. Set only `gameDir` for Terraria.
 2. Once the path is recorded or confirmed, run `check_game_paths` without arguments. Check the reported paths and any fallback warnings.
 3. If the path check fails, stop. For a missing or stale path, repeat discovery and then run `check_game_paths` again. If discovery cannot find the installation, ask for the missing path. Do not continue until the check returns PASS.
-4. After `check_game_paths` passes, run `check_runtime` for the selected target. For missing prerequisites, use `install_runtime` with the same target. Repeat the affected check after setup.
+4. If the task requires a runtime check, run `check_runtime` for the selected target. Follow the returned instructions.
 
-For inspection, use the .NET 10 runtime and bundled probe. A missing compiler does not block inspection.
-For pack tools and Mac mod builds, use a compatible .NET SDK 8 or later.
-Prepare TerrariaModder for code mods or an approved installation into TerrariaModder.
-On Apple Silicon, use `install_runtime` with `target=modder` to repair a missing player app. Report the app path.
+Pi Desktop and this workspace provide the required tools.
+No system .NET SDK is required.
+
+Use `install_runtime` to prepare or repair TerrariaModder.
+Report the app path.
 If old progress exists, offer to copy it. Use `copyLegacySaves=true` only with explicit approval and with the game closed.
 
 Keep the runtime separate from the original game. A missing Workshop directory does not establish subscription status or prevent local work.
+
+Example: check the tools for a texture replacement.
+
+`check_runtime`
+
+```json
+{"target":"pack"}
+```
+
+Example: prepare TerrariaModder for a code mod.
+
+`install_runtime`
+
+```json
+{"target":"modder"}
+```
 
 ## 3. Acceptance
 
@@ -60,7 +79,7 @@ Apply only the checks required for this task.
 | Symptom | Action |
 |---|---|
 | Discovery finds no game | Ask the player for the install directory. Record it with `set_game_dir`. |
-| The runtime is incomplete | Run `install_runtime`. Check the result with `check_runtime`. |
+| A required component is unavailable | Follow the instructions from `check_runtime`. |
 | The selected location differs from the supplied path | Check the fallback warning and confirm the intended installation before deploying. |
 
 The workspace panel can show Unknown because packs and mods use separate roots. Check the installation receipt. Report game behavior only if observed.

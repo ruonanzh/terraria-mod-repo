@@ -6,7 +6,7 @@ export default function register(pi: ExtensionAPI) {
     name: "check_runtime",
     label: "check runtime",
     description:
-      "Check Resource Pack tools, TerrariaModder on macOS or C# inspection. Code inspection uses a .NET 10 runtime and the bundled probe. Use validate_mod to check the build.",
+      "Check Resource Pack tools, TerrariaModder on macOS or C# inspection. Use the tools bundled with Pi Desktop and this workspace. Use validate_mod to check the build.",
     promptSnippet: "Check prerequisites after recording the game directory",
     promptGuidelines: [
       "Use check_runtime with target=pack for Resource Pack tools, target=modder for TerrariaModder or target=code for inspection. Check again after setup.",
@@ -25,7 +25,6 @@ export default function register(pi: ExtensionAPI) {
         ctx.cwd,
         p.target ?? "pack",
         false,
-        undefined,
         false,
         signal,
       );

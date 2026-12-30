@@ -16,11 +16,12 @@ import {
 } from "node:fs";
 import { mkdir, mkdtemp, rename, rm } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join, dirname, resolve } from "node:path";
+import { join } from "node:path";
 import { readPaths } from "./game-paths.ts";
+import { runBuilder } from "./modder-build.ts";
 
 const run = promisify(execFile);
-const commit = "a7b34ca72b20c57346a808feea00bad475948dbf";
+export const commit = "a7b34ca72b20c57346a808feea00bad475948dbf";
 const archiveSHA =
   "95f7208a156593d7d9f2c35154283006db0d71e944da12adefb26d2a31173bca";
 const harmonySHA =
@@ -99,21 +100,21 @@ export function modderEnvironment(cwd: string) {
   return { ...paths(root), cwd, app };
 }
 
-async function download(url: string, file: string, sha: string) {
-  await run("curl", [
-    "-fsSL",
-    "--max-time",
-    "180",
-    "--proto",
-    "=https",
-    url,
-    "-o",
-    file,
-  ]);
+async function download(
+  url: string,
+  file: string,
+  sha: string,
+  signal?: AbortSignal,
+) {
+  await run(
+    "curl",
+    ["-fsSL", "--max-time", "180", "--proto", "=https", url, "-o", file],
+    { signal },
+  );
   if (digest(file) !== sha) throw Error(hashError);
 }
 
-export async function prepareModder(cwd: string, dotnet: string) {
+export async function prepareModder(cwd: string, signal?: AbortSignal) {
   const { app } = inputs(cwd);
   try {
     return modderEnvironment(cwd);
@@ -129,29 +130,21 @@ export async function prepareModder(cwd: string, dotnet: string) {
       "https://codeload.github.com/ruonanzh/terraria-modder/tar.gz/" + commit,
       archive,
       archiveSHA,
+      signal,
     );
     await download(
       "https://api.nuget.org/v3-flatcontainer/lib.harmony/2.4.2/lib.harmony.2.4.2.nupkg",
       harmony,
       harmonySHA,
+      signal,
     );
     await mkdir(sourceDir);
-    await run("tar", [
-      "-xzf",
-      archive,
-      "--strip-components=1",
-      "-C",
-      sourceDir,
-    ]);
-    const script = resolve(sourceDir, "build-mac.sh");
-    await run("bash", [script, "--app", app, "--harmony", harmony], {
-      cwd,
-      env: {
-        ...process.env,
-        PATH: dirname(dotnet) + ":" + process.env.PATH,
-        DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: "false",
-      },
-    });
+    await run(
+      "tar",
+      ["-xzf", archive, "--strip-components=1", "-C", sourceDir],
+      { signal },
+    );
+    await runBuilder({ cwd, sourceDir, app, harmony }, undefined, signal);
     writeFileSync(
       join(tmp, "ready.json"),
       JSON.stringify({ signature: fingerprint(tmp, cwd) }),

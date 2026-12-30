@@ -1,22 +1,18 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { cp, copyFile, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
 import register from "../.pi/extensions/inspect-game-api.ts";
 import { probeFiles } from "../vendor/csharp-game-inspector/lib/probe.ts";
-import { dotnetPath, dotnetToolPathEnv } from "../.pi/lib/runtime.ts";
+import { desktopDotnet, desktopEnv, desktopCsc } from "../.pi/lib/desktop-dotnet.ts";
 
 // Single-assembly adaptation of Duckov scripts/test-api-references.mjs.
 test("static references distinguish access, overloads and generated methods", async (t) => {
   const dir = await mkdtemp(join(tmpdir(), "terraria-refs-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  await writeFile(
-    join(dir, "Sample.csproj"),
-    '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>',
-  );
   await writeFile(
     join(dir, "Sample.cs"),
     `
@@ -45,13 +41,20 @@ test("static references distinguish access, overloads and generated methods", as
       public async Task Later(Target t) { await Task.Yield(); t.Counter = 3; }
     }`,
   );
-  await promisify(execFile)(
-    await dotnetPath(),
-    ["build", dir, "-c", "Release", "-p:NuGetAudit=false"],
-    { cwd: dir, env: { ...process.env, ...dotnetToolPathEnv } },
-  );
+  // Build the test assembly as in Pi Desktop's offline compilation check.
+  const dotnet = desktopDotnet();
+  const run = (args) => promisify(execFile)(dotnet, args, {
+    cwd: dir, env: desktopEnv(dotnet), windowsHide: true,
+  });
+  const list = await run(["--list-runtimes"]);
+  const [, version, root] = list.stdout.match(/^Microsoft\.NETCore\.App (10\.[\d.]+) \[(.+)\]$/m);
   const file = join(dir, "Terraria.exe");
-  await copyFile(join(dir, "bin/Release/net8.0/Sample.dll"), file);
+  await run([
+    desktopCsc(), "-noconfig", "-nologo", "-nostdlib+", "-target:library", "-optimize+",
+    "-r:" + join(root, version, "System.Private.CoreLib.dll"),
+    "-r:" + join(root, version, "System.Runtime.dll"),
+    "-out:" + file, "Sample.cs",
+  ]);
   for (const path of [
     "vendor/csharp-game-inspector/revision.json",
     ...probeFiles.map((f) => "tools/api-probe/" + f),

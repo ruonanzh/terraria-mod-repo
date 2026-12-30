@@ -80,6 +80,7 @@ export default function register(pi: ExtensionAPI) {
         throw Error("INVALID_SELECTION: Extract requires key.");
       const details = await runAssetWorker<{
         status: string;
+        text?: string;
         next?: string;
         preview?: string;
         items?: {
@@ -96,6 +97,8 @@ export default function register(pi: ExtensionAPI) {
         missing?: number;
         failed?: number;
       }>({ cwd: ctx.cwd, params: p }, signal);
+      if (details.text)
+        return { content: [{ type: "text" as const, text: details.text }], details };
       let body = JSON.stringify(details);
       if (p.action === "preview") {
         const items = details.items ?? [];

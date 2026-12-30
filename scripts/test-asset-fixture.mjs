@@ -14,13 +14,13 @@ import {
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import assert from "node:assert/strict";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { encodePng } from "../.pi/lib/art-png.ts";
 test(
   "Terraria assets on build 27049944",
   { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
-  async () => {
+  async (t) => {
     const { default: register } =
       await import("../.pi/extensions/find-game-asset.ts");
     const cwd = mkdtempSync(join(tmpdir(), "asset-fixture-"));
@@ -103,30 +103,16 @@ test(
     });
     const call = async (p) =>
       (await tool.execute("", p, undefined, undefined, { cwd })).details;
-    if (
-      process.platform === "win32" &&
-      process.env.ProgramFiles &&
-      existsSync(join(process.env.ProgramFiles, "dotnet", "dotnet.exe"))
-    ) {
-      // Exercise the installed SDK fallback for both catalog and extraction.
-      const path = process.env.PATH;
-      const isolatedKey = "Images/Probe_" + randomUUID();
-      writeFileSync(
-        join(gameDir, images, basename(isolatedKey) + ".xnb"),
-        data,
-      );
-      try {
-        process.env.PATH = process.env.SystemRoot + "\\System32";
-        const result = await call({
-          action: "extract",
-          source: "vanilla",
-          key: isolatedKey,
-        });
-        assert(result.item.png, JSON.stringify(result));
-      } finally {
-        process.env.PATH = path;
+    // Run lookup, extraction and pack validation without a compiler or PATH.
+    const previous = { PATH: process.env.PATH, PI_DESKTOP_CSC: process.env.PI_DESKTOP_CSC };
+    process.env.PATH = "";
+    delete process.env.PI_DESKTOP_CSC;
+    t.after(() => {
+      for (const [name, value] of Object.entries(previous)) {
+        if (value === undefined) delete process.env[name];
+        else process.env[name] = value;
       }
-    }
+    });
     const initial = digest();
     const defaults = await call({ action: "search", query: key });
     assert.deepEqual(
@@ -217,6 +203,15 @@ test(
       [...files, basename(sheet)].sort(),
     );
     assert(!existsSync(join(cwd, "your_mods")));
+    const { validate } = await import("../.pi/lib/mod-artifacts.ts");
+    const mod = join(cwd, "your_mods", "mint_theme");
+    cpSync("reference/example_mod/resource_pack", mod, { recursive: true });
+    const replacement = join(mod, "pack", images, "Inventory_Back.png");
+    cpSync(first.png, replacement);
+    assert.match((await validate(mod)).text, /Expected 52x52, got 1x1/);
+    cpSync(vanilla.png, replacement);
+    assert.equal((await validate(mod)).ok, true);
+    assert(!existsSync(join(cwd, "tools/xnb-reader/bin")));
     assert.equal(digest(), updated);
     console.log({ initial, updated, cwd });
   },

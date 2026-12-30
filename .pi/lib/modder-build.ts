@@ -10,8 +10,8 @@ import {
 import { dirname, join, basename } from "node:path";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
-import { dotnetPath } from "./runtime.ts";
-import type { modderEnvironment } from "./modder-runtime.ts";
+import { desktopDotnet, desktopEnv } from "./desktop-dotnet.ts";
+import { builderArgs } from "./desktop-helpers.ts";
 
 export function manifest(root: string) {
   const data = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
@@ -52,8 +52,37 @@ export function manifest(root: string) {
   };
 }
 
+type BuildEnvironment = {
+  cwd: string;
+  sourceDir: string;
+  app: string;
+  harmony: string;
+};
+
+export async function runBuilder(
+  { cwd, sourceDir, app, harmony }: BuildEnvironment,
+  input?: string,
+  signal?: AbortSignal,
+) {
+  const dotnet = desktopDotnet();
+  const args = [
+    ...builderArgs(cwd),
+    sourceDir,
+    "--app",
+    app,
+    "--harmony",
+    harmony,
+  ];
+  if (input) args.push("--mod", input);
+  await promisify(execFile)(dotnet, args, {
+    cwd,
+    signal,
+    env: desktopEnv(dotnet),
+  });
+}
+
 export async function buildModder(
-  env: ReturnType<typeof modderEnvironment>,
+  env: BuildEnvironment,
   root: string,
   list: string[],
   artifact: string,
@@ -61,12 +90,7 @@ export async function buildModder(
 ) {
   const work = mkdtempSync(join(tmpdir(), "terraria-build-"));
   try {
-    for (const path of [
-      "src/Core",
-      "macOS/Compiler",
-      "macOS/Host",
-      "build-mac.sh",
-    ]) {
+    for (const path of ["src/Core", "macOS/Host"]) {
       cpSync(join(env.sourceDir, path), join(work, path), {
         recursive: true,
         filter: (p) => !["bin", "obj"].includes(basename(p)),
@@ -79,27 +103,7 @@ export async function buildModder(
       mkdirSync(dirname(path), { recursive: true });
       copyFileSync(join(root, f), path);
     }
-    await promisify(execFile)(
-      "/bin/bash",
-      [
-        join(work, "build-mac.sh"),
-        "--app",
-        env.app,
-        "--harmony",
-        env.harmony,
-        "--mod",
-        input,
-      ],
-      {
-        cwd: env.cwd,
-        signal,
-        env: {
-          ...process.env,
-          PATH: dirname(await dotnetPath(env.cwd)) + ":" + process.env.PATH,
-          DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: "false",
-        },
-      },
-    );
+    await runBuilder({ ...env, sourceDir: work }, input, signal);
     signal?.throwIfAborted();
     const output = join(
       work,

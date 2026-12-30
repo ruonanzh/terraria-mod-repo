@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
+import { createHash } from "node:crypto";
 import {
   mkdirSync,
   mkdtempSync,
@@ -15,7 +16,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 
 test(
-  "independent builds, deployment, rollback and stale outputs",
+  "SDK-free independent builds, deployment, rollback and stale outputs",
   { skip: process.platform === "win32" },
   async (t) => {
     const cwd = realpathSync(mkdtempSync(join(tmpdir(), "Mint fixture ")));
@@ -27,7 +28,7 @@ test(
             shortCircuit: true,
             format: "module",
             source:
-              'export const dotnetToolPathEnv = {}; export async function dotnetPath(cwd) { return cwd + "/sdk/dotnet" }',
+              'export const dotnetToolPathEnv = {}; export function dotnetPath() { throw Error("Unexpected SDK lookup") }',
           };
         }
         if (!url.endsWith("/modder-runtime.ts")) return next(url, ctx);
@@ -58,23 +59,66 @@ test(
     );
     for (const dir of ["src/Core", "macOS/Compiler", "macOS/Host"])
       mkdirSync(join(cwd, dir), { recursive: true });
+    writeFileSync(join(cwd, "build-mac.sh"), "exit 1");
+    const dotnet = join(cwd, "desktop dotnet");
+    const roslyn = join(cwd, "Roslyn");
+    mkdirSync(roslyn);
+    for (const file of [
+      "csc.dll",
+      "csc.runtimeconfig.json",
+      "csc.deps.json",
+      "Microsoft.CodeAnalysis.dll",
+      "Microsoft.CodeAnalysis.CSharp.dll",
+    ])
+      writeFileSync(join(roslyn, file), "fixture");
+    const previous = process.env;
+    process.env = {
+      ...previous,
+      PI_DESKTOP_DOTNET: dotnet,
+      PI_DESKTOP_CSC: join(roslyn, "csc.dll"),
+    };
+    t.after(() => {
+      process.env = previous;
+    });
+    const helper = join(cwd, "tools/modder-compiler/dist");
+    mkdirSync(helper, { recursive: true });
+    writeFileSync(join(helper, "Build.dll"), "fixture");
     writeFileSync(
-      join(cwd, "build-mac.sh"),
-      `set -eu
-test "\${PATH%%:*}" = "${cwd}/sdk"
+      join(helper, "sha256.json"),
+      JSON.stringify({
+        "Build.dll": createHash("sha256").update("fixture").digest("hex"),
+      }),
+    );
+    writeFileSync(
+      dotnet,
+      `#!/bin/bash
+set -eu
+test -z "$PATH"
 test "$PWD" = "${cwd}"
-test "$(dirname "$0")" != "$PWD"
-test -d "$(dirname "$0")/macOS/Compiler"
-while [ "$1" != --mod ]; do shift; done
-src="$2"
+test "$1" = exec
+test "$3" = "${roslyn}/csc.runtimeconfig.json"
+test "$5" = "${roslyn}/csc.deps.json"
+test "$6" = "${helper}/Build.dll"
+shift 6
+work="$1"
+test -d "$work/src/Core"
+test -d "$work/macOS/Host"
+test "$2" = --app
+test "$3" = "${cwd}"
+test "$4" = --harmony
+test "$5" = "${cwd}"
+test "$work" != "$PWD"
+test "$6" = --mod
+src="$7"
 test ! -e "$src/ignored.sh"
-id=$(cat "$src/X.cs")
+id=$(<"$src/X.cs")
 test "$id" != broken
-dest="$(dirname "$0")/build/mac/TerrariaModder/mods/$id"
-mkdir -p "$dest"
-cp "$src/manifest.json" "$dest/"
-cp "$src/X.cs" "$dest/X.dll"
+dest="$work/build/mac/TerrariaModder/mods/$id"
+/bin/mkdir -p "$dest"
+/bin/cp "$src/manifest.json" "$dest/"
+/bin/cp "$src/X.cs" "$dest/X.dll"
 `,
+      { mode: 0o755 },
     );
     const create = (project, id) => {
       const mod = join(cwd, "your_mods", project),
