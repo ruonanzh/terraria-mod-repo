@@ -93,14 +93,20 @@ export class InstallFailure extends Error {
     super(message, { cause });
     this.reason = reason;
   }
-  readonly reason: "NO_TARGET" | "INVALID_ARTIFACTS";
+  readonly reason: "NO_TARGET" | "INVALID_ARTIFACTS" | "MODDER_PLATFORM";
 }
+
+type InstallOptions = {
+  packTarget?: "vanilla" | "modder";
+  save?: string;
+  beforeReceipt?: () => void;
+};
 
 const installsInProgress = new Set<string>();
 export async function install(
   mod: string,
   action: "install" | "uninstall",
-  options: { save?: string; beforeReceipt?: () => void } = {},
+  options: InstallOptions = {},
 ) {
   mod = project(dirname(dirname(mod)), mod);
   const key = mod.toLowerCase();
@@ -116,11 +122,17 @@ export async function install(
 async function transact(
   mod: string,
   action: "install" | "uninstall",
-  options: { save?: string; beforeReceipt?: () => void } = {},
+  options: InstallOptions,
 ) {
   const cwd = dirname(dirname(mod));
+  const modderPack = options.packTarget === "modder";
+  if (modderPack && process.platform !== "darwin")
+    throw new InstallFailure(
+      "MODDER_PLATFORM",
+      "MODDER_PLATFORM: Requires macOS and Terraria.app with FNA.",
+    );
   const paths = readPaths(cwd),
-    receipt = join(mod, ".pi-mod.json");
+    receipt = join(mod, modderPack ? ".pi-modder-pack.json" : ".pi-mod.json");
   const source = requirePlain(mod)!;
   const prior = readRecord(receipt);
   if (!paths.gameAssembly)
@@ -138,9 +150,17 @@ async function transact(
   const kind = next?.kind ?? prior!.kind;
   if (!["pack", "modder"].includes(kind) || (prior && prior.kind !== kind))
     throw Error("Package type changed");
-  const pack = kind === "pack",
-    save = options.save ?? saveRoot();
-  const root = pack ? paths.packRoot : libraryRoot(cwd);
+  const pack = kind === "pack";
+  if (options.packTarget !== undefined && !pack)
+    throw Error("WRONG_ARTIFACT: " + kind);
+  const save = modderPack
+    ? join(dirname(dirname(modInstallDir(cwd))), "player")
+    : (options.save ?? saveRoot());
+  const root = !pack
+    ? libraryRoot(cwd)
+    : modderPack
+      ? join(save, "ResourcePacks")
+      : paths.packRoot;
 
   if (
     !root ||
@@ -153,18 +173,27 @@ async function transact(
     throw new InstallFailure("NO_TARGET", "Recheck game paths");
   if (pack) requirePlain(save);
 
-  const apply = async () =>
-    replacePackage(
+  const apply = async () => {
+    // withPlayerClosed accepts a new or empty profile. Initialize it just as
+    // run-mac.sh does before adding the first file to the player directory.
+    if (modderPack && next && !requirePlain(join(save, ".mintlab/version"))) {
+      mkdirSync(join(save, ".mintlab"), { recursive: true, mode: 0o700 });
+      writeFileSync(join(save, ".mintlab/version"), "1\n", { flag: "wx" });
+    }
+    return replacePackage(
       root,
       mod,
       receipt,
       source,
       prior,
       next,
-      pack,
+      !pack ? undefined : modderPack ? "TerrariaModder" : "Terraria",
       options.beforeReceipt,
     );
-  return pack ? apply() : withPlayerClosed(dirname(dirname(root)), apply);
+  };
+  return pack && !modderPack
+    ? apply()
+    : withPlayerClosed(dirname(dirname(root)), apply);
 }
 function replacePackage(
   root: string,
@@ -173,10 +202,11 @@ function replacePackage(
   source: Stats,
   prior: InstallRecord | null,
   next: Awaited<ReturnType<typeof verified>> | undefined,
-  pack: boolean,
+  client: "Terraria" | "TerrariaModder" | undefined,
   beforeReceipt?: () => void,
 ) {
   const kind = next?.kind ?? prior!.kind;
+  const pack = kind === "pack";
   requirePlain(root);
   const digest = treeHash;
   let old: string | undefined;
@@ -401,7 +431,11 @@ function replacePackage(
       "PASS: " +
       (target ? "Installed " + target : "Removed " + old) +
       (pack
-        ? ". The tool did not change which mods or resource packs the player enabled."
+        ? ".\nClient: " +
+          client +
+          (target
+            ? "\nNOTE: Enable the Resource Pack and set its priority in the game."
+            : "")
         : target
           ? ". Open ~/Applications/TerrariaModder.app. Press F6 to choose mods. Save, exit and reopen the app to apply changes. New mods start disabled."
           : ". Removed this mod from the next launch. Player saves and mod data remain."),

@@ -15,11 +15,15 @@ For a question, answer from evidence without creating a project.
 
 - To generate a world or compare seeds, follow [world generation](../world-generation/SKILL.md).
 - To inspect or modify a selected world, follow [world editing](../world-edit/SKILL.md).
-- To replace an existing texture or label, use a Resource Pack. See [art](../2d-art/SKILL.md) or [localization](../localization/SKILL.md).
+- To replace an existing texture, label or music track, use a Resource Pack. See [art](../2d-art/SKILL.md) or [localization](../localization/SKILL.md).
 - For new behavior, live UI, items or recipes, use [TerrariaModder](../terraria-modder/SKILL.md).
 
 For a clear world request, skip unrelated mechanics and source searches.
 A project can contain several worlds. Check each requested world separately from a companion Resource Pack.
+
+Use Terraria by default for a standalone Resource Pack.
+Use TerrariaModder for a pack that accompanies a world preset or when the player requests it.
+An enabled Resource Pack affects all worlds in that client.
 
 For open questions about game behavior, APIs or patch targets, follow [Game Inspector](../game-inspector/SKILL.md).
 Use `source=vanilla` for Terraria and `source=modder` for the pinned fork.
@@ -61,7 +65,9 @@ For a world, supply its manifest. For a code mod, a skipped build is incomplete.
 
 Only write or run a game test if the player explicitly requests or approves that kind of test.
 Otherwise, continue to delivery without asking for test approval.
-For an approved pack test, use vanilla Terraria. For an approved code mod client test, see [runtime notes](../../../docs/modder.md#runs-and-saves).
+For an approved Resource Pack test, use the intended client.
+Check the replacement with the pack enabled and disabled.
+For an approved code mod client test, see [runtime notes](../../../docs/modder.md#runs-and-saves).
 Use disposable saves. `run_mod` launches a graphical client. This workspace has no Headless runner.
 For an approved client test, verify the requested change and one unaffected case. Check restoration if relevant.
 If the player requests Headless testing, report that limit. Do not substitute a client launch.

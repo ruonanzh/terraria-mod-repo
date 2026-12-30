@@ -23,7 +23,7 @@ Reuse a recorded path when available. If the location is unknown, try automatic 
 | Item | Default |
 |---|---|
 | Game directory | Run `try_set_game_dir` with no arguments. It scans the Steam libraries. |
-| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for Resource Packs, `modder` for code mods or world preset installation, and `code` for inspection. |
+| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for Resource Pack creation, `modder` for code mods or installation into TerrariaModder, and `code` for inspection. |
 
 ## 2. Steps
 
@@ -40,7 +40,7 @@ Reuse successful checks only for the same workspace and target in the current se
 
 For inspection, use the .NET 10 runtime and bundled probe. A missing compiler does not block inspection.
 For pack tools and Mac mod builds, use a compatible .NET SDK 8 or later.
-Prepare the pinned fork for a code mod or an approved world preset installation.
+Prepare TerrariaModder for code mods or an approved installation of a world preset or Resource Pack into TerrariaModder.
 On Apple Silicon, use `install_runtime` with `target=modder` to repair a missing player app. Report the app path.
 If old progress exists, offer to copy it. Use `copyLegacySaves=true` only with explicit approval and with the game closed.
 

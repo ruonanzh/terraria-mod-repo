@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join, resolve } from "node:path";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import {
   cpSync,
   symlinkSync,
@@ -210,10 +210,15 @@ function registered(t) {
   };
   registerInstall(pi);
   registerLint(pi);
-  const invoke = async (tool, modDir = "your_mods/my_pack", action) => {
+  const invoke = async (
+    tool,
+    modDir = "your_mods/my_pack",
+    action,
+    packTarget,
+  ) => {
     const out = await tools
       .get(tool)
-      .execute("test", { modDir, action }, undefined, undefined, {
+      .execute("test", { modDir, action, packTarget }, undefined, undefined, {
         cwd: s.cwd,
       });
     return { content: out.content[0].text, details: out.details };
@@ -221,8 +226,10 @@ function registered(t) {
   return {
     ...s,
     validate: (modDir) => invoke("validate_mod", modDir),
-    install: (modDir, action) => invoke("install_mod", modDir, action),
-    uninstall: () => invoke("install_mod", undefined, "uninstall"),
+    install: (modDir, action, packTarget) =>
+      invoke("install_mod", modDir, action, packTarget),
+    uninstall: (packTarget) =>
+      invoke("install_mod", undefined, "uninstall", packTarget),
   };
 }
 
@@ -250,6 +257,131 @@ test("an invalid action cannot uninstall a registered pack", async (t) => {
   await assert.rejects(s.install(undefined, "remove"), /INVALID_ACTION/);
   assert.ok(existsSync(s.target));
 });
+
+test("an invalid pack target cannot fall back to Terraria", async (t) => {
+  const s = registered(t);
+  assertPass(await s.validate());
+  await assert.rejects(
+    s.install(undefined, "install", "both"),
+    /INVALID_TARGET/,
+  );
+  assert.ok(!existsSync(s.target));
+  assertPass(await s.install());
+  await assert.rejects(s.uninstall(null), /INVALID_TARGET/);
+  assert.ok(existsSync(s.target));
+});
+
+function playerFixture(t) {
+  const s = registered(t);
+  const key = process.platform === "win32" ? "USERPROFILE" : "HOME";
+  const previous = process.env[key];
+  process.env[key] = s.cwd;
+  t.after(() => {
+    if (previous === undefined) delete process.env[key];
+    else process.env[key] = previous;
+  });
+  assert.equal(homedir(), s.cwd);
+  const player = join(s.cwd, ".gamer-agent-pi/terraria-modder/player");
+  return {
+    ...s,
+    player,
+    other: join(player, "ResourcePacks/my_pack/pack.json"),
+    put: (target) => s.install(undefined, "install", target),
+  };
+}
+
+test("a pack installed before the first player launch initializes only the selected client", async (t) => {
+  const s = playerFixture(t);
+  assertPass(await s.validate());
+  const result = await s.put("modder");
+  assert.ok(!existsSync(s.target));
+  assert.ok(!existsSync(join(s.mod, ".pi-mod.json")));
+  if (process.platform !== "darwin") {
+    assertFail(result);
+    assert.ok(!existsSync(s.player));
+    return;
+  }
+  assertPass(result);
+  assert.match(result.content, /^Client: TerrariaModder$/m);
+  assert.equal(
+    readFileSync(join(s.player, ".mintlab/version"), "utf8").trim(),
+    "1",
+  );
+  assert.ok(!existsSync(join(s.player, "config.json")));
+  assert.deepEqual(readFileSync(s.other), readFileSync(s.file));
+  assertFail(await s.uninstall());
+  assert.ok(existsSync(s.other));
+  assertPass(await s.uninstall("modder"));
+  assert.ok(!existsSync(s.other));
+});
+
+test(
+  "both packs update and uninstall independently without changing activation or priority",
+  { skip: process.platform !== "darwin" },
+  async (t) => {
+    const s = playerFixture(t);
+    const prefs = join(s.player, ".mintlab");
+    mkdirSync(prefs, { recursive: true });
+    mkdirSync(s.save);
+    const config = new Map([
+      [join(s.save, "config.json"), '{"ResourcePacks":[]}'],
+      [
+        join(s.player, "config.json"),
+        '{"ResourcePacks":[{"FileName":"my_pack","Enabled":true,"SortingOrder":2}]}',
+      ],
+      [join(prefs, "enabled-mods.client.json"), '["my_pack"]'],
+      [join(prefs, "version"), "1"],
+    ]);
+    for (const [path, data] of config) writeFileSync(path, data);
+    const first = readFileSync(s.file);
+    assertPass(await s.validate());
+    assertPass(await s.put());
+    const receipt = join(s.mod, ".pi-mod.json"),
+      before = readFileSync(receipt);
+    assertPass(await s.put("modder"));
+    writeFileSync(
+      s.file,
+      JSON.stringify({ ...JSON.parse(first), Name: "New Title" }),
+    );
+    assertPass(await s.validate());
+    assertPass(await s.put("modder"));
+    assert.deepEqual(readFileSync(s.target), first);
+    assert.deepEqual(readFileSync(receipt), before);
+    assert.deepEqual(readFileSync(s.other), readFileSync(s.file));
+    assertPass(await s.put("vanilla"));
+    assert.deepEqual(readFileSync(s.target), readFileSync(s.file));
+    const result = await s.uninstall("modder");
+    assertPass(result);
+    assert.match(result.content, /^Client: TerrariaModder$/m);
+    assert.doesNotMatch(result.content, /^NOTE:/m);
+    assert.ok(!existsSync(s.other) && existsSync(s.target));
+    assertFail(await s.uninstall("modder"));
+    assertPass(await s.uninstall("vanilla"));
+    for (const [path, data] of config)
+      assert.equal(readFileSync(path, "utf8"), data);
+  },
+);
+
+test(
+  "a modder pack cannot claim an unmanaged player directory or update a running one",
+  { skip: process.platform !== "darwin" },
+  async (t) => {
+    const s = playerFixture(t);
+    assertPass(await s.validate());
+    mkdirSync(s.player, { recursive: true });
+    const foreign = join(s.player, "external");
+    writeFileSync(foreign, "keep");
+    assertFail(await s.put("modder"));
+    assert.deepEqual(readdirSync(s.player), ["external"]);
+    rmSync(foreign);
+    assertPass(await s.put("modder"));
+    writeFileSync(join(s.player, ".mintlab/running"), String(process.pid));
+    assertFail(await s.put("modder"));
+    assertFail(await s.uninstall("modder"));
+    assert.deepEqual(readFileSync(s.other), readFileSync(s.file));
+    assertPass(await s.put("vanilla"));
+  },
+);
 
 test("an unrecorded game returns NO_TARGET and creates no installation", async (t) => {
   const s = registered(t);
@@ -476,10 +608,8 @@ test("workspace aliases share the installation lock", async (t) => {
   const updated = await updating;
   assert.match(String(result), /in progress/);
   assertPass(updated);
-  assert.match(
-    updated.content,
-    /did not change which mods or resource packs the player enabled/,
-  );
+  assert.match(updated.content, /^Client: Terraria$/m);
+  assert.match(updated.content, /^NOTE: .*priority/m);
 });
 
 test(

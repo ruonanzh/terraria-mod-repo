@@ -3,6 +3,7 @@ obj/
 node_modules/
 .gamer-agent.local.json
 .pi-mod.json
+.pi-modder-pack.json
 decompiled/
 .preview/
 .DS_Store

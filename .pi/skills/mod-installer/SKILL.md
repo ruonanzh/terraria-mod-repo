@@ -36,23 +36,68 @@ Example: remove a preset.
 Each creation makes a new world. Updating or removing the preset leaves existing saves unchanged.
 The remaining sections cover Resource Packs and code mods.
 
+## Resource Packs
+
+Install the validated pack into the client the player uses.
+Keep the project directory name when updating a pack.
+
+Example: install or update a pack for Terraria.
+
+`install_mod`
+
+```json
+{"modDir":"your_mods/mint_theme","action":"install"}
+```
+
+Example: install a companion pack for a world preset in TerrariaModder.
+
+`install_mod`
+
+```json
+{"modDir":"your_mods/star_island","packTarget":"modder","action":"install"}
+```
+
+Install the world preset separately. See [World presets](#world-presets).
+
+Example: remove the pack from TerrariaModder.
+
+`install_mod`
+
+```json
+{"modDir":"your_mods/star_island","packTarget":"modder","action":"uninstall"}
+```
+
+If the player requests both clients, install the pack once for each client.
+
+### Enable and order packs
+
+- Terraria: open Workshop and select Use Resource Packs.
+- TerrariaModder: open Resource Packs from the main menu.
+
+Move the pack to the enabled list. Select Back to apply the changes.
+
+When two packs replace the same resource, the pack higher in the enabled list has priority. Use the arrows to change the order.
+
+For a language pack, check the active game language.
+
 ## 1. Install
 
 Start this procedure only when the player asks to install the mod in their game. Use the bound project. Follow `setup-workspace` if the paths changed.
 
 If validation is missing or stale, run `validate_mod` again. After it passes, run `install_mod` with `modDir=your_mods/<mod_directory_name>` and `action=install`.
+For a Resource Pack, use the selected `packTarget`.
 
 Replace the placeholder with the actual directory name. Check the installed pack manifest or compiled package at the reported path. Report the actual location. If another package owns the target, preserve it. Agree on a new identity and rebuild.
 
 ## 2. Uninstall
 
 Before removal, have the player disable the package and close the game. When the player requests removal, run `install_mod` with the same `modDir` and `action="uninstall"`. The workspace source stays available for reinstallation.
+For a Resource Pack, use the same `packTarget` as for installation.
 
 If the tool reports changed or unrecorded files, tell the player which copy needs review. If the receipt disagrees with the installed files, preserve both. Do not delete player saves or change unrelated packages.
 
 ## 3. Restart
 
-For a Resource Pack, tell the player how to enable the pack in Workshop under Resource Packs. Explain the language and pack order.
 For trusted code, close Terraria before installation. Tell the player to open `~/Applications/TerrariaModder.app` and press F6.
 New mods start disabled. The player selects mods, saves the selection and restarts the app.
 Updates keep the selection for the same ID. Removal clears that ID.

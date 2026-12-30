@@ -113,7 +113,7 @@ test("creation separates questions, proposals, implementation and game evidence"
   assert.match(text, /save and load paths/i);
   assert.match(text, /only write or run a game test.*explicitly/i);
   assert.match(text, /without asking for test approval/i);
-  assert.match(text, /approved pack test.*vanilla Terraria/i);
+  assert.match(text, /pack test[^.]*client/i);
   assert.match(text, /Headless.*do not substitute a client launch/i);
   assert.match(text, /approval.*not authorize installation/i);
 });
@@ -127,6 +127,22 @@ test("installation distinguishes loader counts, project identity and behavior af
     text,
     /without a writable bound mod directory|otherwise, summarize in text/i,
   );
+});
+
+test("install_mod examples distinguish presets, default packs and TerrariaModder packs", () => {
+  const examples = [...skill("mod-installer").matchAll(/^\x60install_mod\x60\s*\x60{3}json\n([\s\S]*?)\x60{3}/gm)]
+    .map(([, json]) => JSON.parse(json));
+  const actions = new Set();
+  for (const { world, packTarget, modDir, action } of examples) {
+    assert.match(modDir, /^your_mods\/[^/]+$/);
+    if (world !== undefined) {
+      assert.match(world, /\/worlds\/.+\/project\.world\.json$/);
+      assert.equal(packTarget, undefined);
+    }
+    actions.add(`${world ? "world" : packTarget ?? "vanilla"}:${action ?? "install"}`);
+  }
+  for (const example of ["world:install", "world:uninstall", "vanilla:install", "modder:install", "modder:uninstall"])
+    assert.ok(actions.has(example), example);
 });
 
 test("skills do not direct players to another game's loader or maintainer scripts", () => {
@@ -190,7 +206,7 @@ test("world guidance connects the editor, validation, preset installation and pl
   assert.match(edit,/await save\(world\)/);
   assert.match(skill("mod-installer"), /World Presets[\s\S]*Create World/);
   assert.match(skill("how-to-speak"), /World Editor.*\n[\s\S]*working\/world\.wld/);
-  for(const doc of [generation, edit, skill("mod-installer")]){
+  for(const doc of [generation, edit]){
     for(const block of doc.matchAll(/\x60(\w+)\x60\s*\x60{3}json\n([\s\S]*?)\x60{3}/g)){
       const params=JSON.parse(block[2]);
       assert.ok(["install_mod","validate_mod","view_world"].includes(block[1]));
