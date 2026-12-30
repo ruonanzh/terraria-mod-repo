@@ -36,9 +36,10 @@ A complete seed can override menu settings. Check the result in `snapshot.json`.
 
 ## Compare and select
 
-Use the actual `map.png` and `spawn.png` for each candidate.
+Use `map.png` for the terrain and `spawn.png` for the starting area.
 Use `survey.json` for estimates of ground height, surface biomes and water bodies.
-Compare the same measurements across candidates. Report any unmet conditions.
+Select the evidence that answers the request. Compare candidates with the same criteria.
+Report any unmet conditions.
 
 Adapt a [query example](../../../tools/world/README.md#read-a-world) for other conditions.
 For example, find dry rectangles and check the surrounding terrain for cave openings.

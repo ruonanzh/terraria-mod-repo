@@ -1,20 +1,25 @@
 ---
 name: 2d-projectile
-description: Create poses for pets that follow the player or check frames for rotating projectiles.
+description: Replace sprites for projectiles, pets, minions and sentries.
 ---
 
-# Create following pet poses or check rotating projectile frames
+# Projectile sprites
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, review and integration.
-For cell mapping and previews, see [sprite sheets](../2d-sheet/SKILL.md).
+Follow [2D art](../2d-art/SKILL.md) for approval and packaging.
+Find the projectile in [projectiles.tsv](../../../docs/game-data/projectiles.tsv).
+For a town pet, use [town NPCs](../2d-town-npc/SKILL.md).
 
-Trace Projectile.cs and Main.cs to confirm the drawing owner. For a town pet, use [town NPCs](../2d-town-npc/SKILL.md).
-For Projectile_111, obtain the player's approval for poses 0, 4, 6 and 7 before drawing transitions.
-Keep the same facing direction and pixel scale across the page.
+For a pet or summon, distinguish the projectile from the item icon and Buff icon.
+For a color change, [recolor](../2d-static/SKILL.md#recolor-offline) the original sheet.
+For a rotating sprite, use an image preview. Check the draw origin if the sprite appears off-center.
 
-For Projectile_111, verify the 48 by 320 sheet before editing. Use the original pose and approved design for new art.
+Example: compare the Bunny pet's run and follow poses.
 
-Idle uses 0, running uses 0 through 6, rising uses 4, falling uses 6 and following uses 7.
-Review shared poses after every repair. Correct reversed cells individually after checking game flips.
-For rotation, trace the draw origin and offsets. Check the center across angles and both directions.
-For an approved client test, check summoning, turns, jumps, catch-up and dismissal. Check the item and Buff images separately.
+`preview_2d_asset`
+
+```json
+{"type":"animation","source":"your_mods/bunny/.preview/bunny_v1.png","key":"Images/Projectile_111","actions":{"Run":[0,1,2,3,4,5,6],"Follow":[7]}}
+```
+
+This 48 × 320 sheet also uses frame 0 at rest, 4 when rising and 6 when falling.
+Check [frame selection](../2d-sheet/SKILL.md) if an action uses the wrong pose.

@@ -52,7 +52,7 @@ If the item uses several frames, follow [sprite sheets](../2d-sheet/SKILL.md).
 ## Item with a static icon
 
 Use a single PNG for an item whose icon stays the same, such as a sword or pendant.
-For a replacement, recolor the complete original icon.
+For a color change, recolor the original icon. Use a mask for a partial change.
 Use a single frame from a sprite sheet only when making a separate static icon.
 
 Example: recolor the Wooden Chair inventory icon.
@@ -97,7 +97,7 @@ Example: animate a separate 22 × 24 icon with the Fallen Star layout.
 {"action":"animate","key":"Images/Item_75","source":"your_mods/star/.preview/star_icon.png","animation":"twinkle","out":"your_mods/star/.preview/star_v2.png"}
 ```
 
-Default frame counts and durations for new animations
+The following defaults apply to new animations. For a known replacement, use the vanilla layout.
 
 | Effect | Motion | Frames | Seconds |
 | --- | --- | --- | --- |
@@ -128,10 +128,7 @@ Example: recolor all three Roasted Duck states.
 
 ## Item art generation
 
-Use AI-generated artwork only when the player explicitly requests AI image generation.
-
-Follow [static images](../2d-static/SKILL.md) for AI-generated artwork.
-Call `generate_2d_asset` after paid confirmation.
+For requested AI images, follow [static images](../2d-static/SKILL.md#generate-a-new-static-image) and the [approval rules](../2d-art/SKILL.md#agree-on-the-design).
 
 Example: generate a new item icon.
 
@@ -144,13 +141,12 @@ Example: generate a new item icon.
 ## Integrate item art
 
 Use the exact vanilla key under `pack/Content/Images/` for a replacement.
-Keep the original frame count and ticks per frame. Check inventory, held and dropped views.
+Keep the original frame layout. Check the views that share the texture.
 For a code mod, put custom PNGs under `modder/assets/`. Check the texture path in the code.
 An animated preview alone does not change playback in the game.
 
 ## Deliver the design card
 
-Before delivery, check the finished icon against the player's requested item and design.
 Direct reuse of an unchanged vanilla texture requires no Art Card.
 
 Use `preview_2d_asset` on the selected PNG to create an Art Card.
@@ -198,9 +194,5 @@ Use the actual returned paths and translate the labels into the player's languag
 [Finished PNG](your_mods/star/.preview/star_v1.png)
 ```
 
-Show the current version and explain any suggested changes. Wait for approval before revising the artwork.
-Use [Mod Page](../mod-page/SKILL.md) feedback to identify the view and frame to revise.
-Keep the previous version. Use a new output path and repeat the checks and delivery for each revision.
-
-For an approved client test, check loading, each affected view, an unchanged item and restoration after disabling the change.
-Report client observations separately from simulations and compilation results. If a view differs, check the binding and sampled rectangle.
+Use [page feedback](../mod-page/SKILL.md#read-feedback-and-revise) to identify the view or frame to revise.
+If the game differs from the card, check the texture path and sampled rectangle.

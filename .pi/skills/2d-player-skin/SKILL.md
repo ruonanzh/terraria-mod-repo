@@ -1,19 +1,25 @@
 ---
 name: 2d-player-skin
-description: Change a shared base player part and preview its layers.
+description: Replace shared base textures for player characters.
 ---
 
-# Change a shared base player part and preview its layers
+# Player skin textures
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, review and integration.
-For cell mapping and previews, see [sprite sheets](../2d-sheet/SKILL.md).
+Follow [2D art](../2d-art/SKILL.md) for approval and packaging.
+For clothing the player equips, use [equipment](../2d-equipment/SKILL.md).
+Identify which characters share the requested part. Check `PlayerTextureID` and `PlayerDataInitializer` if the mapping is unclear.
+For outerwear, check parts 6 and 13 for shared textures.
+Explain any shared effect in the proposal.
 
-Confirm that the player wants a base appearance change. Route removable clothing to [equipment](../2d-equipment/SKILL.md).
-Trace PlayerTextureID and PlayerDataInitializer. For each variant, list the inherited files and parts. Identify which other variants or characters use the same files.
-For outerwear, inspect parts 6 and 13 and verify inheritance from variant 0 or 4.
-Choose the smallest region that contains the approved detail. Preserve the surrounding silhouette and transparent pixels.
+Use a [mask](../2d-static/SKILL.md#recolor-offline) to change only the requested area.
+Keep the shortened last cell of `Images/Player_0_0` in its 40 × 1118 PNG.
 
-Player_0_0 measures 40 by 1118. Keep its shortened last cell. For Player_0_13 at 360 by 224, check the composite coat layout.
+Example: compare the replacement part with the original.
 
-Compare the base, equipped appearance and removal. Check dye, occlusion and an unselected variant in both directions.
-If an unintended character changes, restore the shared file. Propose a separate wearable or a targeted drawing change before continuing.
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"your_mods/skin/.preview/skin_v1.png","compareKey":"Images/Player_0_0"}
+```
+
+If another character changes unexpectedly, check which file both characters use.

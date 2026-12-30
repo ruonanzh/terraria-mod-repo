@@ -5,7 +5,8 @@ description: 'Use before creating or revising a Terraria mod, after a path or ma
 
 # Get the workspace ready
 
-**Goal**. Check the game path and the prerequisites for the requested task.
+Check only the prerequisites for the current task.
+You can read the workspace tables, inspect a local PNG or edit a project world offline.
 
 ## World projects
 
@@ -32,9 +33,12 @@ A text-only Resource Pack does not require a runtime check.
 
 For world projects, use only the steps specified above.
 
-Run each step separately. Wait for its result before starting the next step. This also applies inside `codemode`. Never run discovery, path checks, and runtime checks in parallel. Wait for setup to pass before looking up game data or calling `create_mod_folder`.
+Run the required checks in order, including in `codemode`.
+Wait for each result before the next check.
 
-Reuse successful checks only for the same workspace and target in the current session. Reuse requires unchanged paths, game build and prerequisites. Repeat the affected checks after a change or a failed lookup.
+Reuse successful checks for the same workspace and target in this session.
+Repeat only the affected checks if a path, build or prerequisite changes.
+A search with no matches does not require a new setup.
 
 1. If a path is already recorded, go to step 2. Otherwise, run `try_set_game_dir`. If discovery fails, ask for the missing directory and record it with `set_game_dir`. Set only `gameDir` for Terraria.
 2. Once the path is recorded or confirmed, run `check_game_paths` without arguments. Check the reported paths and any fallback warnings.
@@ -82,4 +86,5 @@ Apply only the checks required for this task.
 | A required component is unavailable | Follow the instructions from `check_runtime`. |
 | The selected location differs from the supplied path | Check the fallback warning and confirm the intended installation before deploying. |
 
-The workspace panel can show Unknown because packs and mods use separate roots. Check the installation receipt. Report game behavior only if observed.
+The workspace panel can miss installations in other directories.
+Check the selected client and the actual path returned by `install_mod`.

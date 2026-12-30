@@ -7,31 +7,17 @@ const skill = (name) =>
     new URL("../.pi/skills/" + name + "/SKILL.md", import.meta.url),
     "utf8",
   );
-const section = (name, title) =>
-  skill(name)
-    .split("## " + title)[1]
-    .split("\n## ")[0];
+const markdownExamples = (text) =>
+  [...text.matchAll(/^```(?:md|markdown)\r?\n([\s\S]*?)\r?\n```/gm)].map(m => m[1]);
 
-test("General delivery links the PNG and summary", () => {
-  const reply = section("how-to-speak", "Deliver finished art");
-  const example = reply.match(/```md\s+([\s\S]*?)```/)[1];
-  const targets = [
-    ["[Finished PNG]", "<finished_png_path>"],
-    ["[Mod Page]", "<summary_path>"],
-  ];
-  assert.deepEqual(
-    example.trim().split(/\s*\r?\n\s*/),
-    targets.map(([label, path]) => label + "(" + path + ")"),
-  );
-  for (const [, path] of targets)
-    assert.ok(reply.includes("| `" + path + "` |"));
-  assert.match(
-    reply,
-    /If the art tool returns an Art Card, share it with the finished PNG\./,
-  );
-  assert.doesNotMatch(skill("how-to-speak"), /design_card_path|"preview":"item"/i);
-  assert.match(reply, /Omit missing entries/);
-  assert.doesNotMatch(reply, /<preview_path>/);
+test("General delivery shows the final PNG, optional Art Card and summary together", () => {
+  const reply = skill("how-to-speak");
+  const targets = ["<finished_png_path>", "<art_card_path>", "<summary_path>"];
+  assert.ok(markdownExamples(reply).some(example =>
+    targets.every(path => example.includes("](" + path + ")")),
+  ));
+  assert.match(reply, /Art Card.*if available|if .*Art Card/i);
+  assert.doesNotMatch(reply, /design_card_path|"preview":"item"|<preview_path>/i);
 });
 
 test("Delivery traces final textures and excludes unused alternatives", () => {
@@ -40,41 +26,43 @@ test("Delivery traces final textures and excludes unused alternatives", () => {
   assert.match(delivery, /finished PNG and any returned Art Card/);
   for (const name of ["2d-art", "how-to-speak"])
     assert.ok(delivery.includes("](../" + name + "/SKILL.md)"));
-  const art = section("2d-art", "Integrate and test");
+  const art = skill("2d-art");
   assert.ok(art.includes("](../2d-item/SKILL.md)"));
   assert.doesNotMatch(art, /items\[0\]\.png/);
-  assert.match(art, /only the files returned for the selected design/);
-  const page = section("mod-page", "Finished mod summary");
-  assert.match(page, /Embed each final preview as an image data URL/);
+  assert.match(art, /selected PNG.*packag/i);
+  assert.match(skill("mod-page"), /preview.*image data URL/i);
   for (const name of ["2d-static", "2d-art", "mod-page"])
     assert.doesNotMatch(skill(name), /design_card_path|"preview":"item"/i);
 });
 
-test("Item card instructions close the item skill", () => {
+test("Item delivery pairs links from the same revision and allows batch delivery", () => {
   const art = skill("2d-item");
-  const title = "Deliver the design card";
-  assert.equal(art.match(/^## .+$/gm).at(-1), "## " + title);
-  assert.doesNotMatch(art.split("## " + title)[0], /Art Card|"action":"preview"/i);
-  const delivery = section("2d-item", title);
-  assert.match(delivery, /Share the returned Art Card and finished PNG links with the player/);
+  assert.ok(markdownExamples(art).some(example => {
+    const stem = example.match(/\]\((your_mods\/[^)]+)\.modpage\.html\)/)?.[1];
+    return stem && example.includes("](" + stem + ".png)");
+  }));
   for (const name of ["2d-item", "how-to-speak"])
     assert.doesNotMatch(
       skill(name),
       /next assistant message|before making further tool calls|before starting the next item/i,
     );
-  const stem = "your_mods/star/.preview/star_v1";
-  assert.ok(delivery.includes(`[Art Card](${stem}.modpage.html)\n\n[Finished PNG](${stem}.png)`));
+});
+
+test("Art Card feedback produces a new preview while the original card remains available", () => {
+  const page = skill("mod-page");
+  assert.match(page, /Art Card[\s\S]*preview_2d_asset/);
+  assert.match(page, /(?:keep|preserve).*(?:previous|original).*card/i);
+  assert.match(page, /new.*card.*PNG.*link/i);
 });
 
 test("the item skill connects vanilla extraction, food and bound cards", () => {
   const art = skill("2d-item");
-  assert.match(art, /Direct reuse of an unchanged vanilla texture requires no Art Card/);
-  assert.match(art, /Check the finished icon and Art Card against the player's requested design/);
-  const food = section("2d-item", "Item as food in the game");
-  assert.match(food, /rows do not play in sequence/);
-  assert.match(food, /Top .*Inventory and world drops.*bottom two pixel rows/);
-  assert.match(food, /Middle .*player's hand.*Full row/);
-  assert.match(food, /Bottom .*food platter.*Full row/);
+  assert.match(art, /unchanged vanilla.*no Art Card/i);
+  assert.match(art, /icon.*Art Card.*design/i);
+  assert.match(art, /rows do not play in sequence/i);
+  assert.match(art, /Top .*Inventory.*world.*bottom two/i);
+  assert.match(art, /Middle .*hand.*Full row/i);
+  assert.match(art, /Bottom .*platter.*Full row/i);
 });
 
 test("item art delegates local effects and uses actual frame timing", () => {
@@ -83,6 +71,6 @@ test("item art delegates local effects and uses actual frame timing", () => {
   assert.match(art, /preview_2d_asset/);
   assert.match(art, /modder\/assets/);
   assert.doesNotMatch(art, /SetStaticDefaults|RegisterItemAnimation/);
-  assert.match(art, /frame count/i);
-  assert.match(art, /ticks per frame/i);
+  assert.match(art, /original frame (?:layout|count)/i);
+  assert.match(art, /Terraria.*(?:timing|playback speed)/i);
 });

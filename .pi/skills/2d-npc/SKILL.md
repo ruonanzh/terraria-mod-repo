@@ -1,21 +1,25 @@
 ---
 name: 2d-npc
-description: Draw and repair enemy or critter poses across animation states.
+description: Replace sprites for enemies, critters and bosses.
 ---
 
-# Draw and repair enemy or critter poses across animation states
+# Enemy, critter and boss sprites
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, review and integration.
-For a single pose, see [static images](../2d-static/SKILL.md).
-For cell mapping and previews, see [sprite sheets](../2d-sheet/SKILL.md).
+Follow [2D art](../2d-art/SKILL.md) for approval and packaging.
+Start with [NPCs](../../../docs/game-data/npcs.tsv) and the original PNG.
+For a boss, check which parts, heads and phases use separate textures.
+Check `NPC.cs` or `Main.cs` if the game selects frames or applies a tint you cannot explain.
 
-Check Main.cs and NPC.cs for the draw calls. List the actions sharing each pose.
-For NPC_1, start with the resting shape and its most compressed pose. Review the silhouette and ground contact before drawing transitions.
-Use the complete same-action frame as reference. Use the exact approved concept PNG as playerRef.
+For a color change, [recolor](../2d-static/SKILL.md#recolor-offline) the original sheet.
+Keep shared poses and gaps in their original positions.
+For new poses, follow [sprite sheets](../2d-sheet/SKILL.md).
 
-Review the finished pose before assembly. For a page, use one scale and pitch, then crop each corrected cell.
+Example: compare both poses of `Images/NPC_1`. The 32 × 52 PNG has two 26-pixel cells.
 
-The sheet is 32 by 52. Check both 26-row cells in idle, moving and special states.
-For an approved client test, check the game tint, facing, landing and acceleration.
-Repair only the faulty cell. Review every action that uses the repaired cell. Preserve the first output for comparison.
-For segmented creatures or phase changes, trace separate parts, heads and custom drawing.
+`preview_2d_asset`
+
+```json
+{"type":"animation","source":"your_mods/slime/.preview/slime_v1.png","key":"Images/NPC_1"}
+```
+
+Check the resting and compressed shapes. The game can tint the same sheet for different slimes.

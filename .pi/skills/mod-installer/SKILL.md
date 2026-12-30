@@ -87,14 +87,8 @@ Use `run_mod` with the installed source only for an approved client test. Leave 
 
 ## Check the result
 
-For code mods, read the current launch log if available. Verify the manifest ID, version and Loaded state. A mod count alone cannot identify the installed project.
+For a code mod, check the current launch log if available. Match the manifest ID, version and Loaded state.
+For a Resource Pack, identify the client and explain how to enable the pack.
 
-For a Resource Pack, ask the player to check the enabled pack and the affected menu or asset. Distinguish copying files, enabling the package and observing the change.
-
-For an approved client test, verify the effect and one unchanged case. For MintPing, change the Dirt Block count and check the overlay.
-
-For a language pack, compare the targeted label and one unchanged menu item.
-
-Say whether each result came from visible play or a headless run. See [failure checks](../../../docs/traps.md) if the result differs.
-
-Use `mod-page` for a finished-mod summary only when the session has a writable bound mod directory. Otherwise, summarize in text.
+Follow [mod creation](../mod-creator/SKILL.md#validate-and-deliver) for approved game tests.
+Report what you installed and what you observed. See [failure checks](../../../docs/traps.md) if the result differs.

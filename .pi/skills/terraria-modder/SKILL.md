@@ -11,7 +11,8 @@ Follow [mod-creator](../mod-creator/SKILL.md) for the proposal, approval and del
 ## Start with the closest example
 
 Keep the C# files and `manifest.json` under `modder/` in the bound project.
-Adapt the [manifest](../../../reference/example_mod/mint_ping/modder/manifest.json) and set `entry_dll` to the DLL filename.
+Adapt the [manifest](../../../reference/example_mod/mint_ping/modder/manifest.json). Set `entry_dll` to the DLL filename.
+Choose a new manifest `id` for a new mod. Keep the same `id` for updates.
 
 | Request | Example | What to adapt |
 | --- | --- | --- |

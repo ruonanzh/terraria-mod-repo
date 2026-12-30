@@ -39,7 +39,9 @@ Example: extract the selected background.
 ## Recolor offline
 
 Use `map` for exact colors, `hue` to preserve shading or `gradient` for a new color ramp.
-Use a same-size PNG mask to select pixels. Use `crop` for a single rectangle.
+To recolor part of a sheet and keep its full size, use a same-size PNG mask.
+Pixels with nonzero mask alpha select the area to recolor.
+Use `crop` when you need a separate PNG of the rectangle.
 
 Example: recolor the inventory slot background.
 
@@ -85,8 +87,8 @@ Compare the results and keep the version that best fits the requested design.
 
 ## Generate a new static image
 
-Use `generate_2d_asset` after design approval. Confirm each paid request separately.
-Describe the subject and pose. Use `reference` for style and `playerRef` for the player's design.
+Follow [art approval](../2d-art/SKILL.md#agree-on-the-design) before generation.
+Use `reference` for the game style. Add `playerRef` if the player supplied a design image.
 Keep the approved inputs, raw PNG and request record. Use the actual returned output path.
 
 To process the cached PNG offline, use the returned raw path as `source`. Keep the matching reference.

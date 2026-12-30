@@ -64,7 +64,9 @@ Match `createTile` and `placeStyle` in [items.tsv](../../../docs/game-data/items
 with the ID and style in [tile-objects.json](../../../docs/game-data/tile-objects.json).
 Check direction, supports and `frames[row][column]`.
 
-Example: place a table and two facing chairs on five clear floor tiles.
+Example: place a table between two chairs that face each other.
+Here `2000` is the leftmost tile's X coordinate. The floor is at Y = `250`.
+The example assumes five solid floor tiles with two empty rows above them.
 Adapt [the furniture script](../../../tools/world/examples/place-furniture.mjs) for other layouts.
 
 ```sh

@@ -79,7 +79,7 @@ For a Resource Pack, preserve the complete sheet, frame order and gaps.
 
 Use a local script from the workspace root. Import `decodePng` and `encodePng` from `.pi/lib/art-png.ts`.
 Use `cut` from `.pi/lib/battle-art.ts` to extract a rectangle in PNG pixels.
-For existing layouts, `.pi/lib/battle-art-tool.ts` exports `assemble`. Check the layout against the draw calls.
+For existing layouts, `.pi/lib/battle-art-tool.ts` exports `assemble`. Check the draw calls if the layout is unclear.
 Keep the original intact. Write a new PNG in the bound project and compare changed cells and gaps.
 
 Item_75 has eight cells. Each cell is 22 by 26 pixels. The visible area is 22 by 24.
@@ -101,11 +101,12 @@ const result = assemble("item_sheet", sheet, original, undefined, loadPng)
 Use the original PNG as the base. Adapt the mapping to the requested frames.
 Keep the other cells, gaps and unrelated styles unchanged.
 
-For layered previews, composite from back to front. For an approved client test, check timing, dyes, alignment and occlusion.
+For layered previews, combine the layers from back to front.
 
 ## Preview an animation
 
-Example: compare the original and replacement Dark Caster.
+Example: compare both sets of Dark Caster poses.
+These groups help you inspect the sheet. Terraria selects a pose from movement, AI and form.
 
 `preview_2d_asset`
 
@@ -137,7 +138,40 @@ Example: check the bottom margin of a standing character.
 {"type":"on_ground","source":"your_mods/forest/.preview/guide_v1.png","key":"Images/TownNPCs/Guide_Default","frame":0}
 ```
 
-Check the animation against the requested movement.
-The preview can show frames in sheet order when the game sequence is unknown.
-
+Check the requested movement. Sheet order can differ from the sequence in the game.
 Share the Animation Art Card and the finished sprite sheet.
+
+## Optional video generation
+
+For a requested AI video, follow [art approval](../2d-art/SKILL.md#agree-on-the-design).
+Use the approved first frame. Check that the sprite has no pixels that match the magenta background key.
+
+Example: generate a walk cycle.
+
+`generate_2d_asset`
+
+```json
+{"action":"generate","type":"video","reference":"your_mods/walk/.preview/first.png","prompt":"Walk in place with alternating heel strikes.","out":"your_mods/walk/.preview/walk_v1.mp4"}
+```
+
+Save the task ID. Resume a pending job with the same ID and destination.
+Do not submit the request again if the result is unknown.
+
+`generate_2d_asset`
+
+```json
+{"action":"resume","type":"video","taskId":"<task_id>","out":"your_mods/walk/.preview/walk_v1.mp4"}
+```
+
+Example: extract selected frames offline. Frame numbers start at zero.
+
+`generate_2d_asset`
+
+```json
+{"action":"finish","type":"video","taskId":"<task_id>","frames":[21,23,25]}
+```
+
+Check the silhouettes and the loop.
+For `NO_SILHOUETTE_MOTION`, try a different interval in the saved video.
+For `CHROMA_FRINGE`, check the edges against the approved colors.
+Map the selected frames to the original action cells. Preserve other cells and gaps.

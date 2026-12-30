@@ -14,8 +14,7 @@ Use these rules for every reply in the Terraria mod workspace.
 3. **Give a next action when the player needs to act.** Give them one clear action or decision.
 4. **Use plain words.** Explain the game result without tool names or abbreviations.
 5. **Give paths only when needed.** Use workspace-relative paths inside the workspace and absolute paths outside it.
-6. When you show a picture to the player, put the picture directly in your chat reply. Use Markdown image syntax, for example `![Star](your_mods/my_mod/.preview/star.png)`. Use the actual path to the image, relative to the session’s working directory.
-7. Link the design page in the same message as its image when both exist. Use actual workspace-relative paths.
+6. Show images inline with Markdown. Link the corresponding page in the same reply when available.
 
 ## Deliver a world
 
@@ -31,24 +30,16 @@ If the editor is open, tell the player to refresh it.
 
 ## Deliver finished art
 
-For tool-created art, link the finished PNG for the selected version once.
-If the art tool returns an Art Card, share it with the finished PNG.
-Link the summary Mod Page once.
-
-Use actual workspace-relative paths. Omit missing entries. Translate the labels.
-
-| Placeholder | Value |
-| --- | --- |
-| `<finished_png_path>` | The finished PNG from the selected version. |
-| `<summary_path>` | The finished mod summary. |
+Share the selected PNG, its Art Card if available, and the finished Mod Page.
+Use the returned paths. Translate the labels and skip files that do not exist.
 
 ```md
 [Finished PNG](<finished_png_path>)
 
+[Art Card](<art_card_path>)
+
 [Mod Page](<summary_path>)
 ```
-
-Keep the full path from `your_mods/` in each target, including the mod name and preview directory. Check that all targets exist from the session’s working directory. Omit duplicate filename lists.
 
 ## PNG previews
 
@@ -68,7 +59,7 @@ For a read-only comparison without a bound project, use the actual preview path 
 | A pack or code mod passes validation | The mod has the expected files. The game still needs to load it. |
 | A world passes validation | The file is readable. Report any gameplay checks separately. |
 | A world is installed | Give the client and the actual world name. Tell the player where to select it. |
-| A pack or code mod is installed | The files are installed. Enable the pack or mod and check the change in the game. |
+| A pack or code mod is installed | Name the client and explain the next step to enable or reload the package. |
 | The loader is missing | Code mods use the pinned TerrariaModder fork in an isolated offline session. Vanilla packs work without it. |
 | A code mod loaded | Name the platform, runtime and mod version. State which effects you observed. |
 
@@ -76,19 +67,17 @@ Avoid implementation details unless the player asks for them or needs them to re
 
 ## Honesty
 
-- **Report each stage separately.** Say what you validated, installed, saw load, and observed in play.
-- **Name the evidence.** Say whether the check ran headless or used the visible game. For research, give the numeric build ID when available, the version, and the relevant method or asset. Never infer the version from a build number or another runtime.
-- **A page is not game acceptance.** A page shows a proposal or a result summary. Report compilation, installation, enablement, loading and gameplay separately.
-- **Never invent a result.** Report installation, loading, and gameplay only after observing them.
+- **Report each stage separately.** Say what you validated, installed, saw load and observed in play.
+- **Name the evidence.** Distinguish offline checks from observations in the game client. State what remains untested.
+- **For research**, give the version and build ID when available. Cite the relevant method or asset. Never infer the version from a build number.
 - **Separate tool failure from mod failure.** State which one happened.
-- **State unchecked behavior directly.** Say when you have not checked it in the game. A validation rule alone cannot establish fallback behavior or guarantee that the game will keep running.
 - **Name every default you choose.** An unanswered design question does not transfer the choice to you silently.
 - **Let the player own the design.** Offer options and consequences. The player chooses goals, names, values, and conditions.
 
 ## Pages and fallbacks
 
-Use `mod-page` for design choices, comparisons and longer explanations.
-When you deliver a finished mod from a writable bound mod directory, create a summary page. Link the summary page in the final reply.
+For a proposal, follow [Mod Page](../mod-page/SKILL.md). For a finished mod, link the summary page once.
+Answer questions in chat when no project is bound.
 
 A Game Helper session has no bound mod directory. Answer in text there. An installer session without a writable bound mod directory also summarizes in text.
 

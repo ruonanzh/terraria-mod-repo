@@ -1,18 +1,26 @@
 ---
 name: 2d-tile
-description: Inspect and replace Terraria tile and furniture sprites while preserving neighboring styles.
+description: Replace Terraria tile and furniture sprites while preserving neighboring styles.
 ---
 
 # Terraria tiles and furniture
 
-Follow [2D art](../2d-art/SKILL.md) for approval, integration and validation.
+Follow [2D art](../2d-art/SKILL.md) for approval and packaging.
+Use [items.tsv](../../../docs/game-data/items.tsv) and [tile objects](../../../docs/game-data/tile-objects.json) to locate the requested style and directions.
+For the inventory icon, see [item art](../2d-item/SKILL.md).
 
-Check the placing item, tile registration, adjacency, direction, anchor, drop and style in code.
-Use [sheet mapping](../2d-sheet/SKILL.md) to assemble and check changes. Keep other styles and gaps unchanged.
-Verify the layout against the PNG and draw calls before editing.
+For example, `Images/Tiles_59` has 16 columns and 15 rows.
+Each tile uses 16 × 16 pixels at an 18-pixel stride.
+For a Wooden Chair, `Images/Item_34` is the icon. Both directions occupy the top-left 36 × 40 region of `Images/Tiles_15`.
+The two tile rows use 16 and 18 pixels.
 
-Tiles_59 has 16 columns and 15 rows. The stride is 18 by 18 and each sample is 16 by 16.
-For the first pair of chairs in Tiles_15, use the 36 by 40 region at the origin. The row heights are 16 and 18.
+Example: recolor both directions with a full-size mask that selects only the chair pixels.
 
-For an approved client test, compare adjacent and isolated placements, both directions, world reload and recovered item counts.
-If a cell is misplaced, repair its mapping. After the repair, check the neighboring styles again.
+`process_2d_asset`
+
+```json
+{"action":"recolor","source":"<tiles_15_png>","mask":"your_mods/walnut/.preview/chair_mask.png","mode":"gradient","gradient":["#211310","#603825","#B57C50"],"out":"your_mods/walnut/.preview/chairs_v1.png"}
+```
+
+Use an image preview to compare the full sheet. Keep neighboring styles and gaps unchanged.
+Check the drawing code if the [sheet layout](../2d-sheet/SKILL.md#check-the-original-layout) is unclear.

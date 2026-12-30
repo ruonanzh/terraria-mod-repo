@@ -90,15 +90,14 @@ test("player-facing guidance names defaults, destructive changes and read-only f
   assert.match(text, /build number/i);
 });
 
-test("setup checks paths before the selected runtime and rechecks after guidance", () => {
+test("setup distinguishes local work, game paths and target-specific tools", () => {
   const text = skill("setup-workspace");
-  assert.match(
-    text,
-    /try_set_game_dir[\s\S]*set_game_dir[\s\S]*check_game_paths[\s\S]*check_runtime[\s\S]*install_runtime[\s\S]*check_runtime/,
-  );
-  assert.match(text, /wait for its result/i);
-  assert.match(text, /Repeat the affected checks after a change or a failed lookup/i);
-  assert.match(text, /pack[\s\S]*modder[\s\S]*code/);
+  for (const tool of ["try_set_game_dir", "set_game_dir", "check_game_paths", "check_runtime", "install_runtime"])
+    assert.ok(text.includes("`" + tool + "`"), tool);
+  assert.match(text, /checks in order|each step separately/i);
+  assert.match(text, /local PNG.*offline/i);
+  assert.match(text, /no matches.*(does not require|skip)/i);
+  for (const target of ["pack", "modder", "code"]) assert.ok(text.includes("`" + target + "`"));
   assert.match(text, /text-only Resource Pack.*does not require a runtime check/i);
   assert.match(text, /Pi Desktop/);
   assert.doesNotMatch(text, /(?:install|use) (?:a compatible |the )?\.NET SDK/i);
@@ -117,6 +116,10 @@ test("creation separates questions, proposals, implementation and game evidence"
   assert.match(text, /pack test[^.]*client/i);
   assert.match(text, /Headless.*do not substitute a client launch/i);
   assert.match(text, /approval.*not authorize installation/i);
+  assert.match(text, /source=modder/);
+  for (const term of ["inspect_game_code", "status", "search", "inspect_game_api"])
+    assert.ok(text.includes("`" + term + "`"), term);
+  assert.match(text, /decompile/i);
 });
 
 test("installation reports the actual directory and distinguishes loader counts from project identity", () => {
@@ -124,10 +127,9 @@ test("installation reports the actual directory and distinguishes loader counts 
   assert.match(text, /current launch log/i);
   assert.match(text, /_pimod1/);
   assert.doesNotMatch(text, /uninstall/i);
-  assert.match(
-    text,
-    /without a writable bound mod directory|otherwise, summarize in text/i,
-  );
+  for (const evidence of [/manifest ID/i, /version/i, /Loaded/i, /actual directory|directory returned/i])
+    assert.match(text, evidence);
+  assert.match(skill("how-to-speak"), /installer.*without.*bound.*text/i);
 });
 
 test("install_mod examples select both clients without an action parameter", () => {
@@ -152,7 +154,7 @@ test("skills do not direct players to another game's loader or maintainer script
   for (const name of readdirSync(".pi/skills"))
     assert.doesNotMatch(
       skill(name),
-      /GDPatch|RitsuLib|AOTA|Godot|node scripts\//i,
+      /GDPatch|RitsuLib|AOTA|Godot|node scripts\/|\b(?:EquipLoader|ExamplePerson)\b/i,
     );
 });
 
@@ -188,8 +190,9 @@ test("asset replies distinguish evidence, source paths and preview targets", () 
   const reply = skill("how-to-speak");
   assert.match(reply, /%20.*%28.*%29.*%23.*%25/);
   assert.match(reply, /pixel differences/i);
-  assert.match(reply, /numeric build/i);
-  assert.match(reply, /fallback behavior/i);
+  assert.match(reply, /build ID/i);
+  assert.match(reply, /offline checks/i);
+  assert.match(reply, /untested|unverified|not checked/i);
   assert.match(skill("mod-creator"), /original key, case and dimensions/);
 });
 

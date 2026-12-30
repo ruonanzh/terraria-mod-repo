@@ -1,19 +1,24 @@
 ---
 name: 2d-equipment
-description: Design removable headgear, composite shirts and legwear.
+description: Replace armor and accessory textures displayed on the player.
 ---
 
-# Design removable headgear, composite shirts and legwear
+# Equipment textures
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for approval, review and integration.
-For cell mapping and previews, see [sprite sheets](../2d-sheet/SKILL.md).
+Follow [2D art](../2d-art/SKILL.md) for approval and packaging.
+Use [equipment.tsv](../../../docs/game-data/equipment.tsv) to identify the slot and [item art](../2d-item/SKILL.md) for the inventory icon.
+For example, Copper Chainmail uses `Images/Item_80` for the icon and `Images/Armor/Armor_1` on the player.
 
-Use [items](../2d-item/SKILL.md) for the icon. Confirm the approved silhouette, materials and palette before changing individual parts.
-Trace PlayerDrawSet, PlayerDrawLayers and EquipLoader. Start with a masked recolor. For a new shape, group light and shadow into broad connected areas.
-For a 360 by 224 copper coat, columns 0 and 1 hold torso and shoulder parts across four rows.
-Columns 2 through 6 hold arm poses. Columns 7 and 8 hold four stretch levels.
-Check for a glow layer before treating a 448-row texture as one coat.
+[Recolor](../2d-static/SKILL.md#recolor-offline) each requested layer. Preserve empty cells and separate glow layers.
+On the 360 × 224 coat sheet, columns 0 and 1 contain torso and shoulder parts.
+Columns 2 through 6 contain arm poses. Columns 7 and 8 contain stretch poses.
 
-Review the torso, shoulders and arms alone and together. Preserve empty cells.
-Check seams on both body types while the character walks, jumps, sits and raises the arms. Compare both facing directions. Check dyes, vanity overrides and removal.
-If a sleeve crosses the wrong shoulder, check the layer and cell mapping before redrawing.
+Example: compare the complete coat sheets.
+
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"your_mods/copper/.preview/coat_v1.png","compareKey":"Images/Armor/Armor_1"}
+```
+
+This preview shows the sheets. If the layer order or pose is unclear, check `PlayerDrawSet` and `PlayerDrawLayers`.

@@ -33,14 +33,11 @@ assert.ok(prompt.includes("`mod-page`"));
 const pageSkill = read(".pi/skills/mod-page/SKILL.md");
 assert.ok(pageSkill.includes(`## ${feedbackSection}`));
 assert.ok(pageSkill.includes("exactly one candidate"));
-assert.ok(pageSkill.includes("the proposal, mod, or explanation"));
+assert.match(pageSkill, /confirm.*in chat/i);
+assert.match(pageSkill, /proposal.*revise the same page/i);
+assert.match(pageSkill, /saved choice.*does not authorize/i);
 assert.ok(pageSkill.includes("data:image/png;base64"));
-assert.ok(pageSkill.includes("Terraria proposal pages"));
-assert.ok(
-  pageSkill.includes(
-    "without a writable bound mod directory summarizes in text",
-  ),
-);
+assert.match(pageSkill, /installer.*without.*bound.*text/i);
 
 const index = read("editors/terraria_mod_page/index.html");
 assert.ok(index.includes("<title>Terraria mod page</title>"));

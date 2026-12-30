@@ -19,15 +19,20 @@ For a question, answer from evidence without creating a project.
 - For new behavior, live UI, items or recipes, use [TerrariaModder](../terraria-modder/SKILL.md).
 
 For a clear world request, skip unrelated mechanics and source searches.
-A project can contain several worlds. Check each requested world separately from a companion Resource Pack.
+A project can contain several worlds. It can also contain a Resource Pack or a code mod.
+The validator accepts one package directory per project, either `pack/` or `modder/`.
+Check each requested world and the package separately.
 
 Use Terraria by default for worlds and Resource Packs.
 Use TerrariaModder when the player requests it or the project requires a code mod.
 Install a world and its companion Resource Pack into the same client.
 An enabled Resource Pack affects all worlds in that client.
 
-For open questions about game behavior, APIs or patch targets, follow [Game Inspector](../game-inspector/SKILL.md).
-Use `source=vanilla` for Terraria and `source=modder` for the pinned fork.
+For texture keys, frame layouts and game IDs, use [game data](../../../docs/game-data/INDEX.md).
+Use [Game Inspector](../game-inspector/SKILL.md) when the game behavior or API is unclear.
+Select one source per query. Use `source=vanilla` for Terraria or `source=modder` for TerrariaModder Core.
+These tools do not accept the `dll` parameter.
+For Core, `inspect_game_code` supports `status` and `search`. Use `inspect_game_api` to decompile a method.
 Check only what affects the design. Identify what should stay unchanged.
 For a replacement, check the original key, case and dimensions. A preview can be enlarged.
 
@@ -57,7 +62,8 @@ For shared data, copy the part you change if other owners must keep their values
 Check the final texture binding in the pack or C# source.
 Skip the maintainer directory `scripts/` during mod sessions.
 
-For a bug in the approved design, fix the cause in the bound project without a new proposal.
+Fix errors within the approved design without a new proposal.
+If the requested result changes, update the proposal and ask for confirmation.
 
 ## Validate and deliver
 

@@ -5,10 +5,10 @@ description: Choose a Terraria pixel art workflow for a texture specification, r
 
 # Terraria pixel art
 
-Read [mod-creator](../mod-creator/SKILL.md) first.
-
-Use existing game art for gameplay by default. Create new art only when the player explicitly requests it.
-For a specification question, give the resource key, pixel dimensions and a matching original sample. Stop without creating a project.
+Follow [mod creation](../mod-creator/SKILL.md) for planning, confirmation and delivery.
+Reuse game art by default. For color changes, recolor the original texture.
+Create new artwork only when the player requests it.
+For a specification question, give the key, dimensions and an original sample without creating a project.
 
 ## Use player images
 
@@ -46,13 +46,14 @@ Keep the original PNG unchanged.
 
 ## Choose a route
 
-Choose by what the player sees. Check the drawing code if ownership is unclear.
+Choose by what the player sees. Use the game tables and the original PNG first.
+Check the drawing code when the asset, layout or shared use is unclear.
 
 - [Items](../2d-item/SKILL.md) for new or changed items, including items that reuse game art.
 - [Tiles and furniture](../2d-tile/SKILL.md) for sprites displayed in the world after placement. Use Items for their inventory icons.
-- [Enemies and critters](../2d-npc/SKILL.md) for poses shared across animation states.
+- [Enemies, critters and bosses](../2d-npc/SKILL.md) for NPC sprites, parts and phases.
 - [Town NPCs](../2d-town-npc/SKILL.md) for residents, town pets, heads, variants and walk cycles.
-- [Projectiles](../2d-projectile/SKILL.md) for following pets and rotating sprites drawn as projectiles.
+- [Projectiles](../2d-projectile/SKILL.md) for projectile sprites, pets, minions and sentries.
 - [Equipment](../2d-equipment/SKILL.md) for sprites displayed on the player when equipped.
 - [Hair](../2d-hair/SKILL.md) for normal and under-hat styles.
 - [Player skin](../2d-player-skin/SKILL.md) for shared base parts.
@@ -106,25 +107,22 @@ Example: find a texture in a Workshop resource pack.
 
 ## Choose a tool
 
-Use the extracted `item.png` as the original texture.
-
-Use `generate_2d_asset` for requested AI artwork.
+For a single extraction, use the returned `item.png` path. For a batch, read `items` in the returned manifest.
 Use `process_2d_asset` for recoloring, optional pixel grid repair, outlines and item animation.
 Use `preview_2d_asset` to inspect artwork or create an Art Card.
+Use `generate_2d_asset` only when the player requests AI artwork.
 
-For a Resource Pack, preserve the original canvas, frame layout and transparent gaps. Keep unrelated sprites unchanged.
+For a Resource Pack, preserve the canvas, frame layout, gaps and unrelated sprites.
 For custom layouts, use local scripts with the PNG helpers in [sprite sheets](../2d-sheet/SKILL.md).
 Use the same selected PNG for scene previews and packaging.
 
 ## Agree on the design
 
-For a mod change, follow the proposal and confirmation rules in mod-creator.
-Keep drafts in the bound project's `.preview/` directory. Show only existing artwork or player images in a proposal.
-If the change requires a proposal, show the proposal to the player. Wait for the player's confirmation before implementation or paid generation.
-
-Reuse the player's approved artwork and palette. If the intended image is unclear, ask which image to use.
-Record the reference, silhouette, identifying colors and facing in `.preview/`.
-Show one representative pose and get the player's approval before making variations.
+Show existing artwork or player attachments in the proposal. Describe new artwork in text.
+Wait for design confirmation before creating or changing art.
+Reuse approved artwork. Ask which image to use if the choice is unclear.
+For a requested video, get the player's approval for the first frame before submission.
+Correct errors within the agreed design without another design review.
 
 Wait for separate confirmation of each paid request. On refusal or cancellation, stop.
 Keep any job ID and verify the outcome before another submission. Never save credentials.
@@ -187,10 +185,6 @@ Package only approved game files. Keep comparisons and working files in `.previe
 - For a vanilla Resource Pack, match the original key, case and dimensions under `pack/Content/`.
 - For a new texture or custom drawing, put the PNG under `modder/assets/`. Verify the texture path in code.
 
-For a new or changed item that uses a vanilla texture directly, follow [item art](../2d-item/SKILL.md).
-Use only the files returned for the selected design.
-
-Run `validate_mod` and follow [mod-creator](../mod-creator/SKILL.md) for testing and delivery.
-For an approved client test, check loading, the affected view, an unchanged case and restoration after disabling the change.
-If the client differs from the preview, verify the packaged path and drawing code. Restore the previous result if the revision fails.
-Report build and server evidence separately from client observations. Include log or screenshot paths and list pending visual checks.
+For items, follow [item art](../2d-item/SKILL.md). Use the selected PNG in the final package.
+Follow [mod creation](../mod-creator/SKILL.md#validate-and-deliver) for validation, authorized tests and delivery.
+If the game differs from the preview, check the resource key and the sampled region.
