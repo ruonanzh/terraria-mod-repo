@@ -129,19 +129,20 @@ test("installation distinguishes loader counts, project identity and behavior af
   );
 });
 
-test("install_mod examples distinguish presets, default packs and TerrariaModder packs", () => {
+test("install_mod examples select both clients and only remove packages", () => {
   const examples = [...skill("mod-installer").matchAll(/^\x60install_mod\x60\s*\x60{3}json\n([\s\S]*?)\x60{3}/gm)]
     .map(([, json]) => JSON.parse(json));
   const actions = new Set();
-  for (const { world, packTarget, modDir, action } of examples) {
+  for (const { world, target = "vanilla", modDir, action = "install" } of examples) {
     assert.match(modDir, /^your_mods\/[^/]+$/);
     if (world !== undefined) {
-      assert.match(world, /\/worlds\/.+\/project\.world\.json$/);
-      assert.equal(packTarget, undefined);
+      assert.ok(world.startsWith(modDir + "/worlds/"));
+      assert.match(world, /\/worlds\/[^/]+\/project\.world\.json$/);
+      assert.equal(action, "install");
     }
-    actions.add(`${world ? "world" : packTarget ?? "vanilla"}:${action ?? "install"}`);
+    actions.add(`${world ? "world" : "pack"}:${target}:${action}`);
   }
-  for (const example of ["world:install", "world:uninstall", "vanilla:install", "modder:install", "modder:uninstall"])
+  for (const example of ["world:vanilla:install", "world:modder:install", "pack:vanilla:install", "pack:modder:install", "pack:modder:uninstall"])
     assert.ok(actions.has(example), example);
 });
 
@@ -195,7 +196,7 @@ test("Game Helper cannot launch a mod through additionalTools", () => {
   assert.ok(!additionalTools.includes("run_mod"));
 });
 
-test("world guidance connects the editor, validation, preset installation and player-created saves", () => {
+test("world guidance connects the editor and validation to independent saves", () => {
   const generation = skill("world-generation"), edit = skill("world-edit");
   for (const name of ["world-generation", "world-edit"]) {
     assert.ok(skill("mod-creator").includes("../"+name+"/SKILL.md"));
@@ -204,7 +205,10 @@ test("world guidance connects the editor, validation, preset installation and pl
   assert.match(generation, /generate\.ts[\s\S]*--select/);
   assert.match(edit,/working|world\.wld/);
   assert.match(edit,/await save\(world\)/);
-  assert.match(skill("mod-installer"), /World Presets[\s\S]*Create World/);
+  assert.match(skill("mod-installer"), /new save/i);
+  assert.match(edit, /mod-installer\/SKILL\.md/);
+  for (const name of ["mod-installer", "mod-creator", "world-edit", "mod-page", "how-to-speak", "setup-workspace"])
+    assert.doesNotMatch(skill(name), /world[ -]preset|packTarget/i);
   assert.match(skill("how-to-speak"), /World Editor.*\n[\s\S]*working\/world\.wld/);
   for(const doc of [generation, edit]){
     for(const block of doc.matchAll(/\x60(\w+)\x60\s*\x60{3}json\n([\s\S]*?)\x60{3}/g)){

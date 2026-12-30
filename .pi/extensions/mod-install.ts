@@ -21,19 +21,19 @@ export default function register(pi: ExtensionAPI) {
     name: "install_mod",
     label: "install mod",
     description:
-      "Install, update or remove a Resource Pack, a TerrariaModder mod or a world preset. Use packTarget to select the client for a Resource Pack. The player controls pack activation and priority in the game. Supply world for one preset. Players create saves in TerrariaModder. Existing saves stay unchanged.",
-    promptSnippet: "Install, update or remove a package or a world preset",
+      "Install a world, a Resource Pack or a TerrariaModder code mod. Use target to select the client. Each world installation creates a new save. Resource Packs and code mods also support updates and removal. The player controls Resource Pack activation and priority in the game.",
+    promptSnippet: "Install worlds, Resource Packs and code mods",
     promptGuidelines: [
       "Use install_mod with action=install only when the player explicitly requests installation or an update to the game copy. First ensure validate_mod passed for this version.",
       "Design approval alone does not authorize install_mod. Keep the validated project in the workspace unless the player requested installation.",
-      "Use install_mod with action=uninstall when the player requests removal.",
-      "Use install_mod with world for a world preset. Tell the player how to create a world from it.",
+      "Use install_mod with action=uninstall to remove a Resource Pack or code mod at the player's request.",
+      "Use install_mod with world to create a new save. Tell the player its name in the world selection screen.",
     ],
     parameters: Type.Object({
-      packTarget: Type.Optional(
+      target: Type.Optional(
         Type.Union([Type.Literal("vanilla"), Type.Literal("modder")], {
           description:
-            "Optional. Installation target for a Resource Pack. Use vanilla for Terraria or modder for TerrariaModder on macOS. Defaults to vanilla.",
+            "Optional. Use vanilla for Terraria or modder for TerrariaModder on macOS. Worlds and Resource Packs default to vanilla. Code mods use modder.",
         }),
       ),
       world: Type.Optional(
@@ -55,19 +55,18 @@ export default function register(pi: ExtensionAPI) {
       const action = p.action ?? "install";
       if (action !== "install" && action !== "uninstall")
         throw new Error("INVALID_ACTION: Choose install or uninstall.");
-      const { packTarget } = p;
+      const { target } = p;
       if (
-        packTarget !== undefined &&
-        (p.world !== undefined ||
-          (packTarget !== "vanilla" && packTarget !== "modder"))
+        "packTarget" in p ||
+        (target !== undefined && target !== "vanilla" && target !== "modder")
       )
-        throw Error("INVALID_TARGET: packTarget");
+        throw Error("INVALID_TARGET: target");
       if (p.world !== undefined)
-        return worldTool(ctx, mod, p.world, action, signal);
+        return worldTool(ctx, mod, p.world, action, signal, target);
       const missing = needsWorld(mod);
       if (missing) return missing;
       try {
-        const result = await install(mod, action, { packTarget });
+        const result = await install(mod, action, { target });
         return {
           content: [{ type: "text" as const, text: result.text }],
           details: result,

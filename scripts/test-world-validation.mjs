@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -38,7 +37,6 @@ test("validation reads the current working save offline and leaves it unchanged"
       height,
       spawn: { x: 123, y: 321 },
       warnings: [],
-      hash: createHash("sha256").update(bytes).digest("hex"),
     });
     assert.deepEqual(await readFile(target), bytes);
   }

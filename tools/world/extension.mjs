@@ -47,13 +47,21 @@ async function apply(args) {
 try {
   const request = JSON.parse(process.argv[2]);
   if (request.action === "apply") await apply(request.args);
-  else if (request.action === "validate") {
+  else if (request.action === "validate" || request.action === "install") {
     const { file } = worldPaths(request.args, process.cwd());
-    const { validateWorld } = await import("./validate.mjs");
-    const result = await validateWorld(file);
+    const { readValidatedWorld } = await import("./validate.mjs");
+    const { world, report } = await readValidatedWorld(file);
+    if (request.action === "install") {
+      const { installWorld } = await import("./install.mjs");
+      try {
+        Object.assign(report, await installWorld(world, request.save));
+      } catch (error) {
+        report.installError = error.message;
+      }
+    }
     // Keep large surveys out of chat and the editor transport.
-    const total = result.warnings.length;
-    process.stdout.write(JSON.stringify({...result,total,warnings:result.warnings.slice(0,30)}));
+    const total = report.warnings.length;
+    process.stdout.write(JSON.stringify({ ...report, total, warnings: report.warnings.slice(0, 30) }));
   }
   else if (request.action === "view") {
     const { worldPreview } = await import("./view.ts");

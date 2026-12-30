@@ -13,7 +13,12 @@ import {
   readFileSync,
   existsSync,
 } from "node:fs";
-import { validate, verified, toolFailure } from "../.pi/lib/mod-artifacts.ts";
+import {
+  validate,
+  verified,
+  toolFailure,
+  treeHash,
+} from "../.pi/lib/mod-artifacts.ts";
 import registerInstall from "../.pi/extensions/mod-install.ts";
 import registerLint from "../.pi/extensions/mod-lint.ts";
 import { install } from "../.pi/lib/mod-installation.ts";
@@ -210,15 +215,10 @@ function registered(t) {
   };
   registerInstall(pi);
   registerLint(pi);
-  const invoke = async (
-    tool,
-    modDir = "your_mods/my_pack",
-    action,
-    packTarget,
-  ) => {
+  const invoke = async (tool, modDir = "your_mods/my_pack", action, target) => {
     const out = await tools
       .get(tool)
-      .execute("test", { modDir, action, packTarget }, undefined, undefined, {
+      .execute("test", { modDir, action, target }, undefined, undefined, {
         cwd: s.cwd,
       });
     return { content: out.content[0].text, details: out.details };
@@ -226,10 +226,11 @@ function registered(t) {
   return {
     ...s,
     validate: (modDir) => invoke("validate_mod", modDir),
-    install: (modDir, action, packTarget) =>
-      invoke("install_mod", modDir, action, packTarget),
-    uninstall: (packTarget) =>
-      invoke("install_mod", undefined, "uninstall", packTarget),
+    tool: tools.get("install_mod"),
+    install: (modDir, action, target) =>
+      invoke("install_mod", modDir, action, target),
+    uninstall: (target) =>
+      invoke("install_mod", undefined, "uninstall", target),
   };
 }
 
@@ -256,6 +257,17 @@ test("an invalid action cannot uninstall a registered pack", async (t) => {
   assertPass(await s.install());
   await assert.rejects(s.install(undefined, "remove"), /INVALID_ACTION/);
   assert.ok(existsSync(s.target));
+});
+
+test("the old pack parameter cannot silently install into Terraria", async (t) => {
+  const s = playerFixture(t);
+  assertPass(await s.validate());
+  const args = { modDir: "your_mods/my_pack", packTarget: "modder" };
+  await assert.rejects(
+    s.tool.execute("test", args, undefined, undefined, { cwd: s.cwd }),
+    /INVALID_TARGET/,
+  );
+  assert.ok(!existsSync(s.target) && !existsSync(s.other));
 });
 
 test("an invalid pack target cannot fall back to Terraria", async (t) => {
@@ -314,6 +326,34 @@ test("a pack installed before the first player launch initializes only the selec
   assertPass(await s.uninstall("modder"));
   assert.ok(!existsSync(s.other));
 });
+
+test(
+  "an explicit client selects the correct code mod receipt on removal",
+  { skip: process.platform !== "darwin" },
+  async (t) => {
+    const s = playerFixture(t);
+    const library = join(s.player, "../TerrariaModder/mods/my_pack");
+    mkdirSync(library, { recursive: true });
+    cpSync(
+      "reference/example_mod/mint_ping/modder/manifest.json",
+      join(library, "manifest.json"),
+    );
+    writeFileSync(
+      join(s.mod, ".pi-mod.json"),
+      JSON.stringify({
+        kind: "modder",
+        name: "mint-ping",
+        project: "my_pack",
+        installedDir: "my_pack",
+        hash: treeHash(library),
+      }),
+    );
+    assertFail(await s.uninstall("vanilla"));
+    assert.ok(existsSync(library));
+    assertPass(await s.uninstall("modder"));
+    assert.ok(!existsSync(library));
+  },
+);
 
 test(
   "both packs update and uninstall independently without changing activation or priority",

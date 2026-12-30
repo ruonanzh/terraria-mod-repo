@@ -16,7 +16,7 @@ import {
 import { readPaths, saveRoot } from "./game-paths.ts";
 import { requirePlain, treeHash, verified, project } from "./mod-artifacts.ts";
 import { modInstallDir } from "./modder-runtime.ts";
-import { withPlayerClosed } from "./player.ts";
+import { withModderPlayer, withPlayerClosed } from "./player.ts";
 import { manifest } from "./modder-build.ts";
 
 function libraryRoot(cwd: string) {
@@ -97,7 +97,7 @@ export class InstallFailure extends Error {
 }
 
 type InstallOptions = {
-  packTarget?: "vanilla" | "modder";
+  target?: "vanilla" | "modder";
   save?: string;
   beforeReceipt?: () => void;
 };
@@ -125,16 +125,14 @@ async function transact(
   options: InstallOptions,
 ) {
   const cwd = dirname(dirname(mod));
-  const modderPack = options.packTarget === "modder";
-  if (modderPack && process.platform !== "darwin")
+  const { target } = options;
+  if (target === "modder" && process.platform !== "darwin")
     throw new InstallFailure(
       "MODDER_PLATFORM",
       "MODDER_PLATFORM: Requires macOS and Terraria.app with FNA.",
     );
-  const paths = readPaths(cwd),
-    receipt = join(mod, modderPack ? ".pi-modder-pack.json" : ".pi-mod.json");
+  const paths = readPaths(cwd);
   const source = requirePlain(mod)!;
-  const prior = readRecord(receipt);
   if (!paths.gameAssembly)
     throw new InstallFailure(
       "NO_TARGET",
@@ -146,54 +144,50 @@ async function transact(
           throw new InstallFailure("INVALID_ARTIFACTS", String(e), e);
         })
       : undefined;
+  // Code mods use their original receipt even with an explicit target.
+  const packReceipt = join(mod, ".pi-modder-pack.json");
+  const receipt =
+    target === "modder" &&
+    (next ? next.kind === "pack" : requirePlain(packReceipt))
+      ? packReceipt
+      : join(mod, ".pi-mod.json");
+  const prior = readRecord(receipt);
   if (!next && !prior) throw Error("No installation receipt");
   const kind = next?.kind ?? prior!.kind;
   if (!["pack", "modder"].includes(kind) || (prior && prior.kind !== kind))
     throw Error("Package type changed");
-  const pack = kind === "pack";
-  if (options.packTarget !== undefined && !pack)
-    throw Error("WRONG_ARTIFACT: " + kind);
-  const save = modderPack
-    ? join(dirname(dirname(modInstallDir(cwd))), "player")
-    : (options.save ?? saveRoot());
-  const root = !pack
-    ? libraryRoot(cwd)
-    : modderPack
-      ? join(save, "ResourcePacks")
-      : paths.packRoot;
-
-  if (
-    !root ||
-    !isAbsolute(root) ||
-    (pack && root !== join(save, "ResourcePacks"))
-  )
-    throw new InstallFailure("NO_TARGET", "Recheck install root");
   const assembly = paths.gameAssembly;
   if (!assembly || !requirePlain(assembly)?.isFile())
     throw new InstallFailure("NO_TARGET", "Recheck game paths");
-  if (pack) requirePlain(save);
 
-  const apply = async () => {
-    // withPlayerClosed accepts a new or empty profile. Initialize it just as
-    // run-mac.sh does before adding the first file to the player directory.
-    if (modderPack && next && !requirePlain(join(save, ".mintlab/version"))) {
-      mkdirSync(join(save, ".mintlab"), { recursive: true, mode: 0o700 });
-      writeFileSync(join(save, ".mintlab/version"), "1\n", { flag: "wx" });
-    }
-    return replacePackage(
+  const apply = async (root: string, client?: "Terraria" | "TerrariaModder") =>
+    replacePackage(
       root,
       mod,
       receipt,
       source,
       prior,
       next,
-      !pack ? undefined : modderPack ? "TerrariaModder" : "Terraria",
+      client,
       options.beforeReceipt,
     );
-  };
-  return pack && !modderPack
-    ? apply()
-    : withPlayerClosed(dirname(dirname(root)), apply);
+  if (kind === "modder") {
+    if (target === "vanilla" || receipt === packReceipt)
+      throw Error("WRONG_ARTIFACT: " + kind);
+    const root = libraryRoot(cwd);
+    return withPlayerClosed(dirname(dirname(root)), () => apply(root));
+  }
+  if (target === "modder") {
+    if (receipt !== packReceipt) throw Error("No installation receipt");
+    return withModderPlayer((player) =>
+      apply(join(player, "ResourcePacks"), "TerrariaModder"),
+    );
+  }
+  const save = options.save ?? saveRoot();
+  if (!isAbsolute(save) || paths.packRoot !== join(save, "ResourcePacks"))
+    throw new InstallFailure("NO_TARGET", "Recheck install root");
+  requirePlain(save);
+  return apply(paths.packRoot, "Terraria");
 }
 function replacePackage(
   root: string,

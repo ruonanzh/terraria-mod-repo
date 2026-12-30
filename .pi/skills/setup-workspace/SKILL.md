@@ -14,7 +14,8 @@ For generation or texture previews, check the game paths in steps 1 to 3.
 World generation uses the Terraria server included with the game.
 These world tasks do not require a runtime check.
 
-For world preset installation on Mac, follow all setup steps with `target=modder`.
+For world installation into Terraria, check the game paths in steps 1 to 3.
+For installation into TerrariaModder, follow all setup steps with `target=modder`.
 
 ## 1. Required input
 
@@ -40,7 +41,7 @@ Reuse successful checks only for the same workspace and target in the current se
 
 For inspection, use the .NET 10 runtime and bundled probe. A missing compiler does not block inspection.
 For pack tools and Mac mod builds, use a compatible .NET SDK 8 or later.
-Prepare TerrariaModder for code mods or an approved installation of a world preset or Resource Pack into TerrariaModder.
+Prepare TerrariaModder for code mods or an approved installation into TerrariaModder.
 On Apple Silicon, use `install_runtime` with `target=modder` to repair a missing player app. Report the app path.
 If old progress exists, offer to copy it. Use `copyLegacySaves=true` only with explicit approval and with the game closed.
 

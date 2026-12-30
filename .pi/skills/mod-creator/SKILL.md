@@ -21,8 +21,9 @@ For a question, answer from evidence without creating a project.
 For a clear world request, skip unrelated mechanics and source searches.
 A project can contain several worlds. Check each requested world separately from a companion Resource Pack.
 
-Use Terraria by default for a standalone Resource Pack.
-Use TerrariaModder for a pack that accompanies a world preset or when the player requests it.
+Use Terraria by default for worlds and Resource Packs.
+Use TerrariaModder when the player requests it or the project requires a code mod.
+Install a world and its companion Resource Pack into the same client.
 An enabled Resource Pack affects all worlds in that client.
 
 For open questions about game behavior, APIs or patch targets, follow [Game Inspector](../game-inspector/SKILL.md).

@@ -1,39 +1,38 @@
 ---
 name: mod-installer
-description: 'Use when the player wants to install, update or remove a world preset, Resource Pack or code mod. Covers game files, restart, and gameplay checks.'
+description: 'Use when the player wants to install a world or to install, update or remove a Resource Pack or code mod. Covers game files, restart, and gameplay checks.'
 ---
 
 # Install a mod into the game
 
 **Goal**. Install or uninstall the game copy requested by the player.
 
-## World presets
+## Worlds
 
-Use the selected manifest. If the request is ambiguous, ask which world the player means.
-Only install, update or remove a preset when the player requests it.
-Close TerrariaModder before changes. For installation, follow [workspace setup](../setup-workspace/SKILL.md#world-projects).
+Use the selected world manifest. If several worlds match the request, ask which one to install.
 
-Example: install or update a validated world preset.
+Example: install a world into Terraria.
 
 `install_mod`
 
 ```json
-{"modDir":"your_mods/<project>","world":"your_mods/<project>/worlds/<world_id>/project.world.json","action":"install"}
+{"modDir":"your_mods/star_island","world":"your_mods/star_island/worlds/<world_id>/project.world.json"}
 ```
 
-Tell the player to open TerrariaModder, choose Single Player and select a character.
-On the world selection screen, open World Presets, choose Create World and confirm the name.
-World presets need no F6 selection. TerrariaModder uses separate saves.
-
-Example: remove a preset.
+Example: install a world into TerrariaModder.
 
 `install_mod`
 
 ```json
-{"modDir":"your_mods/<project>","world":"your_mods/<project>/worlds/<world_id>/project.world.json","action":"uninstall"}
+{"modDir":"your_mods/star_island","world":"your_mods/star_island/worlds/<world_id>/project.world.json","target":"modder"}
 ```
 
-Each creation makes a new world. Updating or removing the preset leaves existing saves unchanged.
+Each installation creates a new save. Existing worlds keep their progress.
+
+Tell the player to select Single Player, choose a character and select the world by its returned name.
+
+The player can delete unwanted worlds in the game.
+
 The remaining sections cover Resource Packs and code mods.
 
 ## Resource Packs
@@ -49,22 +48,22 @@ Example: install or update a pack for Terraria.
 {"modDir":"your_mods/mint_theme","action":"install"}
 ```
 
-Example: install a companion pack for a world preset in TerrariaModder.
+Example: install a companion Resource Pack into TerrariaModder.
 
 `install_mod`
 
 ```json
-{"modDir":"your_mods/star_island","packTarget":"modder","action":"install"}
+{"modDir":"your_mods/star_island","target":"modder","action":"install"}
 ```
 
-Install the world preset separately. See [World presets](#world-presets).
+Install the [world](#worlds) and its companion pack into the same client.
 
 Example: remove the pack from TerrariaModder.
 
 `install_mod`
 
 ```json
-{"modDir":"your_mods/star_island","packTarget":"modder","action":"uninstall"}
+{"modDir":"your_mods/star_island","target":"modder","action":"uninstall"}
 ```
 
 If the player requests both clients, install the pack once for each client.
@@ -85,14 +84,14 @@ For a language pack, check the active game language.
 Start this procedure only when the player asks to install the mod in their game. Use the bound project. Follow `setup-workspace` if the paths changed.
 
 If validation is missing or stale, run `validate_mod` again. After it passes, run `install_mod` with `modDir=your_mods/<mod_directory_name>` and `action=install`.
-For a Resource Pack, use the selected `packTarget`.
+For a Resource Pack, use the selected `target`.
 
 Replace the placeholder with the actual directory name. Check the installed pack manifest or compiled package at the reported path. Report the actual location. If another package owns the target, preserve it. Agree on a new identity and rebuild.
 
 ## 2. Uninstall
 
 Before removal, have the player disable the package and close the game. When the player requests removal, run `install_mod` with the same `modDir` and `action="uninstall"`. The workspace source stays available for reinstallation.
-For a Resource Pack, use the same `packTarget` as for installation.
+For a Resource Pack, use the same `target` as for installation.
 
 If the tool reports changed or unrecorded files, tell the player which copy needs review. If the receipt disagrees with the installed files, preserve both. Do not delete player saves or change unrelated packages.
 

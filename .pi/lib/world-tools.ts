@@ -1,15 +1,12 @@
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 import { worldPaths } from "../../tools/world/paths.ts";
 import { worldEditorLink } from "../../tools/world/delivery.ts";
 import { findBoundMod, portablePath } from "./art-tool-files.ts";
 import { markdownPath } from "./asset-worker.ts";
-import { readPaths } from "./game-paths.ts";
+import { saveRoot } from "./game-paths.ts";
 import { requirePlain, toolFailure } from "./mod-artifacts.ts";
-import { playerRuntime } from "./player.ts";
-import { installWorld } from "./world-installation.ts";
+import { withModderPlayer } from "./player.ts";
 import { runWorldProcess } from "./world-process.ts";
 
 type Inspection = {
@@ -17,7 +14,6 @@ type Inspection = {
   width: number;
   height: number;
   spawn: { x: number; y: number };
-  hash: string;
   total: number;
   warnings: Array<{ kind: "Chest" | "TileEntity"; tile: string; x: number; y: number }>;
 };
@@ -33,20 +29,6 @@ function summary(r: Inspection) {
 
 function result(ok: boolean, text: string, extra: object = {}) {
   return { content: [{ type: "text" as const, text }], details: { ok, text, ...extra } };
-}
-
-// Installation needs the deployed player's preset menu. It does not need
-// the compiler, the source cache or a particular project build.
-async function checkPlayer(cwd: string) {
-  const { gameDir } = readPaths(cwd);
-  if (process.platform !== "darwin" || !gameDir) throw Error("MODDER_PLATFORM");
-  const runtime = join(homedir(), ".gamer-agent-pi/terraria-modder/runtime/mac");
-  const record = join(runtime, "ready.json");
-  if (!requirePlain(record)?.isFile()) throw Error("PLAYER_APP_MISSING");
-  const { commit } = JSON.parse(readFileSync(record, "utf8"));
-  await playerRuntime({ commit, app: join(gameDir, "Terraria.app"), sourceDir: "" }, false);
-  if (!readFileSync(join(runtime, "run-mac.sh"), "utf8").includes("TERRARIAMODDER_WORLDPACKS="))
-    throw Error("WORLD_PRESETS_UNAVAILABLE");
 }
 
 export function needsWorld(mod: string) {
@@ -68,17 +50,25 @@ export async function worldTool(
   world: string,
   action: "validate" | "install" | "uninstall",
   signal?: AbortSignal,
+  target: "vanilla" | "modder" = "vanilla",
 ) {
   const { workspace, root, file, world: dir } = worldPaths(world, ctx.cwd);
   if (root !== mod) throw Error("WRONG_MOD");
   if (action !== "validate") findBoundMod(ctx, workspace, { modDir: portablePath(workspace, mod) });
   signal?.throwIfAborted();
-  let checked: Inspection | undefined;
-  if (action !== "uninstall") {
+  if (action === "uninstall")
+    return result(
+      false,
+      "FAIL: Installed worlds are player saves.\nNEXT: Ask the player to delete the world in the game.",
+    );
+
+  const execute = async (save?: string) => {
+    let checked: Inspection & { path?: string; installError?: string };
     try {
-      checked = JSON.parse(
-        await runWorldProcess(workspace, { action: "validate", args: file }, signal),
-      ) as Inspection;
+      const request = save === undefined
+        ? { action: "validate" as const, args: file }
+        : { action: "install" as const, args: file, save };
+      checked = JSON.parse(await runWorldProcess(workspace, request, signal));
     } catch (e) {
       signal?.throwIfAborted();
       toolFailure(e);
@@ -87,7 +77,8 @@ export async function worldTool(
         `FAIL: Invalid world file. ${e instanceof Error ? e.message : e}\nNEXT: Correct the reported problem and run validate_mod again.`,
       );
     }
-    if (action === "validate") {
+    if (checked.installError) throw Error(checked.installError);
+    if (save === undefined) {
       const path = markdownPath(portablePath(workspace, join(dir, "working/world.wld")));
       return result(
         true,
@@ -103,34 +94,30 @@ export async function worldTool(
         { ...checked, world },
       );
     }
-    try {
-      await checkPlayer(workspace);
-    } catch (e) {
-      toolFailure(e);
-      return result(
-        false,
-        `FAIL: TerrariaModder is unavailable. ${e instanceof Error ? e.message : e}\nNEXT: Run check_runtime with target=modder on a supported Mac.`,
-      );
-    }
-  }
-  signal?.throwIfAborted();
+    const client = target === "modder" ? "TerrariaModder" : "Terraria";
+    return result(
+      true,
+      [
+        "PASS: World installed.",
+        `Client: ${client}`,
+        `World: ${checked.name}`,
+        `File: ${checked.path}`,
+        "NOTE: Select this world in Single Player.",
+        ...summary(checked),
+      ].join("\n"),
+      { ...checked, world, client },
+    );
+  };
+
+  if (action === "validate") return execute();
   try {
-    const { path } = await installWorld(workspace, mod, file, action, checked?.hash);
-    const lines = checked
-      ? [
-          "PASS: World preset installed.",
-          `World: ${checked.name}`,
-          `File: ${path}`,
-          "NOTE: Open TerrariaModder. Select Single Player and choose a character. Open World Presets, select Create World and confirm the name.",
-          ...summary(checked),
-        ]
-      : ["PASS: World preset removed.", `File: ${path}`, "NOTE: Existing player worlds are unchanged."];
-    return result(true, lines.join("\n"), { world, path, warnings: checked?.warnings ?? [] });
+    return target === "modder" ? await withModderPlayer(execute) : await execute(saveRoot());
   } catch (e) {
+    signal?.throwIfAborted();
     toolFailure(e);
     return result(
       false,
-      `FAIL: ${e instanceof Error ? e.message : e}\nNEXT: Check the selected preset and its installation receipt. Close TerrariaModder before retrying.`,
+      `FAIL: ${e instanceof Error ? e.message : e}\nNEXT: Check the selected world and the destination directory.`,
     );
   }
 }

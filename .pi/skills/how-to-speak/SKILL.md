@@ -67,8 +67,7 @@ For a read-only comparison without a bound project, use the actual preview path 
 |---|---|
 | A pack or code mod passes validation | The mod has the expected files. The game still needs to load it. |
 | A world passes validation | The file is readable. Report any gameplay checks separately. |
-| A world preset is installed | Explain how to create a new world from it in TerrariaModder. |
-| A world preset is removed | Existing player saves remain available. |
+| A world is installed | Give the client and the actual world name. Tell the player where to select it. |
 | A pack or code mod is installed | The files are installed. Enable the pack or mod and check the change in the game. |
 | A pack or code mod is removed | The game copy is gone. Restart the game. You can install it again from the workspace. |
 | The loader is missing | Code mods use the pinned TerrariaModder fork in an isolated offline session. Vanilla packs work without it. |

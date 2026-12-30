@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import objects from "../../docs/game-data/tile-objects.json" with { type: "json" };
 import { readWld } from "../../vendor/terraria-world-file/codec.mjs";
@@ -55,7 +54,7 @@ function missingRecords({ worldTiles: { tiles }, chests, tileEntities }) {
   return warnings;
 }
 
-export async function validateWorld(manifestPath) {
+export async function readValidatedWorld(manifestPath) {
   const { target } = await readProject(manifestPath);
   const bytes = await readFile(target);
   const world = await readWld(bytes);
@@ -66,13 +65,16 @@ export async function validateWorld(manifestPath) {
   } = world;
   if (!footer.signoff1 || footer.signoff2 !== header.mapName || footer.signoff3 !== header.worldId)
     throw Error("Invalid world footer");
-  return {
+  const report = {
     name: header.mapName,
     width: tiles.width,
     height: tiles.height,
     spawn: { x: header.spawnTileX, y: header.spawnTileY },
     warnings: missingRecords(world),
-    // Installation can match the bytes checked in this invocation, independent of earlier edits.
-    hash: createHash("sha256").update(bytes).digest("hex"),
   };
+  return { world, report };
+}
+
+export async function validateWorld(manifestPath) {
+  return (await readValidatedWorld(manifestPath)).report;
 }

@@ -35,6 +35,25 @@ export async function withPlayerClosed<T>(
   }
 }
 
+export async function withModderPlayer<T>(
+  change: (player: string) => Promise<T>,
+) {
+  if (process.platform !== "darwin")
+    throw Error("MODDER_PLATFORM: Requires macOS and Terraria.app with FNA.");
+  const root = join(homedir(), ".gamer-agent-pi", "terraria-modder");
+  return withPlayerClosed(root, async () => {
+    // checkLab has accepted an existing profile or a new, empty directory.
+    // Initialize new profiles as run-mac.sh does before adding any files.
+    const player = join(root, "player");
+    const version = join(player, ".mintlab/version");
+    if (!requirePlain(version)) {
+      mkdirSync(dirname(version), { recursive: true, mode: 0o700 });
+      writeFileSync(version, "1\n", { flag: "wx" });
+    }
+    return change(player);
+  });
+}
+
 export async function copyProgress(root: string) {
   const data = join(root, "data"),
     player = join(root, "player");

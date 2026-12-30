@@ -126,4 +126,4 @@ Example: review the lighting and save a building preview.
 
 Use a map for terrain. Texture previews use static sprites and approximate lighting.
 Follow [world delivery](../how-to-speak/SKILL.md#deliver-a-world).
-For an installation request, follow [world presets](../mod-installer/SKILL.md#world-presets).
+For an installation request, follow [world installation](../mod-installer/SKILL.md#worlds).

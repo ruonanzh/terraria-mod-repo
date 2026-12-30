@@ -57,7 +57,7 @@ Collect replacement images through chat.
 
 Wait for the player to confirm the proposed design before implementation.
 
-For a world preset, explain that TerrariaModder uses separate saves.
+For a world, name the intended client. Each installation creates a new save.
 When comparing generated candidates, show the actual maps and relevant measurements.
 Use candidate IDs as radio button values. Show each seed.
 
