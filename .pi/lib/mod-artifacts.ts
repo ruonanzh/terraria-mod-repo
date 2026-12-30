@@ -191,6 +191,14 @@ export async function validate(path: string, signal?: AbortSignal) {
         warnings.push(...result.warnings);
         notes.push(...result.notes);
       }
+      const assets = list.filter((f) => /^Content\/(Sounds|Fonts)\//i.test(f));
+      if (assets.length) {
+        const { checkPackXnb } = await import("./pack-xnb.ts");
+        const result = await checkPackXnb(root, assets, signal);
+        summary.push(...result.summary);
+        warnings.push(...result.warnings);
+        notes.push(...result.notes);
+      }
     }
     const pngs = list.filter((f) => /\.png$/i.test(f));
     const dims =

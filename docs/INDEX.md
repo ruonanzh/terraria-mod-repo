@@ -7,6 +7,8 @@
 | Replace a texture | [Art](../.pi/skills/2d-art/SKILL.md) |
 | Find or replace game text | [Localization](../.pi/skills/localization/SKILL.md) and [menu example](../reference/example_mod/resource_pack/pack/) |
 | Replace music | [Music](../.pi/skills/music/SKILL.md) and [track IDs](game-data/music.tsv) |
+| Replace sound effects | [Sound effects](../.pi/skills/sound/SKILL.md) and [sound keys](game-data/sounds.tsv) |
+| Replace fonts or numbers | [Fonts](../.pi/skills/font/SKILL.md) |
 | Show a live counter | [TerrariaModder](modder.md) and [MintPing](../reference/example_mod/mint_ping/modder/) |
 | Add an item or weapon | [Mint Blade](../reference/example_mod/mint_blade/modder/) and [save checks](modder.md#save-checks) |
 | Add a crafting recipe | [Clay Recipe](../reference/example_mod/clay_recipe/modder/) and [crafting checks](modder.md#crafting-checks) |

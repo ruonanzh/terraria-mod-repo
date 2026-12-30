@@ -68,7 +68,9 @@ For a finished world or building, include a map or texture preview from `view_wo
 
 For a Resource Pack, name the intended client and explain how to enable the pack.
 For text changes, show the original and replacement text in each requested language.
-For music, name the affected scenes. Keep the audio file separate from the page.
+For music and sound effects, name the affected scenes or actions.
+Keep audio files separate from the page.
+For fonts, show the original and finished text samples.
 
 Embed each final preview as an image data URL for new or changed art. Use the animation when available.
 Match the images to the textures the mod uses. Open the page offline and check each image.

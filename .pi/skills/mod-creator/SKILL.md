@@ -15,7 +15,9 @@ For a question, answer from evidence without creating a project.
 
 - To generate a world or compare seeds, follow [world generation](../world-generation/SKILL.md).
 - To inspect or modify a selected world, follow [world editing](../world-edit/SKILL.md).
-- Use a Resource Pack to replace [textures](../2d-art/SKILL.md), [text](../localization/SKILL.md) or [music](../music/SKILL.md).
+- Use a Resource Pack to replace [textures](../2d-art/SKILL.md),
+  [text](../localization/SKILL.md), [music](../music/SKILL.md),
+  [sound effects](../sound/SKILL.md) or [fonts](../font/SKILL.md).
   You can combine these changes in one pack.
 - For new behavior, live UI, items or recipes, use [TerrariaModder](../terraria-modder/SKILL.md).
 

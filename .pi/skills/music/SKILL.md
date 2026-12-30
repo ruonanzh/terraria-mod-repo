@@ -7,6 +7,9 @@ description: Replace Terraria music with player audio in a Resource Pack.
 
 Follow [mod creation](../mod-creator/SKILL.md) for the proposal, validation and installation approval.
 
+For short sounds triggered by an action,
+follow [sound effects](../sound/SKILL.md).
+
 ## Find the track
 
 Use [music.tsv](../../../docs/game-data/music.tsv) to find the track ID.

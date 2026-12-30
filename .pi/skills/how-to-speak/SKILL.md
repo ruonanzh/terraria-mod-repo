@@ -41,9 +41,12 @@ Use the returned paths. Translate the labels and skip files that do not exist.
 [Mod Page](<summary_path>)
 ```
 
-## Deliver music
+## Deliver audio and fonts
 
-Link each distinct recording in the pack once. Use a workspace-relative link as in the [music example](../music/SKILL.md#check-and-deliver).
+Link each distinct recording once.
+For [music](../music/SKILL.md#check-and-deliver), link the audio in the pack.
+For [sound effects](../sound/SKILL.md#check-and-deliver), link the WAV preview.
+For [fonts](../font/SKILL.md#check-and-deliver), show the finished PNG sample.
 
 ## PNG previews
 

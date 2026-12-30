@@ -12,6 +12,7 @@ import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { assetFrames } from "./asset-frames.mjs";
+import { soundRows } from "./sounds.mjs";
 import { terrainNames } from "./terrain-names.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -132,6 +133,9 @@ const tables = {
   equipment: tsv(equipment),
   buffs: tsv(localized("buffs")),
   music: tsv(music),
+  sounds: tsv(
+    soundRows(readdirSync(join(content, "Sounds"), { recursive: true }), data),
+  ),
   ...Object.fromEntries(
     Object.entries(terrainNames(data, items)).map(([name, rows]) => [
       name,

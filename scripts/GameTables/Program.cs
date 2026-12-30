@@ -55,6 +55,21 @@ var music = T("ID.MusicID").GetFields(BindingFlags.Public | BindingFlags.Static)
     .Select(f => new { id = (int)f.GetRawConstantValue(), key = f.Name })
     .OrderBy(row => row.id).ToArray();
 
+// LegacySoundStyle.Style picks a random variant. Enumerate the full range instead.
+var soundFields = T("ID.SoundID").GetFields(BindingFlags.Public | BindingFlags.Static);
+var soundTypes = soundFields.Where(f => f.IsLiteral && f.FieldType == typeof(int))
+    .ToDictionary(f => (int)f.GetRawConstantValue(), f => f.Name);
+var legacy = T("Audio.LegacySoundStyle");
+var firstStyle = legacy.GetField("_style", BindingFlags.NonPublic | BindingFlags.Instance);
+var soundStyles = soundFields.Where(f => f.FieldType == legacy).SelectMany(f => {
+    dynamic sound = f.GetValue(null);
+    int first = (int)firstStyle.GetValue((object)sound);
+    return Enumerable.Range(first, (int)sound.Variations).Select(style => new {
+        name = f.Name, type = soundTypes[(int)sound.SoundId], style,
+        custom = sound.IsTrackable ? (string)Call("ID.SoundID", "GetTrackableLegacySoundPath", style) : null
+    });
+}).ToArray();
+
 var itemSamples = Get("ID.ContentSamples", "ItemsByType");
 var deprecated = Get("ID.ItemID+Sets", "Deprecated");
 var food = Get("ID.ItemID+Sets", "IsFood");
@@ -119,6 +134,7 @@ object Names(string culture)
 
 var data = new {
     game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, music, tileObjects,
+    soundTypes, soundStyles,
     en = Names("en-US"), zh = Names("zh-Hans")
 };
 File.WriteAllBytes(args[1], JsonSerializer.SerializeToUtf8Bytes(data));

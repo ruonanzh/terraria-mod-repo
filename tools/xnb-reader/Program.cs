@@ -73,9 +73,40 @@ class Reader
         }
         Console.WriteLine(JsonSerializer.Serialize(new { table, aliases }));
     }
+    // Sound and font readers consume an uncompressed XNB, including its header.
+    // In particular the original Death_Text asset is larger than the texture limit.
+    static void Expand(string input, string output)
+    {
+        using var file = File.OpenRead(input);
+        using var header = new BinaryReader(file);
+        byte[] prefix = header.ReadBytes(6);
+        int size = header.ReadInt32(), length = header.ReadInt32();
+        if (size != file.Length || length <= 0 || length > int.MaxValue - 10)
+            throw new InvalidDataException();
+        using var data = new LzxDecoderStream(file, length, size - 14);
+        using var writer = new BinaryWriter(File.Create(output));
+        prefix[5] &= 0x7f;
+        writer.Write(prefix);
+        writer.Write(length + 10);
+        data.CopyTo(writer.BaseStream);
+    }
     static void Main(string[] args)
     {
         Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
+        if (args.Length == 3 && args[0] == "--unpack")
+        {
+            try { Expand(args[1], args[2]); Console.WriteLine("{\"status\":\"ok\"}"); }
+            catch (Exception ex) when (ex is not IOException || ex is EndOfStreamException)
+            { Console.WriteLine("{\"status\":\"invalid\"}"); }
+            return;
+        }
+        if (args.Length >= 4 && args[0] == "--sound")
+        {
+            if (args[1] == "check")
+                foreach (string file in args.Skip(3)) Sound.Run(new[] { "--sound", "check", args[2], file });
+            else Sound.Run(args);
+            return;
+        }
         if (args.Length > 0 && args[0] == "--music") { Music.Check(args); return; }
         if (args.Length > 1 && args[0] == "--text") { GameText.Read(args[1], args[2..]); return; }
         if (args.Length > 0) { Catalog(args[0]); return; }

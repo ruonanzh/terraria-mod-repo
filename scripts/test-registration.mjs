@@ -59,6 +59,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "2d-static",
     "2d-tile",
     "2d-town-npc",
+    "font",
     "game-inspector",
     "how-to-speak",
     "localization",
@@ -67,6 +68,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "mod-page",
     "music",
     "setup-workspace",
+    "sound",
     "terraria-modder",
     "world-edit",
     "world-generation",
@@ -100,7 +102,7 @@ test("setup distinguishes local work, game paths and target-specific tools", () 
   assert.match(text, /local PNG.*offline/i);
   assert.match(text, /no matches.*(does not require|skip)/i);
   for (const target of ["pack", "modder", "code"]) assert.ok(text.includes("`" + target + "`"));
-  assert.match(text, /text or music.*does not require.*runtime check/i);
+  assert.match(text, /text, music, sound effects or fonts\s+does not require.*runtime check/i);
   assert.match(text, /Pi Desktop/);
   assert.doesNotMatch(text, /(?:install|use) (?:a compatible |the )?\.NET SDK/i);
 });
