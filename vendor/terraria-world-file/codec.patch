@@ -1,0 +1,305 @@
+diff --git a/src/BinarySaver.ts b/src/BinarySaver.ts
+index 50e404c..2748701 100644
+--- a/src/BinarySaver.ts
++++ b/src/BinarySaver.ts
+@@ -10,8 +10,10 @@ export default class BinarySaver {
+   }
+
+   private set offset(offset: number) {
+-    if (offset + 10 > this.view.byteLength) {
+-      this.view = new DataView(this.view.buffer.transfer(this.view.byteLength + 4 * 1024 * 1024))
++    if (offset > 512 * 1024 * 1024) throw new RangeError('World file exceeds 512 MiB')
++    if (offset + 8 > this.view.byteLength) {
++      const size = Math.min(512 * 1024 * 1024 + 8, Math.max(offset + 8, this.view.byteLength * 2))
++      this.view = new DataView(this.view.buffer.transfer(size))
+     }
+
+     this._offset = offset
+@@ -80,7 +82,9 @@ export default class BinarySaver {
+   }
+
+   public saveBytes(bytes: Uint8Array | number[]): void {
+-    bytes.forEach((byte) => this.saveUInt8(byte))
++    const start = this.offset
++    this.offset += bytes.length
++    new Uint8Array(this.view.buffer).set(bytes, start)
+   }
+
+   public saveString(text: string, saveLength = true): void {
+diff --git a/src/TileData.ts b/src/TileData.ts
+index f06cd29..61324a8 100644
+--- a/src/TileData.ts
++++ b/src/TileData.ts
+@@ -1,5 +1,12 @@
+ import { Liquid, Slope, Tile, TileFlag } from './types'
+
++const tileFields: Record<string, [number, number] | null> = {
++  blockId: [0, 65535], frameX: [-32768, 32767], frameY: [-32768, 32767], blockColor: [0, 255],
++  wallId: [0, 65535], wallColor: [0, 255], liquidAmount: [0, 255], liquidType: [0, 4], slope: [0, 5],
++  wireRed: null, wireBlue: null, wireGreen: null, wireYellow: null, actuator: null, actuated: null,
++  invisibleBlock: null, invisibleWall: null, fullBrightBlock: null, fullBrightWall: null,
++}
++
+ export class TileData {
+   readonly width: number
+   readonly height: number
+@@ -48,9 +55,9 @@ export class TileData {
+   }
+
+   getTile(x: number, y: number): Tile {
+-    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x >= this.width || y < 0 || y >= this.height) {
+-      throw new RangeError('Invalid tile coordinates')
+-    }
++    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x >= this.width || y < 0 || y >= this.height) {
++      throw new RangeError('Invalid tile coordinates')
++    }
+     const i = this.index(x, y)
+     const f = this.flags[i]
+     const tile: Tile = {}
+@@ -92,6 +99,24 @@ export class TileData {
+   }
+
+   setTile(x: number, y: number, tile: Tile): void {
++    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x >= this.width || y < 0 || y >= this.height) {
++      throw new RangeError('Invalid tile coordinates')
++    }
++    for (const [name, value] of Object.entries(tile)) {
++      if (!Object.hasOwn(tileFields, name)) throw new TypeError(`Unknown tile field ${name}`)
++      if (value === undefined) continue
++      const bounds = tileFields[name]
++      if (bounds ? typeof value !== 'number' || !Number.isInteger(value) || value < bounds[0] || value > bounds[1] :
++        typeof value !== 'boolean') {
++        throw new RangeError(`Invalid tile field ${name}`)
++      }
++    }
++    if (tile.blockId === undefined && (
++      tile.frameX || tile.frameY || tile.blockColor || tile.slope || tile.actuator || tile.actuated ||
++      tile.invisibleBlock || tile.fullBrightBlock
++    )) {
++      throw new RangeError('Block fields require an active block')
++    }
+     const i = this.index(x, y)
+     let f = 0
+
+@@ -142,17 +167,17 @@ export class TileData {
+     this.flags[dstIdx] = this.flags[srcIdx]
+   }
+
+-  tilesEqual(a: number, b: number): boolean {
++  tilesEqual(a: number, b: number, other = this): boolean {
+     return (
+-      this.blockId[a] === this.blockId[b] &&
+-      this.frameX[a] === this.frameX[b] &&
+-      this.frameY[a] === this.frameY[b] &&
+-      this.blockColor[a] === this.blockColor[b] &&
+-      this.wallId[a] === this.wallId[b] &&
+-      this.wallColor[a] === this.wallColor[b] &&
+-      this.liquidAmount[a] === this.liquidAmount[b] &&
+-      this.liquidType[a] === this.liquidType[b] &&
+-      this.flags[a] === this.flags[b]
++      this.blockId[a] === other.blockId[b] &&
++      this.frameX[a] === other.frameX[b] &&
++      this.frameY[a] === other.frameY[b] &&
++      this.blockColor[a] === other.blockColor[b] &&
++      this.wallId[a] === other.wallId[b] &&
++      this.wallColor[a] === other.wallColor[b] &&
++      this.liquidAmount[a] === other.liquidAmount[b] &&
++      this.liquidType[a] === other.liquidType[b] &&
++      this.flags[a] === other.flags[b]
+     )
+   }
+ }
+diff --git a/src/section/FileFormatHeader.ts b/src/section/FileFormatHeader.ts
+index f2b98e0..bb58fd0 100644
+--- a/src/section/FileFormatHeader.ts
++++ b/src/section/FileFormatHeader.ts
+@@ -21,7 +21,7 @@ export default class FileFormatHeaderIO implements Section.IODefinition<FileForm
+     data.magicNumber = reader.readString(7) as 'relogic'
+     data.fileType = reader.readUInt8() as 2
+     data.revision = reader.readUInt32()
+-    data.favorite = Boolean(reader.readInt64())
++    data.favorite = Boolean(reader.readUInt64() & 1n)
+     data.pointers = reader.readArray(reader.readInt16(), () => reader.readInt32())
+     data.importants = reader.readBits(reader.readUInt16())
+
+diff --git a/src/section/NPCs.ts b/src/section/NPCs.ts
+index 72006cf..7a4b9bf 100644
+--- a/src/section/NPCs.ts
++++ b/src/section/NPCs.ts
+@@ -92,7 +92,7 @@ export default class NPCsIO implements Section.IODefinition<NPCsData> {
+           saver.saveUInt8(1)
+           saver.saveInt32(NPC.variationIndex)
+         } else {
+-          saver.saveUInt8(1)
++          saver.saveUInt8(0)
+         }
+       }
+
+diff --git a/src/section/TileEntities.ts b/src/section/TileEntities.ts
+index 32a8c75..02e644e 100644
+--- a/src/section/TileEntities.ts
++++ b/src/section/TileEntities.ts
+@@ -65,6 +65,8 @@ export default class TileEntitiesIO implements Section.IODefinition<TileEntities
+         return this.parseKiteAnchor(reader, entity)
+       case TileEntityType.CritterAnchor:
+         return this.parseCritterAnchor(reader, entity)
++      default:
++        throw new RangeError(`Unsupported tile entity type ${entity.type}`)
+     }
+   }
+
+diff --git a/src/section/WorldTiles.ts b/src/section/WorldTiles.ts
+index bc93820..a3d4922 100644
+--- a/src/section/WorldTiles.ts
++++ b/src/section/WorldTiles.ts
+@@ -1,6 +1,6 @@
+ import type { WorldProperties } from '../FileReader'
+ import type BinaryReader from '../BinaryReader'
+-import type BinarySaver from '../BinarySaver'
++import BinarySaver from '../BinarySaver'
+ import type { Section } from '../sections'
+ import { Liquid, TileFlag } from '../types'
+ import { TileData } from '../TileData'
+@@ -126,7 +126,94 @@ export default class WorldTilesIO implements Section.IODefinition<WorldTilesData
+     }
+   }
+
++  public saveWithSource(
++    saver: BinarySaver,
++    data: WorldTilesData,
++    world: WorldProperties,
++    source: Uint8Array,
++    reader: BinaryReader,
++  ): void {
++    const { tiles } = data
++    const original = new TileData(1, 1)
++    const encoded = new BinarySaver()
++    for (let x = 0; x < world.width; x++) {
++      for (let y = 0; y < world.height;) {
++        const start = reader.getPosition()
++        this.parseTileData(reader, world, original, 0)
++        const end = reader.getPosition()
++        const run = this.RLE
++        const runWidth = (source[start] & FLAG_1.RLE) >>> 6
++        const payloadEnd = end - runWidth
++        const limit = y + run + 1
++        let checkedOriginal = false
++        for (let row = y; row < limit;) {
++          const i = x * world.height + row
++          let next = row + 1
++          while (next < limit && tiles.tilesEqual(i, x * world.height + next)) next++
++          this.RLE = next - row - 1
++          if (tiles.tilesEqual(i, 0, original)) {
++            if (row === y && next === limit) {
++              saver.saveBytes(source.subarray(start, end))
++            } else {
++              const runBits = this.RLE > 255 ? FLAG_1.RLE_2 : this.RLE ? FLAG_1.RLE_1 : 0
++              saver.saveUInt8((source[start] & ~FLAG_1.RLE) | runBits)
++              saver.saveBytes(source.subarray(start + 1, payloadEnd))
++              if (runBits === FLAG_1.RLE_2) saver.saveInt16(this.RLE)
++              if (runBits === FLAG_1.RLE_1) saver.saveUInt8(this.RLE)
++            }
++          } else {
++            if (!checkedOriginal) {
++              const editedRun = this.RLE
++              this.RLE = 0
++              encoded.jumpTo(0)
++              this.saveTileData(encoded, world, original, 0)
++              const originalPayload = new Uint8Array(encoded.getBuffer(), 0, encoded.getPosition())
++              if (
++                originalPayload.length !== payloadEnd - start ||
++                originalPayload[0] !== (source[start] & ~FLAG_1.RLE) ||
++                originalPayload.subarray(1).some((value, index) => value !== source[start + 1 + index])
++              ) {
++                throw new RangeError(`Unsupported tile encoding at ${x},${row}`)
++              }
++              this.RLE = editedRun
++              checkedOriginal = true
++            }
++            this.checkTile(world, tiles, i, x, row)
++            this.saveTileData(saver, world, tiles, i)
++          }
++          row = next
++        }
++        y = limit
++      }
++    }
++    if (reader.getPosition() !== world.pointers[3]) throw new RangeError('Invalid world tile section length')
++  }
++
++  private checkTile(world: WorldProperties, tiles: TileData, i: number, x: number, y: number): void {
++    const flags = tiles.flags[i]
++    const hasBlock = tiles.hasBlock(i)
++    const important = world.importants[tiles.blockId[i]]
++    // Stored flags have their own encoding, even in a cell without a block or wall.
++    // Preserve them when the editor changes another layer.
++    const wallFlags = TileFlag.INVISIBLE_WALL | TileFlag.FULL_BRIGHT_WALL
++    const liquid = tiles.liquidType[i]
++    if (
++      flags >= 1 << 14 || tiles.getSlope(i) > 5 ||
++      (hasBlock && tiles.blockId[i] >= world.importants.length) ||
++      (!hasBlock && (tiles.blockId[i] || tiles.blockColor[i])) ||
++      ((!hasBlock || !important) && (tiles.frameX[i] || tiles.frameY[i])) ||
++      (!tiles.wallId[i] && tiles.wallColor[i]) ||
++      (tiles.liquidAmount[i] ? liquid < 1 || liquid > 4 : liquid !== 0) ||
++      (world.version < 269 && (liquid === 4 || (flags & (wallFlags | TileFlag.INVISIBLE_BLOCK | TileFlag.FULL_BRIGHT_BLOCK))))
++    ) {
++      throw new RangeError(`Unsupported tile edit at ${x},${y}`)
++    }
++  }
++
+   private parseTileData(reader: BinaryReader, world: WorldProperties, tiles: TileData, i: number): void {
++    tiles.blockId[i] = tiles.frameX[i] = tiles.frameY[i] = tiles.blockColor[i] = 0
++    tiles.wallId[i] = tiles.wallColor[i] = tiles.liquidAmount[i] = tiles.liquidType[i] = 0
++    this.RLE = 0
+     let tileFlags = 0
+
+     const flags1 = reader.readUInt8()
+@@ -159,9 +246,6 @@ export default class WorldTilesIO implements Section.IODefinition<WorldTilesData
+         if (world.importants[tiles.blockId[i]]) {
+           tiles.frameX[i] = reader.readInt16()
+           tiles.frameY[i] = reader.readInt16()
+-          if (tiles.blockId[i] == 144) {
+-            tiles.frameY[i] = 0
+-          }
+         }
+
+         if (flags3 & FLAG_3.BLOCK_COLOR_ID) {
+@@ -208,8 +292,7 @@ export default class WorldTilesIO implements Section.IODefinition<WorldTilesData
+           if (flags3 & FLAG_3.IS_YELLOW_WIRE) tileFlags |= TileFlag.WIRE_YELLOW
+
+           if (flags3 & FLAG_3.WALL_ID_2) {
+-            reader.skipBytes(1)
+-            tiles.wallId[i] = 256 + tiles.wallId[i]
++            tiles.wallId[i] |= reader.readUInt8() << 8
+           }
+         }
+
+@@ -231,6 +314,8 @@ export default class WorldTilesIO implements Section.IODefinition<WorldTilesData
+       case FLAG_1.RLE_2:
+         this.RLE = reader.readInt16()
+         break
++      case FLAG_1.RLE:
++        throw new RangeError('Invalid tile run length encoding')
+     }
+   }
+
+@@ -330,7 +415,7 @@ export default class WorldTilesIO implements Section.IODefinition<WorldTilesData
+     }
+
+     if (wallId) {
+-      saver.saveUInt8(wallId)
++      saver.saveUInt8(wallId & 0xff)
+
+       if (wallColor) {
+         saver.saveUInt8(wallColor)
+@@ -342,8 +427,7 @@ export default class WorldTilesIO implements Section.IODefinition<WorldTilesData
+     }
+
+     if (flags3 & FLAG_3.WALL_ID_2) {
+-      // we don't have more than 512 wall ids
+-      saver.saveUInt8(1)
++      saver.saveUInt8(wallId >>> 8)
+     }
+
+     if (this.RLE > 255) {

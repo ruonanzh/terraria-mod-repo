@@ -122,3 +122,96 @@ test("mount items link to mount layers or the shoes drawn by the player", () => 
     [],
   );
 });
+test("vanilla items and tiles carry placement and world rendering flags", () => {
+  const items = table("items");
+  const tiles = table("tiles");
+  assert.equal(tiles[0].solid, "true");
+  assert.equal(tiles[1].solid, "true");
+  assert.equal(tiles[1].frameImportant, "false");
+  assert.equal(tiles[21].frameImportant, "true");
+  assert.equal(items.find((i) => i.key === "WoodenChair").placeStyle, "0");
+  assert.equal(items.find((i) => i.key === "ApplePieSlice").deprecated, "true");
+  assert.equal(items.find((i) => i.key === "ApplePie").deprecated, "false");
+  const flags = new Map(items.map((i) => [i.id, i.deprecated]));
+  for (const item of table("equipment"))
+    assert.equal(item.deprecated, flags.get(item.id), item.key);
+});
+test("vanilla furniture uses the item style and a frame pair for each cell", () => {
+  const text = file("tile-objects.json").replaceAll("\r\n", "\n");
+  const objects = JSON.parse(text);
+  const meta = JSON.parse(file("manifest.json")).tables["tile-objects"];
+  assert.equal(meta.rows, Object.keys(objects).length);
+  assert.equal(meta.sha256, createHash("sha256").update(text).digest("hex"));
+  assert.ok(file("INDEX.md").includes("tile-objects.json"));
+  const tiles = table("tiles");
+  for (const [key, obj] of Object.entries(objects)) {
+    assert.equal(key, "Terraria/" + tiles[obj.id].key);
+    assert.equal(String(obj.frameImportant), tiles[obj.id].frameImportant);
+    for (const s of obj.styles) {
+      assert.equal(s.frames.length, s.height, key);
+      for (const row of s.frames) {
+        assert.equal(row.length, s.width, key);
+        assert.ok(
+          row.every((xy) => xy.length === 2 && xy.every(Number.isInteger)),
+          key,
+        );
+      }
+    }
+  }
+  for (const item of table("items").filter((i) => +i.createTile >= 0)) {
+    const obj = objects["Terraria/" + tiles[item.createTile].key];
+    if (obj)
+      assert.ok(
+        obj.styles.some((s) => s.style === +item.placeStyle),
+        item.key,
+      );
+  }
+  assert.deepEqual(objects["Terraria/WorkBenches"].styles[0].frames, [
+    [
+      [0, 0],
+      [18, 0],
+    ],
+  ]);
+  for (const [id, style, x, y] of [
+    ["Chairs", 0, 18, 0],
+    ["OpenDoor", 48, 72, 648],
+  ]) {
+    const variants = objects["Terraria/" + id].styles.filter(
+      (s) => s.style === style,
+    );
+    const at = (direction) =>
+      variants.find((s) => s.direction === direction).frames[0][0];
+    assert.deepEqual(at("PlaceRight"), [x, y]);
+    assert.deepEqual(at("PlaceLeft"), [id === "Chairs" ? 0 : x + 36, y]);
+  }
+});
+test("furniture record hints distinguish storage, signs and vanilla tile entities", () => {
+  const objects = JSON.parse(file("tile-objects.json"));
+  const record = (tile) => objects["Terraria/" + tile].record;
+  assert.equal(record("Chairs"), undefined);
+  for (const tile of ["Containers", "Containers2", "Dressers"])
+    assert.deepEqual(record(tile), { kind: "Chest" });
+  for (const tile of [
+    "Signs",
+    "Tombstones",
+    "AnnouncementBox",
+    "TatteredWoodSign",
+  ])
+    assert.deepEqual(record(tile), { kind: "Sign" });
+  const entities = [
+    ["TargetDummy", "TETrainingDummy"],
+    ["ItemFrame", "TEItemFrame"],
+    ["LogicSensor", "TELogicSensor"],
+    ["DisplayDoll", "TEDisplayDoll"],
+    ["WeaponsRack2", "TEWeaponsRack"],
+    ["HatRack", "TEHatRack"],
+    ["FoodPlatter", "TEFoodPlatter"],
+    ["TeleportationPylon", "TETeleportationPylon"],
+    ["DeadCellsDisplayJar", "TEDeadCellsDisplayJar"],
+    ["KiteAnchor", "TEKiteAnchor"],
+    ["CritterAnchor", "TECritterAnchor"],
+  ];
+  entities.forEach(([tile, name], type) =>
+    assert.deepEqual(record(tile), { kind: "TileEntity", type, name }),
+  );
+});

@@ -1,0 +1,328 @@
+diff --git a/src/BinaryReader.ts b/src/BinaryReader.ts
+index 861dcd2..781d0e2 100644
+--- a/src/BinaryReader.ts
++++ b/src/BinaryReader.ts
+@@ -1,22 +1,17 @@
++const decoder = new TextDecoder()
++
+ export default class BinaryReader {
+   private view!: DataView<ArrayBuffer>
+   private _offset!: number
+-  private progress!: number
+-
+-  public ignoreBounds = false
+-  public progressCallback?: (percent: number) => void
++  private end!: number
+
+   private get offset() {
+     return this._offset
+   }
+
+   private set offset(offset: number) {
+-    if (this.ignoreBounds && offset > this.view.byteLength) {
+-      this.view = new DataView(this.view.buffer.transfer(this.view.byteLength + 4 * 1024 * 1024))
+-    }
+-
+-    if (this.progressCallback && (offset / this.view.byteLength) * 100 > this.progress + 1 && this.progress != 100) {
+-      this.progressCallback(++this.progress)
++    if (!Number.isInteger(offset) || offset < 0 || offset > this.end) {
++      throw new RangeError('Read exceeds world section bounds')
+     }
+
+     this._offset = offset
+@@ -24,7 +19,8 @@ export default class BinaryReader {
+
+   public loadBuffer(buffer: ArrayBuffer): this {
+     this.view = new DataView(buffer)
+-    this._offset = this.progress = 0
++    this._offset = 0
++    this.end = buffer.byteLength
+     return this
+   }
+
+@@ -83,27 +79,46 @@ export default class BinaryReader {
+   }
+
+   public readBytes(length: number): Uint8Array<ArrayBuffer> {
+-    return new Uint8Array(Array.from({ length }, () => this.readUInt8()))
++    if (!Number.isInteger(length) || length < 0) {
++      throw new RangeError('Invalid byte count')
++    }
++    const start = this.offset
++    this.offset += length
++    return new Uint8Array(this.view.buffer, start, length).slice()
+   }
+
+   public readString(length?: number): string {
+-    if (!length) {
+-      //7 bit encoded int32
+-      length = 0
+-      let shift = 0,
+-        byte: number
+-      do {
+-        byte = this.readUInt8()
+-        length |= (byte & 127) << shift
+-        shift += 7
+-      } while (byte & 128)
++    if (length === undefined) {
++      length = this.readStringLength()
++    }
++
++    if (length > this.end - this.offset) {
++      throw new RangeError('String length exceeds world section bounds')
+     }
++    return decoder.decode(this.readBytes(length))
++  }
+
+-    return new TextDecoder().decode(this.readBytes(length))
++  private readStringLength(): number {
++    let length = 0
++    for (let shift = 0; shift <= 28; shift += 7) {
++      const byte = this.readUInt8()
++      if (shift === 28 && byte > 0x07) {
++        throw new RangeError('Invalid encoded string length')
++      }
++      length |= (byte & 0x7f) << shift
++      if ((byte & 0x80) === 0) return length
++    }
++    throw new RangeError('Invalid encoded string length')
+   }
+
+   public readArray<T>(length: number, valueReader: () => T): T[] {
+-    return Array.from({ length }, () => valueReader())
++    // Each collection element consumes at least one byte.
++    if (!Number.isInteger(length) || length < 0 || length > this.end - this.offset) {
++      throw new RangeError('Invalid array length for world section')
++    }
++    const values: T[] = []
++    for (let i = 0; i < length; i++) values.push(valueReader())
++    return values
+   }
+
+   public readArrayUntil<T>(predicate: () => boolean, valueReader: () => T): T[] {
+@@ -142,11 +157,15 @@ export default class BinaryReader {
+     this.offset += count
+   }
+
+-  public jumpTo(offset: number): void {
+-    this.offset = offset
++  public getLength(): number {
++    return this.view.byteLength
+   }
+
+-  public isFinished(): boolean {
+-    return this.offset >= this.view.byteLength
++  public setSection(start: number, end: number): void {
++    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start > end || end > this.view.byteLength) {
++      throw new RangeError('Invalid world section bounds')
++    }
++    this.end = end
++    this.offset = start
+   }
+ }
+diff --git a/src/FileReader.ts b/src/FileReader.ts
+index cf9e572..0a3d970 100644
+--- a/src/FileReader.ts
++++ b/src/FileReader.ts
+@@ -4,14 +4,6 @@ import TerrariaWorldFileError from './TerrariaWorldFileError'
+
+ import type { Section } from './sections'
+
+-export type Options<T extends Section.Name[] = Section.Name[]> = {
+-  ignorePointers?: boolean
+-  dataRecovery?: boolean
+-  sections?: T
+-  ignoreBounds?: boolean
+-  progressCallback?: (percent: number) => void
+-}
+-
+ export type WorldProperties = {
+   version: number
+   pointers: number[]
+@@ -22,33 +14,10 @@ export type WorldProperties = {
+   worldId: number
+ }
+
+-export type SelectedDataMap<T extends Section.Name[] = Section.Name[]> = { [K in T[number]]: Section.Data<K> }
+-
+ export default class FileReader {
+   private reader!: BinaryReader
+-  private ignorePointers!: boolean
+-  private dataRecovery!: boolean
+-  private selectedSections!: Section.Name[]
+-
+-  private defaultOptions: Required<Options> = {
+-    ignorePointers: false,
+-    dataRecovery: false,
+-    sections: Object.keys(sections) as Section.Name[],
+-    ignoreBounds: false,
+-    progressCallback: null as any,
+-  }
+
+-  private setOptions(options: Options = {}): void {
+-    this.ignorePointers = options.ignorePointers ?? this.defaultOptions.ignorePointers
+-    this.dataRecovery = options.dataRecovery ?? this.defaultOptions.dataRecovery
+-    this.selectedSections = options.sections ?? this.defaultOptions.sections
+-    this.reader.ignoreBounds = options.ignoreBounds ?? this.defaultOptions.ignoreBounds
+-    this.reader.progressCallback = options.progressCallback ?? this.defaultOptions.progressCallback
+-  }
+-
+-  public async loadFile(loader: (file: File | Blob) => Promise<ArrayBuffer>, file: File | Blob): Promise<this>
+-  public async loadFile(loader: (path: string) => Promise<ArrayBuffer>, file: string): Promise<this>
+-  public async loadFile(loader: (arg: any) => Promise<ArrayBuffer>, file: any): Promise<this> {
++  public async loadFile(loader: (path: string) => Promise<ArrayBuffer>, file: string): Promise<this> {
+     return this.loadBuffer(await loader(file))
+   }
+
+@@ -58,31 +27,23 @@ export default class FileReader {
+     return this
+   }
+
+-  public parse<T extends Section.Name[]>(options?: Options<T>): SelectedDataMap<T> {
++  public parse(): Section.DataMap {
++    if (!this.reader) throw new TerrariaWorldFileError('Load a world file before parsing')
+     const world = this.parseWorldProperties()
+-    this.setOptions(options)
+
+-    let data = {} as SelectedDataMap<T>
++    const data = {} as Section.DataMap
+
+     let pointerIndex = 0
+-    for (let [sectionName, sectionIO] of Object.entries(sections) as [T[number], Section.IO<T[number]>][]) {
++    for (const [sectionName, sectionIO] of Object.entries(sections) as [Section.Name, Section.IO][]) {
+       if (world.version < 225 && ['bestiary', 'creativePowers'].includes(sectionName)) {
+         continue
+       }
+
+-      if (!this.selectedSections.includes(sectionName)) {
+-        pointerIndex++
+-        continue
+-      }
+-
+-      this.reader.jumpTo(world.pointers[pointerIndex])
+-      data[sectionName] = sectionIO.parse(this.reader, world)
++      const end = world.pointers[pointerIndex + 1]
++      this.reader.setSection(world.pointers[pointerIndex], end)
++      Object.assign(data, { [sectionName]: sectionIO.parse(this.reader, world) })
+
+-      if (
+-        !this.ignorePointers &&
+-        this.reader.getPosition() != world.pointers[pointerIndex + 1] &&
+-        !this.reader.isFinished()
+-      ) {
++      if (this.reader.getPosition() !== end) {
+         throw new TerrariaWorldFileError(`Section ${sectionName} parsing ended at wrong point`)
+       }
+
+@@ -93,43 +54,54 @@ export default class FileReader {
+   }
+
+   private parseWorldProperties(): WorldProperties {
+-    let data = {} as WorldProperties & {
+-      magicNumber: string
+-      fileType: number
+-    }
++    const length = this.reader.getLength()
++    this.reader.setSection(0, length)
++    const version = this.reader.readInt32()
++    const magicNumber = this.reader.readString(7)
++    const fileType = this.reader.readUInt8()
+
+-    try {
+-      this.reader.jumpTo(0)
+-      data.version = this.reader.readInt32()
+-      data.magicNumber = this.reader.readString(7)
+-      data.fileType = this.reader.readUInt8()
+-      this.reader.skipBytes(12)
+-      data.pointers = [0, ...this.reader.readArray(this.reader.readInt16(), () => this.reader.readInt32())]
+-      data.importants = this.reader.readBits(this.reader.readInt16())
+-      data.mapName = this.reader.readString()
+-      this.reader.readString()
+-      this.reader.skipBytes(24)
+-      data.worldId = this.reader.readInt32()
+-      this.reader.skipBytes(16)
+-      data.height = this.reader.readInt32()
+-      data.width = this.reader.readInt32()
+-      this.reader.jumpTo(0)
+-    } catch (e) {
+-      throw new TerrariaWorldFileError('Invalid file')
++    if (magicNumber !== 'relogic' || fileType !== 2) {
++      throw new TerrariaWorldFileError('Wrong file type')
++    }
++    if (version < 194 || version > 329) {
++      throw new TerrariaWorldFileError(`Unsupported world file version ${version}`)
+     }
+
+-    if (![8400, 6400, 4200].includes(data.width) || ![2400, 1800, 1200].includes(data.height)) {
+-      throw new TerrariaWorldFileError('Invalid file')
++    this.reader.skipBytes(12)
++    const sectionCount = version < 225 ? 9 : 11
++    const pointerCount = this.reader.readInt16()
++    if (pointerCount < sectionCount || pointerCount * 4 > length - this.reader.getPosition()) {
++      throw new TerrariaWorldFileError('Invalid section pointer table')
++    }
++    const offsets = this.reader.readArray(pointerCount, () => this.reader.readInt32()).slice(0, sectionCount)
++    const bitTableStart = this.reader.getPosition()
++    let minimumOffset = bitTableStart + 2
++    for (const offset of offsets) {
++      if (offset < minimumOffset || offset >= length) {
++        throw new TerrariaWorldFileError('Invalid world section pointer')
++      }
++      minimumOffset = offset + 1
+     }
+
+-    if (data.magicNumber != 'relogic' || data.fileType != 2) {
+-      throw new TerrariaWorldFileError('Wrong file type')
++    this.reader.setSection(bitTableStart, offsets[0])
++    const importants = this.reader.readBits(this.reader.readUInt16())
++    if (this.reader.getPosition() !== offsets[0]) {
++      throw new TerrariaWorldFileError('Invalid world header section pointer')
+     }
+
+-    if (data.version < 194) {
+-      throw new TerrariaWorldFileError('Map file is too old')
++    this.reader.setSection(offsets[0], offsets[1])
++    const mapName = this.reader.readString()
++    this.reader.readString()
++    this.reader.skipBytes(24)
++    const worldId = this.reader.readInt32()
++    this.reader.skipBytes(16)
++    const height = this.reader.readInt32()
++    const width = this.reader.readInt32()
++
++    if (![8400, 6400, 4200].includes(width) || ![2400, 1800, 1200].includes(height)) {
++      throw new TerrariaWorldFileError(`Unsupported world dimensions ${width}x${height}`)
+     }
+
+-    return data
++    return { version, pointers: [0, ...offsets, length], importants, height, width, mapName, worldId }
+   }
+ }
+diff --git a/src/TileData.ts b/src/TileData.ts
+index d3f0aac..77faa3d 100644
+--- a/src/TileData.ts
++++ b/src/TileData.ts
+@@ -48,6 +48,9 @@ export class TileData {
+   }
+
+   getTile(x: number, y: number): Tile {
++    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x >= this.width || y < 0 || y >= this.height) {
++      throw new RangeError('Invalid tile coordinates')
++    }
+     const i = this.index(x, y)
+     const f = this.flags[i]
+     const tile: Tile = {}
+diff --git a/src/section/WorldTiles.ts b/src/section/WorldTiles.ts
+index 2cd91b7..bc93820 100644
+--- a/src/section/WorldTiles.ts
++++ b/src/section/WorldTiles.ts
+@@ -77,6 +77,9 @@ export default class WorldTilesIO implements Section.IODefinition<WorldTilesData
+         const i = x * world.height + y
+         this.parseTileData(reader, world, tiles, i)
+
++        if (this.RLE < 0 || this.RLE >= world.height - y) {
++          throw new RangeError(`Invalid tile run length at ${x},${y}`)
++        }
+         while (this.RLE) {
+           y++
+           tiles.copyTile(i, x * world.height + y)

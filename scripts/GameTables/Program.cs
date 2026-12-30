@@ -35,7 +35,10 @@ var language = Get("Localization.LanguageManager", "Instance");
 language.SetLanguage("en-US");
 Call("Lang", "InitializeLegacyLocalization");
 Call("Main", "InitializeItemAnimations");
+Call("DataStructures.TileEntity", "InitializeAll");
+Call("ObjectData.TileObjectData", "Initialize");
 Call("Main", "Initialize_TileAndNPCData1");
+Call("Main", "Initialize_TileAndNPCData2");
 Call("ID.ContentSamples", "Initialize");
 
 IEnumerable<(int id, string key)> Entries(string type, int first = 1)
@@ -47,6 +50,7 @@ IEnumerable<(int id, string key)> Entries(string type, int first = 1)
 }
 
 var itemSamples = Get("ID.ContentSamples", "ItemsByType");
+var deprecated = Get("ID.ItemID+Sets", "Deprecated");
 var food = Get("ID.ItemID+Sets", "IsFood");
 var animations = Get("Main", "itemAnimations");
 var items = Entries("Item").Select(row => {
@@ -56,6 +60,7 @@ var items = Entries("Item").Select(row => {
         id, key, i.createTile, i.createWall, i.buffType, i.shoot, i.useAmmo, i.mountType,
         food = food[id], i.accessory, i.headSlot, i.bodySlot, i.legSlot, i.wingSlot,
         animationFrameCount = animations[id]?.FrameCount ?? 1,
+        i.placeStyle, deprecated = deprecated[id],
         accessorySlots = new {
             i.handOnSlot, i.handOffSlot, i.backSlot, i.frontSlot, i.shoeSlot, i.waistSlot,
             i.shieldSlot, i.neckSlot, i.faceSlot, i.balloonSlot, i.beardSlot
@@ -76,7 +81,18 @@ var projectiles = Entries("Projectile").Select(row => new {
 }).ToArray();
 var buffs = Entries("Buff").Select(row => new { row.id, row.key }).ToArray();
 // Tile 0 is Dirt. Wall 0 is None and has no texture.
-var tiles = Entries("Tile", 0).Select(row => new { row.id, row.key }).ToArray();
+bool[] solid = Get("Main", "tileSolid");
+bool[] important = Get("Main", "tileFrameImportant");
+var tiles = Entries("Tile", 0).Select(row => new {
+    row.id, row.key, solid = solid[row.id], frameImportant = important[row.id]
+}).ToArray();
+
+var getTileData = T("ObjectData.TileObjectData").GetMethod("GetTileData", [typeof(int), typeof(int), typeof(int)]);
+var tileObjects = TileObjects.Export(
+    tiles.Select(t => (t.id, t.key, t.frameImportant)),
+    items.Select(i => ((int)i.createTile, (int)i.placeStyle)),
+    (id, style, alternate) => getTileData.Invoke(null, [id, style, alternate]),
+    (object)Get("DataStructures.TileEntity", "manager"), (bool[])Get("Main", "tileSign"));
 var housing = Get("Main", "wallHouse");
 var walls = Entries("Wall").Select(row => new { row.id, row.key, housing = housing[row.id] }).ToArray();
 
@@ -96,7 +112,7 @@ object Names(string culture)
 }
 
 var data = new {
-    game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs,
+    game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, tileObjects,
     en = Names("en-US"), zh = Names("zh-Hans")
 };
 File.WriteAllBytes(args[1], JsonSerializer.SerializeToUtf8Bytes(data));

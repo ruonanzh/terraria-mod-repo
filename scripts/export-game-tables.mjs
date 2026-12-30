@@ -58,6 +58,25 @@ function tsv(rows) {
   ].join("\n");
 }
 
+function renderObjects(objects) {
+  const entries = Object.entries(objects);
+  const blocks = entries.map(([key, { styles, ...fields }]) => {
+    const lines = Object.entries(fields).map(
+      ([name, value]) =>
+        `    ${JSON.stringify(name)}: ${JSON.stringify(value)},`,
+    );
+    return [
+      `  ${JSON.stringify(key)}: {`,
+      ...lines,
+      '    "styles": [',
+      styles.map((style) => "      " + JSON.stringify(style)).join(",\n"),
+      "    ]",
+      "  }",
+    ].join("\n");
+  });
+  return "{\n" + blocks.join(",\n") + "\n}\n";
+}
+
 const data = collect();
 function localized(table) {
   return data[table].map(({ id, key, ...fields }) => {
@@ -113,15 +132,22 @@ function publish(name, text) {
     if (read(name) !== text) throw Error("Out of date: " + name);
   } else writeFileSync(join(destination, name), text);
 }
-for (const [name, text] of Object.entries(tables)) {
-  const rows = text.trimEnd().split("\n").length - 1;
+function publishTable(name, text, rows, extension) {
   manifest.tables[name] = {
     rows,
     sha256: createHash("sha256").update(text).digest("hex"),
   };
   if (name !== "asset-links" && name !== "asset-groups")
-    publish(name + ".tsv", text);
+    publish(name + extension, text);
 }
+for (const [name, text] of Object.entries(tables))
+  publishTable(name, text, text.trimEnd().split("\n").length - 1, ".tsv");
+publishTable(
+  "tile-objects",
+  renderObjects(data.tileObjects),
+  Object.keys(data.tileObjects).length,
+  ".json",
+);
 publish("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
 console.log(
   data.game,

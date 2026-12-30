@@ -1,755 +1,755 @@
-id	key	en	zh
-0	Dirt	Dirt Block	土块
-1	Stone	Stone Block	石块
-2	Grass	Grass	草地
-3	Plants	Plants	植物
-4	Torches	Torch	火把
-5	Trees	Tree	树
-6	Iron	Iron Ore	铁矿
-7	Copper	Copper Ore	铜矿
-8	Gold	Gold Ore	金矿
-9	Silver	Silver Ore	银矿
-10	ClosedDoor	Door	门
-11	OpenDoor	Door	门
-12	Heart	Life Crystal	生命水晶
-13	Bottles	Bottle	玻璃瓶
-14	Tables	Table	桌子
-15	Chairs	Chair or Toilet	椅子或马桶
-16	Anvils	Anvil	砧
-17	Furnaces	Furnace	熔炉
-18	WorkBenches	Work Bench	工作台
-19	Platforms	Platform	平台
-20	Saplings	Sapling	树苗
-21	Containers	Chest	宝箱
-22	Demonite	Demonite Ore	魔矿
-23	CorruptGrass	Corrupt Grass	腐化草
-24	CorruptPlants	Corrupt Plants	腐化植物
-25	Ebonstone	Ebonstone Block	黑檀石块
-26	DemonAltar	Demon or Crimson Altar	恶魔祭坛或猩红祭坛
-27	Sunflower	Sunflower	向日葵
-28	Pots	Pot	罐子
-29	PiggyBank	Piggy Bank	猪猪存钱罐
-30	WoodBlock	Wood	木材
-31	ShadowOrbs	Shadow Orb or Crimson Heart	暗影珠或猩红之心
-32	CorruptThorns	Thorns	荆棘
-33	Candles	Candle	蜡烛
-34	Chandeliers	Chandelier	吊灯
-35	Jackolanterns	Jack O' Lantern	杰克南瓜灯
-36	Presents	Present	礼物
-37	Meteorite	Meteorite	陨石
-38	GrayBrick	Gray Brick	灰砖
-39	RedBrick	Red Brick	红砖
-40	ClayBlock	Clay Block	粘土块
-41	BlueDungeonBrick	Blue Brick	蓝砖
-42	HangingLanterns	Lantern	灯笼
-43	GreenDungeonBrick	Green Brick	绿砖
-44	PinkDungeonBrick	Pink Brick	粉砖
-45	GoldBrick	Gold Brick	金砖
-46	SilverBrick	Silver Brick	银砖
-47	CopperBrick	Copper Brick	铜砖
-48	Spikes	Spike	尖刺
-49	WaterCandle	Water Candle	水蜡烛
-50	Books	Book	书
-51	Cobweb	Web	蛛丝
-52	Vines	Vines	藤蔓
-53	Sand	Sand Block	沙块
-54	Glass	Glass	玻璃
-55	Signs	Sign	标牌
-56	Obsidian	Obsidian	黑曜石
-57	Ash	Ash Block	灰烬块
-58	Hellstone	Hellstone	狱石
-59	Mud	Mud Block	泥块
-60	JungleGrass	Jungle Grass	丛林草
-61	JunglePlants	Jungle Plants	丛林植物
-62	JungleVines	Jungle Vines	丛林藤蔓
-63	Sapphire	Sapphire	蓝玉
-64	Ruby	Ruby	红玉
-65	Emerald	Emerald	翡翠
-66	Topaz	Topaz	黄玉
-67	Amethyst	Amethyst	紫晶
-68	Diamond	Diamond	钻石
-69	JungleThorns	Thorn	荆棘
-70	MushroomGrass	Mushroom Grass	蘑菇草
-71	MushroomPlants	Mushroom Plants	蘑菇植物
-72	MushroomTrees	Giant Mushroom	巨型蘑菇
-73	Plants2	Tall Plants	高植株
-74	JunglePlants2	Tall Jungle Plants	丛林高植株
-75	ObsidianBrick	Obsidian Brick	黑曜石砖
-76	HellstoneBrick	Hellstone Brick	狱石砖
-77	Hellforge	Hellforge	地狱熔炉
-78	ClayPot	Clay Pot	粘土盆
-79	Beds	Bed	床
-80	Cactus	Cactus	仙人掌
-81	Coral	Coral	珊瑚
-82	ImmatureHerbs	Immature Herb	未成熟草药
-83	MatureHerbs	Mature Herb	成熟草药
-84	BloomingHerbs	Blooming Herb	开花草药
-85	Tombstones	Tombstone	墓石
-86	Loom	Loom	织布机
-87	Pianos	Piano	钢琴
-88	Dressers	Dresser	梳妆台
-89	Benches	Bench	长椅
-90	Bathtubs	Bathtub	浴缸
-91	Banners	Banner	旗帜
-92	Lampposts	Lamp Post	灯柱
-93	Lamps	Floor Lamp	落地灯
-94	Kegs	Keg	酒桶
-95	ChineseLanterns	Chinese Lantern	中式灯笼
-96	CookingPots	Cooking Pot	烹饪锅
-97	Safes	Safe	保险箱
-98	SkullLanterns	Skull Lantern	骷髅头灯笼
-99	TrashCan	Trash Can	垃圾桶
-100	Candelabras	Candelabra	烛台
-101	Bookcases	Bookcase	书架
-102	Thrones	Throne	王座
-103	Bowls	Bowl	碗
-104	GrandfatherClocks	Grandfather Clock	落地大摆钟
-105	Statues	Statue	雕像
-106	Sawmill	Sawmill	锯木机
-107	Cobalt	Cobalt Ore	钴矿
-108	Mythril	Mythril Ore	秘银矿
-109	HallowedGrass	Hallowed Grass	神圣草
-110	HallowedPlants	Hallowed Plants	神圣植物
-111	Adamantite	Adamantite Ore	精金矿
-112	Ebonsand	Ebonsand Block	黑檀沙块
-113	HallowedPlants2	Tall Hallowed Plants	神圣高植株
-114	TinkerersWorkbench	Tinkerer's Workshop	工匠作坊
-115	HallowedVines	Hallowed Vines	神圣藤蔓
-116	Pearlsand	Pearlsand Block	珍珠沙块
-117	Pearlstone	Pearlstone Block	珍珠石块
-118	PearlstoneBrick	Pearlstone Brick	珍珠石砖
-119	IridescentBrick	Iridescent Brick	荧光砖
-120	Mudstone	Mudstone Brick	泥石砖
-121	CobaltBrick	Cobalt Brick	钴砖
-122	MythrilBrick	Mythril Brick	秘银砖
-123	Silt	Silt Block	泥沙块
-124	WoodenBeam	Wooden Beam	木梁
-125	CrystalBall	Crystal Ball	水晶球
-126	DiscoBall	Disco Ball	迪斯科球
-127	MagicalIceBlock	Magical Ice Block	魔法冰块
-128	Mannequin	Mannequin	人体模型
-129	Crystals	Crystal Shard	水晶碎块
-130	ActiveStoneBlock	Active Stone Block	通电石块
-131	InactiveStoneBlock	Inactive Stone Block	未通电石块
-132	Lever	Lever	控制杆
-133	AdamantiteForge	Adamantite or Titanium Forge	精金熔炉或钛金熔炉
-134	MythrilAnvil	Mythril or Orichalcum Anvil	秘银砧或山铜砧
-135	PressurePlates	Pressure Plate	压力板
-136	Switches	Switch	开关
-137	Traps	Trap	机关
-138	Boulder	Boulder	巨石
-139	MusicBoxes	Music Box	八音盒
-140	DemoniteBrick	Demonite Brick	魔矿砖
-141	Explosives	Explosives	炸药
-142	InletPump	Inlet Pump	入水泵
-143	OutletPump	Outlet Pump	出水泵
-144	Timers	Timer	计时器
-145	CandyCaneBlock	Candy Cane Block	糖棒块
-146	GreenCandyCaneBlock	Green Candy Cane Block	绿糖棒块
-147	SnowBlock	Snow Block	雪块
-148	SnowBrick	Snow Brick	雪砖
-149	HolidayLights	Christmas Light	圣诞灯
-150	AdamantiteBeam	Adamantite Beam	精金梁
-151	SandstoneBrick	Sandstone Brick	沙岩砖
-152	EbonstoneBrick	Ebonstone Brick	黑檀石砖
-153	RedStucco	Red Stucco	红泥灰
-154	YellowStucco	Yellow Stucco	黄泥灰
-155	GreenStucco	Green Stucco	绿泥灰
-156	GrayStucco	Gray Stucco	灰泥灰
-157	Ebonwood	Ebonwood	乌木
-158	RichMahogany	Rich Mahogany	红木
-159	Pearlwood	Pearlwood	珍珠木
-160	RainbowBrick	Rainbow Brick	彩虹砖
-161	IceBlock	Ice Block	冰雪块
-162	BreakableIce	Thin Ice	薄冰
-163	CorruptIce	Purple Ice Block	紫冰雪块
-164	HallowedIce	Pink Ice Block	粉冰雪块
-165	Stalactite	Stalactite or Stalagmite	钟乳石或石笋
-166	Tin	Tin Ore	锡矿
-167	Lead	Lead Ore	铅矿
-168	Tungsten	Tungsten Ore	钨矿
-169	Platinum	Platinum Ore	铂金矿
-170	PineTree	Pine Tree	松树
-171	ChristmasTree	Christmas Tree	圣诞树
-172	Sinks	Sink	水槽
-173	PlatinumCandelabra	Candelabra	烛台
-174	PlatinumCandle	Platinum Candle	铂金蜡烛
-175	TinBrick	Tin Brick	锡砖
-176	TungstenBrick	Tungsten Brick	钨砖
-177	PlatinumBrick	Platinum Brick	铂金砖
-178	ExposedGems	Exposed Gem	裸露宝石
-179	GreenMoss	Green Moss	绿苔藓
-180	BrownMoss	Brown Moss	棕苔藓
-181	RedMoss	Red Moss	红苔藓
-182	BlueMoss	Blue Moss	蓝苔藓
-183	PurpleMoss	Purple Moss	紫苔藓
-184	LongMoss	Long Moss	长苔藓
-185	SmallPiles	Small Pile	小型杂物堆
-186	LargePiles	Large Pile	大型杂物堆
-187	LargePiles2	Large Pile (Variant)	大型杂物堆（变体）
-188	CactusBlock	Cactus	仙人掌
-189	Cloud	Cloud	云块
-190	MushroomBlock	Glowing Mushroom	发光蘑菇
-191	LivingWood	Living Wood	生命木
-192	LeafBlock	Leaf Block	树叶块
-193	SlimeBlock	Slime Block	史莱姆块
-194	BoneBlock	Bone Block	骨块
-195	FleshBlock	Flesh Block	血肉块
-196	RainCloud	Rain Cloud	雨云
-197	FrozenSlimeBlock	Frozen Slime Block	冰冻史莱姆块
-198	Asphalt	Asphalt Block	沥青块
-199	CrimsonGrass	Crimson Grass	猩红草
-200	FleshIce	Red Ice Block	红冰雪块
-201	CrimsonPlants	Crimson Plants	猩红植物
-202	Sunplate	Sunplate Block	日盘块
-203	Crimstone	Crimstone Block	猩红石块
-204	Crimtane	Crimtane Ore	猩红矿
-205	CrimsonVines	Crimson Vines	猩红藤蔓
-206	IceBrick	Ice Brick	冰雪砖
-207	WaterFountain	Water Fountain	喷泉
-208	Shadewood	Shadewood	暗影木
-209	Cannon	Cannon	大炮
-210	LandMine	Land Mine	地雷
-211	Chlorophyte	Chlorophyte Ore	叶绿矿
-212	SnowballLauncher	Turret	炮塔
-213	Rope	Rope	绳
-214	Chain	Chain	链条
-215	Campfire	Campfire	篝火
-216	Firework	Rocket	火箭
-217	Blendomatic	Blend-O-Matic	搅拌机
-218	MeatGrinder	Meat Grinder	绞肉机
-219	Extractinator	Extractinator	提炼机
-220	Solidifier	Solidifier	固化机
-221	Palladium	Palladium Ore	钯金矿
-222	Orichalcum	Orichalcum Ore	山铜矿
-223	Titanium	Titanium Ore	钛金矿
-224	Slush	Slush Block	雪泥块
-225	Hive	Hive	蜂巢
-226	LihzahrdBrick	Lihzahrd Brick	丛林蜥蜴砖
-227	DyePlants	Dye Plant	染料植物
-228	DyeVat	Dye Vat	染缸
-229	HoneyBlock	Honey Block	蜂蜜块
-230	CrispyHoneyBlock	Crispy Honey Block	松脆蜂蜜块
-231	Larva	Larva	幼虫
-232	WoodenSpikes	Wooden Spike	木尖刺
-233	PlantDetritus	Plant Debris	植物残骸
-234	Crimsand	Crimsand Block	猩红沙块
-235	Teleporter	Teleporter	传送机
-236	LifeFruit	Life Fruit	生命果
-237	LihzahrdAltar	Lihzahrd Altar	丛林蜥蜴祭坛
-238	PlanteraBulb	Plantera's Bulb	世纪之花球茎
-239	MetalBars	Metal Bar	金属锭
-240	Painting3X3	Painting (3 x 3)	绘画（3×3）
-241	Painting4X3	Catacomb	地下墓穴
-242	Painting6X4	Painting (6 x 4)	绘画（6×4）
-243	ImbuingStation	Imbuing Station	灌注站
-244	BubbleMachine	Bubble Machine	泡泡机
-245	Painting2X3	Picture	图片
-246	Painting3X2	Picture	图片
-247	Autohammer	Autohammer	自动锤炼机
-248	PalladiumColumn	Palladium Column	钯金柱
-249	BubblegumBlock	Bubblegum Block	泡泡糖块
-250	Titanstone	Titanstone Block	钛石块
-251	PumpkinBlock	Pumpkin	南瓜
-252	HayBlock	Hay	干草
-253	SpookyWood	Spooky Wood	阴森木
-254	Pumpkins	Pumpkin	南瓜
-255	AmethystGemsparkOff	Amethyst Gemspark Block (Off)	紫晶晶莹宝石块（关闭）
-256	TopazGemsparkOff	Topaz Gemspark Block (Off)	黄玉晶莹宝石块（关闭）
-257	SapphireGemsparkOff	Sapphire Gemspark Block (Off)	蓝玉晶莹宝石块（关闭）
-258	EmeraldGemsparkOff	Emerald Gemspark Block (Off)	翡翠晶莹宝石块（关闭）
-259	RubyGemsparkOff	Ruby Gemspark Block (Off)	红玉晶莹宝石块（关闭）
-260	DiamondGemsparkOff	Diamond Gemspark Block (Off)	钻石晶莹宝石块（关闭）
-261	AmberGemsparkOff	Amber Gemspark Block (Off)	琥珀晶莹宝石块（关闭）
-262	AmethystGemspark	Amethyst Gemspark Block	紫晶晶莹宝石块
-263	TopazGemspark	Topaz Gemspark Block	黄玉晶莹宝石块
-264	SapphireGemspark	Sapphire Gemspark Block	蓝玉晶莹宝石块
-265	EmeraldGemspark	Emerald Gemspark Block	翡翠晶莹宝石块
-266	RubyGemspark	Ruby Gemspark Block	红玉晶莹宝石块
-267	DiamondGemspark	Diamond Gemspark Block	钻石晶莹宝石块
-268	AmberGemspark	Amber Gemspark Block	琥珀晶莹宝石块
-269	Womannequin	Womannequin	女性人体模型
-270	FireflyinaBottle	Firefly in a Bottle	萤火虫瓶
-271	LightningBuginaBottle	Lightning Bug in a Bottle	荧光虫瓶
-272	Cog	Cog	齿轮
-273	StoneSlab	Stone Slab	石板
-274	SandStoneSlab	Sandstone Slab	沙岩板
-275	BunnyCage	Bunny Cage	兔兔笼
-276	SquirrelCage	Squirrel Cage	松鼠笼
-277	MallardDuckCage	Mallard Duck Cage	野鸭笼
-278	DuckCage	Duck Cage	鸭笼
-279	BirdCage	Bird Cage	鸟笼
-280	BlueJay	Blue Jay Cage	冠蓝鸦笼
-281	CardinalCage	Cardinal Cage	红雀笼
-282	FishBowl	Fish Bowl	鱼缸
-283	HeavyWorkBench	Heavy Assembler	重型组装机
-284	CopperPlating	Copper Plating	铜护板
-285	SnailCage	Snail Cage	蜗牛笼
-286	GlowingSnailCage	Glowing Snail Cage	发光蜗牛笼
-287	AmmoBox	Ammo Box	弹药箱
-288	MonarchButterflyJar	Monarch Butterfly Jar	帝王蝶罐
-289	PurpleEmperorButterflyJar	Purple Emperor Butterfly Jar	紫蛱蝶罐
-290	RedAdmiralButterflyJar	Red Admiral Butterfly Jar	红蛱蝶罐
-291	UlyssesButterflyJar	Ulysses Butterfly Jar	翠凤蝶罐
-292	SulphurButterflyJar	Sulphur Butterfly Jar	黄粉蝶罐
-293	TreeNymphButterflyJar	Tree Nymph Butterfly Jar	帛斑蝶罐
-294	ZebraSwallowtailButterflyJar	Zebra Swallowtail Butterfly Jar	带凤蝶罐
-295	JuliaButterflyJar	Julia Butterfly Jar	珠袖蝶罐
-296	ScorpionCage	Scorpion Cage	蝎子笼
-297	BlackScorpionCage	Black Scorpion Cage	黑蝎子笼
-298	FrogCage	Frog Cage	蛙笼
-299	MouseCage	Mouse Cage	老鼠笼
-300	BoneWelder	Bone Welder	骨头焊机
-301	FleshCloningVat	Flesh Cloning Vat	血肉克隆台
-302	GlassKiln	Glass Kiln	玻璃窑
-303	LihzahrdFurnace	Lihzahrd Furnace	丛林蜥蜴熔炉
-304	LivingLoom	Living Loom	生命木织机
-305	SkyMill	Sky Mill	天磨
-306	IceMachine	Ice Machine	冰雪机
-307	SteampunkBoiler	Steampunk Boiler	蒸汽朋克锅炉
-308	HoneyDispenser	Honey Dispenser	蜂蜜分配机
-309	PenguinCage	Penguin Cage	企鹅笼
-310	WormCage	Worm Cage	蠕虫笼
-311	DynastyWood	Dynasty Wood	王朝木
-312	RedDynastyShingles	Red Dynasty Shingles	红王朝瓦
-313	BlueDynastyShingles	Blue Dynasty Shingles	蓝王朝瓦
-314	MinecartTrack	Minecart Track	矿车轨道
-315	Coralstone	Coralstone Block	珊瑚石块
-316	BlueJellyfishBowl	Blue Jellyfish Jar	蓝水母罐
-317	GreenJellyfishBowl	Green Jellyfish Jar	绿水母罐
-318	PinkJellyfishBowl	Pink Jellyfish Jar	粉水母罐
-319	ShipInABottle	Ship in a Bottle	船舶瓶
-320	SeaweedPlanter	Seaweed Planter	海草花盆
-321	BorealWood	Boreal Wood	针叶木
-322	PalmWood	Palm Wood	棕榈木
-323	PalmTree	Palm Tree	棕榈树
-324	BeachPiles	Beach Pile	海滩杂物堆
-325	TinPlating	Tin Plating	锡护板
-326	Waterfall	Waterfall Block	瀑布块
-327	Lavafall	Lavafall Block	熔岩瀑布块
-328	Confetti	Confetti Block	彩纸块
-329	ConfettiBlack	Midnight Confetti Block	午夜彩纸块
-330	CopperCoinPile	Copper Coin	铜币
-331	SilverCoinPile	Silver Coin	银币
-332	GoldCoinPile	Gold Coin	金币
-333	PlatinumCoinPile	Platinum Coin	铂金币
-334	WeaponsRack	Weapon Rack	武器架
-335	FireworksBox	Fireworks Box	烟花盒
-336	LivingFire	Living Fire Block	活火块
-337	AlphabetStatues	Letter Statue	字母雕像
-338	FireworkFountain	Firework Fountain	烟花喷泉
-339	GrasshopperCage	Grasshopper Cage	蚱蜢笼
-340	LivingCursedFire	Living Cursed Fire Block	诅咒活火块
-341	LivingDemonFire	Living Demon Fire Block	恶魔活火块
-342	LivingFrostFire	Living Frost Fire Block	寒霜活火块
-343	LivingIchor	Living Ichor Block	灵液活火块
-344	LivingUltrabrightFire	Living Ultrabright Fire Block	超亮活火块
-345	Honeyfall	Honeyfall Block	蜂蜜瀑布块
-346	ChlorophyteBrick	Chlorophyte Brick	叶绿砖
-347	CrimtaneBrick	Crimtane Brick	猩红矿砖
-348	ShroomitePlating	Shroomite Plating	蘑菇矿护板
-349	MushroomStatue	Statue	雕像
-350	MartianConduitPlating	Martian Conduit Plating	火星管道护板
-351	ChimneySmoke	Smoke Block	烟雾块
-352	CrimsonThorns	Crimson Thorns	猩红荆棘
-353	VineRope	Vine Rope	藤蔓绳
-354	BewitchingTable	Bewitching Table	施法桌
-355	AlchemyTable	Alchemy Table	炼药桌
-356	Sundial	Enchanted Sundial	附魔日晷
-357	MarbleBlock	Smooth Marble Block	光面大理石块
-358	GoldBirdCage	Gold Bird Cage	金鸟笼
-359	GoldBunnyCage	Gold Bunny Cage	金兔兔笼
-360	GoldButterflyCage	Gold Butterfly Jar	金蝴蝶罐
-361	GoldFrogCage	Gold Frog Cage	金蛙笼
-362	GoldGrasshopperCage	Gold Grasshopper Cage	金蚱蜢笼
-363	GoldMouseCage	Gold Mouse Cage	金老鼠笼
-364	GoldWormCage	Gold Worm Cage	金蠕虫笼
-365	SilkRope	Silk Rope	丝绸绳
-366	WebRope	Web Rope	蛛丝绳
-367	Marble	Marble Block	大理石块
-368	Granite	Granite Block	花岗岩块
-369	GraniteBlock	Smooth Granite Block	光面花岗岩块
-370	MeteoriteBrick	Meteorite Brick	陨石砖
-371	PinkSlimeBlock	Pink Slime Block	粉史莱姆块
-372	PeaceCandle	Peace Candle	和平蜡烛
-373	WaterDrip	Dripping Water	滴落的水
-374	LavaDrip	Dripping Lava	滴落熔岩
-375	HoneyDrip	Dripping Honey	滴落蜂蜜
-376	FishingCrate	Fishing Crate	钓鱼宝匣
-377	SharpeningStation	Sharpening Station	利器站
-378	TargetDummy	Target Dummy	训练假人
-379	Bubble	Bubble	泡泡
-380	PlanterBox	Planter Box	种植盆
-381	LavaMoss	Lava Moss	熔岩苔藓
-382	VineFlowers	Flowering Vines	开花藤蔓
-383	LivingMahogany	Living Mahogany	生命红木
-384	LivingMahoganyLeaves	Mahogany Leaves	红木树叶
-385	CrystalBlock	Crystal Block	水晶块
-386	TrapdoorOpen	Open Trap Door	开启的机关门
-387	TrapdoorClosed	Trap Door	机关门
-388	TallGateClosed	Tall Gate	高门
-389	TallGateOpen	Open Tall Gate	开启的高门
-390	LavaLamp	Lava Lamp	熔岩灯
-391	CageEnchantedNightcrawler	Enchanted Nightcrawler Cage	附魔夜行者笼
-392	CageBuggy	Buggy Cage	蚜虫笼
-393	CageGrubby	Grubby Cage	蛆虫笼
-394	CageSluggy	Sluggy Cage	鼻涕虫笼
-395	ItemFrame	Item Frame	物品框
-396	Sandstone	Sandstone Block	沙岩块
-397	HardenedSand	Hardened Sand Block	硬化沙块
-398	CorruptHardenedSand	Hardened Ebonsand Block	硬化黑檀沙块
-399	CrimsonHardenedSand	Hardened Crimsand Block	硬化猩红沙块
-400	CorruptSandstone	Ebonsandstone Block	黑檀沙岩块
-401	CrimsonSandstone	Crimsandstone Block	猩红沙岩块
-402	HallowHardenedSand	Hardened Pearlsand Block	硬化珍珠沙块
-403	HallowSandstone	Pearlsandstone Block	珍珠沙岩块
-404	DesertFossil	Desert Fossil	沙漠化石
-405	Fireplace	Fireplace	壁炉
-406	Chimney	Chimney	烟囱
-407	FossilOre	Fossil Ore	化石矿
-408	LunarOre	Luminite	夜明矿
-409	LunarBrick	Luminite Brick	夜明砖
-410	LunarMonolith	Lunar Monolith	天界天塔柱
-411	Detonator	Detonator	引爆器
-412	LunarCraftingStation	Ancient Manipulator	远古操纵机
-413	SquirrelOrangeCage	Red Squirrel Cage	红松鼠笼
-414	SquirrelGoldCage	Gold Squirrel Cage	金松鼠笼
-415	LunarBlockSolar	Solar Fragment Block	日耀碎片块
-416	LunarBlockVortex	Vortex Fragment Block	星旋碎片块
-417	LunarBlockNebula	Nebula Fragment Block	星云碎片块
-418	LunarBlockStardust	Stardust Fragment Block	星尘碎片块
-419	LogicGateLamp	Logic Gate Lamp	逻辑门灯
-420	LogicGate	Logic Gate	逻辑门
-421	ConveyorBeltLeft	Conveyor Belt (Clockwise)	传送带（顺时针）
-422	ConveyorBeltRight	Conveyor Belt (Counter Clockwise)	传送带（逆时针）
-423	LogicSensor	Logic Sensor	逻辑感应器
-424	WirePipe	Junction Box	分线盒
-425	AnnouncementBox	Announcement Box	广播盒
-426	TeamBlockRed	Red Team Block	红团队块
-427	TeamBlockRedPlatform	Red Team Platform	红团队平台
-428	WeightedPressurePlate	Weighted Pressure Plate	加重压力板
-429	WireBulb	Wire Bulb	彩线灯泡
-430	TeamBlockGreen	Green Team Block	绿团队块
-431	TeamBlockBlue	Blue Team Block	蓝团队块
-432	TeamBlockYellow	Yellow Team Block	黄团队块
-433	TeamBlockPink	Pink Team Block	粉团队块
-434	TeamBlockWhite	White Team Block	白团队块
-435	TeamBlockGreenPlatform	Green Team Platform	绿团队平台
-436	TeamBlockBluePlatform	Blue Team Platform	蓝团队平台
-437	TeamBlockYellowPlatform	Yellow Team Platform	黄团队平台
-438	TeamBlockPinkPlatform	Pink Team Platform	粉团队平台
-439	TeamBlockWhitePlatform	White Team Platform	白团队平台
-440	GemLocks	Gem Lock	宝石锁
-441	FakeContainers	Trapped Chest	机关宝箱
-442	ProjectilePressurePad	Teal Pressure Pad	青绿压力垫板
-443	GeyserTrap	Geyser	热喷泉
-444	BeeHive	Bee Hive	蜂巢
-445	PixelBox	Pixel Box	像素盒
-446	SillyBalloonPink	Silly Pink Balloon	呆萌粉气球
-447	SillyBalloonPurple	Silly Purple Balloon	呆萌紫气球
-448	SillyBalloonGreen	Silly Green Balloon	呆萌绿气球
-449	SillyStreamerBlue	Blue Streamer	蓝饰带
-450	SillyStreamerGreen	Green Streamer	绿饰带
-451	SillyStreamerPink	Pink Streamer	粉饰带
-452	SillyBalloonMachine	Silly Balloon Machine	呆萌气球机
-453	SillyBalloonTile	Silly Balloon	呆萌气球
-454	Pigronata	Pigronata	猪龙彩罐
-455	PartyMonolith	Party Center	派对中心
-456	PartyBundleOfBalloonTile	Silly Tied Bundle of Balloons	呆萌丝带派对气球束
-457	PartyPresent	Party Present	派对礼物
-458	SandFallBlock	Sandfall Block	落沙块
-459	SnowFallBlock	Snowfall Block	降雪块
-460	SnowCloud	Snow Cloud	雪云
-461	SandDrip	Sand Flow	沙流
-462	DjinnLamp	Desert Spirit Lamp	沙漠幽魂灯
-463	DefendersForge	Defender's Forge	护卫熔炉
-464	WarTable	War Table	战争桌
-465	WarTableBanner	War Table Banner	战争桌旗
-466	ElderCrystalStand	Eternia Crystal Stand	永恒水晶座
-467	Containers2	Chest	宝箱
-468	FakeContainers2	Trapped Chest	机关宝箱
-469	Tables2	Table	桌子
-470	DisplayDoll	Mannequin	人体模型
-471	WeaponsRack2	Weapon Rack	武器架
-472	IronBrick	Iron Brick	铁砖
-473	LeadBrick	Lead Brick	铅砖
-474	LesionBlock	Lesion Block	病变块
-475	HatRack	Hat Rack	帽架
-476	GolfHole	Golf Cup	高尔夫球洞
-477	GolfGrass	Golf Grass	高尔夫草地
-478	CrimstoneBrick	Crimstone Brick	猩红石砖
-479	SmoothSandstone	Smooth Sandstone	光面沙岩
-480	BloodMoonMonolith	Blood Moon Monolith	血月天塔柱
-481	CrackedBlueDungeonBrick	Cracked Blue Brick	破裂蓝砖
-482	CrackedGreenDungeonBrick	Cracked Green Brick	破裂绿砖
-483	CrackedPinkDungeonBrick	Cracked Pink Brick	破裂粉砖
-484	RollingCactus	Rolling Cactus	仙人球
-485	AntlionLarva	Antlion Eggs	蚁狮卵
-486	DrumSet	Drum Set	鼓组
-487	PicnicTable	Picnic Table	野餐桌
-488	FallenLog	Fallen Log	倒木
-489	PinWheel	Pin Wheel	风车
-490	WeatherVane	Weather Vane	风向标
-491	VoidVault	Void Vault	虚空保险库
-492	GolfGrassHallowed	Hallowed Golf Grass	神圣高尔夫草地
-493	GolfCupFlag	Golf Flag	高尔夫球旗
-494	GolfTee	Golf Tee	高尔夫球座
-495	ShellPile	Shell Pile	贝壳堆
-496	AntiPortalBlock	Anti-Portal Block	反传送门块
-497	Toilets	Toilet	马桶
-498	Spider	Spider Nest Block	蜘蛛窝块
-499	LesionStation	Decay Chamber	腐变室
-500	SolarBrick	Solar Brick	日耀砖
-501	VortexBrick	Vortex Brick	星旋砖
-502	NebulaBrick	Nebula Brick	星云砖
-503	StardustBrick	Stardust Brick	星尘砖
-504	MysticSnakeRope	Mystic Snake Rope	神秘蛇绳
-505	GoldGoldfishBowl	Gold Fish Bowl	金鱼缸
-506	CatBast	Bast Statue	巴斯特雕像
-507	GoldStarryGlassBlock	Gold Starry Block	金星块
-508	BlueStarryGlassBlock	Blue Starry Block	蓝星块
-509	VoidMonolith	Void Monolith	虚空天塔柱
-510	ArrowSign	Arrow Sign	箭头标牌
-511	PaintedArrowSign	Painted Arrow Sign	彩色箭头标牌
-512	GreenMossBrick	Green Moss Brick	绿苔藓砖
-513	BrownMossBrick	Brown Moss Brick	棕苔藓砖
-514	RedMossBrick	Red Moss Brick	红苔藓砖
-515	BlueMossBrick	Blue Moss Brick	蓝苔藓砖
-516	PurpleMossBrick	Purple Moss Brick	紫苔藓砖
-517	LavaMossBrick	Lava Moss Brick	熔岩苔藓砖
-518	LilyPad	Lily Pad	睡莲
-519	Cattail	Cattail	香蒲
-520	FoodPlatter	Plate	盘子
-521	BlackDragonflyJar	Black Dragonfly Jar	黑蜻蜓罐
-522	BlueDragonflyJar	Blue Dragonfly Jar	蓝蜻蜓罐
-523	GreenDragonflyJar	Green Dragonfly Jar	绿蜻蜓罐
-524	OrangeDragonflyJar	Orange Dragonfly Jar	橙蜻蜓罐
-525	RedDragonflyJar	Red Dragonfly Jar	红蜻蜓罐
-526	YellowDragonflyJar	Yellow Dragonfly Jar	黄蜻蜓罐
-527	GoldDragonflyJar	Gold Dragonfly Jar	金蜻蜓罐
-528	MushroomVines	Mushroom Vines	蘑菇藤蔓
-529	SeaOats	Sea Oats	海燕麦
-530	OasisPlants	Oasis Plants	绿洲植物
-531	BoulderStatue	Statue	雕像
-532	MaggotCage	Maggot Cage	蝇蛆笼
-533	RatCage	Rat Cage	大鼠笼
-534	KryptonMoss	Krypton Moss	氪苔藓
-535	KryptonMossBrick	Krypton Moss Brick	氪苔藓砖
-536	XenonMoss	Xenon Moss	氙苔藓
-537	XenonMossBrick	Xenon Moss Brick	氙苔藓砖
-538	LadybugCage	Ladybug Cage	瓢虫笼
-539	ArgonMoss	Argon Moss	氩苔藓
-540	ArgonMossBrick	Argon Moss Brick	氩苔藓砖
-541	EchoBlock	Echo Block	回声块
-542	OwlCage	Owl Cage	猫头鹰笼
-543	PupfishBowl	Pupfish Bowl	鳉鱼缸
-544	GoldLadybugCage	Gold Ladybug Cage	金瓢虫笼
-545	LawnFlamingo	Lawn Flamingo	草坪火烈鸟
-546	Grate	Grate	格栅
-547	PottedPlants1	Potted Plant	盆栽植物
-548	PottedPlants2	Potted Plant (Variant)	盆栽植物（变体）
-549	Seaweed	Seaweed	海草
-550	TurtleCage	Turtle Cage	龟笼
-551	TurtleJungleCage	Jungle Turtle Cage	丛林龟笼
-552	Sandcastles	Sandcastle	沙堡
-553	GrebeCage	Grebe Cage	䴙䴘笼
-554	SeagullCage	Seagull Cage	海鸥笼
-555	WaterStriderCage	Water Strider Cage	水黾笼
-556	GoldWaterStriderCage	Gold Water Strider Cage	金水黾笼
-557	GrateClosed	Closed Grate	关闭的格栅
-558	SeahorseCage	Seahorse Cage	海马笼
-559	GoldSeahorseCage	Gold Seahorse Cage	金海马笼
-560	GolfTrophies	Golf Trophy	高尔夫奖杯
-561	MarbleColumn	Marble Column	大理石柱
-562	BambooBlock	Bamboo	竹子
-563	LargeBambooBlock	Large Bamboo	大竹子
-564	PlasmaLamp	Plasma Lamp	等离子灯
-565	FogMachine	Fog Machine	造雾机
-566	AmberStoneBlock	Amber	琥珀
-567	GardenGnome	Garden Gnome	花园侏儒
-568	PinkFairyJar	Pink Fairy Jar	粉仙灵罐
-569	GreenFairyJar	Green Fairy Jar	绿仙灵罐
-570	BlueFairyJar	Blue Fairy Jar	蓝仙灵罐
-571	Bamboo	Bamboo	竹子
-572	SoulBottles	Soul in a Bottle	瓶中魂
-573	TatteredWoodSign	Tattered Wood Sign	破旧木标牌
-574	BorealBeam	Boreal Beam	针叶木梁
-575	RichMahoganyBeam	Rich Mahogany Beam	红木梁
-576	GraniteColumn	Granite Column	花岗岩柱
-577	SandstoneColumn	Sandstone Column	沙岩柱
-578	MushroomBeam	Mushroom Beam	蘑菇梁
-579	RockGolemHead	Rock Golem Head	岩石巨人头
-580	HellButterflyJar	Hell Butterfly Jar	地狱蝴蝶罐
-581	LavaflyinaBottle	Lavafly in a Bottle	熔岩萤火虫瓶
-582	MagmaSnailCage	Magma Snail Cage	岩浆蜗牛笼
-583	TreeTopaz	Tree	树
-584	TreeAmethyst	Tree	树
-585	TreeSapphire	Tree	树
-586	TreeEmerald	Tree	树
-587	TreeRuby	Tree	树
-588	TreeDiamond	Tree	树
-589	TreeAmber	Tree	树
-590	GemSaplings	Sapling	树苗
-591	PotsSuspended	Hanging Pot	吊罐
-592	BrazierSuspended	Hanging Brazier	吊挂火盆
-593	VolcanoSmall	Mini Volcano	小火山
-594	VolcanoLarge	Large Volcano	大火山
-595	VanityTreeSakuraSaplings	Sapling	树苗
-596	VanityTreeSakura	Tree	树
-597	TeleportationPylon	Pylon	晶塔
-598	LavafishBowl	Lava Serpent Bowl	熔岩蛇缸
-599	AmethystBunnyCage	Amethyst Bunny Cage	紫晶兔兔笼
-600	TopazBunnyCage	Topaz Bunny Cage	黄玉兔兔笼
-601	SapphireBunnyCage	Sapphire Bunny Cage	蓝玉兔兔笼
-602	EmeraldBunnyCage	Emerald Bunny Cage	翡翠兔兔笼
-603	RubyBunnyCage	Ruby Bunny Cage	红玉兔兔笼
-604	DiamondBunnyCage	Diamond Bunny Cage	钻石兔兔笼
-605	AmberBunnyCage	Amber Bunny Cage	琥珀兔兔笼
-606	AmethystSquirrelCage	Amethyst Squirrel Cage	紫晶松鼠笼
-607	TopazSquirrelCage	Topaz Squirrel Cage	黄玉松鼠笼
-608	SapphireSquirrelCage	Sapphire Squirrel Cage	蓝玉松鼠笼
-609	EmeraldSquirrelCage	Emerald Squirrel Cage	翡翠松鼠笼
-610	RubySquirrelCage	Ruby Squirrel Cage	红玉松鼠笼
-611	DiamondSquirrelCage	Diamond Squirrel Cage	钻石松鼠笼
-612	AmberSquirrelCage	Amber Squirrel Cage	琥珀松鼠笼
-613	PottedLavaPlants	Potted Lava Plant	熔岩盆栽
-614	PottedLavaPlantTendrils	Potted Ember Tendrils	盆栽余烬卷须
-615	VanityTreeWillowSaplings	Sapling	树苗
-616	VanityTreeYellowWillow	Tree	树
-617	MasterTrophyBase	Relic	圣物
-618	AccentSlab	Stone Accent Slab	石材板
-619	TruffleWormCage	Truffle Worm Cage	松露虫笼
-620	EmpressButterflyJar	Prismatic Lacewing Jar	七彩草蛉罐
-621	SliceOfCake	Slice of Cake	蛋糕块
-622	TeaKettle	Teapot	茶壶
-623	PottedCrystalPlants	Potted Crystal Plant	水晶盆栽
-624	AbigailsFlower	Abigail's Flower	阿比盖尔的花
-625	VioletMoss	Neon Moss	氖苔藓
-626	VioletMossBrick	Violet Moss Brick	紫罗兰苔藓砖
-627	RainbowMoss	Helium Moss	氦苔藓
-628	RainbowMossBrick	Rainbow Moss Brick	彩虹苔藓砖
-629	StinkbugCage	Stinkbug Cage	臭虫笼
-630	StinkbugHousingBlocker	Stinkbug Blocker	臭虫拦截器
-631	StinkbugHousingBlockerEcho	Ghostly Stinkbug Blocker	幽灵臭虫拦截器
-632	ScarletMacawCage	Scarlet Macaw Cage	绯红金刚鹦鹉笼
-633	AshGrass	Ash Grass	白蜡草
-634	TreeAsh	Tree	树
-635	AshWood	Ash Wood	灰烬木
-636	CorruptVines	Corrupt Vines	腐化藤蔓
-637	AshPlants	Ash Plants	白蜡植物
-638	AshVines	Ash Vines	白蜡藤蔓
-639	ManaCrystal	Mana Crystal	魔力水晶
-640	BlueMacawCage	Blue Macaw Cage	蓝金刚鹦鹉笼
-641	ReefBlock	Reef Block	珊瑚礁块
-642	ChlorophyteExtractinator	Chlorophyte Extractinator	叶绿提炼机
-643	ToucanCage	Toucan Cage	巨嘴鸟笼
-644	YellowCockatielCage	Yellow Cockatiel Cage	黄玄凤鹦鹉笼
-645	GrayCockatielCage	Gray Cockatiel Cage	灰玄凤鹦鹉笼
-646	ShadowCandle	Shadow Candle	暗影蜡烛
-647	LargePilesEcho	Echo Large Pile	回声大型杂物堆
-648	LargePiles2Echo	Echo Large Pile (Variant)	回声大型杂物堆（变体）
-649	SmallPiles2x1Echo	Echo Small Pile (2 x 1)	回声小型杂物堆（2×1）
-650	SmallPiles1x1Echo	Echo Small Pile (1 x 1)	回声小型杂物堆（1×1）
-651	PlantDetritus3x2Echo	Echo Plant Debris (3 x 2)	回声植物残骸（3×2）
-652	PlantDetritus2x2Echo	Echo Plant Debris (2 x 2)	回声植物残骸（2×2）
-653	PotsEcho	Pot	罐子
-654	TNTBarrel	TNT Barrel	TNT桶
-655	PlanteraThorns	Plantera Thorns	世纪之花荆棘
-656	GlowTulip	Glow Tulip	发光郁金香
-657	EchoMonolith	Echo Chamber	回声腔
-658	ShimmerMonolith	Aether Monolith	以太天塔柱
-659	ShimmerBlock	Aetherium Block	以太块
-660	ShimmerflyinaBottle	Faeling in a Bottle	飞灵瓶
-661	CorruptJungleGrass	Corrupt Jungle Grass	腐化丛林草
-662	CrimsonJungleGrass	Crimson Jungle Grass	猩红丛林草
-663	Moondial	Enchanted Moondial	附魔月晷
-664	BouncyBoulder	Bouncy Boulder	弹力巨石
-665	LifeCrystalBoulder	Life Crystal Boulder	生命水晶巨石
-666	PoopBlock	Poo	臭臭
-667	ShimmerBrick	Aetherium Brick	以太砖
-668	DirtiestBlock	The Dirtiest Block	最脏的块
-669	LunarRustBrick	Lunar Rust Brick	月锈砖
-670	DarkCelestialBrick	Dark Celestial Brick	暗黑天界砖
-671	AstraBrick	Astra Brick	星芒砖
-672	CosmicEmberBrick	Cosmic Ember Brick	宇宙余烬砖
-673	CryocoreBrick	Cryocore Brick	冷核砖
-674	MercuryBrick	Mercury Brick	水星砖
-675	StarRoyaleBrick	Star Royale Brick	星星皇家砖
-676	HeavenforgeBrick	Heavenforge Brick	天熔砖
-677	AncientBlueBrick	Ancient Blue Brick	远古蓝砖
-678	AncientGreenBrick	Ancient Green Brick	远古绿砖
-679	AncientPinkBrick	Ancient Pink Brick	远古粉砖
-680	AncientGoldBrick	Ancient Gold Brick	远古金砖
-681	AncientSilverBrick	Ancient Silver Brick	远古银砖
-682	AncientCopperBrick	Ancient Copper Brick	远古铜砖
-683	AncientObsidianBrick	Ancient Obsidian Brick	远古黑曜石砖
-684	AncientHellstoneBrick	Ancient Hellstone Brick	远古狱石砖
-685	AncientCobaltBrick	Ancient Cobalt Brick	远古钴砖
-686	AncientMythrilBrick	Ancient Mythril Brick	远古秘银砖
-687	LavaMossBlock	Lava Moss Brick	熔岩苔藓砖
-688	ArgonMossBlock	Argon Moss Brick	氩苔藓砖
-689	KryptonMossBlock	Krypton Moss Brick	氪苔藓砖
-690	XenonMossBlock	Xenon Moss Brick	氙苔藓砖
-691	VioletMossBlock	Neon Moss Brick	氖苔藓砖
-692	RainbowMossBlock	Helium Moss Brick	氦苔藓砖
-693	Stalactite1x1Echo	Mitey-Titey	笋生-石出
-694	Stalactite1x2Echo		
-695	DemonAltarReplica		
-696	ShadowOrbsReplica		
-697	CobwebReplica	Decorative Cobweb	装饰蛛网
-698	DeadCellsDisplayJar	Item Flask	物品瓶
-699	DeadCellsPotionStation	Alchemy Flask	炼金瓶
-700	AbigailsFlowerReplica	Abigail's Flower	阿比盖尔的花
-701	GlowTulipReplica	Glow Tulip	发光郁金香
-702	LifeFruitReplica	Life Fruit	生命果
-703	JunglePlantsEcho		
-704	FallenLogEcho	Fallen Log	倒木
-705	OasisPlantsEcho		
-706	TerragrimShrineEcho		
-707	BooksEcho	Book	书
-708	Shimmerfall	Shimmerfall Block	微光瀑布块
-709	ShimmerDrip	Magic Shimmer Dropper	魔法微光滴管
-710	PufferfishCage	Pufferfish Cage	河豚笼
-711	RainbowBoulder	Rainbow Boulder	彩虹巨石
-712	Poulder	Poo Boulder	便便巨石
-713	LavaBoulder	Lava Boulder	熔岩巨石
-714	SpiderBoulder	Spider Boulder	蜘蛛巨石
-715	Ghoulder	Ghoulder	奇石
-716	BoulderThatSpawnsPet	Boulder	巨石
-717	LavaCloud	Lava Cloud	熔岩云
-718	StarCloud	Star Cloud	星云
-719	RainbowCloud	Rainbow Cloud	彩虹云
-720	CRTMonolith	CRT Monolith	CRT巨石
-721	RetroMonolith	Retro Monolith	复古巨石
-722	FallenStarBlock	Fallen Star Block	坠落之星块
-723	KiteAnchor		
-724	CritterAnchor		
-725	NoirMonolith	Film Projector	电影放映机
-726	CannonBall	Cannonball	炮弹
-727	TeamBlockRedVariant	Dull Red Team Block	暗淡红队块
-728	TeamBlockGreenVariant	Dull Green Team Block	暗淡绿队块
-729	TeamBlockBlueVariant	Dull Blue Team Block	暗淡蓝队块
-730	TeamBlockYellowVariant	Dull Yellow Team Block	暗淡黄队块
-731	TeamBlockPinkVariant	Dull Pink Team Block	暗淡粉队块
-732	TeamBlockWhiteVariant	Dull White Team Block	暗淡白队块
-733	RadioThingMonolith	Radio Thing	收音机
-734	Feywood	Feywood	仙林
-735	HallowedBrick	Hallowed Brick	神圣砖
-736	EasterBlock	Easter Block	复活节物块
-737	GothicBrick	Gothic Brick	哥特砖
-738	FlinxFurBlock	Flinx Fur Block	小雪怪皮物块
-739	JellyfishBlock	Jellyfish Block	水母物块
-740	ToyBreakerBlock	Toybreaker Brick	玩具毁灭者砖
-741	PineWoodBlock	Pine Wood	松木
-742	HarpyBlock	Harpy Block	鹰身女妖块
-743	MoonplateBlock	Moonplate Block	月盘块
-744	LibrarianBlock	Librarian Block	图书管理员块
-745	SpikeBlock	Spike Block	尖刺块
-746	OfficeBlock	Office Block	办公块
-747	ForbiddenBlock	Forbidden Block	禁戒块
-748	WaterBlock	Aquarium Block	水族块
-749	BoulderBlock	Boulder Block	巨石块
-750	DamagingSpikeBlock	Sharp Spike Block	锋利尖刺块
-751	PalworldDigtoiseSleeping	Digtoise	碎岩龟
-752	PalworldChilletEgg	Huge Dragon Egg	巨型龙蛋
-753	GiantTiki	Giant Tiki	巨型提基
+id	key	en	zh	solid	frameImportant
+0	Dirt	Dirt Block	土块	true	false
+1	Stone	Stone Block	石块	true	false
+2	Grass	Grass	草地	true	false
+3	Plants	Plants	植物	false	true
+4	Torches	Torch	火把	false	true
+5	Trees	Tree	树	false	true
+6	Iron	Iron Ore	铁矿	true	false
+7	Copper	Copper Ore	铜矿	true	false
+8	Gold	Gold Ore	金矿	true	false
+9	Silver	Silver Ore	银矿	true	false
+10	ClosedDoor	Door	门	true	true
+11	OpenDoor	Door	门	false	true
+12	Heart	Life Crystal	生命水晶	false	true
+13	Bottles	Bottle	玻璃瓶	false	true
+14	Tables	Table	桌子	false	true
+15	Chairs	Chair or Toilet	椅子或马桶	false	true
+16	Anvils	Anvil	砧	false	true
+17	Furnaces	Furnace	熔炉	false	true
+18	WorkBenches	Work Bench	工作台	false	true
+19	Platforms	Platform	平台	true	true
+20	Saplings	Sapling	树苗	false	true
+21	Containers	Chest	宝箱	false	true
+22	Demonite	Demonite Ore	魔矿	true	false
+23	CorruptGrass	Corrupt Grass	腐化草	true	false
+24	CorruptPlants	Corrupt Plants	腐化植物	false	true
+25	Ebonstone	Ebonstone Block	黑檀石块	true	false
+26	DemonAltar	Demon or Crimson Altar	恶魔祭坛或猩红祭坛	false	true
+27	Sunflower	Sunflower	向日葵	false	true
+28	Pots	Pot	罐子	false	true
+29	PiggyBank	Piggy Bank	猪猪存钱罐	false	true
+30	WoodBlock	Wood	木材	true	false
+31	ShadowOrbs	Shadow Orb or Crimson Heart	暗影珠或猩红之心	false	true
+32	CorruptThorns	Thorns	荆棘	false	false
+33	Candles	Candle	蜡烛	false	true
+34	Chandeliers	Chandelier	吊灯	false	true
+35	Jackolanterns	Jack O' Lantern	杰克南瓜灯	false	true
+36	Presents	Present	礼物	false	true
+37	Meteorite	Meteorite	陨石	true	false
+38	GrayBrick	Gray Brick	灰砖	true	false
+39	RedBrick	Red Brick	红砖	true	false
+40	ClayBlock	Clay Block	粘土块	true	false
+41	BlueDungeonBrick	Blue Brick	蓝砖	true	false
+42	HangingLanterns	Lantern	灯笼	false	true
+43	GreenDungeonBrick	Green Brick	绿砖	true	false
+44	PinkDungeonBrick	Pink Brick	粉砖	true	false
+45	GoldBrick	Gold Brick	金砖	true	false
+46	SilverBrick	Silver Brick	银砖	true	false
+47	CopperBrick	Copper Brick	铜砖	true	false
+48	Spikes	Spike	尖刺	true	false
+49	WaterCandle	Water Candle	水蜡烛	false	true
+50	Books	Book	书	false	true
+51	Cobweb	Web	蛛丝	false	false
+52	Vines	Vines	藤蔓	false	false
+53	Sand	Sand Block	沙块	true	false
+54	Glass	Glass	玻璃	true	false
+55	Signs	Sign	标牌	false	true
+56	Obsidian	Obsidian	黑曜石	true	false
+57	Ash	Ash Block	灰烬块	true	false
+58	Hellstone	Hellstone	狱石	true	false
+59	Mud	Mud Block	泥块	true	false
+60	JungleGrass	Jungle Grass	丛林草	true	false
+61	JunglePlants	Jungle Plants	丛林植物	false	true
+62	JungleVines	Jungle Vines	丛林藤蔓	false	false
+63	Sapphire	Sapphire	蓝玉	true	false
+64	Ruby	Ruby	红玉	true	false
+65	Emerald	Emerald	翡翠	true	false
+66	Topaz	Topaz	黄玉	true	false
+67	Amethyst	Amethyst	紫晶	true	false
+68	Diamond	Diamond	钻石	true	false
+69	JungleThorns	Thorn	荆棘	false	false
+70	MushroomGrass	Mushroom Grass	蘑菇草	true	false
+71	MushroomPlants	Mushroom Plants	蘑菇植物	false	true
+72	MushroomTrees	Giant Mushroom	巨型蘑菇	false	true
+73	Plants2	Tall Plants	高植株	false	true
+74	JunglePlants2	Tall Jungle Plants	丛林高植株	false	true
+75	ObsidianBrick	Obsidian Brick	黑曜石砖	true	false
+76	HellstoneBrick	Hellstone Brick	狱石砖	true	false
+77	Hellforge	Hellforge	地狱熔炉	false	true
+78	ClayPot	Clay Pot	粘土盆	false	true
+79	Beds	Bed	床	false	true
+80	Cactus	Cactus	仙人掌	false	false
+81	Coral	Coral	珊瑚	false	true
+82	ImmatureHerbs	Immature Herb	未成熟草药	false	true
+83	MatureHerbs	Mature Herb	成熟草药	false	true
+84	BloomingHerbs	Blooming Herb	开花草药	false	true
+85	Tombstones	Tombstone	墓石	false	true
+86	Loom	Loom	织布机	false	true
+87	Pianos	Piano	钢琴	false	true
+88	Dressers	Dresser	梳妆台	false	true
+89	Benches	Bench	长椅	false	true
+90	Bathtubs	Bathtub	浴缸	false	true
+91	Banners	Banner	旗帜	false	true
+92	Lampposts	Lamp Post	灯柱	false	true
+93	Lamps	Floor Lamp	落地灯	false	true
+94	Kegs	Keg	酒桶	false	true
+95	ChineseLanterns	Chinese Lantern	中式灯笼	false	true
+96	CookingPots	Cooking Pot	烹饪锅	false	true
+97	Safes	Safe	保险箱	false	true
+98	SkullLanterns	Skull Lantern	骷髅头灯笼	false	true
+99	TrashCan	Trash Can	垃圾桶	false	true
+100	Candelabras	Candelabra	烛台	false	true
+101	Bookcases	Bookcase	书架	false	true
+102	Thrones	Throne	王座	false	true
+103	Bowls	Bowl	碗	false	true
+104	GrandfatherClocks	Grandfather Clock	落地大摆钟	false	true
+105	Statues	Statue	雕像	false	true
+106	Sawmill	Sawmill	锯木机	false	true
+107	Cobalt	Cobalt Ore	钴矿	true	false
+108	Mythril	Mythril Ore	秘银矿	true	false
+109	HallowedGrass	Hallowed Grass	神圣草	true	false
+110	HallowedPlants	Hallowed Plants	神圣植物	false	true
+111	Adamantite	Adamantite Ore	精金矿	true	false
+112	Ebonsand	Ebonsand Block	黑檀沙块	true	false
+113	HallowedPlants2	Tall Hallowed Plants	神圣高植株	false	true
+114	TinkerersWorkbench	Tinkerer's Workshop	工匠作坊	false	true
+115	HallowedVines	Hallowed Vines	神圣藤蔓	false	false
+116	Pearlsand	Pearlsand Block	珍珠沙块	true	false
+117	Pearlstone	Pearlstone Block	珍珠石块	true	false
+118	PearlstoneBrick	Pearlstone Brick	珍珠石砖	true	false
+119	IridescentBrick	Iridescent Brick	荧光砖	true	false
+120	Mudstone	Mudstone Brick	泥石砖	true	false
+121	CobaltBrick	Cobalt Brick	钴砖	true	false
+122	MythrilBrick	Mythril Brick	秘银砖	true	false
+123	Silt	Silt Block	泥沙块	true	false
+124	WoodenBeam	Wooden Beam	木梁	false	false
+125	CrystalBall	Crystal Ball	水晶球	false	true
+126	DiscoBall	Disco Ball	迪斯科球	false	true
+127	MagicalIceBlock	Magical Ice Block	魔法冰块	true	false
+128	Mannequin	Mannequin	人体模型	false	true
+129	Crystals	Crystal Shard	水晶碎块	false	true
+130	ActiveStoneBlock	Active Stone Block	通电石块	true	false
+131	InactiveStoneBlock	Inactive Stone Block	未通电石块	false	false
+132	Lever	Lever	控制杆	false	true
+133	AdamantiteForge	Adamantite or Titanium Forge	精金熔炉或钛金熔炉	false	true
+134	MythrilAnvil	Mythril or Orichalcum Anvil	秘银砧或山铜砧	false	true
+135	PressurePlates	Pressure Plate	压力板	false	true
+136	Switches	Switch	开关	false	true
+137	Traps	Trap	机关	true	true
+138	Boulder	Boulder	巨石	true	true
+139	MusicBoxes	Music Box	八音盒	false	true
+140	DemoniteBrick	Demonite Brick	魔矿砖	true	false
+141	Explosives	Explosives	炸药	false	true
+142	InletPump	Inlet Pump	入水泵	false	true
+143	OutletPump	Outlet Pump	出水泵	false	true
+144	Timers	Timer	计时器	false	true
+145	CandyCaneBlock	Candy Cane Block	糖棒块	true	false
+146	GreenCandyCaneBlock	Green Candy Cane Block	绿糖棒块	true	false
+147	SnowBlock	Snow Block	雪块	true	false
+148	SnowBrick	Snow Brick	雪砖	true	false
+149	HolidayLights	Christmas Light	圣诞灯	false	true
+150	AdamantiteBeam	Adamantite Beam	精金梁	true	false
+151	SandstoneBrick	Sandstone Brick	沙岩砖	true	false
+152	EbonstoneBrick	Ebonstone Brick	黑檀石砖	true	false
+153	RedStucco	Red Stucco	红泥灰	true	false
+154	YellowStucco	Yellow Stucco	黄泥灰	true	false
+155	GreenStucco	Green Stucco	绿泥灰	true	false
+156	GrayStucco	Gray Stucco	灰泥灰	true	false
+157	Ebonwood	Ebonwood	乌木	true	false
+158	RichMahogany	Rich Mahogany	红木	true	false
+159	Pearlwood	Pearlwood	珍珠木	true	false
+160	RainbowBrick	Rainbow Brick	彩虹砖	true	false
+161	IceBlock	Ice Block	冰雪块	true	false
+162	BreakableIce	Thin Ice	薄冰	true	false
+163	CorruptIce	Purple Ice Block	紫冰雪块	true	false
+164	HallowedIce	Pink Ice Block	粉冰雪块	true	false
+165	Stalactite	Stalactite or Stalagmite	钟乳石或石笋	false	true
+166	Tin	Tin Ore	锡矿	true	false
+167	Lead	Lead Ore	铅矿	true	false
+168	Tungsten	Tungsten Ore	钨矿	true	false
+169	Platinum	Platinum Ore	铂金矿	true	false
+170	PineTree	Pine Tree	松树	true	false
+171	ChristmasTree	Christmas Tree	圣诞树	false	true
+172	Sinks	Sink	水槽	false	true
+173	PlatinumCandelabra	Candelabra	烛台	false	true
+174	PlatinumCandle	Platinum Candle	铂金蜡烛	false	true
+175	TinBrick	Tin Brick	锡砖	true	false
+176	TungstenBrick	Tungsten Brick	钨砖	true	false
+177	PlatinumBrick	Platinum Brick	铂金砖	true	false
+178	ExposedGems	Exposed Gem	裸露宝石	false	true
+179	GreenMoss	Green Moss	绿苔藓	true	false
+180	BrownMoss	Brown Moss	棕苔藓	true	false
+181	RedMoss	Red Moss	红苔藓	true	false
+182	BlueMoss	Blue Moss	蓝苔藓	true	false
+183	PurpleMoss	Purple Moss	紫苔藓	true	false
+184	LongMoss	Long Moss	长苔藓	false	true
+185	SmallPiles	Small Pile	小型杂物堆	false	true
+186	LargePiles	Large Pile	大型杂物堆	false	true
+187	LargePiles2	Large Pile (Variant)	大型杂物堆（变体）	false	true
+188	CactusBlock	Cactus	仙人掌	true	false
+189	Cloud	Cloud	云块	true	false
+190	MushroomBlock	Glowing Mushroom	发光蘑菇	true	false
+191	LivingWood	Living Wood	生命木	true	false
+192	LeafBlock	Leaf Block	树叶块	true	false
+193	SlimeBlock	Slime Block	史莱姆块	true	false
+194	BoneBlock	Bone Block	骨块	true	false
+195	FleshBlock	Flesh Block	血肉块	true	false
+196	RainCloud	Rain Cloud	雨云	true	false
+197	FrozenSlimeBlock	Frozen Slime Block	冰冻史莱姆块	true	false
+198	Asphalt	Asphalt Block	沥青块	true	false
+199	CrimsonGrass	Crimson Grass	猩红草	true	false
+200	FleshIce	Red Ice Block	红冰雪块	true	false
+201	CrimsonPlants	Crimson Plants	猩红植物	false	true
+202	Sunplate	Sunplate Block	日盘块	true	false
+203	Crimstone	Crimstone Block	猩红石块	true	false
+204	Crimtane	Crimtane Ore	猩红矿	true	false
+205	CrimsonVines	Crimson Vines	猩红藤蔓	false	false
+206	IceBrick	Ice Brick	冰雪砖	true	false
+207	WaterFountain	Water Fountain	喷泉	false	true
+208	Shadewood	Shadewood	暗影木	true	false
+209	Cannon	Cannon	大炮	false	true
+210	LandMine	Land Mine	地雷	false	true
+211	Chlorophyte	Chlorophyte Ore	叶绿矿	true	false
+212	SnowballLauncher	Turret	炮塔	false	true
+213	Rope	Rope	绳	false	false
+214	Chain	Chain	链条	false	false
+215	Campfire	Campfire	篝火	false	true
+216	Firework	Rocket	火箭	false	true
+217	Blendomatic	Blend-O-Matic	搅拌机	false	true
+218	MeatGrinder	Meat Grinder	绞肉机	false	true
+219	Extractinator	Extractinator	提炼机	false	true
+220	Solidifier	Solidifier	固化机	false	true
+221	Palladium	Palladium Ore	钯金矿	true	false
+222	Orichalcum	Orichalcum Ore	山铜矿	true	false
+223	Titanium	Titanium Ore	钛金矿	true	false
+224	Slush	Slush Block	雪泥块	true	false
+225	Hive	Hive	蜂巢	true	false
+226	LihzahrdBrick	Lihzahrd Brick	丛林蜥蜴砖	true	false
+227	DyePlants	Dye Plant	染料植物	false	true
+228	DyeVat	Dye Vat	染缸	false	true
+229	HoneyBlock	Honey Block	蜂蜜块	true	false
+230	CrispyHoneyBlock	Crispy Honey Block	松脆蜂蜜块	true	false
+231	Larva	Larva	幼虫	false	true
+232	WoodenSpikes	Wooden Spike	木尖刺	true	false
+233	PlantDetritus	Plant Debris	植物残骸	false	true
+234	Crimsand	Crimsand Block	猩红沙块	true	false
+235	Teleporter	Teleporter	传送机	true	true
+236	LifeFruit	Life Fruit	生命果	false	true
+237	LihzahrdAltar	Lihzahrd Altar	丛林蜥蜴祭坛	false	true
+238	PlanteraBulb	Plantera's Bulb	世纪之花球茎	false	true
+239	MetalBars	Metal Bar	金属锭	true	true
+240	Painting3X3	Painting (3 x 3)	绘画（3×3）	false	true
+241	Painting4X3	Catacomb	地下墓穴	false	true
+242	Painting6X4	Painting (6 x 4)	绘画（6×4）	false	true
+243	ImbuingStation	Imbuing Station	灌注站	false	true
+244	BubbleMachine	Bubble Machine	泡泡机	false	true
+245	Painting2X3	Picture	图片	false	true
+246	Painting3X2	Picture	图片	false	true
+247	Autohammer	Autohammer	自动锤炼机	false	true
+248	PalladiumColumn	Palladium Column	钯金柱	true	false
+249	BubblegumBlock	Bubblegum Block	泡泡糖块	true	false
+250	Titanstone	Titanstone Block	钛石块	true	false
+251	PumpkinBlock	Pumpkin	南瓜	true	false
+252	HayBlock	Hay	干草	true	false
+253	SpookyWood	Spooky Wood	阴森木	true	false
+254	Pumpkins	Pumpkin	南瓜	false	true
+255	AmethystGemsparkOff	Amethyst Gemspark Block (Off)	紫晶晶莹宝石块（关闭）	true	false
+256	TopazGemsparkOff	Topaz Gemspark Block (Off)	黄玉晶莹宝石块（关闭）	true	false
+257	SapphireGemsparkOff	Sapphire Gemspark Block (Off)	蓝玉晶莹宝石块（关闭）	true	false
+258	EmeraldGemsparkOff	Emerald Gemspark Block (Off)	翡翠晶莹宝石块（关闭）	true	false
+259	RubyGemsparkOff	Ruby Gemspark Block (Off)	红玉晶莹宝石块（关闭）	true	false
+260	DiamondGemsparkOff	Diamond Gemspark Block (Off)	钻石晶莹宝石块（关闭）	true	false
+261	AmberGemsparkOff	Amber Gemspark Block (Off)	琥珀晶莹宝石块（关闭）	true	false
+262	AmethystGemspark	Amethyst Gemspark Block	紫晶晶莹宝石块	true	false
+263	TopazGemspark	Topaz Gemspark Block	黄玉晶莹宝石块	true	false
+264	SapphireGemspark	Sapphire Gemspark Block	蓝玉晶莹宝石块	true	false
+265	EmeraldGemspark	Emerald Gemspark Block	翡翠晶莹宝石块	true	false
+266	RubyGemspark	Ruby Gemspark Block	红玉晶莹宝石块	true	false
+267	DiamondGemspark	Diamond Gemspark Block	钻石晶莹宝石块	true	false
+268	AmberGemspark	Amber Gemspark Block	琥珀晶莹宝石块	true	false
+269	Womannequin	Womannequin	女性人体模型	false	true
+270	FireflyinaBottle	Firefly in a Bottle	萤火虫瓶	false	true
+271	LightningBuginaBottle	Lightning Bug in a Bottle	荧光虫瓶	false	true
+272	Cog	Cog	齿轮	true	false
+273	StoneSlab	Stone Slab	石板	true	false
+274	SandStoneSlab	Sandstone Slab	沙岩板	true	false
+275	BunnyCage	Bunny Cage	兔兔笼	false	true
+276	SquirrelCage	Squirrel Cage	松鼠笼	false	true
+277	MallardDuckCage	Mallard Duck Cage	野鸭笼	false	true
+278	DuckCage	Duck Cage	鸭笼	false	true
+279	BirdCage	Bird Cage	鸟笼	false	true
+280	BlueJay	Blue Jay Cage	冠蓝鸦笼	false	true
+281	CardinalCage	Cardinal Cage	红雀笼	false	true
+282	FishBowl	Fish Bowl	鱼缸	false	true
+283	HeavyWorkBench	Heavy Assembler	重型组装机	false	true
+284	CopperPlating	Copper Plating	铜护板	true	false
+285	SnailCage	Snail Cage	蜗牛笼	false	true
+286	GlowingSnailCage	Glowing Snail Cage	发光蜗牛笼	false	true
+287	AmmoBox	Ammo Box	弹药箱	false	true
+288	MonarchButterflyJar	Monarch Butterfly Jar	帝王蝶罐	false	true
+289	PurpleEmperorButterflyJar	Purple Emperor Butterfly Jar	紫蛱蝶罐	false	true
+290	RedAdmiralButterflyJar	Red Admiral Butterfly Jar	红蛱蝶罐	false	true
+291	UlyssesButterflyJar	Ulysses Butterfly Jar	翠凤蝶罐	false	true
+292	SulphurButterflyJar	Sulphur Butterfly Jar	黄粉蝶罐	false	true
+293	TreeNymphButterflyJar	Tree Nymph Butterfly Jar	帛斑蝶罐	false	true
+294	ZebraSwallowtailButterflyJar	Zebra Swallowtail Butterfly Jar	带凤蝶罐	false	true
+295	JuliaButterflyJar	Julia Butterfly Jar	珠袖蝶罐	false	true
+296	ScorpionCage	Scorpion Cage	蝎子笼	false	true
+297	BlackScorpionCage	Black Scorpion Cage	黑蝎子笼	false	true
+298	FrogCage	Frog Cage	蛙笼	false	true
+299	MouseCage	Mouse Cage	老鼠笼	false	true
+300	BoneWelder	Bone Welder	骨头焊机	false	true
+301	FleshCloningVat	Flesh Cloning Vat	血肉克隆台	false	true
+302	GlassKiln	Glass Kiln	玻璃窑	false	true
+303	LihzahrdFurnace	Lihzahrd Furnace	丛林蜥蜴熔炉	false	true
+304	LivingLoom	Living Loom	生命木织机	false	true
+305	SkyMill	Sky Mill	天磨	false	true
+306	IceMachine	Ice Machine	冰雪机	false	true
+307	SteampunkBoiler	Steampunk Boiler	蒸汽朋克锅炉	false	true
+308	HoneyDispenser	Honey Dispenser	蜂蜜分配机	false	true
+309	PenguinCage	Penguin Cage	企鹅笼	false	true
+310	WormCage	Worm Cage	蠕虫笼	false	true
+311	DynastyWood	Dynasty Wood	王朝木	true	false
+312	RedDynastyShingles	Red Dynasty Shingles	红王朝瓦	true	false
+313	BlueDynastyShingles	Blue Dynasty Shingles	蓝王朝瓦	true	false
+314	MinecartTrack	Minecart Track	矿车轨道	false	true
+315	Coralstone	Coralstone Block	珊瑚石块	true	false
+316	BlueJellyfishBowl	Blue Jellyfish Jar	蓝水母罐	false	true
+317	GreenJellyfishBowl	Green Jellyfish Jar	绿水母罐	false	true
+318	PinkJellyfishBowl	Pink Jellyfish Jar	粉水母罐	false	true
+319	ShipInABottle	Ship in a Bottle	船舶瓶	false	true
+320	SeaweedPlanter	Seaweed Planter	海草花盆	false	true
+321	BorealWood	Boreal Wood	针叶木	true	false
+322	PalmWood	Palm Wood	棕榈木	true	false
+323	PalmTree	Palm Tree	棕榈树	false	true
+324	BeachPiles	Beach Pile	海滩杂物堆	false	true
+325	TinPlating	Tin Plating	锡护板	true	false
+326	Waterfall	Waterfall Block	瀑布块	true	false
+327	Lavafall	Lavafall Block	熔岩瀑布块	true	false
+328	Confetti	Confetti Block	彩纸块	true	false
+329	ConfettiBlack	Midnight Confetti Block	午夜彩纸块	true	false
+330	CopperCoinPile	Copper Coin	铜币	false	false
+331	SilverCoinPile	Silver Coin	银币	false	false
+332	GoldCoinPile	Gold Coin	金币	false	false
+333	PlatinumCoinPile	Platinum Coin	铂金币	false	false
+334	WeaponsRack	Weapon Rack	武器架	false	true
+335	FireworksBox	Fireworks Box	烟花盒	false	true
+336	LivingFire	Living Fire Block	活火块	false	false
+337	AlphabetStatues	Letter Statue	字母雕像	false	true
+338	FireworkFountain	Firework Fountain	烟花喷泉	false	true
+339	GrasshopperCage	Grasshopper Cage	蚱蜢笼	false	true
+340	LivingCursedFire	Living Cursed Fire Block	诅咒活火块	false	false
+341	LivingDemonFire	Living Demon Fire Block	恶魔活火块	false	false
+342	LivingFrostFire	Living Frost Fire Block	寒霜活火块	false	false
+343	LivingIchor	Living Ichor Block	灵液活火块	false	false
+344	LivingUltrabrightFire	Living Ultrabright Fire Block	超亮活火块	false	false
+345	Honeyfall	Honeyfall Block	蜂蜜瀑布块	true	false
+346	ChlorophyteBrick	Chlorophyte Brick	叶绿砖	true	false
+347	CrimtaneBrick	Crimtane Brick	猩红矿砖	true	false
+348	ShroomitePlating	Shroomite Plating	蘑菇矿护板	true	false
+349	MushroomStatue	Statue	雕像	false	true
+350	MartianConduitPlating	Martian Conduit Plating	火星管道护板	true	false
+351	ChimneySmoke	Smoke Block	烟雾块	false	false
+352	CrimsonThorns	Crimson Thorns	猩红荆棘	false	false
+353	VineRope	Vine Rope	藤蔓绳	false	false
+354	BewitchingTable	Bewitching Table	施法桌	false	true
+355	AlchemyTable	Alchemy Table	炼药桌	false	true
+356	Sundial	Enchanted Sundial	附魔日晷	false	true
+357	MarbleBlock	Smooth Marble Block	光面大理石块	true	false
+358	GoldBirdCage	Gold Bird Cage	金鸟笼	false	true
+359	GoldBunnyCage	Gold Bunny Cage	金兔兔笼	false	true
+360	GoldButterflyCage	Gold Butterfly Jar	金蝴蝶罐	false	true
+361	GoldFrogCage	Gold Frog Cage	金蛙笼	false	true
+362	GoldGrasshopperCage	Gold Grasshopper Cage	金蚱蜢笼	false	true
+363	GoldMouseCage	Gold Mouse Cage	金老鼠笼	false	true
+364	GoldWormCage	Gold Worm Cage	金蠕虫笼	false	true
+365	SilkRope	Silk Rope	丝绸绳	false	false
+366	WebRope	Web Rope	蛛丝绳	false	false
+367	Marble	Marble Block	大理石块	true	false
+368	Granite	Granite Block	花岗岩块	true	false
+369	GraniteBlock	Smooth Granite Block	光面花岗岩块	true	false
+370	MeteoriteBrick	Meteorite Brick	陨石砖	true	false
+371	PinkSlimeBlock	Pink Slime Block	粉史莱姆块	true	false
+372	PeaceCandle	Peace Candle	和平蜡烛	false	true
+373	WaterDrip	Dripping Water	滴落的水	false	true
+374	LavaDrip	Dripping Lava	滴落熔岩	false	true
+375	HoneyDrip	Dripping Honey	滴落蜂蜜	false	true
+376	FishingCrate	Fishing Crate	钓鱼宝匣	false	true
+377	SharpeningStation	Sharpening Station	利器站	false	true
+378	TargetDummy	Target Dummy	训练假人	false	true
+379	Bubble	Bubble	泡泡	true	false
+380	PlanterBox	Planter Box	种植盆	true	true
+381	LavaMoss	Lava Moss	熔岩苔藓	true	false
+382	VineFlowers	Flowering Vines	开花藤蔓	false	false
+383	LivingMahogany	Living Mahogany	生命红木	true	false
+384	LivingMahoganyLeaves	Mahogany Leaves	红木树叶	true	false
+385	CrystalBlock	Crystal Block	水晶块	true	false
+386	TrapdoorOpen	Open Trap Door	开启的机关门	false	true
+387	TrapdoorClosed	Trap Door	机关门	true	true
+388	TallGateClosed	Tall Gate	高门	true	true
+389	TallGateOpen	Open Tall Gate	开启的高门	false	true
+390	LavaLamp	Lava Lamp	熔岩灯	false	true
+391	CageEnchantedNightcrawler	Enchanted Nightcrawler Cage	附魔夜行者笼	false	true
+392	CageBuggy	Buggy Cage	蚜虫笼	false	true
+393	CageGrubby	Grubby Cage	蛆虫笼	false	true
+394	CageSluggy	Sluggy Cage	鼻涕虫笼	false	true
+395	ItemFrame	Item Frame	物品框	false	true
+396	Sandstone	Sandstone Block	沙岩块	true	false
+397	HardenedSand	Hardened Sand Block	硬化沙块	true	false
+398	CorruptHardenedSand	Hardened Ebonsand Block	硬化黑檀沙块	true	false
+399	CrimsonHardenedSand	Hardened Crimsand Block	硬化猩红沙块	true	false
+400	CorruptSandstone	Ebonsandstone Block	黑檀沙岩块	true	false
+401	CrimsonSandstone	Crimsandstone Block	猩红沙岩块	true	false
+402	HallowHardenedSand	Hardened Pearlsand Block	硬化珍珠沙块	true	false
+403	HallowSandstone	Pearlsandstone Block	珍珠沙岩块	true	false
+404	DesertFossil	Desert Fossil	沙漠化石	true	false
+405	Fireplace	Fireplace	壁炉	false	true
+406	Chimney	Chimney	烟囱	false	true
+407	FossilOre	Fossil Ore	化石矿	true	false
+408	LunarOre	Luminite	夜明矿	true	false
+409	LunarBrick	Luminite Brick	夜明砖	true	false
+410	LunarMonolith	Lunar Monolith	天界天塔柱	false	true
+411	Detonator	Detonator	引爆器	false	true
+412	LunarCraftingStation	Ancient Manipulator	远古操纵机	false	true
+413	SquirrelOrangeCage	Red Squirrel Cage	红松鼠笼	false	true
+414	SquirrelGoldCage	Gold Squirrel Cage	金松鼠笼	false	true
+415	LunarBlockSolar	Solar Fragment Block	日耀碎片块	true	false
+416	LunarBlockVortex	Vortex Fragment Block	星旋碎片块	true	false
+417	LunarBlockNebula	Nebula Fragment Block	星云碎片块	true	false
+418	LunarBlockStardust	Stardust Fragment Block	星尘碎片块	true	false
+419	LogicGateLamp	Logic Gate Lamp	逻辑门灯	false	true
+420	LogicGate	Logic Gate	逻辑门	false	true
+421	ConveyorBeltLeft	Conveyor Belt (Clockwise)	传送带（顺时针）	true	false
+422	ConveyorBeltRight	Conveyor Belt (Counter Clockwise)	传送带（逆时针）	true	false
+423	LogicSensor	Logic Sensor	逻辑感应器	false	true
+424	WirePipe	Junction Box	分线盒	false	true
+425	AnnouncementBox	Announcement Box	广播盒	false	true
+426	TeamBlockRed	Red Team Block	红团队块	true	false
+427	TeamBlockRedPlatform	Red Team Platform	红团队平台	true	true
+428	WeightedPressurePlate	Weighted Pressure Plate	加重压力板	false	true
+429	WireBulb	Wire Bulb	彩线灯泡	false	true
+430	TeamBlockGreen	Green Team Block	绿团队块	true	false
+431	TeamBlockBlue	Blue Team Block	蓝团队块	true	false
+432	TeamBlockYellow	Yellow Team Block	黄团队块	true	false
+433	TeamBlockPink	Pink Team Block	粉团队块	true	false
+434	TeamBlockWhite	White Team Block	白团队块	true	false
+435	TeamBlockGreenPlatform	Green Team Platform	绿团队平台	true	true
+436	TeamBlockBluePlatform	Blue Team Platform	蓝团队平台	true	true
+437	TeamBlockYellowPlatform	Yellow Team Platform	黄团队平台	true	true
+438	TeamBlockPinkPlatform	Pink Team Platform	粉团队平台	true	true
+439	TeamBlockWhitePlatform	White Team Platform	白团队平台	true	true
+440	GemLocks	Gem Lock	宝石锁	false	true
+441	FakeContainers	Trapped Chest	机关宝箱	false	true
+442	ProjectilePressurePad	Teal Pressure Pad	青绿压力垫板	false	true
+443	GeyserTrap	Geyser	热喷泉	false	true
+444	BeeHive	Bee Hive	蜂巢	false	true
+445	PixelBox	Pixel Box	像素盒	false	true
+446	SillyBalloonPink	Silly Pink Balloon	呆萌粉气球	true	false
+447	SillyBalloonPurple	Silly Purple Balloon	呆萌紫气球	true	false
+448	SillyBalloonGreen	Silly Green Balloon	呆萌绿气球	true	false
+449	SillyStreamerBlue	Blue Streamer	蓝饰带	false	false
+450	SillyStreamerGreen	Green Streamer	绿饰带	false	false
+451	SillyStreamerPink	Pink Streamer	粉饰带	false	false
+452	SillyBalloonMachine	Silly Balloon Machine	呆萌气球机	false	true
+453	SillyBalloonTile	Silly Balloon	呆萌气球	false	true
+454	Pigronata	Pigronata	猪龙彩罐	false	true
+455	PartyMonolith	Party Center	派对中心	false	true
+456	PartyBundleOfBalloonTile	Silly Tied Bundle of Balloons	呆萌丝带派对气球束	false	true
+457	PartyPresent	Party Present	派对礼物	false	true
+458	SandFallBlock	Sandfall Block	落沙块	true	false
+459	SnowFallBlock	Snowfall Block	降雪块	true	false
+460	SnowCloud	Snow Cloud	雪云	true	false
+461	SandDrip	Sand Flow	沙流	false	true
+462	DjinnLamp	Desert Spirit Lamp	沙漠幽魂灯	false	true
+463	DefendersForge	Defender's Forge	护卫熔炉	false	true
+464	WarTable	War Table	战争桌	false	true
+465	WarTableBanner	War Table Banner	战争桌旗	false	true
+466	ElderCrystalStand	Eternia Crystal Stand	永恒水晶座	false	true
+467	Containers2	Chest	宝箱	false	true
+468	FakeContainers2	Trapped Chest	机关宝箱	false	true
+469	Tables2	Table	桌子	false	true
+470	DisplayDoll	Mannequin	人体模型	false	true
+471	WeaponsRack2	Weapon Rack	武器架	false	true
+472	IronBrick	Iron Brick	铁砖	true	false
+473	LeadBrick	Lead Brick	铅砖	true	false
+474	LesionBlock	Lesion Block	病变块	true	false
+475	HatRack	Hat Rack	帽架	false	true
+476	GolfHole	Golf Cup	高尔夫球洞	true	true
+477	GolfGrass	Golf Grass	高尔夫草地	true	false
+478	CrimstoneBrick	Crimstone Brick	猩红石砖	true	false
+479	SmoothSandstone	Smooth Sandstone	光面沙岩	true	false
+480	BloodMoonMonolith	Blood Moon Monolith	血月天塔柱	false	true
+481	CrackedBlueDungeonBrick	Cracked Blue Brick	破裂蓝砖	true	false
+482	CrackedGreenDungeonBrick	Cracked Green Brick	破裂绿砖	true	false
+483	CrackedPinkDungeonBrick	Cracked Pink Brick	破裂粉砖	true	false
+484	RollingCactus	Rolling Cactus	仙人球	true	true
+485	AntlionLarva	Antlion Eggs	蚁狮卵	false	true
+486	DrumSet	Drum Set	鼓组	false	true
+487	PicnicTable	Picnic Table	野餐桌	false	true
+488	FallenLog	Fallen Log	倒木	false	true
+489	PinWheel	Pin Wheel	风车	false	true
+490	WeatherVane	Weather Vane	风向标	false	true
+491	VoidVault	Void Vault	虚空保险库	false	true
+492	GolfGrassHallowed	Hallowed Golf Grass	神圣高尔夫草地	true	false
+493	GolfCupFlag	Golf Flag	高尔夫球旗	false	true
+494	GolfTee	Golf Tee	高尔夫球座	false	true
+495	ShellPile	Shell Pile	贝壳堆	true	false
+496	AntiPortalBlock	Anti-Portal Block	反传送门块	true	false
+497	Toilets	Toilet	马桶	false	true
+498	Spider	Spider Nest Block	蜘蛛窝块	true	false
+499	LesionStation	Decay Chamber	腐变室	false	true
+500	SolarBrick	Solar Brick	日耀砖	true	false
+501	VortexBrick	Vortex Brick	星旋砖	true	false
+502	NebulaBrick	Nebula Brick	星云砖	true	false
+503	StardustBrick	Stardust Brick	星尘砖	true	false
+504	MysticSnakeRope	Mystic Snake Rope	神秘蛇绳	false	false
+505	GoldGoldfishBowl	Gold Fish Bowl	金鱼缸	false	true
+506	CatBast	Bast Statue	巴斯特雕像	false	true
+507	GoldStarryGlassBlock	Gold Starry Block	金星块	true	false
+508	BlueStarryGlassBlock	Blue Starry Block	蓝星块	true	false
+509	VoidMonolith	Void Monolith	虚空天塔柱	false	true
+510	ArrowSign	Arrow Sign	箭头标牌	false	true
+511	PaintedArrowSign	Painted Arrow Sign	彩色箭头标牌	false	true
+512	GreenMossBrick	Green Moss Brick	绿苔藓砖	true	false
+513	BrownMossBrick	Brown Moss Brick	棕苔藓砖	true	false
+514	RedMossBrick	Red Moss Brick	红苔藓砖	true	false
+515	BlueMossBrick	Blue Moss Brick	蓝苔藓砖	true	false
+516	PurpleMossBrick	Purple Moss Brick	紫苔藓砖	true	false
+517	LavaMossBrick	Lava Moss Brick	熔岩苔藓砖	true	false
+518	LilyPad	Lily Pad	睡莲	false	true
+519	Cattail	Cattail	香蒲	false	true
+520	FoodPlatter	Plate	盘子	false	true
+521	BlackDragonflyJar	Black Dragonfly Jar	黑蜻蜓罐	false	true
+522	BlueDragonflyJar	Blue Dragonfly Jar	蓝蜻蜓罐	false	true
+523	GreenDragonflyJar	Green Dragonfly Jar	绿蜻蜓罐	false	true
+524	OrangeDragonflyJar	Orange Dragonfly Jar	橙蜻蜓罐	false	true
+525	RedDragonflyJar	Red Dragonfly Jar	红蜻蜓罐	false	true
+526	YellowDragonflyJar	Yellow Dragonfly Jar	黄蜻蜓罐	false	true
+527	GoldDragonflyJar	Gold Dragonfly Jar	金蜻蜓罐	false	true
+528	MushroomVines	Mushroom Vines	蘑菇藤蔓	false	false
+529	SeaOats	Sea Oats	海燕麦	false	true
+530	OasisPlants	Oasis Plants	绿洲植物	false	true
+531	BoulderStatue	Statue	雕像	false	true
+532	MaggotCage	Maggot Cage	蝇蛆笼	false	true
+533	RatCage	Rat Cage	大鼠笼	false	true
+534	KryptonMoss	Krypton Moss	氪苔藓	true	false
+535	KryptonMossBrick	Krypton Moss Brick	氪苔藓砖	true	false
+536	XenonMoss	Xenon Moss	氙苔藓	true	false
+537	XenonMossBrick	Xenon Moss Brick	氙苔藓砖	true	false
+538	LadybugCage	Ladybug Cage	瓢虫笼	false	true
+539	ArgonMoss	Argon Moss	氩苔藓	true	false
+540	ArgonMossBrick	Argon Moss Brick	氩苔藓砖	true	false
+541	EchoBlock	Echo Block	回声块	true	false
+542	OwlCage	Owl Cage	猫头鹰笼	false	true
+543	PupfishBowl	Pupfish Bowl	鳉鱼缸	false	true
+544	GoldLadybugCage	Gold Ladybug Cage	金瓢虫笼	false	true
+545	LawnFlamingo	Lawn Flamingo	草坪火烈鸟	false	true
+546	Grate	Grate	格栅	true	false
+547	PottedPlants1	Potted Plant	盆栽植物	false	true
+548	PottedPlants2	Potted Plant (Variant)	盆栽植物（变体）	false	true
+549	Seaweed	Seaweed	海草	false	true
+550	TurtleCage	Turtle Cage	龟笼	false	true
+551	TurtleJungleCage	Jungle Turtle Cage	丛林龟笼	false	true
+552	Sandcastles	Sandcastle	沙堡	false	true
+553	GrebeCage	Grebe Cage	䴙䴘笼	false	true
+554	SeagullCage	Seagull Cage	海鸥笼	false	true
+555	WaterStriderCage	Water Strider Cage	水黾笼	false	true
+556	GoldWaterStriderCage	Gold Water Strider Cage	金水黾笼	false	true
+557	GrateClosed	Closed Grate	关闭的格栅	true	false
+558	SeahorseCage	Seahorse Cage	海马笼	false	true
+559	GoldSeahorseCage	Gold Seahorse Cage	金海马笼	false	true
+560	GolfTrophies	Golf Trophy	高尔夫奖杯	false	true
+561	MarbleColumn	Marble Column	大理石柱	false	false
+562	BambooBlock	Bamboo	竹子	true	false
+563	LargeBambooBlock	Large Bamboo	大竹子	true	false
+564	PlasmaLamp	Plasma Lamp	等离子灯	false	true
+565	FogMachine	Fog Machine	造雾机	false	true
+566	AmberStoneBlock	Amber	琥珀	true	false
+567	GardenGnome	Garden Gnome	花园侏儒	false	true
+568	PinkFairyJar	Pink Fairy Jar	粉仙灵罐	false	true
+569	GreenFairyJar	Green Fairy Jar	绿仙灵罐	false	true
+570	BlueFairyJar	Blue Fairy Jar	蓝仙灵罐	false	true
+571	Bamboo	Bamboo	竹子	false	true
+572	SoulBottles	Soul in a Bottle	瓶中魂	false	true
+573	TatteredWoodSign	Tattered Wood Sign	破旧木标牌	false	true
+574	BorealBeam	Boreal Beam	针叶木梁	false	false
+575	RichMahoganyBeam	Rich Mahogany Beam	红木梁	false	false
+576	GraniteColumn	Granite Column	花岗岩柱	false	false
+577	SandstoneColumn	Sandstone Column	沙岩柱	false	false
+578	MushroomBeam	Mushroom Beam	蘑菇梁	false	false
+579	RockGolemHead	Rock Golem Head	岩石巨人头	false	true
+580	HellButterflyJar	Hell Butterfly Jar	地狱蝴蝶罐	false	true
+581	LavaflyinaBottle	Lavafly in a Bottle	熔岩萤火虫瓶	false	true
+582	MagmaSnailCage	Magma Snail Cage	岩浆蜗牛笼	false	true
+583	TreeTopaz	Tree	树	false	true
+584	TreeAmethyst	Tree	树	false	true
+585	TreeSapphire	Tree	树	false	true
+586	TreeEmerald	Tree	树	false	true
+587	TreeRuby	Tree	树	false	true
+588	TreeDiamond	Tree	树	false	true
+589	TreeAmber	Tree	树	false	true
+590	GemSaplings	Sapling	树苗	false	true
+591	PotsSuspended	Hanging Pot	吊罐	false	true
+592	BrazierSuspended	Hanging Brazier	吊挂火盆	false	true
+593	VolcanoSmall	Mini Volcano	小火山	false	true
+594	VolcanoLarge	Large Volcano	大火山	false	true
+595	VanityTreeSakuraSaplings	Sapling	树苗	false	true
+596	VanityTreeSakura	Tree	树	false	true
+597	TeleportationPylon	Pylon	晶塔	false	true
+598	LavafishBowl	Lava Serpent Bowl	熔岩蛇缸	false	true
+599	AmethystBunnyCage	Amethyst Bunny Cage	紫晶兔兔笼	false	true
+600	TopazBunnyCage	Topaz Bunny Cage	黄玉兔兔笼	false	true
+601	SapphireBunnyCage	Sapphire Bunny Cage	蓝玉兔兔笼	false	true
+602	EmeraldBunnyCage	Emerald Bunny Cage	翡翠兔兔笼	false	true
+603	RubyBunnyCage	Ruby Bunny Cage	红玉兔兔笼	false	true
+604	DiamondBunnyCage	Diamond Bunny Cage	钻石兔兔笼	false	true
+605	AmberBunnyCage	Amber Bunny Cage	琥珀兔兔笼	false	true
+606	AmethystSquirrelCage	Amethyst Squirrel Cage	紫晶松鼠笼	false	true
+607	TopazSquirrelCage	Topaz Squirrel Cage	黄玉松鼠笼	false	true
+608	SapphireSquirrelCage	Sapphire Squirrel Cage	蓝玉松鼠笼	false	true
+609	EmeraldSquirrelCage	Emerald Squirrel Cage	翡翠松鼠笼	false	true
+610	RubySquirrelCage	Ruby Squirrel Cage	红玉松鼠笼	false	true
+611	DiamondSquirrelCage	Diamond Squirrel Cage	钻石松鼠笼	false	true
+612	AmberSquirrelCage	Amber Squirrel Cage	琥珀松鼠笼	false	true
+613	PottedLavaPlants	Potted Lava Plant	熔岩盆栽	false	true
+614	PottedLavaPlantTendrils	Potted Ember Tendrils	盆栽余烬卷须	false	true
+615	VanityTreeWillowSaplings	Sapling	树苗	false	true
+616	VanityTreeYellowWillow	Tree	树	false	true
+617	MasterTrophyBase	Relic	圣物	false	true
+618	AccentSlab	Stone Accent Slab	石材板	true	false
+619	TruffleWormCage	Truffle Worm Cage	松露虫笼	false	true
+620	EmpressButterflyJar	Prismatic Lacewing Jar	七彩草蛉罐	false	true
+621	SliceOfCake	Slice of Cake	蛋糕块	false	true
+622	TeaKettle	Teapot	茶壶	false	true
+623	PottedCrystalPlants	Potted Crystal Plant	水晶盆栽	false	true
+624	AbigailsFlower	Abigail's Flower	阿比盖尔的花	false	true
+625	VioletMoss	Neon Moss	氖苔藓	true	false
+626	VioletMossBrick	Violet Moss Brick	紫罗兰苔藓砖	true	false
+627	RainbowMoss	Helium Moss	氦苔藓	true	false
+628	RainbowMossBrick	Rainbow Moss Brick	彩虹苔藓砖	true	false
+629	StinkbugCage	Stinkbug Cage	臭虫笼	false	true
+630	StinkbugHousingBlocker	Stinkbug Blocker	臭虫拦截器	false	true
+631	StinkbugHousingBlockerEcho	Ghostly Stinkbug Blocker	幽灵臭虫拦截器	false	true
+632	ScarletMacawCage	Scarlet Macaw Cage	绯红金刚鹦鹉笼	false	true
+633	AshGrass	Ash Grass	白蜡草	true	false
+634	TreeAsh	Tree	树	false	true
+635	AshWood	Ash Wood	灰烬木	true	false
+636	CorruptVines	Corrupt Vines	腐化藤蔓	false	false
+637	AshPlants	Ash Plants	白蜡植物	false	true
+638	AshVines	Ash Vines	白蜡藤蔓	false	false
+639	ManaCrystal	Mana Crystal	魔力水晶	false	true
+640	BlueMacawCage	Blue Macaw Cage	蓝金刚鹦鹉笼	false	true
+641	ReefBlock	Reef Block	珊瑚礁块	true	false
+642	ChlorophyteExtractinator	Chlorophyte Extractinator	叶绿提炼机	false	true
+643	ToucanCage	Toucan Cage	巨嘴鸟笼	false	true
+644	YellowCockatielCage	Yellow Cockatiel Cage	黄玄凤鹦鹉笼	false	true
+645	GrayCockatielCage	Gray Cockatiel Cage	灰玄凤鹦鹉笼	false	true
+646	ShadowCandle	Shadow Candle	暗影蜡烛	false	true
+647	LargePilesEcho	Echo Large Pile	回声大型杂物堆	false	true
+648	LargePiles2Echo	Echo Large Pile (Variant)	回声大型杂物堆（变体）	false	true
+649	SmallPiles2x1Echo	Echo Small Pile (2 x 1)	回声小型杂物堆（2×1）	false	true
+650	SmallPiles1x1Echo	Echo Small Pile (1 x 1)	回声小型杂物堆（1×1）	false	true
+651	PlantDetritus3x2Echo	Echo Plant Debris (3 x 2)	回声植物残骸（3×2）	false	true
+652	PlantDetritus2x2Echo	Echo Plant Debris (2 x 2)	回声植物残骸（2×2）	false	true
+653	PotsEcho	Pot	罐子	false	true
+654	TNTBarrel	TNT Barrel	TNT桶	false	true
+655	PlanteraThorns	Plantera Thorns	世纪之花荆棘	false	false
+656	GlowTulip	Glow Tulip	发光郁金香	false	true
+657	EchoMonolith	Echo Chamber	回声腔	false	true
+658	ShimmerMonolith	Aether Monolith	以太天塔柱	false	true
+659	ShimmerBlock	Aetherium Block	以太块	true	false
+660	ShimmerflyinaBottle	Faeling in a Bottle	飞灵瓶	false	true
+661	CorruptJungleGrass	Corrupt Jungle Grass	腐化丛林草	true	false
+662	CrimsonJungleGrass	Crimson Jungle Grass	猩红丛林草	true	false
+663	Moondial	Enchanted Moondial	附魔月晷	false	true
+664	BouncyBoulder	Bouncy Boulder	弹力巨石	true	true
+665	LifeCrystalBoulder	Life Crystal Boulder	生命水晶巨石	false	true
+666	PoopBlock	Poo	臭臭	true	false
+667	ShimmerBrick	Aetherium Brick	以太砖	true	false
+668	DirtiestBlock	The Dirtiest Block	最脏的块	true	false
+669	LunarRustBrick	Lunar Rust Brick	月锈砖	true	false
+670	DarkCelestialBrick	Dark Celestial Brick	暗黑天界砖	true	false
+671	AstraBrick	Astra Brick	星芒砖	true	false
+672	CosmicEmberBrick	Cosmic Ember Brick	宇宙余烬砖	true	false
+673	CryocoreBrick	Cryocore Brick	冷核砖	true	false
+674	MercuryBrick	Mercury Brick	水星砖	true	false
+675	StarRoyaleBrick	Star Royale Brick	星星皇家砖	true	false
+676	HeavenforgeBrick	Heavenforge Brick	天熔砖	true	false
+677	AncientBlueBrick	Ancient Blue Brick	远古蓝砖	true	false
+678	AncientGreenBrick	Ancient Green Brick	远古绿砖	true	false
+679	AncientPinkBrick	Ancient Pink Brick	远古粉砖	true	false
+680	AncientGoldBrick	Ancient Gold Brick	远古金砖	true	false
+681	AncientSilverBrick	Ancient Silver Brick	远古银砖	true	false
+682	AncientCopperBrick	Ancient Copper Brick	远古铜砖	true	false
+683	AncientObsidianBrick	Ancient Obsidian Brick	远古黑曜石砖	true	false
+684	AncientHellstoneBrick	Ancient Hellstone Brick	远古狱石砖	true	false
+685	AncientCobaltBrick	Ancient Cobalt Brick	远古钴砖	true	false
+686	AncientMythrilBrick	Ancient Mythril Brick	远古秘银砖	true	false
+687	LavaMossBlock	Lava Moss Brick	熔岩苔藓砖	true	false
+688	ArgonMossBlock	Argon Moss Brick	氩苔藓砖	true	false
+689	KryptonMossBlock	Krypton Moss Brick	氪苔藓砖	true	false
+690	XenonMossBlock	Xenon Moss Brick	氙苔藓砖	true	false
+691	VioletMossBlock	Neon Moss Brick	氖苔藓砖	true	false
+692	RainbowMossBlock	Helium Moss Brick	氦苔藓砖	true	false
+693	Stalactite1x1Echo	Mitey-Titey	笋生-石出	false	true
+694	Stalactite1x2Echo			false	true
+695	DemonAltarReplica			false	true
+696	ShadowOrbsReplica			false	true
+697	CobwebReplica	Decorative Cobweb	装饰蛛网	false	false
+698	DeadCellsDisplayJar	Item Flask	物品瓶	false	true
+699	DeadCellsPotionStation	Alchemy Flask	炼金瓶	false	true
+700	AbigailsFlowerReplica	Abigail's Flower	阿比盖尔的花	false	true
+701	GlowTulipReplica	Glow Tulip	发光郁金香	false	true
+702	LifeFruitReplica	Life Fruit	生命果	false	true
+703	JunglePlantsEcho			false	true
+704	FallenLogEcho	Fallen Log	倒木	false	true
+705	OasisPlantsEcho			false	true
+706	TerragrimShrineEcho			false	true
+707	BooksEcho	Book	书	false	true
+708	Shimmerfall	Shimmerfall Block	微光瀑布块	true	false
+709	ShimmerDrip	Magic Shimmer Dropper	魔法微光滴管	false	true
+710	PufferfishCage	Pufferfish Cage	河豚笼	false	true
+711	RainbowBoulder	Rainbow Boulder	彩虹巨石	true	true
+712	Poulder	Poo Boulder	便便巨石	true	true
+713	LavaBoulder	Lava Boulder	熔岩巨石	true	true
+714	SpiderBoulder	Spider Boulder	蜘蛛巨石	true	true
+715	Ghoulder	Ghoulder	奇石	true	true
+716	BoulderThatSpawnsPet	Boulder	巨石	true	true
+717	LavaCloud	Lava Cloud	熔岩云	true	false
+718	StarCloud	Star Cloud	星云	true	false
+719	RainbowCloud	Rainbow Cloud	彩虹云	true	false
+720	CRTMonolith	CRT Monolith	CRT巨石	false	true
+721	RetroMonolith	Retro Monolith	复古巨石	false	true
+722	FallenStarBlock	Fallen Star Block	坠落之星块	true	false
+723	KiteAnchor			false	true
+724	CritterAnchor			false	true
+725	NoirMonolith	Film Projector	电影放映机	false	true
+726	CannonBall	Cannonball	炮弹	true	true
+727	TeamBlockRedVariant	Dull Red Team Block	暗淡红队块	true	false
+728	TeamBlockGreenVariant	Dull Green Team Block	暗淡绿队块	true	false
+729	TeamBlockBlueVariant	Dull Blue Team Block	暗淡蓝队块	true	false
+730	TeamBlockYellowVariant	Dull Yellow Team Block	暗淡黄队块	true	false
+731	TeamBlockPinkVariant	Dull Pink Team Block	暗淡粉队块	true	false
+732	TeamBlockWhiteVariant	Dull White Team Block	暗淡白队块	true	false
+733	RadioThingMonolith	Radio Thing	收音机	false	true
+734	Feywood	Feywood	仙林	true	false
+735	HallowedBrick	Hallowed Brick	神圣砖	true	false
+736	EasterBlock	Easter Block	复活节物块	true	false
+737	GothicBrick	Gothic Brick	哥特砖	true	false
+738	FlinxFurBlock	Flinx Fur Block	小雪怪皮物块	true	false
+739	JellyfishBlock	Jellyfish Block	水母物块	true	false
+740	ToyBreakerBlock	Toybreaker Brick	玩具毁灭者砖	true	false
+741	PineWoodBlock	Pine Wood	松木	true	false
+742	HarpyBlock	Harpy Block	鹰身女妖块	true	false
+743	MoonplateBlock	Moonplate Block	月盘块	true	false
+744	LibrarianBlock	Librarian Block	图书管理员块	true	false
+745	SpikeBlock	Spike Block	尖刺块	true	false
+746	OfficeBlock	Office Block	办公块	true	false
+747	ForbiddenBlock	Forbidden Block	禁戒块	true	false
+748	WaterBlock	Aquarium Block	水族块	true	false
+749	BoulderBlock	Boulder Block	巨石块	true	false
+750	DamagingSpikeBlock	Sharp Spike Block	锋利尖刺块	true	false
+751	PalworldDigtoiseSleeping	Digtoise	碎岩龟	false	true
+752	PalworldChilletEgg	Huge Dragon Egg	巨型龙蛋	false	true
+753	GiantTiki	Giant Tiki	巨型提基	false	true
