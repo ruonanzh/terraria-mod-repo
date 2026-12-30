@@ -17,6 +17,18 @@ Use these rules for every reply in the Terraria mod workspace.
 6. When you show a picture to the player, put the picture directly in your chat reply. Use Markdown image syntax, for example `![Star](your_mods/my_mod/.preview/star.png)`. Use the actual path to the image, relative to the session’s working directory.
 7. Link the design page in the same message as its image when both exist. Use actual workspace-relative paths.
 
+## Deliver a world
+
+Share the finished Mod Page, the World Editor link and the working world file.
+Use the actual workspace-relative paths and translate the labels.
+If the editor is open, tell the player to refresh it.
+
+```markdown
+[Open in World Editor](your_mods/<project>/worlds/<world_id>/project.world.json)
+
+[World file](your_mods/<project>/worlds/<world_id>/working/world.wld)
+```
+
 ## Deliver finished art
 
 For tool-created art, link the finished PNG for the selected version once.
@@ -53,9 +65,12 @@ For a read-only comparison without a bound project, use the actual preview path 
 
 | Situation | What to say |
 |---|---|
-| `validate_mod` returns PASS | The mod has the expected files. The game still needs to load it. |
-| Installation returns PASS | The files are installed. Enable the pack or mod and check the change in the game. |
-| Uninstallation returns PASS | The game copy is gone. Restart the game. You can install it again from the workspace. |
+| A pack or code mod passes validation | The mod has the expected files. The game still needs to load it. |
+| A world passes validation | The file is readable. Report any gameplay checks separately. |
+| A world preset is installed | Explain how to create a new world from it in TerrariaModder. |
+| A world preset is removed | Existing player saves remain available. |
+| A pack or code mod is installed | The files are installed. Enable the pack or mod and check the change in the game. |
+| A pack or code mod is removed | The game copy is gone. Restart the game. You can install it again from the workspace. |
 | The loader is missing | Code mods use the pinned TerrariaModder fork in an isolated offline session. Vanilla packs work without it. |
 | A code mod loaded | Name the platform, runtime and mod version. State which effects you observed. |
 

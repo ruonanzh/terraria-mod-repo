@@ -7,6 +7,15 @@ description: 'Use before creating or revising a Terraria mod, after a path or ma
 
 **Goal**. Check the game path and the prerequisites for the requested task.
 
+## World projects
+
+Reading, editing and validating a project world work offline.
+For generation or texture previews, check the game paths in steps 1 to 3.
+World generation uses the Terraria server included with the game.
+These world tasks do not require a runtime check.
+
+For world preset installation on Mac, follow all setup steps with `target=modder`.
+
 ## 1. Required input
 
 Reuse a recorded path when available. If the location is unknown, try automatic discovery before asking the player for a directory.
@@ -14,9 +23,11 @@ Reuse a recorded path when available. If the location is unknown, try automatic 
 | Item | Default |
 |---|---|
 | Game directory | Run `try_set_game_dir` with no arguments. It scans the Steam libraries. |
-| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for Resource Packs, `modder` for code mods or `code` for inspection. |
+| Runtime | Run `check_runtime` after `check_game_paths` returns PASS. Choose `pack` for Resource Packs, `modder` for code mods or world preset installation, and `code` for inspection. |
 
 ## 2. Steps
+
+For world projects, use only the steps specified above.
 
 Run each step separately. Wait for its result before starting the next step. This also applies inside `codemode`. Never run discovery, path checks, and runtime checks in parallel. Wait for setup to pass before looking up game data or calling `create_mod_folder`.
 
@@ -29,13 +40,15 @@ Reuse successful checks only for the same workspace and target in the current se
 
 For inspection, use the .NET 10 runtime and bundled probe. A missing compiler does not block inspection.
 For pack tools and Mac mod builds, use a compatible .NET SDK 8 or later.
-Prepare the pinned fork only for a requested code mod.
+Prepare the pinned fork for a code mod or an approved world preset installation.
 On Apple Silicon, use `install_runtime` with `target=modder` to repair a missing player app. Report the app path.
 If old progress exists, offer to copy it. Use `copyLegacySaves=true` only with explicit approval and with the game closed.
 
 Keep the runtime separate from the original game. A missing Workshop directory does not establish subscription status or prevent local work.
 
 ## 3. Acceptance
+
+Apply only the checks required for this task.
 
 - The game directory and derived mod install directory are recorded.
 - `check_game_paths` returns PASS for the recorded paths.

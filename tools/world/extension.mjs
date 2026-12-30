@@ -47,6 +47,14 @@ async function apply(args) {
 try {
   const request = JSON.parse(process.argv[2]);
   if (request.action === "apply") await apply(request.args);
+  else if (request.action === "validate") {
+    const { file } = worldPaths(request.args, process.cwd());
+    const { validateWorld } = await import("./validate.mjs");
+    const result = await validateWorld(file);
+    // Keep large surveys out of chat and the editor transport.
+    const total = result.warnings.length;
+    process.stdout.write(JSON.stringify({...result,total,warnings:result.warnings.slice(0,30)}));
+  }
   else if (request.action === "view") {
     const { worldPreview } = await import("./view.ts");
     const { png, ...metadata } = await worldPreview(process.cwd(), request.args);

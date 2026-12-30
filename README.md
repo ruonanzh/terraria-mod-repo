@@ -1,7 +1,9 @@
 # Terraria for pi-desktop
 
-Build a vanilla Resource Pack or a TerrariaModder code mod for the installed Steam game.
+Build a world, a vanilla Resource Pack or a TerrariaModder code mod for the installed Steam game.
 See [examples](docs/INDEX.md). A pack uses Terraria directly.
+Use the [world tools](tools/world/README.md) to generate and edit maps.
+Installing a world preset requires a [compatible player app](docs/modder.md#world-presets) on Mac.
 Code mods currently target the offline Apple Silicon client with separate saves.
 Only run trusted code. A separate save directory does not restrict file access.
 

@@ -14,7 +14,8 @@
   },
   "artifacts": {
     "pack": "pack/pack.json",
-    "modder": "modder/manifest.json"
+    "modder": "modder/manifest.json",
+    "world": "worlds/<id>/project.world.json"
   },
   "additionalTools": [
     "inspect_game_api",

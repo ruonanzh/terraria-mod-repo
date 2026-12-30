@@ -10,7 +10,7 @@ const execute = promisify(execFile);
 
 export async function runWorldProcess(
   cwd: string,
-  request: { action: "view"; args: object } | { action: "apply"; args: string },
+  request: { action: "view"; args: object } | { action: "apply" | "validate"; args: string },
   signal?: AbortSignal,
 ) {
   signal?.throwIfAborted();

@@ -9,7 +9,7 @@ export default function register(pi: ExtensionAPI) {
       "Recheck prerequisites and report missing components. For code inspection, check the .NET runtime and bundled probe. Only target=modder downloads verified sources and Harmony and builds Core on macOS. This target also creates or repairs TerrariaModder.app. Set copyLegacySaves only when the player explicitly requests a copy of old progress into an empty player directory.",
     promptSnippet: "Check prerequisites or prepare TerrariaModder on macOS",
     promptGuidelines: [
-      "Use install_runtime with the same target for setup guidance. Only target=modder prepares the code mod environment.",
+      "Use install_runtime with the same target for setup guidance. Use target=modder to prepare TerrariaModder for code mods or world preset installation.",
     ],
     parameters: Type.Object({
       copyLegacySaves: Type.Optional(

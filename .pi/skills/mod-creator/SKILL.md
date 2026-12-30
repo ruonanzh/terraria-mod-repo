@@ -1,6 +1,6 @@
 ---
 name: mod-creator
-description: Investigate Terraria mechanics, plan or revise a Resource Pack or a TerrariaModder code mod.
+description: Investigate Terraria mechanics, plan or revise a world, a Resource Pack or a TerrariaModder code mod.
 ---
 
 # Make a Terraria mod
@@ -13,8 +13,13 @@ Use [how to speak](../how-to-speak/SKILL.md) for every player reply.
 Use the [documentation index](../../../docs/INDEX.md) and the closest example.
 For a question, answer from evidence without creating a project.
 
+- To generate a world or compare seeds, follow [world generation](../world-generation/SKILL.md).
+- To inspect or modify a selected world, follow [world editing](../world-edit/SKILL.md).
 - To replace an existing texture or label, use a Resource Pack. See [art](../2d-art/SKILL.md) or [localization](../localization/SKILL.md).
 - For new behavior, live UI, items or recipes, use [TerrariaModder](../terraria-modder/SKILL.md).
+
+For a clear world request, skip unrelated mechanics and source searches.
+A project can contain several worlds. Check each requested world separately from a companion Resource Pack.
 
 For open questions about game behavior, APIs or patch targets, follow [Game Inspector](../game-inspector/SKILL.md).
 Use `source=vanilla` for Terraria and `source=modder` for the pinned fork.
@@ -31,7 +36,8 @@ Explain the launch method and any effect on saves. Explain backup and recovery l
 Before confirmation, you can create the proposal page and save copies of the player's original images.
 Show existing images or player attachments. Describe new artwork in text.
 Show the proposal and wait for confirmation. Revise the same page if the player requests changes.
-Do not draw, recolor, generate assets or write implementation files before confirmation.
+Do not draw, recolor, generate worlds, edit terrain or write implementation files before confirmation.
+Generating the approved world is part of production. Game tests require separate approval.
 Ask about the design alone. Paid generation requires separate approval.
 
 ## Make the approved change
@@ -41,7 +47,7 @@ Use `pack.json` and put changed resources under `pack/Content/`.
 For a code mod, work under `modder/`. Keep save IDs stable.
 For persistent changes, trace both the save and load paths.
 Reuse existing artwork by default. For item textures, follow [item art](../2d-item/SKILL.md).
-Keep game assets out of distributed examples. Keep working files in `.preview/`.
+Keep game assets out of distributed examples. Keep scripts and previews in `.preview/`. Edit the selected world in `working/`.
 For shared data, copy the part you change if other owners must keep their values.
 Check the final texture binding in the pack or C# source.
 Skip the maintainer directory `scripts/` during mod sessions.
@@ -51,7 +57,7 @@ For a bug in the approved design, fix the cause in the bound project without a n
 ## Validate and deliver
 
 Review the request and run `validate_mod`. Fix reported errors and validate the revised project.
-A skipped build is incomplete.
+For a world, supply its manifest. For a code mod, a skipped build is incomplete.
 
 Only write or run a game test if the player explicitly requests or approves that kind of test.
 Otherwise, continue to delivery without asking for test approval.

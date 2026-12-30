@@ -1,3 +1,4 @@
+import { needsWorld, worldTool } from "../lib/world-tools.ts";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { project, validate } from "../lib/mod-artifacts.ts";
@@ -6,13 +7,19 @@ export default function register(pi: ExtensionAPI) {
     name: "validate_mod",
     label: "validate mod",
     description:
-      "Validate the bound project. Check a resource pack or compile a TerrariaModder project in isolation. Record artifact hashes under obj without running the mod.",
+      "Validate a Resource Pack, compile a TerrariaModder project in isolation or check one world offline. Supply world to check the working .wld file and furniture records. This tool does not start the game.",
     promptSnippet:
-      "Check a vanilla pack or build a TerrariaModder mod in isolation",
+      "Validate a Resource Pack, a TerrariaModder mod or a selected world",
     promptGuidelines: [
-      "Run validate_mod on the mod directory before install_mod.",
+      "Run validate_mod after completing the requested changes and before installation. Supply world to check a selected world.",
     ],
     parameters: Type.Object({
+      world: Type.Optional(
+        Type.String({
+          description:
+            "Optional. Path to the selected project.world.json. Relative paths start at the workspace root.",
+        }),
+      ),
       modDir: Type.String({
         description:
           "Player mod directory under your_mods/. Relative paths start at the workspace root.",
@@ -20,6 +27,10 @@ export default function register(pi: ExtensionAPI) {
     }),
     async execute(_id, p, signal, _update, ctx) {
       const mod = project(ctx.cwd, p.modDir);
+      if (p.world !== undefined)
+        return worldTool(ctx, mod, p.world, "validate", signal);
+      const missing = needsWorld(mod);
+      if (missing) return missing;
       const result = await validate(mod, signal);
       return {
         content: [{ type: "text" as const, text: result.text }],

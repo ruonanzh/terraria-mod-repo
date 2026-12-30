@@ -29,6 +29,19 @@ selection is in `.mintlab/enabled-mods.client.json`. Back up the entire player
 directory with the game closed. If the game moves or changes, locate it again
 and run `install_runtime` with target `modder` to repair the app.
 
+## World presets
+
+World generation, editing and validation work without Core.
+The player app needs the **World Presets** menu for template installation.
+The current download pin predates that menu. A local build with the menu is required until the pin is updated.
+
+The template library is `TerrariaModder/WorldPacks/<project>/<world-id>.wld` under the TerrariaModder user directory.
+Open **Single Player**, select a character, open **World Presets** and choose **Create World**.
+Confirm a name to create a new save in `player/Worlds/`. This does not require an F6 selection.
+Updating or removing a template preserves existing player worlds. The Steam client uses a separate save directory.
+
+## Isolated tests
+
 For an approved client test, `run_mod` assembles a fresh copy under
 `~/.gamer-agent-pi/terraria-modder/runs/<runId>/`.
 The selected projects determine the full enabled list. An empty selection starts Core alone.

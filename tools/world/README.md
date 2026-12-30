@@ -91,3 +91,12 @@ Use the [placement data](../../docs/game-data/INDEX.md) for styles, frames and r
 The world stores the records in `world.wld.chests.chests`, `world.wld.signs.signs` and `world.wld.tileEntities.entities`.
 Use the top-left tile of the object for its record position.
 For a standard chest, use 40 slots and fill empty slots with `null`.
+
+## Check and install a preset
+
+Use [world editing](../../.pi/skills/world-edit/SKILL.md#check-and-deliver) to check the selected working file.
+Validation reads the file offline. A missing record for a known container or tile entity can affect its use.
+Warnings do not prevent installation.
+
+For an approved installation, follow [world presets](../../.pi/skills/mod-installer/SKILL.md#world-presets).
+The player creates a new save from the installed template in TerrariaModder.

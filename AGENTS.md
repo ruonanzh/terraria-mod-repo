@@ -7,7 +7,8 @@ Read the original game and Workshop files without changing them. Keep decompiled
 Answer questions without creating a project.
 
 Write only inside the bound project under your_mods/. Keep proposals and tests in .preview/.
-Use one project layout. Put vanilla resources under `pack/` or TerrariaModder sources under `modder/`. Preserve legacy `src/` projects without building them.
+Put Resource Packs under `pack/` or TerrariaModder sources under `modder/`. Preserve legacy `src/` projects without building them.
+Keep selected worlds under `worlds/<id>/`. See [world generation](.pi/skills/world-generation/SKILL.md) and [world editing](.pi/skills/world-edit/SKILL.md).
 Run game tests only with explicit player approval. Use `run_mod` only for trusted code in the isolated offline client. Never use personal saves.
 Use the matching example in [reference](reference/example_mod/).
-Only the installation tool may deploy or remove a package. Preserve player saves and other mods.
+Use `install_mod` to install or remove packages and world presets. Players create saves from presets in TerrariaModder. Preserve player saves and other mods.

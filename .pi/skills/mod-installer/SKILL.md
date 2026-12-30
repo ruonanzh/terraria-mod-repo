@@ -1,11 +1,40 @@
 ---
 name: mod-installer
-description: 'Use when the player wants to install, try, or uninstall a workspace mod. Covers game files, restart, and gameplay checks.'
+description: 'Use when the player wants to install, update or remove a world preset, Resource Pack or code mod. Covers game files, restart, and gameplay checks.'
 ---
 
 # Install a mod into the game
 
 **Goal**. Install or uninstall the game copy requested by the player.
+
+## World presets
+
+Use the selected manifest. If the request is ambiguous, ask which world the player means.
+Only install, update or remove a preset when the player requests it.
+Close TerrariaModder before changes. For installation, follow [workspace setup](../setup-workspace/SKILL.md#world-projects).
+
+Example: install or update a validated world preset.
+
+`install_mod`
+
+```json
+{"modDir":"your_mods/<project>","world":"your_mods/<project>/worlds/<world_id>/project.world.json","action":"install"}
+```
+
+Tell the player to open TerrariaModder, choose Single Player and select a character.
+On the world selection screen, open World Presets, choose Create World and confirm the name.
+World presets need no F6 selection. TerrariaModder uses separate saves.
+
+Example: remove a preset.
+
+`install_mod`
+
+```json
+{"modDir":"your_mods/<project>","world":"your_mods/<project>/worlds/<world_id>/project.world.json","action":"uninstall"}
+```
+
+Each creation makes a new world. Updating or removing the preset leaves existing saves unchanged.
+The remaining sections cover Resource Packs and code mods.
 
 ## 1. Install
 
@@ -23,7 +52,7 @@ If the tool reports changed or unrecorded files, tell the player which copy need
 
 ## 3. Restart
 
-For vanilla, tell the player how to enable the pack in Workshop under Resource Packs. Explain the language and pack order.
+For a Resource Pack, tell the player how to enable the pack in Workshop under Resource Packs. Explain the language and pack order.
 For trusted code, close Terraria before installation. Tell the player to open `~/Applications/TerrariaModder.app` and press F6.
 New mods start disabled. The player selects mods, saves the selection and restarts the app.
 Updates keep the selection for the same ID. Removal clears that ID.
@@ -33,7 +62,7 @@ Use `run_mod` with the installed source only for an approved client test. Leave 
 
 For code mods, read the current launch log if available. Verify the manifest ID, version and Loaded state. A mod count alone cannot identify the installed project.
 
-For vanilla, ask the player to check the enabled pack and the affected menu or asset. Distinguish copying files, enabling the package and observing the change.
+For a Resource Pack, ask the player to check the enabled pack and the affected menu or asset. Distinguish copying files, enabling the package and observing the change.
 
 ## 5. Check capability behavior
 

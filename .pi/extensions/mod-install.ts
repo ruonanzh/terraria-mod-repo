@@ -1,3 +1,4 @@
+import { needsWorld, worldTool } from "../lib/world-tools.ts";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { project, toolFailure } from "../lib/mod-artifacts.ts";
@@ -20,15 +21,22 @@ export default function register(pi: ExtensionAPI) {
     name: "install_mod",
     label: "install mod",
     description:
-      "Use action=install to install the validated artifact. Use action=uninstall to remove the installed copy only if it matches the installation receipt. This tool does not enable mods.",
+      "Install, update or remove a Resource Pack, a TerrariaModder mod or a world preset. Supply world for one preset. Players create saves in TerrariaModder. Existing saves stay unchanged.",
     promptSnippet:
-      "Install a validated project or remove its recorded game copy",
+      "Install, update or remove a package or a world preset",
     promptGuidelines: [
       "Use install_mod with action=install only when the player explicitly requests installation or an update to the game copy. First ensure validate_mod passed for this version.",
       "Design approval alone does not authorize install_mod. Keep the validated project in the workspace unless the player requested installation.",
       "Use install_mod with action=uninstall when the player requests removal.",
+      "Use install_mod with world for a world preset. Tell the player how to create a world from it.",
     ],
     parameters: Type.Object({
+      world: Type.Optional(
+        Type.String({
+          description:
+            "Optional. Path to the selected project.world.json. Relative paths start at the workspace root.",
+        }),
+      ),
       modDir: Type.String({
         description:
           "Player mod directory under your_mods/. Relative paths start at the workspace root.",
@@ -42,6 +50,10 @@ export default function register(pi: ExtensionAPI) {
       const action = p.action ?? "install";
       if (action !== "install" && action !== "uninstall")
         throw new Error("INVALID_ACTION: Choose install or uninstall.");
+      if (p.world !== undefined)
+        return worldTool(ctx, mod, p.world, action, signal);
+      const missing = needsWorld(mod);
+      if (missing) return missing;
       try {
         const result = await install(mod, action);
         return {

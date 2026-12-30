@@ -9,7 +9,7 @@ export default function register(pi: ExtensionAPI) {
       "Check Resource Pack tools, TerrariaModder on macOS or C# inspection. Code inspection uses a .NET 10 runtime and the bundled probe. Use validate_mod to check the build.",
     promptSnippet: "Check prerequisites after recording the game directory",
     promptGuidelines: [
-      "Use check_runtime with target pack for vanilla, modder for macOS gameplay builds or code for inspection. Check again after setup.",
+      "Use check_runtime with target pack for vanilla, modder for macOS code mods or world preset installation or code for inspection. Check again after setup.",
     ],
     parameters: Type.Object({
       target: Type.Optional(

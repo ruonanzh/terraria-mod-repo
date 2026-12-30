@@ -66,6 +66,8 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "mod-page",
     "setup-workspace",
     "terraria-modder",
+    "world-edit",
+    "world-generation",
   ]);
   for (const name of skills)
     assert.ok(
@@ -175,4 +177,30 @@ test("asset replies distinguish evidence, source paths and preview targets", () 
 test("Game Helper cannot launch a mod through additionalTools", () => {
   const { additionalTools } = JSON.parse(readFileSync("mod-repo.json", "utf8"));
   assert.ok(!additionalTools.includes("run_mod"));
+});
+
+test("world guidance connects the editor, validation, preset installation and player-created saves", () => {
+  const generation = skill("world-generation"), edit = skill("world-edit");
+  for (const name of ["world-generation", "world-edit"]) {
+    assert.ok(skill("mod-creator").includes("../"+name+"/SKILL.md"));
+    assert.ok(!skill(name).includes(".twld"));
+  }
+  assert.match(generation, /generate\.ts[\s\S]*--select/);
+  assert.match(edit,/working|world\.wld/);
+  assert.match(edit,/await save\(world\)/);
+  assert.match(skill("mod-installer"), /World Presets[\s\S]*Create World/);
+  assert.match(skill("how-to-speak"), /World Editor.*\n[\s\S]*working\/world\.wld/);
+  for(const doc of [generation, edit, skill("mod-installer")]){
+    for(const block of doc.matchAll(/\x60(\w+)\x60\s*\x60{3}json\n([\s\S]*?)\x60{3}/g)){
+      const params=JSON.parse(block[2]);
+      assert.ok(["install_mod","validate_mod","view_world"].includes(block[1]));
+      assert.match(params.world,/\/worlds\/.+\/project\.world\.json$/);
+    }
+  }
+});
+
+test("the catalog distinguishes worlds from packages and keeps deployment out of Game Helper", () => {
+  const repo = JSON.parse(readFileSync("mod-repo.json","utf8"));
+  assert.equal(repo.artifacts.world,"worlds/<id>/project.world.json");
+  assert(!repo.additionalTools.includes("install_mod"));
 });

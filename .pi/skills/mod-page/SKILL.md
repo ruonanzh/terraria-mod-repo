@@ -17,7 +17,7 @@ Do not mix these states on one page. Label a proposal as not implemented. Label 
 
 ## When to use a page
 
-Create a proposal page for each new pack or gameplay change. Use it for a comparison or an explanation longer than a short paragraph.
+Create a proposal page for each new world design, pack or gameplay change. Use it for a comparison or an explanation longer than a short paragraph.
 
 Do not use a page for a one-sentence answer. Do not use it as proof of compilation, installation, loading, or gameplay.
 
@@ -57,7 +57,13 @@ Collect replacement images through chat.
 
 Wait for the player to confirm the proposed design before implementation.
 
+For a world preset, explain that TerrariaModder uses separate saves.
+When comparing generated candidates, show the actual maps and relevant measurements.
+Use candidate IDs as radio button values. Show each seed.
+
 ## Finished mod summary
+
+For a finished world or building, include a map or texture preview from `view_world` as an image data URL.
 
 Embed each final preview as an image data URL for new or changed art. Use the animation when available.
 Match the images to the textures the mod uses. Open the page offline and check each image.
