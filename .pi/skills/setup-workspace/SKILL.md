@@ -27,7 +27,8 @@ Reuse a recorded path when available. If the location is unknown, try automatic 
 | Game directory | Run `try_set_game_dir` with no arguments. It scans the Steam libraries. |
 | Runtime | Use `pack` for texture tools, `modder` for code mods or installation into TerrariaModder, and `code` for inspection. |
 
-A text-only Resource Pack does not require a runtime check.
+A Resource Pack with only text or music does not require a separate runtime check.
+`find_game_text` checks the bundled reader when needed.
 
 ## 2. Steps
 

@@ -557,3 +557,25 @@ test("invalid language JSON blocks validation and a correction can be installed"
     '{"UI":{"Play":"Mint"}}',
   );
 });
+
+test("a pack combines text and music, unchecked formats stay installable and empty tracks block a stale install", async (t) => {
+  const { mod, save, packRoot } = setup(t);
+  const music = join(mod, "pack/Content/Music");
+  mkdirSync(music);
+  const clip = join(music, "Music_6.ogg");
+  writeFileSync(clip, "");
+  const empty = await validate(mod);
+  assert(!empty.ok);
+  assert.match(empty.text, /Music_6\.ogg.*empty/);
+  assert.equal(empty.text.match(/NEXT:/g)?.length, 1);
+  await assert.rejects(install(mod, { save }));
+  rmSync(clip);
+  writeFileSync(join(music, "Music_6.flac"), "unknown encoding");
+  writeFileSync(join(mod, "pack/Content/Localization/de-DE.csv"), "Key,Translation\nUI.Play,Spielen");
+  const result = await validate(mod);
+  assert(result.ok, result.text);
+  assert.match(result.text, /NOTE: CSV/);
+  assert.match(result.text, /NOTE: .*Music_6.flac/);
+  assert((await install(mod, { save })).ok);
+  assert.equal(readFileSync(join(packRoot, "my_pack/Content/Music/Music_6.flac"), "utf8"), "unknown encoding");
+});

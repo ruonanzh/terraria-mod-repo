@@ -15,7 +15,8 @@ For a question, answer from evidence without creating a project.
 
 - To generate a world or compare seeds, follow [world generation](../world-generation/SKILL.md).
 - To inspect or modify a selected world, follow [world editing](../world-edit/SKILL.md).
-- To replace an existing texture, label or music track, use a Resource Pack. See [art](../2d-art/SKILL.md) or [localization](../localization/SKILL.md).
+- Use a Resource Pack to replace [textures](../2d-art/SKILL.md), [text](../localization/SKILL.md) or [music](../music/SKILL.md).
+  You can combine these changes in one pack.
 - For new behavior, live UI, items or recipes, use [TerrariaModder](../terraria-modder/SKILL.md).
 
 For a clear world request, skip unrelated mechanics and source searches.
@@ -34,7 +35,7 @@ Select one source per query. Use `source=vanilla` for Terraria or `source=modder
 These tools do not accept the `dll` parameter.
 For Core, `inspect_game_code` supports `status` and `search`. Use `inspect_game_api` to decompile a method.
 Check only what affects the design. Identify what should stay unchanged.
-For a replacement, check the original key, case and dimensions. A preview can be enlarged.
+For a texture replacement, check the original key, case and dimensions. A preview can be enlarged.
 
 For player images, follow [Use player images](../2d-art/SKILL.md#use-player-images).
 

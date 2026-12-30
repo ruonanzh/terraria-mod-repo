@@ -41,6 +41,10 @@ Use the returned paths. Translate the labels and skip files that do not exist.
 [Mod Page](<summary_path>)
 ```
 
+## Deliver music
+
+Link each distinct recording in the pack once. Use a workspace-relative link as in the [music example](../music/SKILL.md#check-and-deliver).
+
 ## PNG previews
 
 Use a short image name in the player's language as the clickable text. Use `[Image name](target)`.

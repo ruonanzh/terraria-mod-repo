@@ -10,6 +10,7 @@ Use the tables to find names and related textures. Use `find_game_asset` to chec
 | [npcs.tsv](npcs.tsv) | NPC types, boss flags and frame counts |
 | [projectiles.tsv](projectiles.tsv) | Projectile names, AI styles and frame counts |
 | [buffs.tsv](buffs.tsv) | Buff IDs and names |
+| [music.tsv](music.tsv) | Track IDs, internal names and Music Box names where available |
 | [tiles.tsv](tiles.tsv) | Tile IDs, names, solid flags and frame importance |
 | [tile-objects.json](tile-objects.json) | Placement styles, directions, frames, anchors and extra world records |
 | [walls.tsv](walls.tsv) | Wall IDs, names and housing flags |

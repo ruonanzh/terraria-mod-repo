@@ -49,6 +49,12 @@ IEnumerable<(int id, string key)> Entries(string type, int first = 1)
         yield return (id, search.GetName(id));
 }
 
+// MusicID has constants but no Search dictionary. Omit None and Count.
+var music = T("ID.MusicID").GetFields(BindingFlags.Public | BindingFlags.Static)
+    .Where(f => f.IsLiteral && f.FieldType == typeof(int) && f.Name is not ("Count" or "None"))
+    .Select(f => new { id = (int)f.GetRawConstantValue(), key = f.Name })
+    .OrderBy(row => row.id).ToArray();
+
 var itemSamples = Get("ID.ContentSamples", "ItemsByType");
 var deprecated = Get("ID.ItemID+Sets", "Deprecated");
 var food = Get("ID.ItemID+Sets", "IsFood");
@@ -112,7 +118,7 @@ object Names(string culture)
 }
 
 var data = new {
-    game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, tileObjects,
+    game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, music, tileObjects,
     en = Names("en-US"), zh = Names("zh-Hans")
 };
 File.WriteAllBytes(args[1], JsonSerializer.SerializeToUtf8Bytes(data));

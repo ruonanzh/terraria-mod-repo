@@ -32,6 +32,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "check_game_paths",
     "check_runtime",
     "find_game_asset",
+    "find_game_text",
     "generate_2d_asset",
     "inspect_game_api",
     "inspect_game_code",
@@ -64,6 +65,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "mod-creator",
     "mod-installer",
     "mod-page",
+    "music",
     "setup-workspace",
     "terraria-modder",
     "world-edit",
@@ -98,7 +100,7 @@ test("setup distinguishes local work, game paths and target-specific tools", () 
   assert.match(text, /local PNG.*offline/i);
   assert.match(text, /no matches.*(does not require|skip)/i);
   for (const target of ["pack", "modder", "code"]) assert.ok(text.includes("`" + target + "`"));
-  assert.match(text, /text-only Resource Pack.*does not require a runtime check/i);
+  assert.match(text, /text or music.*does not require.*runtime check/i);
   assert.match(text, /Pi Desktop/);
   assert.doesNotMatch(text, /(?:install|use) (?:a compatible |the )?\.NET SDK/i);
 });
@@ -198,6 +200,7 @@ test("asset replies distinguish evidence, source paths and preview targets", () 
 
 test("Game Helper cannot launch a mod through additionalTools", () => {
   const { additionalTools } = JSON.parse(readFileSync("mod-repo.json", "utf8"));
+  assert.ok(additionalTools.includes("find_game_text"));
   assert.ok(!additionalTools.includes("run_mod"));
 });
 

@@ -76,6 +76,8 @@ class Reader
     static void Main(string[] args)
     {
         Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
+        if (args.Length > 0 && args[0] == "--music") { Music.Check(args); return; }
+        if (args.Length > 1 && args[0] == "--text") { GameText.Read(args[1], args[2..]); return; }
         if (args.Length > 0) { Catalog(args[0]); return; }
         while (Console.ReadLine() is string path)
         {

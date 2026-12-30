@@ -139,7 +139,9 @@ function write(record: string, data: unknown) {
 export async function validate(path: string, signal?: AbortSignal) {
   const { mod, cwd, record } = state(path);
   const id = randomUUID(),
-    warnings: string[] = [];
+    warnings: string[] = [],
+    summary: string[] = [],
+    notes: string[] = [];
   mkdirSync(dirname(record), { recursive: true });
   write(record, { id, ok: false });
   const paths = readPaths(cwd);
@@ -169,10 +171,26 @@ export async function validate(path: string, signal?: AbortSignal) {
         throw Error("pack.json: check Name and Version.major/minor");
       if (!list.some((f) => f.startsWith("Content/")))
         throw Error("Empty Content directory");
-      for (const f of list.filter((f) =>
-        /^Content\/Localization\/.*\.json$/i.test(f),
-      ))
-        json(join(root, f));
+      const labels = list
+        .filter((f) => /^Content\/Localization\/.*\.json$/i.test(f))
+        .map((path) => ({ path, data: json(join(root, path)) }));
+      if (labels.length) {
+        const { checkPackText } = await import("./game-text.ts");
+        const result = await checkPackText(cwd, labels, signal);
+        summary.push(...result.summary);
+        warnings.push(...result.warnings);
+        notes.push(...result.notes);
+      }
+      if (list.some((f) => /^Content\/Localization\/.*\.csv$/i.test(f)))
+        notes.push("CSV text replacements were not checked.");
+      const tracks = list.filter((f) => /^Content\/Music\//i.test(f));
+      if (tracks.length) {
+        const { checkPackMusic } = await import("./music.ts");
+        const result = await checkPackMusic(cwd, root, tracks, signal);
+        summary.push(...result.summary);
+        warnings.push(...result.warnings);
+        notes.push(...result.notes);
+      }
     }
     const pngs = list.filter((f) => /\.png$/i.test(f));
     const dims =
@@ -255,16 +273,21 @@ export async function validate(path: string, signal?: AbortSignal) {
       text:
         "PASS: " +
         JSON.stringify({ kind, name, artifact, artifactHash, version, log }) +
-        warnings.map((w) => "\nWARN: " + w).join(""),
+        summary.map((s) => "\n" + s).join("") +
+        warnings.map((w) => "\nWARN: " + w).join("") +
+        notes.map((n) => "\nNOTE: " + n).join(""),
       errors: [],
       warnings,
+      notes,
     };
   } catch (e) {
     signal?.throwIfAborted();
     if (e instanceof ToolchainError)
       return { ok: false, text: e.message, warnings, errors: [e.message] };
     toolFailure(e);
-    const message = String(e).slice(-5000);
+    const message = (e instanceof Error && e.message.startsWith("Content/")
+      ? e.message
+      : String(e)).slice(-5000);
     return {
       ok: false,
       text:

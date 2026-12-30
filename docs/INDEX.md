@@ -4,7 +4,9 @@
 |---|---|
 | Find texture names, IDs and frame layouts | [Game data](game-data/INDEX.md) |
 | Inspect a world or edit a project copy | [World files and JavaScript examples](../tools/world/README.md) |
-| Change existing text or textures | [Menu resource pack](../reference/example_mod/resource_pack/pack/) and [localization](../.pi/skills/localization/SKILL.md) |
+| Replace a texture | [Art](../.pi/skills/2d-art/SKILL.md) |
+| Find or replace game text | [Localization](../.pi/skills/localization/SKILL.md) and [menu example](../reference/example_mod/resource_pack/pack/) |
+| Replace music | [Music](../.pi/skills/music/SKILL.md) and [track IDs](game-data/music.tsv) |
 | Show a live counter | [TerrariaModder](modder.md) and [MintPing](../reference/example_mod/mint_ping/modder/) |
 | Add an item or weapon | [Mint Blade](../reference/example_mod/mint_blade/modder/) and [save checks](modder.md#save-checks) |
 | Add a crafting recipe | [Clay Recipe](../reference/example_mod/clay_recipe/modder/) and [crafting checks](modder.md#crafting-checks) |

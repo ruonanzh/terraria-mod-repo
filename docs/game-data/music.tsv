@@ -1,0 +1,105 @@
+id	key	en	zh
+1	OverworldDay	Music Box (Overworld Day)	八音盒（地表世界）
+2	Eerie	Music Box (Eerie)	八音盒（恐惧）
+3	OverworldNight	Music Box (Night)	八音盒（夜间）
+4	Underground	Music Box (Underground)	八音盒（地下）
+5	Boss1	Music Box (Boss 1)	八音盒（Boss 1）
+6	TitleClassic	Music Box (Title)	八音盒（标题）
+7	JungleDay	Music Box (Jungle)	八音盒（丛林）
+8	Corruption	Music Box (Corruption)	八音盒（腐化之地）
+9	Hallow	Music Box (The Hallow)	八音盒（神圣之地）
+10	UndergroundCorruption	Music Box (Underground Corruption)	八音盒（地下腐化之地）
+11	UndergroundHallow	Music Box (Underground Hallow)	八音盒（地下神圣之地）
+12	Boss2	Music Box (Boss 2)	八音盒（Boss 2）
+13	Boss3	Music Box (Boss 3)	八音盒（Boss 3）
+14	Snow	Music Box (Snow)	八音盒（雪原）
+15	SpaceNight	Music Box (Space Night)	八音盒（太空夜晚）
+16	Crimson	Music Box (Crimson)	八音盒（猩红之地）
+17	Golem	Music Box (Boss 4)	八音盒（Boss 4）
+18	OverworldDayAlt	Music Box (Alt Overworld Day)	八音盒（地表世界备选曲）
+19	Rain	Music Box (Rain)	八音盒（雨）
+20	Ice	Music Box (Ice)	八音盒（冰雪）
+21	Desert	Music Box (Desert)	八音盒（沙漠）
+22	OceanDay	Music Box (Ocean Day)	八音盒（海洋白天）
+23	Dungeon	Music Box (Dungeon)	八音盒（地牢）
+24	Plantera	Music Box (Plantera)	八音盒（世纪之花）
+25	Boss5	Music Box (Boss 5)	八音盒（Boss 5）
+26	Temple	Music Box (Temple)	八音盒（神庙）
+27	Eclipse	Music Box (Eclipse)	八音盒（日食）
+28	RainAmbience		
+29	Mushroom	Music Box (Mushrooms)	八音盒（蘑菇）
+30	PumpkinMoon	Music Box (Pumpkin Moon)	八音盒（南瓜月）
+31	UndergroundAlt	Music Box (Alt Underground)	八音盒（地下备选曲）
+32	FrostMoon	Music Box (Frost Moon)	八音盒（霜月）
+33	UndergroundCrimson	Music Box (Underground Crimson)	八音盒（地下猩红之地）
+34	LunarPillars	Music Box (The Towers)	八音盒（天界柱）
+35	PirateInvasion	Music Box (Pirate Invasion)	八音盒（海盗入侵）
+36	Underworld	Music Box (Hell)	八音盒（地狱）
+37	MartianMadness	Music Box (Martian Madness)	八音盒（火星暴乱）
+38	MoonLord	Music Box (Lunar Boss)	八音盒（月亮Boss）
+39	GoblinArmy	Music Box (Goblin Invasion)	八音盒（哥布林入侵）
+40	Sandstorm	Music Box (Sandstorm)	八音盒（沙尘暴）
+41	OldOnesArmy	Music Box (Old One's Army)	音乐盒（撒旦军队）
+42	SpaceDay	Music Box (Space Day)	八音盒（太空白天）
+43	OceanNight	Music Box (Ocean Night)	八音盒（海洋夜晚）
+44	WindyDay	Music Box (Windy Day)	八音盒（大风天）
+45	WindAmbience		
+46	TownDay	Music Box (Town Day)	八音盒（城镇白天）
+47	TownNight	Music Box (Town Night)	八音盒（城镇夜晚）
+48	SlimeRain	Music Box (Slime Rain)	八音盒（史莱姆雨）
+49	OverworldDayRemix	Music Box (Day Remix)	八音盒（白天混音）
+50	TitleJourneysBeginningWithIntro		
+51	TitleJourneysBeginning	Music Box (Journey's Beginning)	八音盒（旅程开始）
+52	Storm	Music Box (Storm)	八音盒（暴风雨）
+53	Graveyard	Music Box (Graveyard)	八音盒（墓地）
+54	UndergroundJungle	Music Box (Underground Jungle)	八音盒（地下丛林）
+55	JungleNight	Music Box (Jungle Night)	八音盒（丛林夜晚）
+56	QueenSlime	Music Box (Queen Slime)	八音盒（史莱姆皇后）
+57	EmpressOfLight	Music Box (Empress Of Light)	八音盒（光之女皇）
+58	DukeFishron	Music Box (Duke Fishron)	八音盒（猪龙鱼公爵）
+59	MorningRain	Music Box (Morning Rain)	八音盒（晨雨）
+60	TitleAlt	Music Box (Alt Title)	八音盒（标题备选曲）
+61	UndergroundDesert	Music Box (Underground Desert)	八音盒（地下沙漠）
+62	OtherworldRain	Otherworldly Music Box (Rain)	异界八音盒（雨）
+63	OtherworlddDay	Otherworldly Music Box (Overworld Day)	异界八音盒（地表世界）
+64	OtherworldNight	Otherworldly Music Box (Night)	异界八音盒（夜晚）
+65	OtherworldUnderground	Otherworldly Music Box (Underground)	异界八音盒（地下）
+66	OtherworldDesert	Otherworldly Music Box (Desert)	异界八音盒（沙漠）
+67	OtherworldOcean	Otherworldly Music Box (Ocean)	异界八音盒（海洋）
+68	OtherworldMushroom	Otherworldly Music Box (Mushrooms)	异界八音盒（蘑菇）
+69	OtherworldDungeon	Otherworldly Music Box (Dungeon)	异界八音盒（地牢）
+70	OtherworldSpace	Otherworldly Music Box (Space)	异界八音盒（太空）
+71	OtherworldUnderworld	Otherworldly Music Box (Underworld)	异界八音盒（地狱）
+72	OtherworldSnow	Otherworldly Music Box (Snow)	异界八音盒（雪原）
+73	OtherworldCorruption	Otherworldly Music Box (Corruption)	异界八音盒（腐化之地）
+74	OtherworldUndergroundCorruption	Otherworldly Music Box (Underground Corruption)	异界八音盒（地下腐化之地）
+75	OtherworldCrimson	Otherworldly Music Box (Crimson)	异界八音盒（猩红之地）
+76	OtherworldUndergroundCrimson	Otherworldly Music Box (Underground Crimson)	异界八音盒（地下猩红之地）
+77	OtherworldIce	Otherworldly Music Box (Ice)	异界八音盒（冰雪）
+78	OtherworldUndergroundHallow	Otherworldly Music Box (Underground Hallow)	异界八音盒（地下神圣之地）
+79	OtherworldEerie	Otherworldly Music Box (Eerie)	异界八音盒（恐惧）
+80	OtherworldBoss2	Otherworldly Music Box (Boss 2)	异界八音盒（Boss 2）
+81	OtherworldBoss1	Otherworldly Music Box (Boss 1)	异界八音盒（Boss 1）
+82	OtherworldInvasion	Otherworldly Music Box (Invasion)	异界八音盒（入侵）
+83	OtherworldLunarPillars	Otherworldly Music Box (The Towers)	异界八音盒（天界柱）
+84	OtherworldMoonLord	Otherworldly Music Box (Lunar Boss)	异界八音盒（月亮Boss）
+85	OtherworldPlantera	Otherworldly Music Box (Plantera)	异界八音盒（世纪之花）
+86	OtherworldJungle	Otherworldly Music Box (Jungle)	异界八音盒（丛林）
+87	OtherworldWallOfFlesh	Otherworldly Music Box (Wall of Flesh)	异界八音盒（血肉墙）
+88	OtherworldHallow	Otherworldly Music Box (Hallow)	异界八音盒（神圣之地）
+89	JourneysEnd	Music Box (Journey's End)	八音盒（旅程结束）
+90	Deerclops	Music Box (Deerclops)	八音盒（独眼巨鹿）
+91	Aether	Music Box (Aether)	八音盒（以太）
+92	Destroyer	Music Box (The Destroyer)	八音盒（毁灭者）
+93	KingSlime	Music Box (King Slime)	八音盒（史莱姆王）
+94	LunaticCultist	Music Box (Lunatic Cultist)	八音盒（拜月教邪教徒）
+95	QueenBeeAlt	Music Box (Alt Queen Bee)	八音盒（蜂后备选曲）
+96	QueenBee	Music Box (Queen Bee)	八音盒（蜂后）
+97	Twins	Music Box (The Twins)	八音盒（双子魔眼）
+98	SkeletronPrime	Music Box (Skeletron Prime)	八音盒（机械骷髅王）
+99	EaterOfWorlds	Music Box (Eater of Worlds)	八音盒（世界吞噬怪）
+100	TorchGodVocals	Music Box (Alt Torch God)	八音盒（火把神备选曲）
+101	TorchGodInstrumental	Music Box (Torch God)	八音盒（火把神）
+102	RainbowBoulderStart		
+103	RainbowBoulderLoop	Music Box (Rainbow Boulder)	八音盒（彩虹巨石）
+104	Skeletron	Music Box (Skeletron)	八音盒（骷髅王）

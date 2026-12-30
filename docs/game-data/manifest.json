@@ -22,6 +22,10 @@
       "rows": 400,
       "sha256": "5f02380e83dfe644d8a38f9b908472d2ee7fff5c8e02c02b83ffdb33c7db1acc"
     },
+    "music": {
+      "rows": 104,
+      "sha256": "ae2aee338940ce28564ba19ae3eae222a3aff9d73f98355d9e86845e8124bd40"
+    },
     "tiles": {
       "rows": 754,
       "sha256": "99f7fb4e84707780e0c61e165deebe54117f86a68cc6f6029ac3c6249d36be53"

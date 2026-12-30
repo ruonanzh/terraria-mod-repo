@@ -7,7 +7,7 @@ export default function register(pi: ExtensionAPI) {
     name: "validate_mod",
     label: "validate mod",
     description:
-      "Validate a Resource Pack, compile a TerrariaModder project in isolation or check one world offline. Supply world to check the working .wld file and furniture records. This tool does not start the game.",
+      "Validate a Resource Pack, compile a TerrariaModder project in isolation or check one world offline. For packs, check images, text replacements and music files. Supply world to check the working .wld file and furniture records. This tool does not start the game.",
     promptSnippet:
       "Validate a Resource Pack, a TerrariaModder mod or a selected world",
     promptGuidelines: [

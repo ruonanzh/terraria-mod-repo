@@ -27,6 +27,7 @@ test("vanilla game tables are versioned and match the export", () => {
     "tiles",
     "walls",
     "buffs",
+    "music",
     "asset-links",
     "asset-groups",
     "asset-frames",
@@ -214,4 +215,19 @@ test("furniture record hints distinguish storage, signs and vanilla tile entitie
   entities.forEach(([tile, name], type) =>
     assert.deepEqual(record(tile), { kind: "TileEntity", type, name }),
   );
+});
+
+test("music uses track IDs and only maps actual Music Box names", () => {
+  const tracks = table("music");
+  assert.equal(new Set(tracks.map(t => t.id)).size, tracks.length);
+  assert.ok(tracks.every(t => Number(t.id) > 0 && t.key && t.key !== "Count"));
+  const classic = tracks.find(t => t.key === "TitleClassic");
+  assert.equal(classic.id, "6");
+  const box = table("items").find(t => t.key === "MusicBoxTitle");
+  assert.equal(classic.en, box.en);
+  assert.equal(classic.zh, box.zh);
+  if (JSON.parse(file("manifest.json")).build === "27049944") {
+    assert.equal(tracks.length, 104);
+    assert.deepEqual(tracks.filter(t => !t.en || !t.zh).map(t => +t.id), [28, 45, 50, 102]);
+  }
 });
