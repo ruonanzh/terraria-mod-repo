@@ -14,6 +14,7 @@ import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { assetFrames } from "./asset-frames.mjs";
 import { soundRows } from "./sounds.mjs";
 import { terrainNames } from "./terrain-names.mjs";
+import { uiTextures, environmentTextures } from "./scene-textures.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const destination = join(root, "docs/game-data");
@@ -133,6 +134,8 @@ const tables = {
   equipment: tsv(equipment),
   buffs: tsv(localized("buffs")),
   music: tsv(music),
+  ui: tsv(uiTextures(files)),
+  environment: tsv(environmentTextures(files, data.backgrounds)),
   mounts: tsv(data.mounts),
   sounds: tsv(
     soundRows(readdirSync(join(content, "Sounds"), { recursive: true }), data),

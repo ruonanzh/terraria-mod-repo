@@ -1,0 +1,160 @@
+control	state	key
+Inventory	Default	Images/Inventory_Back
+Inventory	First ten slots	Images/Inventory_Back9
+Inventory	Favorite	Images/Inventory_Back10
+Inventory	New item highlight	Images/Inventory_Back15
+Inventory	Trash slot	Images/Inventory_Back7
+Inventory	Trash icon	Images/Trash
+Hotbar	Default	Images/Inventory_Back
+Hotbar	Selected	Images/Inventory_Back14
+Hotbar	Retained	Images/Inventory_Back20
+Crafting	Material highlight	Images/Inventory_Back14
+Gamepad	Focus	Images/Inventory_Back14
+Equipment	Armor, accessories and dyes	Images/Inventory_Back13
+Equipment	Grapple, mount, minecart and pets	Images/Inventory_Back3
+Health	Classic	Images/Heart
+Health	Classic golden heart	Images/Heart2
+Mana	Classic	Images/Mana
+Menu	Achievement_Borders	Images/UI/Achievement_Borders
+Menu	Achievement_Borders_MouseHover	Images/UI/Achievement_Borders_MouseHover
+Menu	Achievement_Borders_MouseHoverThin	Images/UI/Achievement_Borders_MouseHoverThin
+Menu	Achievement_Categories	Images/UI/Achievement_Categories
+Menu	Achievement_InnerPanelBottom	Images/UI/Achievement_InnerPanelBottom
+Menu	Achievement_InnerPanelBottom_Large	Images/UI/Achievement_InnerPanelBottom_Large
+Menu	Achievement_InnerPanelTop	Images/UI/Achievement_InnerPanelTop
+Menu	Achievements	Images/UI/Achievements
+Menu	ButtonBacking	Images/UI/ButtonBacking
+Menu	ButtonCloudActive	Images/UI/ButtonCloudActive
+Menu	ButtonCloudInactive	Images/UI/ButtonCloudInactive
+Menu	ButtonDelete	Images/UI/ButtonDelete
+Menu	ButtonFavoriteActive	Images/UI/ButtonFavoriteActive
+Menu	ButtonFavoriteInactive	Images/UI/ButtonFavoriteInactive
+Menu	ButtonPlay	Images/UI/ButtonPlay
+Menu	ButtonRename	Images/UI/ButtonRename
+Menu	ButtonSeed	Images/UI/ButtonSeed
+Cursor	Default	Images/UI/Cursor_0
+Cursor	1	Images/UI/Cursor_1
+Cursor	10	Images/UI/Cursor_10
+Cursor	11	Images/UI/Cursor_11
+Cursor	12	Images/UI/Cursor_12
+Cursor	13	Images/UI/Cursor_13
+Cursor	14	Images/UI/Cursor_14
+Cursor	15	Images/UI/Cursor_15
+Cursor	16	Images/UI/Cursor_16
+Cursor	17	Images/UI/Cursor_17
+Cursor	2	Images/UI/Cursor_2
+Cursor	3	Images/UI/Cursor_3
+Cursor	4	Images/UI/Cursor_4
+Cursor	5	Images/UI/Cursor_5
+Cursor	6	Images/UI/Cursor_6
+Cursor	7	Images/UI/Cursor_7
+Cursor	8	Images/UI/Cursor_8
+Cursor	9	Images/UI/Cursor_9
+Radial hotbar	HotbarRadial_0	Images/UI/HotbarRadial_0
+Radial hotbar	HotbarRadial_1	Images/UI/HotbarRadial_1
+Radial hotbar	HotbarRadial_2	Images/UI/HotbarRadial_2
+Minimap	Default reset	Images/UI/Minimap/Default/MinimapButton_Reset
+Minimap	Default zoom in	Images/UI/Minimap/Default/MinimapButton_ZoomIn
+Minimap	Default zoom out	Images/UI/Minimap/Default/MinimapButton_ZoomOut
+Minimap	Default frame	Images/UI/Minimap/Default/MinimapFrame
+Minimap	Golden reset	Images/UI/Minimap/Golden/MinimapButton_Reset
+Minimap	Golden zoom in	Images/UI/Minimap/Golden/MinimapButton_ZoomIn
+Minimap	Golden zoom out	Images/UI/Minimap/Golden/MinimapButton_ZoomOut
+Minimap	Golden frame	Images/UI/Minimap/Golden/MinimapFrame
+Minimap	Leaf reset	Images/UI/Minimap/Leaf/MinimapButton_Reset
+Minimap	Leaf zoom in	Images/UI/Minimap/Leaf/MinimapButton_ZoomIn
+Minimap	Leaf zoom out	Images/UI/Minimap/Leaf/MinimapButton_ZoomOut
+Minimap	Leaf frame	Images/UI/Minimap/Leaf/MinimapFrame
+Minimap	Remix reset	Images/UI/Minimap/Remix/MinimapButton_Reset
+Minimap	Remix zoom in	Images/UI/Minimap/Remix/MinimapButton_ZoomIn
+Minimap	Remix zoom out	Images/UI/Minimap/Remix/MinimapButton_ZoomOut
+Minimap	Remix frame	Images/UI/Minimap/Remix/MinimapFrame
+Minimap	Retro reset	Images/UI/Minimap/Retro/MinimapButton_Reset
+Minimap	Retro zoom in	Images/UI/Minimap/Retro/MinimapButton_ZoomIn
+Minimap	Retro zoom out	Images/UI/Minimap/Retro/MinimapButton_ZoomOut
+Minimap	Retro frame	Images/UI/Minimap/Retro/MinimapFrame
+Minimap	Sticks reset	Images/UI/Minimap/Sticks/MinimapButton_Reset
+Minimap	Sticks zoom in	Images/UI/Minimap/Sticks/MinimapButton_ZoomIn
+Minimap	Sticks zoom out	Images/UI/Minimap/Sticks/MinimapButton_ZoomOut
+Minimap	Sticks frame	Images/UI/Minimap/Sticks/MinimapFrame
+Minimap	StoneGold reset	Images/UI/Minimap/StoneGold/MinimapButton_Reset
+Minimap	StoneGold zoom in	Images/UI/Minimap/StoneGold/MinimapButton_ZoomIn
+Minimap	StoneGold zoom out	Images/UI/Minimap/StoneGold/MinimapButton_ZoomOut
+Minimap	StoneGold frame	Images/UI/Minimap/StoneGold/MinimapFrame
+Minimap	TwigLeaf reset	Images/UI/Minimap/TwigLeaf/MinimapButton_Reset
+Minimap	TwigLeaf zoom in	Images/UI/Minimap/TwigLeaf/MinimapButton_ZoomIn
+Minimap	TwigLeaf zoom out	Images/UI/Minimap/TwigLeaf/MinimapButton_ZoomOut
+Minimap	TwigLeaf frame	Images/UI/Minimap/TwigLeaf/MinimapFrame
+Minimap	Valkyrie reset	Images/UI/Minimap/Valkyrie/MinimapButton_Reset
+Minimap	Valkyrie zoom in	Images/UI/Minimap/Valkyrie/MinimapButton_ZoomIn
+Minimap	Valkyrie zoom out	Images/UI/Minimap/Valkyrie/MinimapButton_ZoomOut
+Minimap	Valkyrie frame	Images/UI/Minimap/Valkyrie/MinimapFrame
+Health	Fancy fill	Images/UI/PlayerResourceSets/FancyClassic/Heart_Fill
+Health	Fancy fill b	Images/UI/PlayerResourceSets/FancyClassic/Heart_Fill_B
+Health	Fancy left	Images/UI/PlayerResourceSets/FancyClassic/Heart_Left
+Health	Fancy middle	Images/UI/PlayerResourceSets/FancyClassic/Heart_Middle
+Health	Fancy right	Images/UI/PlayerResourceSets/FancyClassic/Heart_Right
+Health	Fancy right fancy	Images/UI/PlayerResourceSets/FancyClassic/Heart_Right_Fancy
+Health	Fancy single fancy	Images/UI/PlayerResourceSets/FancyClassic/Heart_Single_Fancy
+Mana	Fancy a	Images/UI/PlayerResourceSets/FancyClassic/Star_A
+Mana	Fancy b	Images/UI/PlayerResourceSets/FancyClassic/Star_B
+Mana	Fancy c	Images/UI/PlayerResourceSets/FancyClassic/Star_C
+Mana	Fancy fill	Images/UI/PlayerResourceSets/FancyClassic/Star_Fill
+Mana	Fancy single	Images/UI/PlayerResourceSets/FancyClassic/Star_Single
+Health	Horizontal fill	Images/UI/PlayerResourceSets/HorizontalBars/HP_Fill
+Health	Horizontal fill honey	Images/UI/PlayerResourceSets/HorizontalBars/HP_Fill_Honey
+Health	Horizontal panel middle	Images/UI/PlayerResourceSets/HorizontalBars/HP_Panel_Middle
+Health	Horizontal panel right	Images/UI/PlayerResourceSets/HorizontalBars/HP_Panel_Right
+Mana	Horizontal fill	Images/UI/PlayerResourceSets/HorizontalBars/MP_Fill
+Mana	Horizontal panel middle	Images/UI/PlayerResourceSets/HorizontalBars/MP_Panel_Middle
+Mana	Horizontal panel right	Images/UI/PlayerResourceSets/HorizontalBars/MP_Panel_Right
+Resource bar	Horizontal panel left	Images/UI/PlayerResourceSets/HorizontalBars/Panel_Left
+Menu	Settings_Inputs	Images/UI/Settings_Inputs
+Menu	Settings_Inputs_2	Images/UI/Settings_Inputs_2
+Menu	Settings_Inputs_2_Border	Images/UI/Settings_Inputs_2_Border
+Menu	Settings_Inputs_Border	Images/UI/Settings_Inputs_Border
+Menu	Settings_Panel	Images/UI/Settings_Panel
+Menu	Settings_Panel_2	Images/UI/Settings_Panel_2
+Menu	Settings_Toggle	Images/UI/Settings_Toggle
+World creation	IconDifficultyCreative	Images/UI/WorldCreation/IconDifficultyCreative
+World creation	IconDifficultyExpert	Images/UI/WorldCreation/IconDifficultyExpert
+World creation	IconDifficultyMaster	Images/UI/WorldCreation/IconDifficultyMaster
+World creation	IconDifficultyNormal	Images/UI/WorldCreation/IconDifficultyNormal
+World creation	IconEvilCorruption	Images/UI/WorldCreation/IconEvilCorruption
+World creation	IconEvilCrimson	Images/UI/WorldCreation/IconEvilCrimson
+World creation	IconEvilRandom	Images/UI/WorldCreation/IconEvilRandom
+World creation	IconRandomName	Images/UI/WorldCreation/IconRandomName
+World creation	IconRandomSeed	Images/UI/WorldCreation/IconRandomSeed
+World creation	IconSizeLarge	Images/UI/WorldCreation/IconSizeLarge
+World creation	IconSizeMedium	Images/UI/WorldCreation/IconSizeMedium
+World creation	IconSizeSmall	Images/UI/WorldCreation/IconSizeSmall
+World creation	PreviewBorder	Images/UI/WorldCreation/PreviewBorder
+World creation	PreviewDifficultyCreative2	Images/UI/WorldCreation/PreviewDifficultyCreative2
+World creation	PreviewDifficultyExpert1	Images/UI/WorldCreation/PreviewDifficultyExpert1
+World creation	PreviewDifficultyExpert2	Images/UI/WorldCreation/PreviewDifficultyExpert2
+World creation	PreviewDifficultyMaster1	Images/UI/WorldCreation/PreviewDifficultyMaster1
+World creation	PreviewDifficultyMaster2	Images/UI/WorldCreation/PreviewDifficultyMaster2
+World creation	PreviewDifficultyNormal1	Images/UI/WorldCreation/PreviewDifficultyNormal1
+World creation	PreviewDifficultyNormal2	Images/UI/WorldCreation/PreviewDifficultyNormal2
+World creation	PreviewEvilCorruption	Images/UI/WorldCreation/PreviewEvilCorruption
+World creation	PreviewEvilCrimson	Images/UI/WorldCreation/PreviewEvilCrimson
+World creation	PreviewEvilRandom	Images/UI/WorldCreation/PreviewEvilRandom
+World creation	PreviewSizeLarge	Images/UI/WorldCreation/PreviewSizeLarge
+World creation	PreviewSizeMedium	Images/UI/WorldCreation/PreviewSizeMedium
+World creation	PreviewSizeSmall	Images/UI/WorldCreation/PreviewSizeSmall
+World creation	Seed_Celebration	Images/UI/WorldCreation/Seed_Celebration
+World creation	Seed_Drunk	Images/UI/WorldCreation/Seed_Drunk
+World creation	Seed_Everything	Images/UI/WorldCreation/Seed_Everything
+World creation	Seed_ForTheWorthy	Images/UI/WorldCreation/Seed_ForTheWorthy
+World creation	Seed_NoTraps	Images/UI/WorldCreation/Seed_NoTraps
+World creation	Seed_Normal	Images/UI/WorldCreation/Seed_Normal
+World creation	Seed_NotTheBees	Images/UI/WorldCreation/Seed_NotTheBees
+World creation	Seed_Remix	Images/UI/WorldCreation/Seed_Remix
+World creation	Seed_Secret	Images/UI/WorldCreation/Seed_Secret
+World creation	Seed_Skyblock	Images/UI/WorldCreation/Seed_Skyblock
+World creation	Seed_TheConstant	Images/UI/WorldCreation/Seed_TheConstant
+World generation	Outer_Corrupt	Images/UI/WorldGen/Outer_Corrupt
+World generation	Outer_Crimson	Images/UI/WorldGen/Outer_Crimson
+World generation	Outer_Dirt	Images/UI/WorldGen/Outer_Dirt
+World generation	Outer_Lower	Images/UI/WorldGen/Outer_Lower
+World generation	Outer_Random	Images/UI/WorldGen/Outer_Random

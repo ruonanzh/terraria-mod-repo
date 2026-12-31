@@ -17,6 +17,8 @@ Use the tables to find names and related textures. Use `find_game_asset` to chec
 | [tile-objects.json](tile-objects.json) | Placement data for tiles with TileObjectData, including styles, directions, frames, anchors and extra world records |
 | [terrain-frames.json](terrain-frames.json) | Texture variants for connected blocks, grass and walls, plus furniture drawing offsets |
 | [walls.tsv](walls.tsv) | Wall IDs, names and housing flags |
+| [ui.tsv](ui.tsv) | Interface controls, display states and texture keys |
+| [environment.tsv](environment.tsv) | Background layers, sky, weather, liquids and effect textures |
 | [asset-groups.tsv](asset-groups.tsv) | Texture prefixes and search terms |
 | [asset-links.tsv](asset-links.tsv) | Related textures, including mounts and town NPC variants |
 | [asset-frames.tsv](asset-frames.tsv) | Representative PNG rectangles and known vertical frame layouts |
@@ -25,6 +27,16 @@ The first rectangle is for comparison. It can start below an empty frame.
 For vertical animations, `strideY` is the distance between frame starts. The visible frame can be shorter.
 Blank fields indicate missing data. Check custom drawing code when needed.
 Category names and shared textures can refer to several items.
+
+## Interface and environment textures
+
+Use `ui.tsv` to find the textures for a control and its states.
+Use `environment.tsv` to find related layers and textures.
+
+A texture can appear in several groups.
+Use the exact resource key with `find_game_asset`.
+
+For other textures, check the game code when the drawing rules are unclear.
 
 ## Tile textures and placement
 

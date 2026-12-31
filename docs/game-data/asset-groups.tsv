@@ -37,8 +37,18 @@ Liquid	Liquid	液体
 LiquidSlope	Liquid slope	斜坡液体
 Waterfall	Waterfall	瀑布
 Cloud	Cloud	云
-Rain	Rain	雨
+Rain	Rain	雨|雨滴|下雨
 Background Backgrounds	Background	背景
+Forest	Forest background	森林背景
+Desert	Desert background	沙漠背景
+Jungle	Jungle background	丛林背景
+Snow	Snow background	雪地背景
+Hallow	Hallow background	神圣背景
+Mushroom	Mushroom background	蘑菇背景
+Ocean	Ocean background	海洋背景
+Corruption	Corruption background	腐化背景
+Crimson	Crimson background	猩红背景
+Background_0	Sky background	天空|天空背景
 MapBG	Map background	地图背景
 MapBGOverlay	Map overlay	地图叠层
 UI	User interface	界面
@@ -58,12 +68,18 @@ Glow	Glow mask	发光遮罩
 Gore	Gore	碎块
 Flame FlameRing	Flame	火焰
 Chain Chains	Chain	链条
-Dust	Dust	粒子
+Dust	Dust	粒子|粒子特效|火焰粒子
 Inventory_Back	Inventory slot	背包栏|背包格子|物品栏格子
+Inventory_Back9	First ten inventory slots	背包前十格|快捷栏
+Inventory_Back14	Selected hotbar slot	快捷栏选中格|快捷栏|选中高亮
+Inventory_Back20	Retained hotbar slot	快捷栏保留格|临时切换
+Inventory_Back10	Favorite slot	收藏格
+Inventory_Back15	New item highlight	新物品高亮
 Inventory_Tick_Off Inventory_Tick_On	Inventory toggle	背包开关
 BackPack	Backpack	背包
 Wires WiresNew	Wire	电线
-Moon Moon_Pumpkin Moon_Smiley Moon_Snow	Moon	月亮
+Moon Moon_Pumpkin Moon_Smiley Moon_Snow	Moon	月亮|月相
+Sun3	Solar eclipse	日食
 Sun	Sun	太阳
 Star	Star	星星
 Gem	Gem	宝石
@@ -72,8 +88,10 @@ Clothes	Clothing	服饰
 Map MapDeath	Map	地图
 Logo logo OneDropLogo	Logo	标志
 HealthBar	Health bar	生命条
-Heart	Heart	心
-Mana	Mana	魔力
+Heart	Heart	心|红心|生命值
+Heart2	Golden heart	金心|生命值
+Health	Health	血条|生命条
+Mana	Mana	魔力|魔力条
 Chat Chat_Back Text_Back	Chat	聊天
 Lock	Lock	锁
 House House_Banner	Housing	房屋
@@ -152,7 +170,7 @@ UI/Camera	Camera	相机
 UI/ChestStack	Quick stack	快速堆叠
 UI/Craft	Crafting	制作
 UI/Emotes UI/EmoteBubbleBorder	Emotes	表情
-UI/HotbarRadial	Hotbar	快捷栏
+UI/HotbarRadial	Hotbar	快捷栏|手柄快捷栏|轮盘
 UI/House	Housing	房屋
 UI/LockOn	Lock on	锁定
 UI/MapPing	Map ping	地图标记
@@ -169,7 +187,9 @@ UI/Wires	Wires	电线
 Misc/GolfBallOutline	Golf ball outline	高尔夫球轮廓
 Misc/Perlin Misc/noise	Noise	噪声
 Misc/Ripples	Ripples	波纹
-Misc/water	Water	水
+Misc/water	Water	水|水面|水流
+Waterfall_3	Corruption waterfall	腐化瀑布
+FlameRing	Inferno ring	狱火药水|火环
 Misc/MoonExplosion	Moon explosion	月亮爆炸
 Misc/NebulaSky	Nebula sky	星云天空
 Misc/SolarSky	Solar sky	日耀天空

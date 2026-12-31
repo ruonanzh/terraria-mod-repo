@@ -26,6 +26,14 @@
       "rows": 104,
       "sha256": "ae2aee338940ce28564ba19ae3eae222a3aff9d73f98355d9e86845e8124bd40"
     },
+    "ui": {
+      "rows": 159,
+      "sha256": "6a2353cf9c90a804110c2412012764bf9cc8658cf146e202bd4da0f5591609dd"
+    },
+    "environment": {
+      "rows": 396,
+      "sha256": "353e587e0a75f1898e38ce7d4966a8168e92357552b6136cf0398723fd4bc9c6"
+    },
     "mounts": {
       "rows": 66,
       "sha256": "d8460a0189c4fed82c41e25f73ce89292e314a0d773f2af2ea79279cd7c893d6"
@@ -51,8 +59,8 @@
       "sha256": "3172cc4915a990dc4063c5df3e47d27296be39aa59760751c0f2781a4e595dab"
     },
     "asset-groups": {
-      "rows": 195,
-      "sha256": "25d39cd44cad7300442b6d4674f8339cd54f36e9bce565f37d44f0d546abef09"
+      "rows": 215,
+      "sha256": "7fb95a31720840b59935136d1dae8679cbb2cd40e33ab0d70f16d5008aae32a5"
     },
     "tile-objects": {
       "rows": 389,

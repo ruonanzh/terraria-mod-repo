@@ -114,6 +114,9 @@ A representative frame helps you choose a texture. It does not describe the comp
 For food, follow the three state layouts in [item art](../2d-item/SKILL.md#item-as-food-in-the-game).
 Do not infer the frame count from the image shape.
 
+Cells can represent animation frames, states, variants or layers.
+For example, a moon sheet contains phases and a flame ring sheet contains layers.
+
 If the requested edit depends on an unknown frame layout,
 use [Game Inspector](../game-inspector/SKILL.md).
 

@@ -1,0 +1,397 @@
+group	use	key
+Forest 0	Mountain 1	Images/Background_7
+Forest 0	Mountain 2	Images/Background_8
+Forest 0	Trees 1	Images/Background_9
+Forest 0	Trees 2	Images/Background_10
+Forest 0	Trees 3	Images/Background_11
+Forest 1	Mountain 1	Images/Background_7
+Forest 1	Mountain 2	Images/Background_8
+Forest 1	Trees 1	Images/Background_50
+Forest 1	Trees 2	Images/Background_51
+Forest 1	Trees 3	Images/Background_52
+Forest 2	Mountain 1	Images/Background_7
+Forest 2	Mountain 2	Images/Background_8
+Forest 2	Trees 1	Images/Background_53
+Forest 2	Trees 2	Images/Background_54
+Forest 2	Trees 3	Images/Background_55
+Forest 3	Mountain 1	Images/Background_7
+Forest 3	Mountain 2	Images/Background_90
+Forest 3	Trees 1	Images/Background_91
+Forest 3	Trees 3	Images/Background_92
+Forest 31	Mountain 1	Images/Background_7
+Forest 31	Mountain 2	Images/Background_90
+Forest 31	Trees 1	Images/Background_91
+Forest 31	Trees 3	Images/Background_11
+Forest 4	Mountain 1	Images/Background_93
+Forest 4	Mountain 2	Images/Background_94
+Forest 5	Mountain 1	Images/Background_93
+Forest 5	Mountain 2	Images/Background_94
+Forest 5	Trees 3	Images/Background_55
+Forest 51	Mountain 1	Images/Background_93
+Forest 51	Mountain 2	Images/Background_94
+Forest 51	Trees 3	Images/Background_11
+Forest 6	Mountain 1	Images/Background_171
+Forest 6	Mountain 2	Images/Background_172
+Forest 6	Trees 1	Images/Background_173
+Forest 7	Mountain 1	Images/Background_176
+Forest 7	Mountain 2	Images/Background_177
+Forest 7	Trees 1	Images/Background_178
+Forest 71	Mountain 1	Images/Background_176
+Forest 71	Mountain 2	Images/Background_177
+Forest 71	Trees 1	Images/Background_178
+Forest 71	Trees 3	Images/Background_11
+Forest 72	Mountain 1	Images/Background_176
+Forest 72	Mountain 2	Images/Background_177
+Forest 72	Trees 1	Images/Background_178
+Forest 72	Trees 3	Images/Background_52
+Forest 73	Mountain 1	Images/Background_176
+Forest 73	Mountain 2	Images/Background_177
+Forest 73	Trees 1	Images/Background_178
+Forest 73	Trees 3	Images/Background_55
+Forest 8	Mountain 1	Images/Background_179
+Forest 8	Mountain 2	Images/Background_180
+Forest 8	Trees 1	Images/Background_184
+Forest 9	Mountain 1	Images/Background_277
+Forest 9	Mountain 2	Images/Background_278
+Forest 9	Trees 1	Images/Background_279
+Forest 10	Mountain 1	Images/Background_280
+Forest 10	Mountain 2	Images/Background_281
+Forest 10	Trees 1	Images/Background_282
+Forest 11	Mountain 1	Images/Background_7
+Forest 11	Mountain 2	Images/Background_331
+Forest 11	Trees 1	Images/Background_330
+Forest 11	Trees 2	Images/Background_329
+Forest 11	Trees 3	Images/Background_328
+Forest 12	Mountain 1	Images/Background_7
+Forest 12	Mountain 2	Images/Background_336
+Forest 12	Trees 1	Images/Background_335
+Forest 12	Trees 2	Images/Background_334
+Forest 12	Trees 3	Images/Background_333
+Forest 13	Mountain 1	Images/Background_7
+Forest 13	Trees 1	Images/Background_343
+Forest 13	Trees 2	Images/Background_342
+Forest 13	Trees 3	Images/Background_341
+Corruption 0	Layer 1	Images/Background_12
+Corruption 0	Layer 2	Images/Background_13
+Corruption 0	Layer 3	Images/Background_14
+Corruption 1	Layer 1	Images/Background_56
+Corruption 1	Layer 2	Images/Background_57
+Corruption 1	Layer 3	Images/Background_58
+Corruption 2	Layer 1	Images/Background_211
+Corruption 2	Layer 2	Images/Background_212
+Corruption 2	Layer 3	Images/Background_213
+Corruption 3	Layer 1	Images/Background_225
+Corruption 3	Layer 2	Images/Background_226
+Corruption 3	Layer 3	Images/Background_227
+Corruption 4	Layer 1	Images/Background_240
+Corruption 4	Layer 2	Images/Background_241
+Corruption 4	Layer 3	Images/Background_242
+Corruption 51	Layer 1	Images/Background_324
+Corruption 51	Layer 2	Images/Background_323
+Corruption 51	Layer 3	Images/Background_322
+Corruption 52	Layer 1	Images/Background_324
+Corruption 52	Layer 2	Images/Background_226
+Corruption 52	Layer 3	Images/Background_322
+Jungle 0	Layer 1	Images/Background_15
+Jungle 0	Layer 2	Images/Background_16
+Jungle 0	Layer 3	Images/Background_17
+Jungle 1	Layer 1	Images/Background_59
+Jungle 1	Layer 2	Images/Background_60
+Jungle 1	Layer 3	Images/Background_61
+Jungle 2	Layer 1	Images/Background_222
+Jungle 2	Layer 2	Images/Background_223
+Jungle 2	Layer 3	Images/Background_224
+Jungle 3	Layer 1	Images/Background_237
+Jungle 3	Layer 2	Images/Background_238
+Jungle 3	Layer 3	Images/Background_239
+Jungle 4	Layer 1	Images/Background_284
+Jungle 4	Layer 2	Images/Background_285
+Jungle 4	Layer 3	Images/Background_286
+Jungle 5	Layer 1	Images/Background_271
+Jungle 5	Layer 2	Images/Background_272
+Jungle 5	Layer 3	Images/Background_273
+Jungle 6	Layer 1	Images/Background_302
+Jungle 6	Layer 2	Images/Background_301
+Jungle 6	Layer 3	Images/Background_300
+Snow 0	Mountain 1	Images/Background_35
+Snow 0	Mountain 2	Images/Background_36
+Snow 0	Layer 1	Images/Background_37
+Snow 0	Layer 2	Images/Background_38
+Snow 0	Layer 3	Images/Background_39
+Snow 1	Mountain 1	Images/Background_35
+Snow 1	Mountain 2	Images/Background_36
+Snow 1	Layer 1	Images/Background_97
+Snow 1	Layer 2	Images/Background_96
+Snow 1	Layer 3	Images/Background_95
+Snow 2	Mountain 1	Images/Background_98
+Snow 2	Mountain 2	Images/Background_99
+Snow 21	Mountain 1	Images/Background_98
+Snow 21	Mountain 2	Images/Background_99
+Snow 21	Layer 1	Images/Background_95
+Snow 21	Layer 2	Images/Background_96
+Snow 21	Layer 3	Images/Background_97
+Snow 22	Mountain 1	Images/Background_98
+Snow 22	Mountain 2	Images/Background_99
+Snow 22	Layer 1	Images/Background_37
+Snow 22	Layer 2	Images/Background_38
+Snow 22	Layer 3	Images/Background_39
+Snow 3	Mountain 1	Images/Background_98
+Snow 3	Mountain 2	Images/Background_100
+Snow 31	Mountain 1	Images/Background_98
+Snow 31	Mountain 2	Images/Background_100
+Snow 31	Layer 1	Images/Background_95
+Snow 31	Layer 2	Images/Background_96
+Snow 31	Layer 3	Images/Background_97
+Snow 32	Mountain 1	Images/Background_98
+Snow 32	Mountain 2	Images/Background_100
+Snow 32	Layer 1	Images/Background_37
+Snow 32	Layer 2	Images/Background_38
+Snow 32	Layer 3	Images/Background_39
+Snow 4	Mountain 1	Images/Background_98
+Snow 4	Mountain 2	Images/Background_101
+Snow 41	Mountain 1	Images/Background_98
+Snow 41	Mountain 2	Images/Background_101
+Snow 41	Layer 1	Images/Background_95
+Snow 41	Layer 2	Images/Background_96
+Snow 41	Layer 3	Images/Background_97
+Snow 42	Mountain 1	Images/Background_98
+Snow 42	Mountain 2	Images/Background_101
+Snow 42	Layer 1	Images/Background_37
+Snow 42	Layer 2	Images/Background_38
+Snow 42	Layer 3	Images/Background_39
+Snow 5	Layer 1	Images/Background_258
+Snow 5	Layer 2	Images/Background_259
+Snow 5	Layer 3	Images/Background_260
+Snow 6	Layer 1	Images/Background_263
+Snow 6	Layer 2	Images/Background_264
+Snow 6	Layer 3	Images/Background_265
+Snow 7	Mountain 1	Images/Background_269
+Snow 7	Mountain 2	Images/Background_270
+Snow 7	Layer 1	Images/Background_267
+Snow 7	Layer 2	Images/Background_266
+Snow 7	Layer 3	Images/Background_268
+Snow 8	Mountain 1	Images/Background_35
+Snow 8	Mountain 2	Images/Background_36
+Snow 8	Layer 1	Images/Background_299
+Snow 8	Layer 2	Images/Background_298
+Hallow 0	Layer 1	Images/Background_29
+Hallow 0	Layer 2	Images/Background_30
+Hallow 0	Layer 3	Images/Background_31
+Hallow 1	Layer 1	Images/Background_102
+Hallow 1	Layer 2	Images/Background_103
+Hallow 1	Layer 3	Images/Background_104
+Hallow 2	Layer 1	Images/Background_219
+Hallow 2	Layer 2	Images/Background_220
+Hallow 2	Layer 3	Images/Background_221
+Hallow 3	Layer 1	Images/Background_243
+Hallow 3	Layer 2	Images/Background_244
+Hallow 3	Layer 3	Images/Background_245
+Hallow 4	Layer 2	Images/Background_261
+Hallow 4	Layer 3	Images/Background_262
+Hallow 5	Layer 1	Images/Background_327
+Hallow 5	Layer 2	Images/Background_326
+Hallow 5	Layer 3	Images/Background_325
+Crimson 0	Layer 1	Images/Background_43
+Crimson 0	Layer 2	Images/Background_44
+Crimson 0	Layer 3	Images/Background_45
+Crimson 1	Layer 1	Images/Background_105
+Crimson 1	Layer 2	Images/Background_106
+Crimson 1	Layer 3	Images/Background_107
+Crimson 2	Layer 1	Images/Background_174
+Crimson 2	Layer 3	Images/Background_175
+Crimson 3	Layer 1	Images/Background_214
+Crimson 3	Layer 2	Images/Background_215
+Crimson 3	Layer 3	Images/Background_216
+Crimson 4	Layer 2	Images/Background_229
+Crimson 4	Layer 3	Images/Background_230
+Crimson 5	Layer 1	Images/Background_255
+Crimson 5	Layer 2	Images/Background_256
+Crimson 5	Layer 3	Images/Background_257
+Crimson 6	Layer 1	Images/Background_339
+Crimson 6	Layer 2	Images/Background_338
+Crimson 6	Layer 3	Images/Background_337
+Desert 0	Layer 1	Images/Background_21
+Desert 0	Layer 2	Images/Background_20
+Desert 1	Layer 1	Images/Background_108
+Desert 1	Layer 2	Images/Background_109
+Desert 2	Layer 1	Images/Background_207
+Desert 2	Layer 2	Images/Background_208
+Desert 3	Layer 1	Images/Background_217
+Desert 3	Layer 2	Images/Background_218
+Desert 4	Layer 1	Images/Background_248
+Desert 4	Layer 2	Images/Background_249
+Desert 4	Layer 3	Images/Background_250
+Desert 51	Layer 1	Images/Background_306
+Desert 51	Layer 2	Images/Background_303
+Desert 51	Corruption 1	Images/Background_310
+Desert 51	Corruption 2	Images/Background_307
+Desert 51	Crimson 1	Images/Background_318
+Desert 51	Crimson 2	Images/Background_315
+Desert 51	Hallow 1	Images/Background_314
+Desert 51	Hallow 2	Images/Background_311
+Desert 52	Layer 1	Images/Background_306
+Desert 52	Layer 2	Images/Background_304
+Desert 52	Corruption 1	Images/Background_310
+Desert 52	Corruption 2	Images/Background_308
+Desert 52	Crimson 1	Images/Background_318
+Desert 52	Crimson 2	Images/Background_316
+Desert 52	Hallow 1	Images/Background_314
+Desert 52	Hallow 2	Images/Background_312
+Desert 53	Layer 1	Images/Background_306
+Desert 53	Layer 2	Images/Background_305
+Desert 53	Corruption 1	Images/Background_310
+Desert 53	Corruption 2	Images/Background_309
+Desert 53	Crimson 1	Images/Background_318
+Desert 53	Crimson 2	Images/Background_317
+Desert 53	Hallow 1	Images/Background_314
+Desert 53	Hallow 2	Images/Background_313
+Ocean 0	Layer 1	Images/Background_28
+Ocean 1	Layer 1	Images/Background_110
+Ocean 2	Layer 1	Images/Background_111
+Ocean 3	Layer 1	Images/Background_209
+Ocean 4	Layer 1	Images/Background_210
+Ocean 5	Layer 1	Images/Background_283
+Ocean 6	Layer 1	Images/Background_332
+Ocean 7	Layer 1	Images/Background_340
+Mushroom 0	Layer 1	Images/Background_46
+Mushroom 0	Layer 2	Images/Background_47
+Mushroom 0	Layer 3	Images/Background_48
+Mushroom 1	Layer 1	Images/Background_231
+Mushroom 1	Layer 2	Images/Background_232
+Mushroom 1	Layer 3	Images/Background_233
+Mushroom 2	Layer 1	Images/Background_234
+Mushroom 2	Layer 2	Images/Background_235
+Mushroom 2	Layer 3	Images/Background_236
+Mushroom 3	Layer 1	Images/Background_287
+Mushroom 3	Layer 2	Images/Background_288
+Mushroom 3	Layer 3	Images/Background_289
+Mushroom 4	Layer 1	Images/Background_321
+Mushroom 4	Layer 2	Images/Background_320
+Mushroom 4	Layer 3	Images/Background_319
+Sky	Base	Images/Background_0
+Sky	Day	Images/Sun
+Sky	Alternate sun	Images/Sun2
+Sky	Solar eclipse	Images/Sun3
+Sky	Cloud 0	Images/Cloud_0
+Sky	Cloud 1	Images/Cloud_1
+Sky	Cloud 10	Images/Cloud_10
+Sky	Cloud 11	Images/Cloud_11
+Sky	Cloud 12	Images/Cloud_12
+Sky	Cloud 13	Images/Cloud_13
+Sky	Cloud 14	Images/Cloud_14
+Sky	Cloud 15	Images/Cloud_15
+Sky	Cloud 16	Images/Cloud_16
+Sky	Cloud 17	Images/Cloud_17
+Sky	Cloud 18	Images/Cloud_18
+Sky	Cloud 19	Images/Cloud_19
+Sky	Cloud 2	Images/Cloud_2
+Sky	Cloud 20	Images/Cloud_20
+Sky	Cloud 21	Images/Cloud_21
+Sky	Cloud 22	Images/Cloud_22
+Sky	Cloud 23	Images/Cloud_23
+Sky	Cloud 24	Images/Cloud_24
+Sky	Cloud 25	Images/Cloud_25
+Sky	Cloud 26	Images/Cloud_26
+Sky	Cloud 27	Images/Cloud_27
+Sky	Cloud 28	Images/Cloud_28
+Sky	Cloud 29	Images/Cloud_29
+Sky	Cloud 3	Images/Cloud_3
+Sky	Cloud 30	Images/Cloud_30
+Sky	Cloud 31	Images/Cloud_31
+Sky	Cloud 32	Images/Cloud_32
+Sky	Cloud 33	Images/Cloud_33
+Sky	Cloud 34	Images/Cloud_34
+Sky	Cloud 35	Images/Cloud_35
+Sky	Cloud 36	Images/Cloud_36
+Sky	Cloud 37	Images/Cloud_37
+Sky	Cloud 38	Images/Cloud_38
+Sky	Cloud 39	Images/Cloud_39
+Sky	Cloud 4	Images/Cloud_4
+Sky	Cloud 40	Images/Cloud_40
+Sky	Cloud 41	Images/Cloud_41
+Sky	Cloud 5	Images/Cloud_5
+Sky	Cloud 6	Images/Cloud_6
+Sky	Cloud 7	Images/Cloud_7
+Sky	Cloud 8	Images/Cloud_8
+Sky	Cloud 9	Images/Cloud_9
+Moon 0	Phases	Images/Moon_0
+Moon 1	Phases	Images/Moon_1
+Moon 2	Phases	Images/Moon_2
+Moon 3	Phases	Images/Moon_3
+Moon 4	Phases	Images/Moon_4
+Moon 5	Phases	Images/Moon_5
+Moon 6	Phases	Images/Moon_6
+Moon 7	Phases	Images/Moon_7
+Moon 8	Phases	Images/Moon_8
+Moon Pumpkin	Phases	Images/Moon_Pumpkin
+Moon Smiley	Event	Images/Moon_Smiley
+Moon Snow	Phases	Images/Moon_Snow
+Sky	Star 0	Images/Star_0
+Sky	Star 1	Images/Star_1
+Sky	Star 2	Images/Star_2
+Sky	Star 3	Images/Star_3
+Sky	Star 4	Images/Star_4
+Purity	Water	Images/Misc/water_0
+Purity	Liquid	Images/Liquid_0
+Purity	Slope	Images/LiquidSlope_0
+Purity	Waterfall	Images/Waterfall_0
+Lava	Water	Images/Misc/water_1
+Lava	Liquid	Images/Liquid_1
+Lava	Slope	Images/LiquidSlope_1
+Lava	Waterfall	Images/Waterfall_1
+Corruption	Water	Images/Misc/water_2
+Corruption	Liquid	Images/Liquid_2
+Corruption	Slope	Images/LiquidSlope_2
+Corruption	Waterfall	Images/Waterfall_3
+Jungle	Water	Images/Misc/water_3
+Jungle	Liquid	Images/Liquid_3
+Jungle	Slope	Images/LiquidSlope_3
+Jungle	Waterfall	Images/Waterfall_4
+Hallow	Water	Images/Misc/water_4
+Hallow	Liquid	Images/Liquid_4
+Hallow	Slope	Images/LiquidSlope_4
+Hallow	Waterfall	Images/Waterfall_5
+Snow	Water	Images/Misc/water_5
+Snow	Liquid	Images/Liquid_5
+Snow	Slope	Images/LiquidSlope_5
+Snow	Waterfall	Images/Waterfall_6
+Desert	Water	Images/Misc/water_6
+Desert	Liquid	Images/Liquid_6
+Desert	Slope	Images/LiquidSlope_6
+Desert	Waterfall	Images/Waterfall_7
+Underground	Water	Images/Misc/water_7
+Underground	Liquid	Images/Liquid_7
+Underground	Slope	Images/LiquidSlope_7
+Underground	Waterfall	Images/Waterfall_8
+Cavern	Water	Images/Misc/water_8
+Cavern	Liquid	Images/Liquid_8
+Cavern	Slope	Images/LiquidSlope_8
+Cavern	Waterfall	Images/Waterfall_9
+Blood Moon	Water	Images/Misc/water_9
+Blood Moon	Liquid	Images/Liquid_9
+Blood Moon	Slope	Images/LiquidSlope_9
+Blood Moon	Waterfall	Images/Waterfall_10
+Crimson	Water	Images/Misc/water_10
+Crimson	Liquid	Images/Liquid_10
+Crimson	Slope	Images/LiquidSlope_10
+Crimson	Waterfall	Images/Waterfall_13
+Honey	Water	Images/Misc/water_11
+Honey	Liquid	Images/Liquid_11
+Honey	Slope	Images/LiquidSlope_11
+Honey	Waterfall	Images/Waterfall_14
+Underground Desert	Water	Images/Misc/water_12
+Underground Desert	Liquid	Images/Liquid_12
+Underground Desert	Slope	Images/LiquidSlope_12
+Underground Desert	Waterfall	Images/Waterfall_23
+Ocean	Water	Images/Misc/water_13
+Ocean	Liquid	Images/Liquid_13
+Ocean	Slope	Images/LiquidSlope_13
+Ocean	Waterfall	Images/Waterfall_24
+Shimmer	Water	Images/Misc/water_14
+Shimmer	Liquid	Images/Liquid_14
+Shimmer	Slope	Images/LiquidSlope_14
+Shimmer	Waterfall	Images/Waterfall_25
+Weather	Rain	Images/Rain
+Particles	Shared sheet	Images/Dust
+Inferno Potion	Rotating layers	Images/FlameRing
+Effects	Shared sparkle	Images/Extra_98

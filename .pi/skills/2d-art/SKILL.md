@@ -58,6 +58,8 @@ Check the drawing code when the asset, layout or shared use is unclear.
 - [Mounts](../2d-mount/SKILL.md) for mount layers and riding previews.
 - [Hair](../2d-hair/SKILL.md) for normal and under-hat styles.
 - [Player skin](../2d-player-skin/SKILL.md) for shared base parts.
+- [Interface textures](../2d-ui/SKILL.md) for inventory slots, resource bars, cursors, menus and minimap frames.
+- [Environment textures](../2d-environment/SKILL.md) for backgrounds, skies, weather, liquids and visual effects.
 
 For other artwork, use [static images](../2d-static/SKILL.md) to recolor, generate or check a single image.
 Use [sprite sheets](../2d-sheet/SKILL.md) when the game samples multiple cells from one PNG.

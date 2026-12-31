@@ -118,6 +118,17 @@ export async function addAssetNames(
     const labels = [en, ...zh.split("|")].filter(Boolean);
     for (const prefix of prefixes.split(" ")) groups.set(prefix, labels);
   }
+  // A single texture can belong to several controls or background styles.
+  for (const table of ["ui", "environment"]) {
+    for (const row of (await lines(table)).slice(1)) {
+      const [group, use, key] = row.split("\t");
+      const names = (aliases[key] ??= [key.slice(7)]);
+      const family = group.replace(/ \d+$/, "");
+      const labels = table === "ui" || family !== group ? groups.get(family) ?? [] : [];
+      for (const name of [group + " " + use, group, ...labels])
+        if (!names.includes(name)) names.push(name);
+    }
+  }
   for (const key of keys) {
     const file = key.slice("Images/".length);
     const npc = /^(?:UI\/Bestiary\/NPCs\/)?(NPC_\d+)(?:_Alt_\d+)?$/.exec(file);
@@ -127,7 +138,8 @@ export async function addAssetNames(
     if (file.startsWith("Misc/TileOutlines/"))
       link(file, file.slice("Misc/TileOutlines/".length));
     const player = /^Player_\d+_(\d+)$/.exec(file);
-    const stem = groups.has(file) ? file : file.replace(/_?\d+(?:_\d+)?$/, "");
+    const base = file.replace(/_?\d+(?:_\d+)?$/, "");
+    const stem = groups.has(file) ? file : base;
     const family = player ? "PlayerPart_" + player[1] : stem;
     const group =
       groups.get(family) ??
@@ -146,6 +158,9 @@ export async function addAssetNames(
         if (number) names.push(label + " " + number);
         if (!names.includes(label)) names.push(label);
       }
+      if (base !== stem)
+        for (const label of groups.get(base) ?? [])
+          if (!names.includes(label)) names.push(label);
     }
   }
 }

@@ -43,7 +43,7 @@ test('mount examples recolor both wolf sheets and preview the assembled pack', (
   assert.deepEqual(layers[0].gradient, layers[1].gradient)
   assert.ok(calls.some(c => c.type === 'mount' && c.source === layers[0].out))
 })
-const pages = ['static', 'sheet', 'tile', 'item', ...Object.keys(routes)]
+const pages = ['static', 'sheet', 'tile', 'item', 'ui', 'environment', ...Object.keys(routes)]
 function checkPage(name) {
   const text = read(name)
   assert.equal(text.match(/^---\r?\nname: ([\w-]+)\r?\ndescription: .+/)?.[1], name)

@@ -49,6 +49,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
   const skills = readdirSync(".pi/skills").sort();
   assert.deepEqual(skills, [
     "2d-art",
+    "2d-environment",
     "2d-equipment",
     "2d-hair",
     "2d-item",
@@ -60,6 +61,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "2d-static",
     "2d-tile",
     "2d-town-npc",
+    "2d-ui",
     "font",
     "game-inspector",
     "how-to-speak",

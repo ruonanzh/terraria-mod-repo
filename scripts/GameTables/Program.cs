@@ -137,7 +137,44 @@ object Names(string culture)
     };
 }
 
+// Sample the style cases in WorldGen.setBG. Keep shared layers in every style.
+var backgrounds = new List<object>();
+void Layers(string group, string part, params int[] layers) {
+    for (int i = 0; i < layers.Length; ++i)
+        if (layers[i] >= 0)
+            backgrounds.Add(new { group, use = $"{part} {i + 1}", key = $"Images/Background_{layers[i]}" });
+}
+void Styles(int id, string name, string field, params int[] styles) {
+    foreach (int style in styles) {
+        Call("WorldGen", "setBG", id, style);
+        string group = $"{name} {style}";
+        if (id == 6) {
+            var desert = Get("Main", "desertBackgroundSet");
+            Layers(group, "Layer", (int[])desert.Pure.Backgrounds);
+            Layers(group, "Corruption", (int[])desert.Corrupt.Backgrounds);
+            Layers(group, "Crimson", (int[])desert.Crimson.Backgrounds);
+            Layers(group, "Hallow", (int[])desert.Hallow.Backgrounds);
+        } else if (id == 7) {
+            Layers(group, "Layer", (int)Get("Main", field));
+        } else {
+            if (id == 0) Layers(group, "Mountain", (int[])Get("Main", "treeMntBGSet1"));
+            if (id == 3) Layers(group, "Mountain", (int[])Get("Main", "snowMntBG"));
+            Layers(group, id == 0 ? "Trees" : "Layer", (int[])Get("Main", field));
+        }
+    }
+}
+Styles(0, "Forest", "treeBGSet1", 0,1,2,3,31,4,5,51,6,7,71,72,73,8,9,10,11,12,13);
+Styles(1, "Corruption", "corruptBG", 0,1,2,3,4,51,52);
+Styles(2, "Jungle", "jungleBG", 0,1,2,3,4,5,6);
+Styles(3, "Snow", "snowBG", 0,1,2,21,22,3,31,32,4,41,42,5,6,7,8);
+Styles(4, "Hallow", "hallowBG", 0,1,2,3,4,5);
+Styles(5, "Crimson", "crimsonBG", 0,1,2,3,4,5,6);
+Styles(6, "Desert", "", 0,1,2,3,4,51,52,53);
+Styles(7, "Ocean", "oceanBG", 0,1,2,3,4,5,6,7);
+Styles(8, "Mushroom", "mushroomBG", 0,1,2,3,4);
+
 var data = new {
+    backgrounds,
     game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, music, tileObjects,
     soundTypes, soundStyles, mounts = Mounts.Export(T), terrainFrames = TerrainFrames.Export(T, tileObjects),
     en = Names("en-US"), zh = Names("zh-Hans")

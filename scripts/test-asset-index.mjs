@@ -15,6 +15,34 @@ import { encodePng, decodePng } from "../.pi/lib/art-png.ts";
 import { searchAssets } from "../.pi/lib/asset-search.ts";
 import register from "../.pi/extensions/find-game-asset.ts";
 
+test("UI and environment searches distinguish states and related resource families", async () => {
+  const { addAssetNames } = await import("../.pi/lib/asset-table.ts");
+  const aliases = {};
+  const keys = ["Inventory_Back", "Inventory_Back9", "Inventory_Back14", "Inventory_Back20", "UI/HotbarRadial_0",
+    "Background_0", "Background_7", "Background_50", "Background_51", "Background_235",
+    "Moon_0", "Misc/water_0", "Misc/water_2", "Waterfall_2", "Waterfall_3", "Rain", "Dust", "Heart",
+    "UI/PlayerResourceSets/FancyClassic/Heart_Fill", "UI/PlayerResourceSets/FancyClassic/Star_Fill"]
+    .map(name => "Images/" + name);
+  await addAssetNames(join(import.meta.dirname, ".."), aliases, keys);
+  const mana = "\u9b54\u529b\u6761";
+  assert.ok(!aliases["Images/UI/PlayerResourceSets/FancyClassic/Heart_Fill"].includes(mana));
+  assert.ok(aliases["Images/UI/PlayerResourceSets/FancyClassic/Star_Fill"].includes(mana));
+  const rows = keys.map(key => ({ key }));
+  for (const query of ["\u5feb\u6377\u680f\u9009\u4e2d\u683c", "Hotbar selected"])
+    assert.equal(searchAssets(rows, aliases, query)[0].key, "Images/Inventory_Back14");
+  assert.equal(searchAssets(rows, aliases, "Hotbar retained")[0].key, "Images/Inventory_Back20");
+  for (const [query, wanted] of [
+    ["\u68ee\u6797\u80cc\u666f", "Background_50"], ["Forest 1", "Background_51"],
+    ["\u5929\u7a7a", "Background_0"], ["\u6708\u76f8", "Moon_0"], ["\u96e8\u6ef4", "Rain"],
+    ["\u6c34\u9762", "Misc/water_0"], ["\u8150\u5316\u7011\u5e03", "Waterfall_3"],
+    ["Corruption waterfall", "Waterfall_3"], ["\u706b\u7130\u7c92\u5b50", "Dust"],
+    ["\u7ea2\u5fc3", "Heart"], ["Inventory_Back9", "Inventory_Back9"],
+  ]) {
+    const hits = searchAssets(rows, aliases, query);
+    assert.ok(hits.slice(0, 3).some(row => row.key === "Images/" + wanted), query);
+  }
+});
+
 function workspace(t) {
   const cwd = mkdtempSync(join(tmpdir(), "asset-index-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));

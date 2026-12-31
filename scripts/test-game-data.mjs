@@ -29,6 +29,8 @@ test("vanilla game tables are versioned and match the export", () => {
     "walls",
     "buffs",
     "music",
+    "ui",
+    "environment",
     "asset-links",
     "asset-groups",
     "asset-frames",
@@ -44,6 +46,23 @@ test("vanilla game tables are versioned and match the export", () => {
     assert.ok(file("INDEX.md").includes(name + ".tsv"));
   }
 });
+test("UI states and environmental layers keep the actual resource keys", () => {
+  const ui = table("ui"), env = table("environment");
+  assert.deepEqual(ui.filter(r => r.control === "Hotbar" && r.state === "Selected").map(r => r.key),
+    ["Images/Inventory_Back14"]);
+  assert.ok(ui.some(r => r.control === "Hotbar" && r.state === "Retained" && r.key === "Images/Inventory_Back20"));
+  assert.ok(ui.some(r => r.control === "Inventory" && r.key === "Images/Inventory_Back9"));
+  assert.ok(ui.some(r => r.control === "Health" && r.key.endsWith("/HorizontalBars/HP_Fill")));
+  const keys = group => env.filter(r => r.group === group).map(r => r.key);
+  assert.deepEqual(keys("Forest 1"), [7,8,50,51,52].map(id => "Images/Background_" + id));
+  assert.ok(keys("Forest 2").includes("Images/Background_7"));
+  assert.ok(!keys("Forest 2").includes("Images/Background_50"));
+  assert.ok(keys("Corruption").includes("Images/Misc/water_2"));
+  assert.ok(keys("Corruption").includes("Images/Waterfall_3"));
+  assert.ok(!keys("Corruption").includes("Images/Waterfall_2"));
+  assert.ok(keys("Inferno Potion").includes("Images/FlameRing"));
+});
+
 test("the asset index relates localized items, tiles, variants, accessories and mounts", () => {
   const item = (id) => table("items").find((x) => x.id === String(id));
   const chair = item(34);
