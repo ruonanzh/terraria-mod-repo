@@ -51,7 +51,7 @@ Show existing images or player attachments. Describe new artwork in text.
 Show the proposal and wait for confirmation. Revise the same page if the player requests changes.
 Do not draw, recolor, generate worlds, edit terrain or write implementation files before confirmation.
 Generating the approved world is part of production. Game tests require separate approval.
-Ask about the design alone. Paid generation requires separate approval.
+Ask about the design alone.
 
 ## Make the approved change
 

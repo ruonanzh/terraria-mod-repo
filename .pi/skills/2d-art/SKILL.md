@@ -7,7 +7,7 @@ description: Choose a Terraria pixel art workflow for a texture specification, r
 
 Follow [mod creation](../mod-creator/SKILL.md) for planning, confirmation and delivery.
 Reuse game art by default. For color changes, recolor the original texture.
-Create new artwork only when the player requests it.
+Use [local drawing](../2d-drawing/SKILL.md) when the requested shape or pattern needs a pixel edit.
 For a specification question, give the key, dimensions and an original sample without creating a project.
 
 ## Use player images
@@ -61,7 +61,7 @@ Check the drawing code when the asset, layout or shared use is unclear.
 - [Interface textures](../2d-ui/SKILL.md) for inventory slots, resource bars, cursors, menus and minimap frames.
 - [Environment textures](../2d-environment/SKILL.md) for backgrounds, skies, weather, liquids and visual effects.
 
-For other artwork, use [static images](../2d-static/SKILL.md) to recolor, generate or check a single image.
+For other artwork, use [static images](../2d-static/SKILL.md) to recolor or check a single image.
 Use [sprite sheets](../2d-sheet/SKILL.md) when the game samples multiple cells from one PNG.
 
 ## Find game assets
@@ -114,7 +114,6 @@ For a single extraction, use the returned `item.png` path. For a batch, read `it
 Use `process_2d_asset` for recoloring, optional pixel grid repair, outlines and item animation.
 Use `preview_2d_asset` to inspect original or finished artwork.
 You can preview original textures before binding a project.
-Use `generate_2d_asset` only when the player requests AI artwork.
 
 For a Resource Pack, preserve the canvas, frame layout, gaps and unrelated sprites.
 For custom layouts, use local scripts with the PNG helpers in [sprite sheets](../2d-sheet/SKILL.md).
@@ -146,13 +145,7 @@ Describe the new colors and pattern. Explain which parts will keep their origina
 After confirmation, select the pixels to change and make the new pattern.
 
 Reuse approved artwork. Ask which image to use if the choice is unclear.
-For a requested video, get the player's approval for the first frame before submission.
 Correct errors within the agreed design without another design review.
-
-Wait for separate confirmation of each paid request. On refusal or cancellation, stop.
-Keep any job ID and verify the outcome before another submission. Never save credentials.
-For local corrections, reuse the cached PNG offline. If processing is blocked, follow the reported NEXT.
-If generation is unavailable, use an approved local image or report the missing input.
 
 ## Review the artwork
 

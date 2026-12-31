@@ -5,7 +5,7 @@ description: Create or check Terraria item art for inventory slots, world drops,
 
 # Item art
 
-Follow [Terraria pixel art](../2d-art/SKILL.md) for design approval and paid requests.
+Follow [Terraria pixel art](../2d-art/SKILL.md) for design approval and [local drawing](../2d-drawing/SKILL.md) for changes to the icon shape.
 For a specification question, give the texture key, dimensions and sampled frames. Stop there.
 
 ## Shared textures
@@ -124,18 +124,6 @@ Example: recolor all three Roasted Duck states.
 
 ```json
 {"action":"recolor","source":"<roasted_duck_png>","mode":"hue","targetColor":"#C86024","out":"your_mods/duck/.preview/duck_v1.png"}
-```
-
-## Item art generation
-
-For requested AI images, follow [static images](../2d-static/SKILL.md#generate-a-new-static-image) and the [approval rules](../2d-art/SKILL.md#agree-on-the-design).
-
-Example: generate a new item icon.
-
-`generate_2d_asset`
-
-```json
-{"action":"generate","type":"image","reference":"<vanilla_icon_png>","prompt":"Draw a purple star pendant with a short gold chain.","size":[32,32],"block":2,"out":"your_mods/star/.preview/pendant_v1.png"}
 ```
 
 ## Integrate item art

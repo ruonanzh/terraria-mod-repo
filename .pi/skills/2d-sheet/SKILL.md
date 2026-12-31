@@ -216,38 +216,3 @@ Example: check the bottom margin of a standing character.
 
 Check the requested movement. Sheet order can differ from the sequence in the game.
 Share the Animation Art Card and the finished sprite sheet.
-
-## Optional video generation
-
-For a requested AI video, follow [art approval](../2d-art/SKILL.md#agree-on-the-design).
-Use the approved first frame. Check that the sprite has no pixels that match the magenta background key.
-
-Example: generate a walk cycle.
-
-`generate_2d_asset`
-
-```json
-{"action":"generate","type":"video","reference":"your_mods/walk/.preview/first.png","prompt":"Walk in place with alternating heel strikes.","out":"your_mods/walk/.preview/walk_v1.mp4"}
-```
-
-Save the task ID. Resume a pending job with the same ID and destination.
-Do not submit the request again if the result is unknown.
-
-`generate_2d_asset`
-
-```json
-{"action":"resume","type":"video","taskId":"<task_id>","out":"your_mods/walk/.preview/walk_v1.mp4"}
-```
-
-Example: extract selected frames offline. Frame numbers start at zero.
-
-`generate_2d_asset`
-
-```json
-{"action":"finish","type":"video","taskId":"<task_id>","frames":[21,23,25]}
-```
-
-Check the silhouettes and the loop.
-For `NO_SILHOUETTE_MOTION`, try a different interval in the saved video.
-For `CHROMA_FRINGE`, check the edges against the approved colors.
-Map the selected frames to the original action cells. Preserve other cells and gaps.

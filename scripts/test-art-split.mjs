@@ -11,10 +11,6 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { encodePng, decodePng } from "../.pi/lib/art-png.ts";
-import {
-  arkPngResponse,
-  useArkImageCredential,
-} from "./fixtures/ark-image.mjs";
 
 async function previewTool(ctx) {
   const { default: register } =
@@ -251,107 +247,4 @@ test("offline edits chain by output path in the bound project", async (t) => {
     call({ ...change, out: "your_mods/Other/x.png" }),
     /INVALID_PATH/,
   );
-});
-
-test("image generation derives size and palette, then finishes the cached raw offline", async (t) => {
-  const { ctx, cwd, reference, call, file, png, bytes } = await fixture(
-    t,
-    "generate",
-  );
-  useArkImageCredential(t, cwd);
-  const network = t.mock.method(globalThis, "fetch", async (_, init) => {
-    const [w, h] = JSON.parse(init.body).size.split("x").map(Number);
-    return arkPngResponse(png(w, h));
-  });
-  const args = {
-    action: "generate",
-    type: "image",
-    reference,
-    prompt: "Purple star",
-    out: file("star.png"),
-    size: [32, 32],
-    block: 2,
-  };
-  const first = await call(args);
-  assert.equal(first.ok, true, JSON.stringify(first));
-  assert.equal(first.card, undefined);
-  assert.equal(first.preview, undefined);
-  assert.equal(decodePng(bytes(first.path)).width, 32);
-  const again = await call({
-    action: "finish",
-    type: "image",
-    preview: "item",
-    reference,
-    source: first.raw,
-    out: file("next.png"),
-  });
-  assert.deepEqual(bytes(again.path), bytes(first.path));
-  assert.equal(again.card, file("next.modpage.html"));
-  assert.ok(
-    bytes(again.card).toString().includes(bytes(again.path).toString("base64")),
-  );
-  assert.equal((await call(args)).code, "OUTPUT_EXISTS");
-  const item = await call({ ...args, preview: "item", out: file("item.png") });
-  assert.equal(item.card, file("item.modpage.html"));
-  assert.equal(item.preview, undefined);
-  assert.ok(
-    bytes(item.card).toString().includes(bytes(item.path).toString("base64")),
-  );
-  assert.equal(ctx.ui.confirm.mock.callCount(), 2);
-  assert.equal(network.mock.callCount(), 2);
-});
-
-test("a video resumes by task ID and reuses its downloaded MP4", async (t) => {
-  const { ctx, cwd, reference, call, file, bytes } = await fixture(
-    t,
-    "generate",
-  );
-  useArkImageCredential(t, cwd);
-  const mp4 = readFileSync(
-    join(import.meta.dirname, "fixtures/battle-video.mp4"),
-  );
-  const network = t.mock.method(globalThis, "fetch", async (url, init) => {
-    if (init.method === "POST") return Response.json({ id: "clip-id" });
-    if (String(url) === "https://example.com/clip") return new Response(mp4);
-    return Response.json({
-      status: "succeeded",
-      content: { video_url: "https://example.com/clip" },
-    });
-  });
-  const args = {
-    action: "generate",
-    type: "video",
-    reference,
-    prompt: "Walk",
-    out: file("walk.mp4"),
-  };
-  await assert.rejects(call({ ...args, preview: "item" }), /INVALID_PREVIEW/);
-  assert.equal(network.mock.callCount(), 0);
-  const first = await call(args);
-  assert.equal(first.taskId, "clip-id", JSON.stringify(first));
-  assert.equal((await call(args)).code, "OUTPUT_EXISTS");
-  const resume = {
-    action: "resume",
-    type: "video",
-    taskId: first.taskId,
-    out: args.out,
-  };
-  const result = await call(resume);
-  assert.equal(result.path, args.out, JSON.stringify(result));
-  assert.deepEqual(bytes(result.path), mp4);
-  assert.equal(
-    (await call({ action: "resume", type: "video", taskId: first.taskId }))
-      .path,
-    args.out,
-  );
-  await assert.rejects(call({ ...resume, taskId: "wrong" }), /INVALID_TASK/);
-  const selected = await call({
-    action: "finish",
-    type: "video",
-    taskId: first.taskId,
-    frames: [1, 6, 9],
-  });
-  assert.deepEqual(selected.frames, [1, 6, 9], JSON.stringify(selected));
-  assert.equal(network.mock.callCount(), 3);
-  assert.equal(ctx.ui.confirm.mock.callCount(), 1);
 });

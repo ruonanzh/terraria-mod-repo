@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import register from "../.pi/extensions/generate-2d-asset.ts";
+import { normalizeItemParams } from "../.pi/lib/art-item-preview.ts";
+import { runArtSheet } from "../.pi/lib/art-sheet.ts";
+import { runStaticArtTool } from "../.pi/lib/static-art-tool.ts";
+import { markdownPath } from "../.pi/lib/asset-worker.ts";
 import {
   existsSync,
   readdirSync,
@@ -13,24 +16,9 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { decodePng, encodePng } from "../.pi/lib/art-png.ts";
-import {
-  arkPngResponse,
-  useArkImageCredential,
-} from "./fixtures/ark-image.mjs";
 import { fileURLToPath } from "node:url";
 
-function assertDelivery({ content, details }) {
-  const text = content[0].text;
-  assert.doesNotMatch(text, /Send the item card link/);
-  assert.equal(content.length, 1);
-  assert.match(text, /Review and annotate/);
-  assert.equal(
-    text.split("\n")[0].split(" ").slice(1).join(" "),
-    JSON.stringify(details),
-  );
-}
-
-test("desktop TypeBox keeps generation, processing and preview parameters separate", async (t) => {
+test("desktop TypeBox keeps processing and preview parameters separate", async (t) => {
   const deps = new URL("../../pi-desktop/node_modules/", import.meta.url);
   const loader = new URL("jiti/lib/jiti.mjs", deps);
   if (!existsSync(loader))
@@ -42,7 +30,7 @@ test("desktop TypeBox keeps generation, processing and preview parameters separa
     alias: { typebox: fileURLToPath(new URL("typebox/build/index.mjs", deps)) },
   });
   const schemas = {};
-  for (const name of ["generate", "process", "preview"]) {
+  for (const name of ["process", "preview"]) {
     const extension = await jiti.import(
       "../.pi/extensions/" + name + "-2d-asset.ts",
     );
@@ -52,27 +40,10 @@ test("desktop TypeBox keeps generation, processing and preview parameters separa
       },
     });
   }
-  const gen = schemas.generate.properties,
-    local = schemas.process.properties;
-  assert.deepEqual(schemas.generate.required, ["action", "type"]);
+  const local = schemas.process.properties;
   assert.deepEqual(schemas.process.required, ["action", "source", "out"]);
   assert.deepEqual(schemas.preview.required, ["type", "source"]);
   assert.equal(schemas.preview.properties.actions.additionalProperties.items.minimum, 0);
-  assert.deepEqual(Object.keys(gen), [
-    "action",
-    "type",
-    "prompt",
-    "reference",
-    "playerRef",
-    "out",
-    "source",
-    "size",
-    "block",
-    "palette",
-    "chromaKey",
-    "taskId",
-    "frames",
-  ]);
   assert.deepEqual(Object.keys(local), [
     "action",
     "key",
@@ -91,21 +62,13 @@ test("desktop TypeBox keeps generation, processing and preview parameters separa
     "strength",
   ]);
   assert.equal(local.frames.maximum, 64);
-  assert.equal(gen.frames.maxItems, 32);
   assert.equal(local.crop.minItems, 4);
   assert.match(local.out.description, /UUID/);
   assert.equal(local.map.additionalProperties.pattern, "^#[0-9A-Fa-f]{6}$");
   assert.equal(schemas.preview.properties.action, undefined);
-  assert.ok(local.action && gen.action);
   assert.deepEqual(local.action.anyOf.map((a) => a.const), ["recolor", "pixelate", "outline", "animate"]);
 });
 test("a regular sheet needs only row and column counts, and a frame needs only a crop", async (t) => {
-  let tool;
-  register({
-    registerTool(value) {
-      tool = value;
-    },
-  });
   const cwd = mkdtempSync(join(tmpdir(), "frame-crop-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const modDir = "your_mods/Frames";
@@ -126,16 +89,10 @@ test("a regular sheet needs only row and column counts, and a frame needs only a
       ],
     },
   };
-  const call = async (params) =>
-    (
-      await tool.execute(
-        "frame",
-        { modDir, reference, type: "item", ...params },
-        undefined,
-        undefined,
-        ctx,
-      )
-    ).details;
+  const call = async (params) => {
+    const p = normalizeItemParams({ modDir, reference, type: "item", ...params });
+    return p.sheet ? runArtSheet(p, ctx) : runStaticArtTool(p, ctx);
+  };
   const crop = [0, 26, 22, 26];
   const read = (file) => decodePng(readFileSync(join(cwd, file)));
   const cut = await call({
@@ -200,16 +157,7 @@ test("a regular sheet needs only row and column counts, and a frame needs only a
   );
 });
 
-test("legacy offline processing keeps encoded links without chat attachments", async (t) => {
-  let tool;
-  register({
-    registerTool(value) {
-      tool = value;
-    },
-    getSettings() {
-      throw Error("offline");
-    },
-  });
+test("local previews preserve paths and distinguish static checks from item cards", async (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "terraria-extension-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const modDir = "your_mods/A (#%)";
@@ -227,32 +175,17 @@ test("legacy offline processing keeps encoded links without chat attachments", a
       ],
     },
   };
-  const result = await tool.execute(
-    "id",
-    { action: "process", type: "static", modDir, reference },
-    undefined,
-    undefined,
-    ctx,
-  );
-  assert.equal(result.details.ok, true);
+  const result = await runStaticArtTool({ action: "process", type: "static", modDir, reference }, ctx);
+  assert.equal(result.ok, true);
   const mixed = modDir + "/mixed.png";
   const rgba = Buffer.alloc(64, 255);
   rgba[0] = 0;
   writeFileSync(join(cwd, mixed), encodePng({ width: 4, height: 4, rgba }));
-  const call = (p) =>
-    tool.execute(
-      "mixed",
-      { modDir, reference: mixed, type: "static", ...p },
-      undefined,
-      undefined,
-      ctx,
-    );
-  assert.match(
-    (await call({ action: "process", recolor: { "#ffffff": "#889900" } }))
-      .content[0].text,
-    /^WARN/,
+  const call = async (p) => runStaticArtTool(
+    normalizeItemParams({ modDir, reference: mixed, type: "static", ...p }), ctx,
   );
-  assert.equal((await call({ action: "refs" })).details.geometry, undefined);
+  assert.ok((await call({ action: "process", recolor: { "#ffffff": "#889900" } })).warning);
+  assert.equal((await call({ action: "refs" })).grid.uncertain, true);
   const hue = { action: "recolor", mode: "hue", targetColor: "#ff0000" };
   const slot = {
     action: "recolor",
@@ -263,20 +196,13 @@ test("legacy offline processing keeps encoded links without chat attachments", a
   };
   const original = await call(slot);
   const revision = await call({ ...slot, map: { "#ffffff": "#6FE3B8" } });
-  assert.equal(original.details.path, slot.out);
-  assert.doesNotMatch(original.content[0].text, /OUTPUT_CONFLICT/);
-  assert.match(revision.content[0].text, /^PASS /);
-  assert.match(revision.details.path, /mint_mid_[0-9a-f-]{36}\.png$/);
-  assert.ok(
-    revision.content[0].text.includes(
-      "NOTE: OUTPUT_CONFLICT. Renamed to " + revision.details.path + ".",
-    ),
-  );
+  assert.equal(original.path, slot.out);
+  assert.match(revision.path, /mint_mid_[0-9a-f-]{36}\.png$/);
   assert.notDeepEqual(
     readFileSync(join(cwd, slot.out)),
-    readFileSync(join(cwd, revision.details.path)),
+    readFileSync(join(cwd, revision.path)),
   );
-  const card = ({ details }) => readFileSync(join(cwd, details.card), "utf8");
+  const card = (result) => readFileSync(join(cwd, result.card), "utf8");
   await assert.rejects(
     call({ action: "process", type: "item_sheet", itemPreview: {} }),
     /INVALID_ITEM_PREVIEW/,
@@ -291,19 +217,14 @@ test("legacy offline processing keeps encoded links without chat attachments", a
     source: small,
     itemPreview: { held: true, grip: [3, 3] },
   });
-  assert.equal(mismatch.details.ok, false);
-  assert.equal(mismatch.details.check.dimensions, false);
-  assert.ok(existsSync(join(cwd, mismatch.details.comparison)));
+  assert.equal(mismatch.ok, false);
+  assert.equal(mismatch.check.dimensions, false);
+  assert.ok(existsSync(join(cwd, mismatch.comparison)));
   assert.doesNotMatch(card(mismatch), /Game textures unavailable|Item preview/);
-  function assertStaticPreview({ details, content }) {
+  function assertStaticPreview(details) {
     assert.ok(!Object.hasOwn(details, "card"));
     assert.ok(!Object.hasOwn(details, "comparison"));
-    assert.doesNotMatch(
-      content[0].text,
-      /Review and annotate|comparison\.png|design-card/,
-    );
     const preview = join(cwd, details.preview);
-    assert.equal(content.length, 1);
     const files = ["original.png", "preview.png"];
     if (dirname(details.path) === dirname(details.preview))
       files.push("result.png");
@@ -313,15 +234,10 @@ test("legacy offline processing keeps encoded links without chat attachments", a
   assertStaticPreview(original);
   assertStaticPreview(revision);
   assertStaticPreview(await call({ action: "check", source: small }));
-  assertDelivery(mismatch);
-  const itemRefs = await call({ type: "item", action: "refs" });
-  assert.equal(itemRefs.details.card, undefined);
-  assert.doesNotMatch(itemRefs.content[0].text, /Send the item card/);
-  assert.doesNotMatch(result.content[0].text, /Send the item card/);
+  assert.equal((await call({ type: "item", action: "refs" })).card, undefined);
   for (const options of [hue, { action: "check", source: mixed }]) {
     const automatic = await call({ ...options, type: "item" });
     assert.match(card(automatic), /Game textures unavailable/);
-    assertDelivery(automatic);
   }
   for (const options of [
     hue,
@@ -332,7 +248,6 @@ test("legacy offline processing keeps encoded links without chat attachments", a
       ...options,
       itemPreview: { held: true, grip: [1, 2] },
     });
-    assertDelivery(item);
     assert.match(card(item), /Game textures unavailable/);
   }
   for (const itemPreview of [
@@ -347,9 +262,8 @@ test("legacy offline processing keeps encoded links without chat attachments", a
     { action: "recolor", mode: "gradient", gradient: ["#000000", "#ff0000"] },
   ]) {
     const painted = await call(options);
-    assert.equal(painted.details.ok, true);
+    assert.equal(painted.ok, true);
     assertStaticPreview(painted);
-    assert.equal(painted.content.length, 1);
   }
   for (const extra of [
     { source: mixed },
@@ -363,29 +277,18 @@ test("legacy offline processing keeps encoded links without chat attachments", a
     { action: "assemble" },
   ])
     await assert.rejects(call({ ...hue, ...extra }), /INVALID_RECOLOR/);
-  assert.equal(
-    (await call({ action: "generate", name: "unsafe" })).details.code,
-    "VERIFY_GRID",
-  );
-  assert.equal(
-    (await call({ action: "generate", video: "submit", name: "unsafe" }))
-      .details.code,
-    "VERIFY_GRID",
-  );
   const narrow = modDir + "/narrow.png";
   writeFileSync(
     join(cwd, narrow),
     encodePng({ width: 2, height: 5000, rgba: Buffer.alloc(40000, 255) }),
   );
   const refs = await call({ action: "refs", reference: narrow });
-  assert.equal(refs.details.grid.height, 5000);
-  assert.equal(refs.details.geometry, undefined);
+  assert.equal(refs.grid.height, 5000);
   await assert.rejects(
     call({ action: "refs", reference: "your_mods/B/other.png" }),
     /INVALID_PATH/,
   );
-  const assembled = await tool.execute(
-    "sheet",
+  const assembled = await runArtSheet(
     {
       action: "assemble",
       type: "npc",
@@ -401,142 +304,9 @@ test("legacy offline processing keeps encoded links without chat attachments", a
         layers: [{ frame: 0 }],
       },
     },
-    undefined,
-    undefined,
     ctx,
   );
-  assert.match(assembled.content[0].text, /State 1 animation/);
-  assert.match(assembled.content[0].text, /Try-on overlay/);
-  assert.doesNotMatch(assembled.content[0].text, /Open texture comparison/);
-  assert.equal(result.content.length, 1);
-  assert.match(assembled.content[0].text, /your_mods\/A%20%28%23%25%29/);
-});
-
-test("static generate delivers checked art and recovers offline from a mismatched canvas", async (t) => {
-  const cwd = mkdtempSync(join(tmpdir(), "generated-art-"));
-  t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  useArkImageCredential(t, cwd);
-  const modDir = "your_mods/test";
-  mkdirSync(join(cwd, modDir), { recursive: true });
-  const reference = modDir + "/slot.png";
-  const png = (width, height) =>
-    encodePng({ width, height, rgba: Buffer.alloc(width * height * 4, 255) });
-  writeFileSync(join(cwd, reference), png(52, 52));
-  let tool;
-  register({
-    registerTool(value) {
-      tool = value;
-    },
-    getSettings: () => ({}),
-  });
-  const ctx = {
-    cwd,
-    hasUI: true,
-    sessionManager: {
-      getEntries: () => [
-        { type: "custom", customType: "mod", data: { modPath: modDir } },
-      ],
-    },
-    ui: { confirm: async () => true },
-  };
-  const call = (params) =>
-    tool.execute(
-      "id",
-      { modDir, reference, type: "static", ...params },
-      undefined,
-      undefined,
-      ctx,
-    );
-  const post = t.mock.method(globalThis, "fetch", async (_, init) => {
-    const [width, height] = JSON.parse(init.body).size.split("x").map(Number);
-    return arkPngResponse(
-      post.mock.callCount() ? png(105, 104) : png(width, height),
-    );
-  });
-  const generate = (name, out) =>
-    call({
-      type: "item",
-      action: "generate",
-      out,
-      name,
-      palette: ["#123456"],
-      prompt: "Redraw",
-    });
-  const out = modDir + "/.preview/star_v1.png";
-  mkdirSync(join(cwd, modDir, ".preview"));
-  writeFileSync(join(cwd, out), "prior version");
-  const [first, concurrent] = await Promise.all([
-    generate("first", out),
-    generate("other", out),
-  ]);
-  assert.equal(concurrent.details.code, "OUTPUT_BUSY");
-  const { details, content } = first;
-  assert.match(details.path, /star_v1_[0-9a-f-]{36}\.png$/);
-  assert.equal(readFileSync(join(cwd, out), "utf8"), "prior version");
-  assert.ok(
-    content[0].text.includes(
-      "NOTE: OUTPUT_CONFLICT. Renamed to " + details.path + ".",
-    ),
-  );
-  assert.equal(post.mock.callCount(), 1);
-  assert.equal(details.check?.dimensions, true, JSON.stringify(details));
-  const read = (file) => readFileSync(join(cwd, file));
-  for (const key of ["raw", "path", "comparison", "preview", "card", "request"])
-    assert.ok(read(details[key]).length, key);
-  assert.notEqual(details.raw, details.preview);
-  assert.equal(content.length, 1);
-  assertDelivery({ details, content });
-  assert.match(read(details.card).toString(), /Game textures unavailable/);
-  const revised = modDir + "/.preview/star_v2.png";
-  const again = await call({
-    action: "process",
-    source: details.raw,
-    out: revised,
-  });
-  assert.equal(again.details.path, revised);
-  assert.doesNotMatch(again.content[0].text, /OUTPUT_CONFLICT/);
-  const renamed = await call({
-    action: "process",
-    source: details.raw,
-    out: revised,
-  });
-  assert.match(renamed.content[0].text, /^PASS /);
-  assert.ok(
-    renamed.content[0].text.includes(
-      "NOTE: OUTPUT_CONFLICT. Renamed to " + renamed.details.path + ".",
-    ),
-  );
-  assert.deepEqual(read(renamed.details.path), read(revised));
-  assert.deepEqual(read(again.details.path), read(details.path));
-  assert.deepEqual(again.details.crop, details.geometry.crop);
-  assert.equal(post.mock.callCount(), 1);
-  const duplicate = await generate("first", out);
-  assert.doesNotMatch(duplicate.content[0].text, /Send the item card/);
-  assert.equal(duplicate.details.raw, details.raw);
-  assert.match(
-    duplicate.content[0].text,
-    /^PARTIAL.*\nNEXT: .*previous job.*Do not regenerate.*action=process.*original\.png as reference.*raw PNG path as source/,
-  );
-  assert.equal(post.mock.callCount(), 1);
-  const failedOut = modDir + "/.preview/unprocessed.png";
-  const partial = await generate(undefined, failedOut);
-  assert.equal(existsSync(join(cwd, failedOut)), false);
-  assert.match(partial.content[0].text, /^PARTIAL.*\nNEXT: .*process.*crop/i);
-  assert.ok(read(partial.details.raw).length);
-  assert.ok(read(partial.details.request).length);
-  assert.deepEqual(read(partial.details.reference), read(reference));
-  assert.match(
-    partial.content[0].text,
-    /Omit name.*fresh name.*Do not regenerate/,
-  );
-  const fixed = await call({
-    action: "process",
-    reference: partial.details.reference,
-    source: partial.details.raw,
-    crop: [0, 0, 104, 104],
-    palette: ["#abcdef"],
-  });
-  assert.equal(fixed.details.check.dimensions, true);
-  assert.notDeepEqual(read(fixed.details.path), read(details.path));
-  assert.equal(post.mock.callCount(), 2);
+  assert.ok(existsSync(join(cwd, assembled.states[0].animated)));
+  assert.ok(existsSync(join(cwd, assembled.wear)));
+  assert.match(markdownPath(assembled.card), /your_mods\/A%20%28%23%25%29/);
 });

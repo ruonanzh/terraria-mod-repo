@@ -1,10 +1,7 @@
 import { realpathSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { isDeepStrictEqual } from "node:util";
-import { readGenerationReceipt } from "./paid-art-job.ts";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { writeGpl } from "./art-gpl.ts";
-import { artCanvas } from "./art-generation.ts";
 import { renderArtCard } from "../../tools/art-card/render.ts";
 import { itemCardScenes, validateItemPreview } from "./art-item-preview.ts";
 import type { ItemPreview } from "./item-scenes.ts";
@@ -17,7 +14,6 @@ import {
 import { cut } from "./battle-art.ts";
 import {
   artOutput,
-  checkedPath,
   findBoundMod,
   getPalette,
   jobPath,
@@ -38,7 +34,6 @@ import {
   recolorStatic,
   checkStatic,
   padComparison,
-  referenceGeometry,
   type StaticGeometry,
   type ArtCrop,
 } from "./static-art.ts";
@@ -51,8 +46,6 @@ export type ArtParams = {
   name?: string;
   out?: string;
   size?: number[];
-  taskId?: string;
-  videoOut?: string;
   source?: string;
   sources?: string[];
   frames?: number | number[];
@@ -62,8 +55,6 @@ export type ArtParams = {
   world?: boolean;
   mask?: string;
   palette?: string | string[];
-  prompt?: string;
-  playerRef?: string;
   block?: number;
   crop?: ArtCrop;
   geometry?: StaticGeometry;
@@ -92,100 +83,10 @@ const recolorFields = new Set([
   "delivery",
   ...colorFields,
 ]);
-export function hasRecolorInput(p: ArtParams) {
+function hasRecolorInput(p: ArtParams) {
   return (
     p.action === "recolor" || colorFields.some((key) => p[key] !== undefined)
   );
-}
-
-function restoreRecipe(
-  workspace: string,
-  mod: string,
-  p: ArtParams,
-  reference: Buffer,
-) {
-  if (
-    !p.source ||
-    !/(?:^|[\\/])art-[a-zA-Z0-9_-]+[\\/]raw\.png$/i.test(p.source)
-  )
-    return p;
-  const job = dirname(modFile(workspace, mod, p.source, ".png"));
-  const parent = checkedPath(workspace, dirname(job), "directory");
-  const preview = checkedPath(workspace, join(mod, ".preview"), "directory");
-  if (
-    !parent ||
-    !preview ||
-    parent.dev !== preview.dev ||
-    parent.ino !== preview.ino
-  )
-    return p;
-  const recipe = readGenerationReceipt(workspace, job) as
-    | {
-        geometry?: StaticGeometry;
-        palette?: unknown;
-        grid?: { block: number };
-        masked?: boolean;
-        hasMaskReference: boolean;
-      }
-    | undefined;
-  const nativeMask = join(job, "native-mask.png");
-  const maskRequired =
-    "MASK_REQUIRED: Supply the native-resolution mask PNG used for this generation.";
-  if (!recipe) {
-    if (
-      !p.mask &&
-      (checkedPath(workspace, nativeMask, "file") ||
-        checkedPath(workspace, join(job, "mask.png"), "file"))
-    )
-      throw Error(maskRequired);
-    return p;
-  }
-  if (!recipe.geometry) throw Error("INVALID_TASK_RECEIPT");
-  const original = join(job, "original.png");
-  if (!reference.equals(readRequired(workspace, original)))
-    throw Error(
-      "REFERENCE_MISMATCH: Use the saved original as reference. Path: " +
-        portablePath(workspace, original),
-    );
-  const { width, height } = readPngSize(reference);
-  if (
-    !Array.isArray(recipe.palette) ||
-    !recipe.palette.length ||
-    recipe.palette.length > 256 ||
-    !recipe.palette.every(
-      (c) => typeof c === "string" && /^#[a-f0-9]{6}$/i.test(c),
-    ) ||
-    !Number.isSafeInteger(recipe.grid?.block) ||
-    (recipe.masked !== undefined && typeof recipe.masked !== "boolean") ||
-    !isDeepStrictEqual(
-      recipe.geometry,
-      referenceGeometry(
-        [width, height],
-        artCanvas(width, height, recipe.geometry.canvas),
-      ),
-    )
-  )
-    throw Error("INVALID_TASK_RECEIPT");
-  if (p.mask !== undefined && (typeof p.mask !== "string" || !p.mask.trim()))
-    throw Error("INVALID_MASK");
-  if (
-    !p.mask &&
-    (recipe.masked
-      ? !checkedPath(workspace, nativeMask, "file")
-      : recipe.hasMaskReference ||
-        checkedPath(workspace, join(job, "mask.png"), "file") ||
-        checkedPath(workspace, nativeMask, "file"))
-  )
-    throw Error(maskRequired);
-  return {
-    ...p,
-    geometry: p.geometry ?? recipe.geometry,
-    block: p.block ?? recipe.grid?.block,
-    palette: p.palette ?? recipe.palette,
-    mask:
-      p.mask ??
-      (recipe.masked ? portablePath(workspace, nativeMask) : undefined),
-  };
 }
 
 export async function runStaticArtTool(
@@ -203,29 +104,13 @@ export async function runStaticArtTool(
       (p.mask !== undefined && (typeof p.mask !== "string" || !p.mask.trim())))
   )
     throw Error(
-      "INVALID_RECOLOR_OPTIONS: Use action=recolor with a reference and one mode. Omit processing, sheet and generation options. Supply a PNG path or omit mask.",
+      "INVALID_RECOLOR_OPTIONS: Use action=recolor with a reference and one mode. Use only recolor options. Supply a PNG path or omit mask.",
     );
   const workspace = realpathSync.native(ctx.cwd);
   const mod = findBoundMod(ctx, workspace, p);
   const out = artOutput(workspace, mod, p);
-  let original = readArtReference(workspace, mod, p.reference);
-  if (p.action === "process" && p.source) {
-    let size = p.size;
-    if (
-      !size &&
-      /(?:^|[\\/])art-[a-zA-Z0-9_-]+[\\/]raw\.png$/i.test(p.source)
-    ) {
-      const saved = join(
-        dirname(modFile(workspace, mod, p.source)),
-        "original.png",
-      );
-      if (checkedPath(workspace, saved, "file")) {
-        const { width, height } = readPngSize(readRequired(workspace, saved));
-        size = [width, height];
-      }
-    }
-    original = fitReference(original, size);
-  }
+  const input = readArtReference(workspace, mod, p.reference);
+  const original = p.action === "process" && p.source ? fitReference(input, p.size) : input;
   const crop =
     !p.source && (p.action === "process" || p.action === "recolor")
       ? p.crop
@@ -235,7 +120,6 @@ export async function runStaticArtTool(
     const { width, height } = readPngSize(reference);
     validateItemPreview(p, width, height);
   }
-  if (p.action === "process") p = restoreRecipe(workspace, mod, p, reference);
   if (p.action === "refs") {
     const grid = measureGrid(reference, p.block);
 
@@ -243,20 +127,9 @@ export async function runStaticArtTool(
     const colors = new Set<string>();
     for (let i = 0; i < rgba.length && colors.size <= 256; i += 4)
       if (rgba[i + 3]) colors.add("#" + rgba.toString("hex", i, i + 3));
-    let geometry;
-    try {
-      if (!grid.uncertain)
-        geometry = referenceGeometry(
-          [grid.width, grid.height],
-          artCanvas(grid.width, grid.height, p.canvas),
-        );
-    } catch (error) {
-      if (p.canvas !== undefined) throw error;
-    }
     return {
       ok: true,
       grid,
-      geometry,
       palette: colors.size <= 256 ? [...colors] : undefined,
       reference: p.reference,
       review: !grid.visible
@@ -291,12 +164,11 @@ export async function runStaticArtTool(
     palette,
     mask,
     signal,
-    undefined,
     out,
   );
 }
 
-export async function finishStaticArt(
+async function finishStaticArt(
   workspace: string,
   mod: string,
   p: ArtParams,
@@ -305,7 +177,6 @@ export async function finishStaticArt(
   palette: string[] | undefined,
   mask: Buffer | undefined,
   signal?: AbortSignal,
-  reservedJob?: string,
   out?: string,
 ) {
   const grid = measureGrid(reference, p.block);
@@ -376,10 +247,8 @@ export async function finishStaticArt(
       ? await itemCardScenes(workspace, mod, p, reference, png, signal)
       : undefined;
   signal?.throwIfAborted();
-  const job =
-    reservedJob ?? jobPath(workspace, mod, "art-", p.name ?? randomUUID());
-  if (!reservedJob && !reserveJob(workspace, job))
-    throw Error("OUTPUT_CONFLICT");
+  const job = jobPath(workspace, mod, "art-", p.name ?? randomUUID());
+  if (!reserveJob(workspace, job)) throw Error("OUTPUT_CONFLICT");
   const save = (name: string, data: Buffer) => {
     const file = join(job, name);
     publish(workspace, file, data);
@@ -415,9 +284,7 @@ export async function finishStaticArt(
     scale: result?.scale,
     crop: cropped || result?.crop,
     sourceSize: readPngSize(raw),
-    reference: reservedJob
-      ? portablePath(workspace, join(job, "original.png"))
-      : save("original.png", reference),
+    reference: save("original.png", reference),
     source: p.source ?? p.reference,
     preview: save("preview.png", preview),
     zoom,

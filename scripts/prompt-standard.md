@@ -7,7 +7,7 @@ Use Resource Packs for vanilla replacements and TerrariaModder for code mods. Pr
 Use "static image" or "static images" for artwork without animation. Avoid "still image" and "still" as an art noun.
 Use "frame" for one image in an animation. Keep literals such as `type=static` intact.
 Keep "still" as an adverb when it means "even now".
-Say "process the cached PNG offline" when reusing existing output. Say "generate a new static image" when requesting new artwork.
+Say "process the cached PNG offline" when reusing existing output.
 
 Name the view when you describe item art.
 Use "inventory icon" for the image in an inventory slot.

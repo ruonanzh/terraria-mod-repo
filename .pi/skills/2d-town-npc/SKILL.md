@@ -38,4 +38,4 @@ For the Siamese cat, keep all 28 cells of 44 × 40 pixels. Leave the other five 
 Use the [Guide preview](../2d-sheet/SKILL.md#preview-an-animation) to compare the requested action.
 The Guide stands in frame 0, uses frame 1 in the air and walks in frames 2 through 15.
 Keep frames 16 through 25 intact when you edit only the walk.
-For a requested AI walk cycle, see [video generation](../2d-sheet/SKILL.md#optional-video-generation).
+For a change to the sprite shape, use [local drawing](../2d-drawing/SKILL.md) on the requested frames.

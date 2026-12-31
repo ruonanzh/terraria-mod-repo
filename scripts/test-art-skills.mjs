@@ -43,7 +43,7 @@ test('mount examples recolor both wolf sheets and preview the assembled pack', (
   assert.deepEqual(layers[0].gradient, layers[1].gradient)
   assert.ok(calls.some(c => c.type === 'mount' && c.source === layers[0].out))
 })
-const pages = ['static', 'sheet', 'tile', 'item', 'ui', 'environment', ...Object.keys(routes)]
+const pages = ['static', 'drawing', 'sheet', 'tile', 'item', 'ui', 'environment', ...Object.keys(routes)]
 function checkPage(name) {
   const text = read(name)
   assert.equal(text.match(/^---\r?\nname: ([\w-]+)\r?\ndescription: .+/)?.[1], name)
@@ -72,13 +72,12 @@ test('Image examples cover optional comparison and ordinary previews', () => {
   assert.ok(calls.some(p => p.type === 'image' && p.source === finished.out))
 })
 
-test('Art approval covers the design, video first frame and paid requests without fixed pose gates', () => {
+test('Art requires design approval and routes shape changes to local edits', () => {
   const text = read('2d-art')
   assert.match(text, /design.*confirm|confirm.*design/i)
-  assert.match(text, /(?:approv|confirm).*first frame|first frame.*(?:approv|confirm)/i)
-  assert.match(text, /(?:confirm|approv).*each paid|each paid.*(?:confirm|approv)/i)
-  assert.match(text, /generate_2d_asset.*request.*AI/i)
-  assert.match(text, /cancel/i)
+  assert.ok(text.includes('../2d-drawing/SKILL.md'))
+  for (const name of ['2d-art', 'mod-creator', ...pages.map(p => '2d-' + p)])
+    assert.doesNotMatch(read(name), /generate_2d_asset|paid generation|optional-video-generation/i)
   for (const name of pages)
     assert.doesNotMatch(read('2d-' + name), /(?:approval|confirm).*poses? \d/i)
 })
@@ -112,13 +111,6 @@ test('Plans use existing art and client checks require approval', () => {
   assert.match(read('mod-creator'), /game test.*(?:requests|approves)/i)
 })
 test('Static edits reuse the selected file',()=>assert.match(read('2d-art'),/same selected PNG/))
-test('Item generation shows only the paid generation step', () => {
-  const text = read('2d-item')
-  const calls = examples(text)
-  assert.ok(calls.some(p => p.action === 'generate' && p.type === 'image'))
-  assert.ok(!calls.some(p => p.action === 'finish'))
-  assert.ok(text.includes('../2d-art/SKILL.md'))
-})
 test('Card requests use the preview tool on selected PNGs',()=>{
  for (const name of ['2d-art','2d-sheet','2d-static','2d-item'])
   for (const p of examples(read(name))) assert.equal(p.preview,undefined)
@@ -188,10 +180,7 @@ test('Every JSON example names a registered tool and uses its public parameters'
       for (const key of Object.keys(call))
         assert.ok(Object.hasOwn(schema.properties ?? schema, key), where + ' unknown ' + key)
       if (check) assert.ok(check(schema, call), where + ' invalid parameters for ' + label)
-      if (label === 'generate_2d_asset' && call.action === 'generate')
-        assert.ok(call.reference && call.prompt && call.out, where)
       if (label === 'process_2d_asset') assert.ok(call.source && call.out, where)
-      assert.doesNotMatch(call.prompt ?? '', /Match the framing|Maintain the character design|Keep the baseline/)
     }
   }
 })
@@ -202,16 +191,6 @@ test('Animation examples include known and custom layouts',()=>{
  assert.ok(calls.some(p=>!p.key && p.frames && p.duration))
  assert.ok(examples(read('2d-sheet')).some(p=>p.type==='on_ground' && p.frame===0))
 })
-
-test('Vendor instructions match cached video selection and sheet previews', async () => {
-  const { VIDEO_FRAME_COUNT } = await import('../.pi/lib/battle-video-decode.ts')
-  const usage = readFileSync(new URL('../vendor/ffmpeg/README.md', import.meta.url), 'utf8')
-  for (const term of ['type=video', 'action=finish', 'taskId', VIDEO_FRAME_COUNT + ' frames', 'tail-check.png', 'APNG']) {
-    assert.ok(usage.includes(term), term)
-  }
-  assert.doesNotMatch(usage, /type=battle_video|\bGIF\b/i)
-  assert.match(readFileSync(new URL('../vendor/unfake/README.md', import.meta.url), 'utf8'), /^# unfake pixel art/)
-})
 test('A replacement uses the item key instead of a second set of frame counts or timings',()=>{
  const effect=examples(read('2d-item')).find(p=>p.action==='animate')
  assert.equal(effect.animation,'twinkle')
@@ -219,16 +198,6 @@ test('A replacement uses the item key instead of a second set of frame counts or
  assert.equal(effect.frames,undefined)
  assert.equal(effect.duration,undefined)
  assert.ok(effect.out.endsWith('.png'))
-})
-test('Video submission, recovery and selection share one task',()=>{
- const jobs = examples(read('2d-sheet')).filter(p => p.type === 'video')
- const submit = jobs.find(p => p.action === 'generate')
- assert.ok(submit?.out)
- const resume = jobs.find(p => p.action === 'resume' && p.out === submit.out)
- assert.ok(resume?.taskId)
- const finish = jobs.find(p => p.action === 'finish' && p.taskId === resume.taskId)
- assert.ok(finish?.frames?.length)
- assert.ok(finish.frames.every((f,i,a) => Number.isInteger(f) && f >= 0 && (!i || f > a[i-1])))
 })
 test('PNG examples distinguish inspecting an attachment from saving it in the bound project', () => {
  const calls = examples(read('2d-art')).filter(p=>p.source==='<player_attachment_path>' && p.type==='image')

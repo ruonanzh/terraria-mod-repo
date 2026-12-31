@@ -3,21 +3,11 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import register from "../.pi/extensions/generate-2d-asset.ts";
+import { normalizeItemParams } from "../.pi/lib/art-item-preview.ts";
+import { runArtSheet } from "../.pi/lib/art-sheet.ts";
 import { encodePng } from "../.pi/lib/art-png.ts";
 
 function setup(t) {
-  let tool;
-  const getSettings = t.mock.fn(() => {
-    throw Error("offline");
-  });
-  t.after(() => assert.equal(getSettings.mock.callCount(), 0));
-  register({
-    registerTool(value) {
-      tool = value;
-    },
-    getSettings,
-  });
   const cwd = mkdtempSync(join(tmpdir(), "terraria-item-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const modDir = "your_mods/Blue";
@@ -39,17 +29,12 @@ function setup(t) {
       ],
     },
   };
-  return (p) =>
-    tool.execute(
-      "id",
-      { modDir, reference, type: "item_sheet", ...p },
-      undefined,
-      undefined,
-      ctx,
-    );
+  return async (p) => runArtSheet(
+    normalizeItemParams({ modDir, reference, type: "item_sheet", ...p }), ctx,
+  );
 }
 
-test("item animation inputs cannot enter paid generation or video", async (t) => {
+test("reject incompatible item animation inputs", async (t) => {
   const call = setup(t);
   for (const input of [
     { action: "animate", type: "static", animation: "glow" },
@@ -60,33 +45,23 @@ test("item animation inputs cannot enter paid generation or video", async (t) =>
     await assert.rejects(call(input), /INVALID_\w+: .*item_sheet/);
 });
 
-test("offline item delivery uses actual registration and world settings", async (t) => {
+test("offline animation keeps its frame count, timing and world setting", async (t) => {
   const call = setup(t);
   for (const world of [true, false]) {
-    const { details, content } = await call({
-      action: "animate",
-      animation: "glow",
-      world,
-    });
-    assert.equal(details.ok, true);
-    const text = content[0].text;
-    assert.ok(text.includes(details.animation.ticksPerFrame + " ticks per frame"));
-    assert.ok(text.includes("8 frames"));
-    assert.match(text, /Game playback is unverified/i);
-    assert.doesNotMatch(text, /tModLoader|AnimatesAsSoul/);
-    assert.doesNotMatch(text, /Send the animation preview/);
+    const result = await call({ action: "animate", animation: "glow", world });
+    assert.equal(result.ok, true);
+    assert.equal(result.animation.frames, 8);
+    assert.equal(result.animation.ticksPerFrame, 15);
+    assert.equal(result.animation.world, world);
     for (const key of ["output", "preview", "card"])
-      assert.ok(text.includes(details[key]), key);
-    assert.equal(content.length, 1);
+      assert.ok(result[key], key);
   }
 });
-test("failed item animation checks explain gap repair before delivery", async (t) => {
+test("offline animation checks flag visible pixels in frame gaps", async (t) => {
   const call = setup(t);
   const check = { action: "check", source: "your_mods/Blue/bad.png" };
   await assert.rejects(call(check), /INVALID_\w+: .*frames.*duration/);
-  const { content } = await call({ ...check, frames: 2, duration: 1 });
-  const text = content[0].text;
-  assert.match(text, /^FAIL/);
-  assert.doesNotMatch(text, /RegisterItemAnimation|Send the|finished PNG/);
-  assert.match(text, /NEXT: .*gap.*check/);
+  const result = await call({ ...check, frames: 2, duration: 1 });
+  assert.equal(result.ok, false);
+  assert.match(result.issues.join(" "), /gap/i);
 });

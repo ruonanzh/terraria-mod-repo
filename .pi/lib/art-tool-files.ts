@@ -1,7 +1,4 @@
-import type {
-  ExtensionAPI,
-  ExtensionContext,
-} from "@earendil-works/pi-coding-agent";
+import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { randomUUID } from "node:crypto";
 import {
   linkSync,
@@ -12,14 +9,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, extname, join, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { normalizePalette } from "./static-art.ts";
 import { readGpl } from "./art-gpl.ts";
-import {
-  jpegDimensions,
-  referenceFormat,
-  webpDimensions,
-} from "./player-reference-format.ts";
-import { decodePng } from "./art-png.ts";
 import { project, requirePlain as pathStat } from "./mod-artifacts.ts";
 import { relative, isAbsolute, basename, resolve } from "node:path";
 import { assetCacheDir, isExtractedPng } from "./asset-worker.ts";
@@ -44,7 +35,6 @@ export function readArtReference(
   const project = typeof mod === "string" ? mod : mod();
   return readRequired(workspace, modFile(workspace, project, input, ".png"));
 }
-import { enlargePng, normalizePalette } from "./static-art.ts";
 
 export type ArtToolContext = Pick<
   ExtensionContext,
@@ -69,26 +59,9 @@ export function readPreviewPng(ctx: ArtToolContext, input: string) {
     : portablePath(root, resolve(root, source));
   return { root, bytes, path };
 }
-
-export type ArtSettingsSource = Pick<ExtensionAPI, "getSettings">;
-export const ART_REPOSITORY = realpathSync(
-  fileURLToPath(new URL("../../", import.meta.url)),
-);
-export const MAX_REFERENCE_BYTES = 20_000_000;
 const MAX_LOCAL_PNG_BYTES = 128 * 1024 * 1024;
-export const MAX_METADATA_BYTES = 64 * 1024;
+const MAX_METADATA_BYTES = 64 * 1024;
 const NAME_PATTERN = /^[A-Za-z0-9_-]{1,100}$/;
-
-export function requireArtPrompt(prompt: string | undefined): string {
-  if (
-    typeof prompt !== "string" ||
-    !prompt.trim() ||
-    Buffer.byteLength(prompt) > MAX_METADATA_BYTES / 2
-  ) {
-    throw new Error("INVALID_PROMPT");
-  }
-  return prompt;
-}
 
 export function invalidPath(): never {
   throw new Error("INVALID_PATH");
@@ -195,7 +168,7 @@ export function artOutput(
   if (params.out === undefined) return;
   if (
     params.video ||
-    !["generate", "process", "recolor", "assemble", "animate"].includes(
+    !["process", "recolor", "assemble", "animate"].includes(
       params.action,
     )
   )
@@ -377,43 +350,4 @@ export function getPalette(
         .map((line) => line.trim())
         .filter(Boolean);
   return normalizePalette(palette);
-}
-
-export function prepareImage(bytes: Buffer): Buffer {
-  const { width, height } = decodePng(bytes);
-  const scale = Math.ceil(32 / Math.min(width, height));
-  return scale > 1 ? enlargePng(bytes, scale) : bytes;
-}
-
-export const PLAYER_REFERENCE_FILES = [
-  "identity.png",
-  "identity.jpg",
-  "identity.webp",
-] as const;
-
-export function readPlayerReference(
-  workspace: string,
-  mod: string,
-  input?: string,
-) {
-  if (input === undefined) return undefined;
-  const path = modFile(workspace, mod, input);
-  const extension = extname(path).toLowerCase();
-  if (![".png", ".jpg", ".jpeg", ".webp"].includes(extension)) invalidPath();
-  const bytes = readRequired(workspace, path, MAX_REFERENCE_BYTES);
-  const format = referenceFormat(bytes);
-  if (format !== (extension === ".jpg" ? "jpeg" : extension.slice(1)))
-    throw new Error("INVALID_PLAYER_REF");
-  if (format === "png")
-    return { name: "identity.png", bytes: prepareImage(bytes) };
-  const [width, height] =
-    format === "jpeg" ? jpegDimensions(bytes) : webpDimensions(bytes);
-  if (width < 32 || height < 32) throw new Error("REFERENCE_TOO_SMALL");
-  return { name: format === "jpeg" ? "identity.jpg" : "identity.webp", bytes };
-}
-
-export function imageUri(bytes: Buffer): string {
-  if (bytes.length > MAX_REFERENCE_BYTES)
-    throw new Error("REFERENCE_TOO_LARGE");
-  return `data:image/${referenceFormat(bytes)};base64,${bytes.toString("base64")}`;
 }

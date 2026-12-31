@@ -7,7 +7,7 @@ import {
 } from "../.pi/lib/art-item-preview.ts";
 
 test("single items enable views and keep explicit held and grip settings", () => {
-  for (const action of ["refs", "generate", "process", "recolor", "check"]) {
+  for (const action of ["refs", "process", "recolor", "check"]) {
     const input = Object.freeze({ type: "item", action });
     assert.deepEqual(route(input), { type: "static", action, itemPreview: {} });
     const itemPreview = { held: false, grip: [2, 3] };
@@ -67,7 +67,6 @@ test("existing sheet, static and non-item calls remain unchanged", () => {
   for (const input of [
     { type: "item_sheet", action: "check", sheet: { template: "food" } },
     { type: "item_sheet", action: "refs" },
-    { type: "item_sheet", action: "generate" },
     { type: "static", action: "check", itemPreview: {} },
     { type: "npc", action: "check" },
   ])

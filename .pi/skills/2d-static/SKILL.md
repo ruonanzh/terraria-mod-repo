@@ -1,6 +1,6 @@
 ---
 name: 2d-static
-description: Recolor an existing PNG or create and finish a new static image.
+description: Recolor an existing PNG, repair its pixel grid or add an outline.
 ---
 
 # Terraria static images
@@ -100,14 +100,6 @@ Example: add an adaptive outline.
 ```
 
 Compare the results and keep the version that best fits the requested design.
-
-## Generate a new static image
-
-Follow [art approval](../2d-art/SKILL.md#agree-on-the-design) before generation.
-Use `reference` for the game style. Add `playerRef` if the player supplied a design image.
-Keep the approved inputs, raw PNG and request record. Use the actual returned output path.
-
-To process the cached PNG offline, use the returned raw path as `source`. Keep the matching reference.
 
 Use `preview_2d_asset` to review the finished PNG.
 

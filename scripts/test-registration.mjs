@@ -33,7 +33,6 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "check_runtime",
     "find_game_asset",
     "find_game_text",
-    "generate_2d_asset",
     "inspect_game_api",
     "inspect_game_code",
     "install_mod",
@@ -49,6 +48,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
   const skills = readdirSync(".pi/skills").sort();
   assert.deepEqual(skills, [
     "2d-art",
+    "2d-drawing",
     "2d-environment",
     "2d-equipment",
     "2d-hair",
@@ -115,7 +115,6 @@ test("creation separates questions, proposals, implementation and game evidence"
   assert.match(text, /question.*without creating a project/i);
   assert.match(text, /proposal.*wait for confirmation/i);
   assert.match(text, /do not draw.*recolor.*implementation files before confirmation/i);
-  assert.match(text, /paid generation requires separate approval/i);
   assert.match(text, /validate_mod.*validate the revised project/i);
   assert.match(text, /save and load paths/i);
   assert.match(text, /only write or run a game test.*explicitly/i);

@@ -81,9 +81,9 @@ test("P1 indexed layouts never use the representative crop as frame zero", async
     assert.equal(table.cells.at(-1)[1], (+count - 1) * +step, key);
   }
 });
-test("public art tools separate creation, offline edits and cards", async () => {
+test("public art tools separate offline edits and cards", async () => {
   const tools = {};
-  for (const role of ["generate", "process", "preview"]) {
+  for (const role of ["process", "preview"]) {
     const { default: register } = await import(
       "../.pi/extensions/" + role + "-2d-asset.ts"
     );
@@ -93,8 +93,7 @@ test("public art tools separate creation, offline edits and cards", async () => 
       },
     });
   }
-  for (const name of ["generate", "process"])
-    assert.ok(!("preview" in tools[name]));
+  assert.ok(!("preview" in tools.process));
   for (const key of ["key", "actions", "frame", "frames", "duration"])
     assert.ok(key in tools.preview, key);
   assert.ok("key" in tools.process && "outline" in tools.process);

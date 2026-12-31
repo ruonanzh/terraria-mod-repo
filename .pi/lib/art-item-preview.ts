@@ -9,7 +9,7 @@ type Table = Parameters<typeof composeItemScenes>[4];
 export function normalizeItemParams(p: ArtParams): ArtParams {
   validateAnimation(p);
   if (p.type === "item") {
-    if (!["refs", "generate", "process", "recolor", "check"].includes(p.action))
+    if (!["refs", "process", "recolor", "check"].includes(p.action))
       throw Error("INVALID_ACTION");
     const { itemPreview = {} } = p;
     const item = { ...p, type: "static", itemPreview };

@@ -1,6 +1,4 @@
-import { createHash } from "node:crypto";
-import { readdirSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { realpathSync } from "node:fs";
 import { previewComparison, type ComparisonInput } from "./art-comparison.ts";
 import { previewScene, type SceneInput } from "./art-scene.ts";
 import { imageEdge, imagePair, previewScale, zoomLabel } from "./art-context.ts";
@@ -10,24 +8,18 @@ import { vanillaImage, vanillaKey } from "./replacement-layout.ts";
 import { decodePng, encodePng } from "./art-png.ts";
 import { gridNotes, resizeNearest } from "./static-art.ts";
 import { markdownPath } from "./asset-worker.ts";
-import { runArtGeneration } from "./art-generation.ts";
 import { runArtSheet } from "./art-sheet.ts";
 import { runStaticArtTool, type ArtParams } from "./static-art-tool.ts";
 import { toolFailure } from "./mod-artifacts.ts";
 import { truncate } from "./tool-output.ts";
 import {
-  checkedPath,
   findBoundMod,
   modFile,
   portablePath,
   publishArtOutput,
   readPreviewPng,
-  readChecked,
-  type ArtSettingsSource,
   type ArtToolContext,
 } from "./art-tool-files.ts";
-
-type Command = Partial<ArtParams> & { action: string; preview?: "item" };
 type Result = Record<string, unknown>;
 
 function binding(ctx: ArtToolContext) {
@@ -208,144 +200,10 @@ export async function processArtwork(
   );
 }
 
-// Search only jobs belonging to this mod, including those saved under legacy names.
-function videoJob(root: string, mod: string, id: string | undefined) {
-  const dir = join(mod, ".preview");
-  if (!id || !checkedPath(root, dir, "directory")) throw Error("INVALID_TASK");
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (
-      !entry.isDirectory() ||
-      !/^video-[A-Za-z0-9_-]{1,100}$/.test(entry.name)
-    )
-      continue;
-    const file = join(dir, entry.name, "task-id.txt");
-    if (readChecked(root, file, 160)?.toString() === id)
-      return entry.name.slice(6);
-  }
-  throw Error("INVALID_TASK");
-}
-
-export async function generateArtwork(
-  input: Command,
-  ctx: ArtToolContext,
-  pi: ArtSettingsSource,
-  signal?: AbortSignal,
-): Promise<Result> {
-  const { root, mod, modDir } = binding(ctx);
-  const {
-    type,
-    action,
-    out,
-    source,
-    reference,
-    prompt,
-    block,
-    palette,
-    size,
-    playerRef,
-    chromaKey,
-    taskId,
-    frames,
-  } = input;
-  if (type === "video") {
-    if (input.preview !== undefined) throw Error("INVALID_PREVIEW");
-    const submit = action === "generate";
-    if (
-      !["generate", "resume", "finish"].includes(action) ||
-      (submit && (!reference || taskId)) ||
-      size ||
-      playerRef ||
-      chromaKey ||
-      source ||
-      (frames && action !== "finish")
-    )
-      throw Error("INVALID_VIDEO_OPTIONS");
-    const target =
-      out === undefined ? undefined : modFile(root, mod, out, ".mp4");
-    if (target) checkedPath(root, target, "file");
-    if (submit && !target) throw Error("INVALID_PATH");
-    const name = submit
-      ? createHash("sha256").update(target!).digest("hex")
-      : videoJob(root, mod, taskId);
-    const result = await runArtGeneration(
-      {
-        action: submit ? "generate" : "process",
-        video: submit ? "submit" : action === "resume" ? "resume" : "process",
-        modDir,
-        type: "video",
-        reference: reference ?? "",
-        source: reference,
-        block,
-        prompt,
-        palette,
-        name,
-        frames,
-        taskId,
-        videoOut: target,
-      },
-      ctx,
-      pi,
-      signal,
-    );
-    delete result.preview;
-    return result;
-  }
-  if (type !== "image" || taskId || frames) throw Error("INVALID_ACTION");
-  if (action === "generate") {
-    if (!reference || !out || source) throw Error("INVALID_PATH");
-    return runArtGeneration(
-      {
-        modDir,
-        action,
-        type,
-        reference,
-        delivery: input.preview ?? "png",
-        out,
-        block,
-        palette,
-        size,
-        prompt,
-        playerRef,
-      },
-      ctx,
-      pi,
-      signal,
-    );
-  }
-  if (action !== "finish" || !source) throw Error("INVALID_ACTION");
-  const job = dirname(modFile(root, mod, source, ".png"));
-  const original = reference ?? portablePath(root, join(job, "original.png"));
-  return runStaticArtTool(
-    {
-      modDir,
-      action: "process",
-      type: "static",
-      reference: original,
-      delivery: input.preview ?? "png",
-      source,
-      out,
-      block,
-      palette,
-      chromaKey,
-      size,
-    },
-    ctx,
-    signal,
-  );
-}
-
 function recovery(code: string, d: Result) {
-  if (code === "VIDEO_TASK_PENDING" || code === "VIDEO_RESUME_REQUIRED")
-    return "Use generate_2d_asset with action=resume and the saved task ID. Do not submit again.";
-  if (code === "VIDEO_SUBMIT_UNCERTAIN")
-    return "Check provider task history. Do not submit again.";
-  if (/CANCEL|NOT_CONFIRMED/.test(code))
+  if (/CANCEL/.test(code))
     return "Stop. Do not retry without a new player request.";
   if (d.ok) return "Review the reported issues before using the output.";
-  if (d.raw)
-    return "Use action=finish with the saved raw PNG and matching reference. Do not regenerate.";
-  if (/ARK|VIDEO|OUTPUT_BUSY|OUTPUT_EXISTS|GENERATION/.test(code))
-    return "Check provider setup and the saved request or task status. Do not resubmit.";
   return "Check the bound project, file paths and action parameters.";
 }
 
@@ -373,7 +231,6 @@ export async function artReply(
   const code = String(details.code ?? "");
   if (
     !details.ok &&
-    !details.raw &&
     /^(INVALID_|WRONG_MOD|MASK_SIZE|EMPTY_REFERENCE)/.test(code)
   )
     throw Error(code + ": " + recovery(code, details));
@@ -381,7 +238,7 @@ export async function artReply(
     ? details.warning || details.review
       ? "WARN"
       : "PASS"
-    : details.sceneFallback || details.raw || code === "VIDEO_TASK_PENDING"
+    : details.sceneFallback
       ? "PARTIAL"
       : "FAIL";
   const output = details.output ?? details.path;
@@ -450,7 +307,6 @@ export async function artReply(
     } else {
       lines.push("PNG: " + output);
     }
-    if (details.raw) lines.push("Raw PNG: " + details.raw);
     if (details.animation) {
       const { frames, ticksPerFrame } = details.animation as {
         frames: number;
