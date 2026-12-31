@@ -128,8 +128,21 @@ Example: inspect the original Roasted Duck before planning a replacement.
 
 ## Agree on the design
 
+Identify the original textures, the requested changes and what must stay unchanged.
+Check game behavior when it affects the proposed design.
+
 Show existing artwork or player attachments in the proposal. Describe new artwork in text.
+
 Wait for design confirmation before creating or changing art.
+Work out pixel-level edits, masks and palette changes after confirmation.
+
+Example: the player wants white porcelain planter boxes with blue flowers.
+
+Before confirmation, identify the planter box texture and the separate herb textures.
+Describe the new colors and pattern. Explain which parts will keep their original colors.
+
+After confirmation, select the pixels to change and make the new pattern.
+
 Reuse approved artwork. Ask which image to use if the choice is unclear.
 For a requested video, get the player's approval for the first frame before submission.
 Correct errors within the agreed design without another design review.

@@ -55,6 +55,28 @@ Read `items` in the returned manifest to get the PNG paths.
 
 ## Check the original layout
 
+A sprite sheet can contain styles, directions, states or animation frames.
+Use `image` to inspect the complete sheet.
+Use `animation` for frames that play in sequence.
+
+Example: each row of the planter box sheet represents a different style.
+The columns represent different connections.
+
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"<tiles_380_png>"}
+```
+
+Example: compare three herb growth stages.
+Each sheet contains different herb species.
+
+`find_game_asset`
+
+```json
+{"action":"preview","keys":["Images/Tiles_82","Images/Tiles_83","Images/Tiles_84"]}
+```
+
 Example: check the Dark Caster animation.
 
 `find_game_asset`
@@ -71,7 +93,12 @@ Use the layout returned by `find_game_asset`.
 A representative frame helps you choose a texture. It does not describe the complete sheet.
 
 For food, follow the three state layouts in [item art](../2d-item/SKILL.md#item-as-food-in-the-game).
-Check `inspect_game_api` or `inspect_game_code` when the layout or draw call is unclear. Do not infer the frame count from the image shape.
+Do not infer the frame count from the image shape.
+
+If the requested edit depends on an unknown frame layout,
+use [Game Inspector](../game-inspector/SKILL.md).
+
+For an example, see [custom drawing rules](../2d-tile/SKILL.md#check-custom-drawing-rules).
 
 For a Resource Pack, preserve the complete sheet, frame order and gaps.
 

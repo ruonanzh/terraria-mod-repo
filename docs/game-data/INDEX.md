@@ -14,7 +14,7 @@ Use the tables to find names and related textures. Use `find_game_asset` to chec
 | [music.tsv](music.tsv) | Track IDs, internal names and Music Box names where available |
 | [sounds.tsv](sounds.tsv) | Sound names, resource keys and related variants |
 | [tiles.tsv](tiles.tsv) | Tile IDs, names, solid flags and frame importance |
-| [tile-objects.json](tile-objects.json) | Placement styles, directions, frames, anchors and extra world records |
+| [tile-objects.json](tile-objects.json) | Placement data for tiles with TileObjectData, including styles, directions, frames, anchors and extra world records |
 | [terrain-frames.json](terrain-frames.json) | Texture variants for connected blocks, grass and walls, plus furniture drawing offsets |
 | [walls.tsv](walls.tsv) | Wall IDs, names and housing flags |
 | [asset-groups.tsv](asset-groups.tsv) | Texture prefixes and search terms |
@@ -26,10 +26,23 @@ For vertical animations, `strideY` is the distance between frame starts. The vis
 Blank fields indicate missing data. Check custom drawing code when needed.
 Category names and shared textures can refer to several items.
 
-For furniture, match the item's `createTile` and `placeStyle` with the tile ID and style.
+## Tile textures and placement
+
+`createTile` identifies the tile that an item places.
+`placeStyle` identifies its placement style.
+
+For tiles with TileObjectData, match the tile ID and style in `tile-objects.json`.
 Choose a direction and use `frames[row][column]` for each tile.
+
 The optional `record` field identifies a Chest, Sign or TileEntity entry in the world.
 A frame layout alone does not create that entry.
+
+Some tiles use custom drawing or connection rules.
+A missing entry in `tile-objects.json` does not mean the texture is missing.
+
+Example: planter boxes use tile ID 380 and styles 0 through 7.
+Their main texture is `Images/Tiles_380`.
+Terraria selects the horizontal frame from neighboring tiles.
 
 ## Update the tables
 
