@@ -31,7 +31,7 @@ const cape = {
 };
 cape.frames[0].after = cape.frames[0].before;
 
-test("a scene opens at the chosen pose with matching columns, sheets and feedback", () => {
+test("a scene opens at the chosen pose with matching columns and feedback only", () => {
   const html = renderSceneCard(cape);
   assert.match(html, /Cape &lt;test&gt;/);
   assert.match(html, /Images\/Acc_Back_5/);
@@ -42,14 +42,13 @@ test("a scene opens at the chosen pose with matching columns, sheets and feedbac
   assert.match(html, />Stand<[\s\S]*?>Walk</);
   assert.match(html, />Play<[\s\S]*?>Pause</);
   assert.match(html, /data-preview-only/);
-  assert.match(html, /<details><summary>/);
+  assert.doesNotMatch(html, /<details|class="native"|class="atlas"/);
+  assert.equal(html.match(/class="sprite"/g).length, 2);
   assert.match(html, /textarea name="feedback"/);
   assert.doesNotMatch(html, /<script|<video|download=|https?:/i);
-  const images = [
-    cape.original,
-    cape.finished,
-    ...cape.frames.flatMap((f) => [f.before, f.after]),
-  ];
+  for (const png of [cape.original, cape.finished])
+    assert(!html.includes(png.toString("base64")));
+  const images = cape.frames.flatMap((f) => [f.before, f.after]);
   for (const data of new Set(images.map((b) => b.toString("base64")))) {
     assert.equal(html.split(data).length, 2, "one embedded copy per image");
   }
@@ -90,7 +89,7 @@ test("a furniture strip labels the displayed styles in sheet order without playb
   assert.doesNotMatch(html, /name="pose"/);
 });
 
-test("terrain keeps its complete sheets and furniture only shows the comparison", () => {
+test("terrain and furniture show just the scene comparison", () => {
   for (const type of ["furniture", "block", "grass", "wall"]) {
     const html = renderSceneCard({
       ...cape,
@@ -103,12 +102,11 @@ test("terrain keeps its complete sheets and furniture only shows the comparison"
       ...(type === "furniture" ? { itemId: 34, style: 0 } : {}),
     });
     assert.doesNotMatch(html, /name="(?:action|pose|speed)"|>Play<|>Pause</);
-    if (type === "furniture")
-      assert.doesNotMatch(html, /<details|Both directions|another style/i);
-    else {
-      assert.match(html, /<details><summary>/);
-      assert.match(html, /texture variants/);
-    }
+    assert.doesNotMatch(
+      html,
+      /<details|class="native"|class="atlas"|Both directions|another style/i,
+    );
+    if (type !== "furniture") assert.match(html, /texture variants/);
   }
 });
 

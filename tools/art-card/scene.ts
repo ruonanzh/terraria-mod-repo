@@ -58,7 +58,7 @@ function notes(input: SceneCard) {
 }
 
 export function renderSceneCard(input: SceneCard): string {
-  const { name, key, original, finished, type, frames, selected } = input;
+  const { name, key, original, type, frames, selected } = input;
   const { width, height } = readPngSize(original);
   const { width: w, height: h } = readPngSize(frames[selected].after);
   const character = type === "wearable" || type === "mount";
@@ -67,7 +67,7 @@ export function renderSceneCard(input: SceneCard): string {
       ? Math.max(1, Math.min(5, Math.floor(320 / h), Math.floor(380 / w)))
       : 1;
   const { texture, imageStyles } = cardImages();
-  // One discrete animation drives both sides, the native views and all sheet markers.
+  // Drive both sides with the same animation.
   const cells = frames.map(
     ({ before, after }, i) => `--cell:${i};--before:${texture(before)};--after:${texture(after)}`,
   );
@@ -117,26 +117,11 @@ export function renderSceneCard(input: SceneCard): string {
     (side, i) =>
       `<figure style="--src:var(--${side})"><figcaption>${captions[i]}</figcaption>
       <div class="stage"><div class="sprite"></div></div>
-      ${zoom > 1 && type !== "furniture" ? '<div class="native"><div class="sprite"></div>1×</div>' : ""}
     </figure>`,
-  );
-  const markers = type === "furniture" ? "" : frames
-    .map(({ boxes }, i) =>
-      boxes
-        .map(
-          ([x, y, bw, bh]) =>
-            `<i style="--index:${i};left:${(100 * x) / width}%;top:${(100 * y) / height}%;width:${(100 * bw) / width}%;height:${(100 * bh) / height}%"></i>`,
-        )
-        .join(""),
-    )
-    .join("");
-  const sheets = type === "furniture" ? [] : [original, finished].map(
-    (bytes, i) =>
-      `<div><small>${captions[i]}</small><div class="atlas" style="--src:${texture(bytes)}">${markers}</div></div>`,
   );
   const fit = Array.from({ length: zoom - 1 }, (_, i) => {
     const scale = zoom - i;
-    return `@container (width < ${2 * (w * scale + 22) + 12}px){.comparison>.pair{--zoom:${scale - 1}}${scale === 2 ? ".comparison .native{display:none}" : ""}}`;
+    return `@container (width < ${2 * (w * scale + 22) + 12}px){.comparison>.pair{--zoom:${scale - 1}}}`;
   }).join("\n");
   const title = escape(name);
   const localized =
@@ -153,9 +138,9 @@ body.art-document{margin:0;background:#101827}
 .comparison h1{font-size:22px;line-height:1.4}
 .comparison :is(header,.group,.bar){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .comparison header,.comparison .bar{justify-content:space-between}
-.comparison header>div>span,.comparison summary,.comparison figure:last-child figcaption{color:var(--accent)}
+.comparison header>div>span,.comparison figure:last-child figcaption{color:var(--accent)}
 .comparison header small{font:12px ui-monospace,monospace}
-.comparison small,.comparison .native,.comparison .tag{color:var(--muted);font-size:12px}
+.comparison small,.comparison .tag{color:var(--muted);font-size:12px}
 .comparison .tag{border-radius:6px;border:1px solid #344f6b;padding:4px 8px}
 .comparison .controls{font-size:13px;display:grid;gap:6px}
 .comparison .controls .frames{scrollbar-color:#577293 transparent;scrollbar-width:thin}
@@ -166,15 +151,8 @@ body.art-document{margin:0;background:#101827}
 .comparison figure{background:#1b283e;padding:10px;border:1px solid var(--line);border-radius:8px}
 .comparison figcaption{margin-bottom:8px;font-size:15px;font-weight:600}
 .comparison .stage{display:grid;place-items:center;min-height:clamp(130px,30cqi,224px);border-radius:7px;background:repeating-conic-gradient(#35475e 0 25%,#30415a 0 50%) 0 0/20px 20px}
-.comparison .sprite,.comparison .atlas{margin:auto;background:var(--src) center/100% 100% no-repeat;image-rendering:pixelated}
+.comparison .sprite{margin:auto;background:var(--src) center/100% 100% no-repeat;image-rendering:pixelated}
 .comparison .sprite{width:min(100%,calc(var(--zoom) * ${w}px));aspect-ratio:${w}/${h}}
-.comparison .native{--zoom:1;margin-top:10px}
-.comparison .native .sprite{margin-bottom:4px}
-.comparison details{border-top:1px solid var(--line);padding-top:10px}
-.comparison summary{font-weight:600;cursor:pointer}
-.comparison details .pair{margin-top:10px}
-.comparison .atlas{position:relative;margin-top:8px;background-color:#2b3f5e;width:min(100%,${Math.min(width, (520 * width) / height)}px);aspect-ratio:${width}/${height}}
-.comparison .atlas i{position:absolute;opacity:calc(1 - abs(var(--cell) - var(--index)));box-shadow:0 0 0 1.5px #ffe373,inset 0 0 0 1px #3e2808}
 ${fit}
 ${playbackStyles(rules)}
 </style><body class="art-document"><div class="art-card comparison">
@@ -182,6 +160,5 @@ ${playbackStyles(rules)}
 <span class="tag">${label("Offline simulation")} · ${label("Source sheet")} ${dimensions}</span></header>
 ${controls}<div class="pair">${views.join("")}</div>
 ${notes(input)}
-${sheets.length ? `<details><summary>${label("Complete sheets")} · ${dimensions}</summary><div class="pair">${sheets.join("")}</div></details>` : ""}
 <label>${label("What should change?")}<textarea name="feedback" rows="2"></textarea></label></div></body></html>`;
 }

@@ -23,24 +23,25 @@ const pair = { original: png(52, 52, 80), finished: png(52, 52, 92) };
 const strip = { original: png(52, 416, 4), finished: png(52, 416, 56) };
 const scenes = { slot: pair, world: pair, held: "pending", clipped: false };
 
-test("comparison plays two sprite sheets and scene strips with one embedded copy per PNG", () => {
+test("animated items play both scenes together without embedding the source sheets", () => {
   const scene = { ...pair, strip };
   const html = renderer.renderComparisonCard({
     ...sheet,
     scenes: { ...scenes, slot: scene, world: scene },
   });
-  for (const bytes of [
-    sheet.original,
-    sheet.finished,
-    strip.original,
-    strip.finished,
-  ])
+  for (const bytes of [strip.original, strip.finished])
     assert.equal(html.split(bytes.toString("base64")).length, 2);
+  for (const bytes of [sheet.original, sheet.finished])
+    assert.ok(!html.includes(bytes.toString("base64")));
+  assert.equal(html.match(/class="scene strip"/g).length, 4);
+  assert.doesNotMatch(
+    html,
+    /<details|class="native"|class="sprite"|Held preview pending/,
+  );
   for (const text of [
     "Star &lt;test&gt;",
     "Images/Item_75",
     "22 × 24",
-    "22 × 208",
     "2 px",
     "Inventory",
     "World",
@@ -55,6 +56,24 @@ test("comparison plays two sprite sheets and scene strips with one embedded copy
   assert.match(html, /textarea name="feedback"/);
 });
 
+test("a static item shows the slot and world drop once per side", () => {
+  const html = renderer.renderComparisonCard({
+    ...sheet,
+    type: "item",
+    cells: [[0, 0, 22, 24]],
+    states: [],
+    scenes,
+  });
+  assert.equal(html.match(/class="scene"/g).length, 4);
+  assert.match(html, /Inventory slot/);
+  assert.match(html, /World drop/);
+  assert.doesNotMatch(
+    html,
+    /class="sprite"|class="native"|<details|Held preview pending|name="pose"/,
+  );
+  assert.match(html, /textarea name="feedback"/);
+});
+
 test("a custom action label is escaped and a single result has no original column", () => {
   const html = renderer.renderComparisonCard({
     ...sheet,
@@ -66,6 +85,8 @@ test("a custom action label is escaped and a single result has no original colum
   assert.match(html, /10 FPS/);
   assert.doesNotMatch(html, /<script|>Original<|Game textures unavailable/);
   assert.equal(html.split(sheet.finished.toString("base64")).length, 2);
+  assert.doesNotMatch(html, /class="native"|<details/);
+  assert.equal(html.match(/class="sprite"/g).length, 1);
 });
 
 test("food shows the three uses and the available scenes without cycling through them", () => {
@@ -85,16 +106,30 @@ test("food shows the three uses and the available scenes without cycling through
     })),
     scenes: { ...scenes, held: "shown", right: pair, left: pair, plate: pair },
   });
-  for (const text of [
-    "Inventory slot",
-    "World drop",
-    "Facing right",
-    "Facing left",
-    "Food platter",
-  ])
+  for (const text of ["Inventory slot", "Held", "Food platter"])
     assert.ok(html.includes(text), text);
-  assert.doesNotMatch(html, /FPS|>Pause<|>Play</);
+  assert.equal(html.match(/class="scene"/g).length, 6);
+  assert.doesNotMatch(
+    html,
+    /FPS|>Pause<|>Play<|World drop|Facing left|<details|class="sprite"|name="pose"/,
+  );
   assert.match(html, /28 × 22 .*28 × 24/);
+});
+
+test("food without a game stage keeps the three poses visible without controls", () => {
+  const html = renderer.renderComparisonCard({
+    ...sheet,
+    type: "food",
+    cells: [
+      [0, 0, 22, 22],
+      [0, 24, 22, 24],
+      [0, 48, 22, 24],
+    ],
+    scenes: null,
+  });
+  assert.equal(html.match(/class="sprite"/g).length, 6);
+  assert.doesNotMatch(html, /<details|class="native"|name="pose"/);
+  assert.match(html, /Game textures unavailable/);
 });
 
 test("a static item still displays when game scenes are unavailable", () => {

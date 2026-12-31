@@ -29,7 +29,7 @@ const radio = (name: string, value: string | number, text: string, checked = fal
 export { escape, label, radio };
 
 export function cardImages() {
-  // Share one image across the enlarged pose, native pose and complete sheet.
+  // Reuse identical images across sides and frames.
   const sources = new Map<string, string>();
   function texture(bytes: Buffer) {
     const data = bytes.toString("base64");
@@ -85,14 +85,7 @@ export function renderComparisonCard(input: ComparisonCard): string {
     const needed = sides.length * (scale * w + 26) + (sides.length - 1) * 12;
     return `@container (width < ${needed}px){.comparison>*{--zoom:${scale - 1}}}`;
   }).join("\n");
-  const sprites = pair(
-    (side) => `<section style="--src:${texture(sheets[side])}">
-    <h2>${label(side === "original" ? "Original" : "Finished")}</h2>
-    <div class="stage"><div class="sprite"></div></div>
-    ${zoom === 1 ? "" : '<div class="native"><div class="sprite"></div><small>1×</small></div>'}
-  </section>`,
-  );
-  // Use one discrete CSS animation for every view, including the two sheet markers.
+  // A single animation clock controls the sprite or both game scenes.
   const frame = (i: number) =>
     `--cell:${i};--x:${cells[i][0]};--y:${cells[i][1]};--cell-h:${cells[i][3]}`;
   const actions = states.length ? states : [{ name: "Animation", frames: cells.map((_, i) => i) }];
@@ -133,25 +126,16 @@ export function renderComparisonCard(input: ComparisonCard): string {
     }
   }
   const actionsBar = animated ? playbackControls(controls) : "";
-  const frames =
-    n > 1
-      ? cells
-          .map((_, i) => {
-            rules.push(`.comparison:has([name=pose][value="${i}"]:checked){animation:none;${frame(i)}}`);
-            const text =
-              type === "food" ? label(["Inventory and world", "Held", "Plated"][i]) : String(i);
-            return radio("pose", i, text, !animated && !i);
-          })
-          .join("")
-      : "";
-  const atlas =
-    n < 2
-      ? ""
-      : `<details open><summary>${label("Sprite sheets")} · ${width} × ${height} px</summary>
-    <div class="atlases">${pair(
-      (side) => `<div><h3>${label(side === "original" ? "Original" : "Finished")}</h3>
-    <div class="atlas" style="--src:${texture(sheets[side])}"></div></div>`,
-    )}</div></details>`;
+  const frames = animated ? cells.map((_, i) => {
+    rules.push(`.comparison:has([name=pose][value="${i}"]:checked){animation:none;${frame(i)}}`);
+    return radio("pose", i, String(i), false);
+  }).join("") : "";
+
+  const captions = pair(side => `<h2>${label(side === "original" ? "Original" : "Finished")}</h2>`);
+  function sprites(i?: number) {
+    const cell = i === undefined ? "" : frame(i);
+    return pair(side => `<div class="stage" style="--src:${texture(sheets[side])};${cell}"><div class="sprite"></div></div>`);
+  }
 
   function row(title: string, scene?: ScenePair) {
     if (!scene) return "";
@@ -162,15 +146,20 @@ export function renderComparisonCard(input: ComparisonCard): string {
       return `<div class="scene${strip ? " strip" : ""}" style="--src:${texture((strip || scene)[side])};width:${sw * scale}px;aspect-ratio:${sw}/${sh}"></div>`;
     })}`;
   }
-  const previews = scenes
-    ? `<section class="scenes"><h2>${label("Item preview")}</h2>
-    ${row("Inventory slot", scenes.slot)}${row("World drop", scenes.world)}
-    ${row("Held item · Facing right", scenes.right)}${row("Held item · Facing left", scenes.left)}${row("Food platter", scenes.plate)}
-    ${scenes.held === "pending" ? label("Held preview pending. Check the pose in Terraria.") : ""}
-    ${scenes.clipped ? label("Some pixels fall outside the preview. Check the item in Terraria.") : ""}</section>`
-    : type !== "animation"
-      ? `<p>${label("Game textures unavailable.")}</p>`
-      : "";
+  // If the stage is missing, keep the source poses visible without extra controls.
+  const food = type === "food";
+  const useScenes = scenes && (!food || (scenes.right && scenes.plate));
+  const previews = useScenes
+    ? row("Inventory slot", scenes.slot) + (food
+        ? row("Held", scenes.right) + row("Food platter", scenes.plate)
+        : row("World drop", scenes.world))
+    : food
+      ? ["Inventory and world", "Held", "Plated"].map((title, i) =>
+          `<h3>${label(title)}</h3>${sprites(i)}`).join("")
+      : sprites();
+  const warning = !useScenes && type !== "animation"
+    ? label("Game textures unavailable.")
+    : scenes?.clipped ? label("Some pixels fall outside the preview. Check the item in Terraria.") : "";
   const images = imageStyles();
   const title = escape(name);
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -184,33 +173,28 @@ ${fit}
 .comparison :is(h1,h2,h3,p){margin:0;line-height:1.35}
 .comparison h1{font-size:23px}.comparison h2{font-size:16px}.comparison h3{font-size:14px;margin:10px 0}
 .comparison small,.comparison h3,.comparison p{color:var(--muted)}
-.comparison .stats,.comparison .group,.comparison .bar,.comparison .native{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.comparison .stats,.comparison .group,.comparison .bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .comparison .stats,.comparison .bar{gap:12px;justify-content:space-between}
 .comparison .stats{color:#bbcee4;font-variant-numeric:tabular-nums}
 .comparison [data-time]{display:none;color:var(--accent)}
 .comparison .pair{display:grid;grid-template-columns:repeat(${sides.length},minmax(0,1fr));gap:12px;text-align:center}
-.comparison section,.comparison details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
-.comparison .pair section:last-child h2,.comparison summary{color:var(--accent)}
+.comparison section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.comparison .pair h2:last-child{color:var(--accent)}
 .comparison .stage{margin-top:10px;display:grid;place-items:center;min-height:198px;overflow:auto;background:repeating-conic-gradient(#324562 0 25%,#2c3d59 0 50%) 0 0/24px 24px;border-radius:6px}
-.comparison :is(.sprite,.scene,.atlas){background:var(--src) no-repeat;image-rendering:pixelated;max-width:100%}
+.comparison :is(.sprite,.scene){background:var(--src) no-repeat;image-rendering:pixelated;max-width:100%}
 .comparison .sprite{width:calc(var(--zoom)*${w}px);height:calc(var(--cell-h)*var(--zoom)*1px);max-width:none;flex:none;background-size:calc(var(--zoom)*${width}px) calc(var(--zoom)*${height}px);background-position:calc(-1px * var(--x) * var(--zoom)) calc(-1px * var(--y) * var(--zoom))}
-.comparison .native{--zoom:1;justify-content:center;overflow:auto;flex-wrap:nowrap;margin-top:12px}
 .comparison .scene{margin:auto;background-size:100% 100%}
 .comparison .strip{background-size:100% ${n * 100}%;background-position:0 calc(var(--cell)*${100 / Math.max(1, n - 1)}%)}
-.comparison .scenes{text-align:center}.comparison .scenes h3{margin-top:16px}
+.comparison .scenes h3{margin:12px 0 6px}
 .comparison .scenes>span{display:block;color:var(--muted);margin-top:8px}
-.comparison summary{cursor:pointer}.comparison .atlases{max-height:460px;overflow:auto}
-.comparison .atlas{margin:auto;width:${width}px;aspect-ratio:${width}/${height};background-color:#2b3f5e;background-size:100% 100%;position:relative}
-.comparison .atlas:after{content:"";position:absolute;left:calc(var(--x)*${100 / width}%);top:calc(var(--y)*${100 / height}%);width:${(100 * w) / width}%;height:calc(var(--cell-h)*${100 / height}%);box-shadow:0 0 0 2px #ffce65,inset 0 0 0 1px #3e2808}
 ${playbackStyles(rules)}
 </style><body class="art-document"><div class="art-card comparison">
 <header><h1>${title}</h1>${key ? `<small>${escape(key)}</small>` : ""}</header>
-<div class="stats"><span>${label("Frame size")} · ${dimensions.join(" / ")} px · <span class="zoom"></span></span>
+<div class="stats"><span>${label("Frame size")} · ${dimensions.join(" / ")} px${useScenes ? "" : ' · <span class="zoom"></span>'}</span>
 ${n > 1 ? `<span>${label("Frames")} · ${n} · ${dimensions.length > 1 ? label("Row stride") + " · " + step : label("Gap") + " · " + Math.max(0, step - h)} px</span>` : ""}
 ${animated ? `<span>${label("Preview speed")} · ${timing.join("")}</span>` : ""}</div>
-${actionsBar}${sprites}
+${actionsBar}<section class="scenes">${captions}${previews}${warning}</section>
 ${frames ? `<div class="group frames" data-preview-only>${frames}</div>` : ""}
-${previews}${atlas}
 <p>${label("Offline simulation. Appearance in Terraria may differ.")}</p>
 <label>${label("What should change?")}<textarea name="feedback" rows="4"></textarea></label></div></body></html>`;
 }
