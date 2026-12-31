@@ -121,7 +121,7 @@ test("world textures join diagonals, grass on dirt and coordinate-dependent wall
   }
 });
 
-test("changed furniture cells select an item and preserve both directions and another style", async (t) => {
+test("each style shows one changed direction, even when only the second direction changed", async (t) => {
   const { cwd, install } = fixture(t);
   install("Tiles_30", image(288, 270));
   const original = image(72, 2038);
@@ -131,19 +131,15 @@ test("changed furniture cells select an item and preserve both directions and an
   const result = await terrainScene(input);
   assert.equal(result.itemId, 34);
   assert.equal(result.itemName, "Wooden Chair");
-  assert.equal(result.directions, true);
-  assert.equal(result.hasControl, true);
   assert.equal(result.style, 0);
   const [{ before, after, boxes }] = result.frames;
   assert.deepEqual(boxes, [
-    [0, 0, 16, 16],
-    [0, 18, 16, 18],
     [18, 0, 16, 16],
     [18, 18, 16, 18],
   ]);
   const a = decodePng(before),
     b = decodePng(after);
-  assert.ok(a.width > 4 * 16 && a.height > 2 * 16);
+  assert.equal(a.width, b.width);
   const changed = [];
   for (let i = 0; i < a.rgba.length; i += 4)
     if (a.rgba.readUInt32BE(i) !== b.rgba.readUInt32BE(i)) changed.push(b.rgba.readUInt32BE(i));
@@ -152,7 +148,7 @@ test("changed furniture cells select an item and preserve both directions and an
   const pair = await terrainScene(input);
   assert.deepEqual(pair.styles, { total: 68, shown: [0, 1] });
   assert.equal(pair.itemId, undefined);
-  assert.equal(pair.hasControl, false);
+  assert.equal(pair.frames[0].boxes.length, 4);
   assert.ok(pair.frames[0].boxes.some(([, y]) => y === 40));
   for (const row of [5, 7, 9]) replacement.rgba.writeUInt32BE(0xaa2233ff, 4 * row * 40 * 72);
   const many = await terrainScene(input);
@@ -163,7 +159,10 @@ test("changed furniture cells select an item and preserve both directions and an
   const explicit = await terrainScene({ ...input, itemId: 34 });
   assert.equal(explicit.style, 0);
   assert.equal(explicit.styles, undefined);
-  assert.equal(explicit.hasControl, true);
+  assert.deepEqual(explicit.frames[0].boxes, boxes);
+  const unmodified = await terrainScene({ ...input, itemId: 5718 });
+  assert.equal(unmodified.frames[0].boxes.length, 2);
+  assert.deepEqual(unmodified.frames[0].before, unmodified.frames[0].after);
   assert.equal(await terrainScene({ ...input, itemId: 3 }), undefined);
 });
 
@@ -243,8 +242,6 @@ test("a wrapped style and a single-style work station use actual drawing rectang
     });
     assert.equal(scene.itemId, itemId);
     assert.equal(scene.style, style);
-    assert.equal(scene.hasControl, tile !== 17);
-    assert.equal(scene.directions, tile === 15);
     const [view] = scene.frames;
     assert.ok(view.boxes.some((b) => b.toString() === box.toString()));
     assert.ok(!view.before.equals(view.after));

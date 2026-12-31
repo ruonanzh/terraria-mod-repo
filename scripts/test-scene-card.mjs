@@ -90,7 +90,7 @@ test("a furniture strip labels the displayed styles in sheet order without playb
   assert.doesNotMatch(html, /name="pose"/);
 });
 
-test("placed furniture and terrain show a static sample and a collapsed sheet", () => {
+test("terrain keeps its complete sheets and furniture only shows the comparison", () => {
   for (const type of ["furniture", "block", "grass", "wall"]) {
     const html = renderSceneCard({
       ...cape,
@@ -100,14 +100,15 @@ test("placed furniture and terrain show a static sample and a collapsed sheet", 
       selected: 0,
       actions: undefined,
       companion: undefined,
-      ...(type === "furniture"
-        ? { itemId: 34, style: 0, directions: true }
-        : {}),
+      ...(type === "furniture" ? { itemId: 34, style: 0 } : {}),
     });
-    assert.match(html, /<details><summary>/);
     assert.doesNotMatch(html, /name="(?:action|pose|speed)"|>Play<|>Pause</);
-    if (type === "furniture") assert.match(html, /Both directions/);
-    else assert.match(html, /texture variants/);
+    if (type === "furniture")
+      assert.doesNotMatch(html, /<details|Both directions|another style/i);
+    else {
+      assert.match(html, /<details><summary>/);
+      assert.match(html, /texture variants/);
+    }
   }
 });
 
@@ -201,13 +202,14 @@ test("repeated poses with different accessory layers have distinct frame control
   for (const i of [0, 1, 2, 3]) assert.ok(html.includes(">5 / " + i + "<"));
 });
 
-test("furniture only identifies a second style if a control is present", () => {
+test("furniture embeds just the two views and keeps feedback and zoom", () => {
   const input = { ...cape, type: "furniture", frames: [frame(0)], selected: 0 };
-  assert.doesNotMatch(renderSceneCard(input), /another style/i);
-  assert.match(
-    renderSceneCard({ ...input, hasControl: true }),
-    /another style/i,
-  );
+  const html = renderSceneCard(input);
+  assert.equal(html.match(/class="sprite"/g).length, 2);
+  assert.ok(!html.includes(input.original.toString("base64")));
+  assert.ok(!html.includes(input.finished.toString("base64")));
+  assert.match(html, /textarea name="feedback"/);
+  assert.match(html, /--zoom:[2-5]/);
 });
 
 test("transformations explain the hidden player on the card only", () => {
@@ -239,7 +241,7 @@ test("transformations explain the hidden player on the card only", () => {
   );
 });
 
-test("small static sprites use zoom and native size without playback controls", () => {
+test("small static furniture has one zoomed comparison without playback controls", () => {
   const html = renderSceneCard({
     ...cape,
     type: "furniture",
@@ -247,6 +249,7 @@ test("small static sprites use zoom and native size without playback controls", 
     frames: [frame(0)],
     selected: 0,
   });
-  assert.match(html, /class="native"/);
+  assert.doesNotMatch(html, /class="native"/);
+  assert.match(html, /--zoom:[2-5]/);
   assert.doesNotMatch(html, /name="pose"/);
 });

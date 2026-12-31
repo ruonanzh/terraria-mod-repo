@@ -162,11 +162,18 @@ test(
     assert.deepEqual(multi.details.styles.shown, [0, 1, 2, 3]);
     const chair = await run({ ...params, itemId: 34 });
     assert.equal(chair.details.style, 0);
-    assert.match(
-      chair.content[0].text,
-      /Wooden Chair .*style 0.*left and right/,
-    );
-    assert(!chair.content[0].text.includes("other style"));
+    assert.match(chair.content[0].text, /Wooden Chair .*style 0/);
+    assert.doesNotMatch(chair.content[0].text, /left and right|other style/);
+    for (const result of [multi, chair]) {
+      const card = readFileSync(join(cwd, result.details.card), "utf8");
+      assert.doesNotMatch(card, /Complete sheets|<details/);
+      assert.ok(
+        card.includes(
+          readFileSync(join(cwd, result.details.preview)).toString("base64"),
+        ),
+      );
+      assert.match(result.content.at(-1).text, /\[Finished PNG\]/);
+    }
     writeFileSync(join(cwd, source), image(24, 38));
     const mismatch = await run(params);
     assert.match(

@@ -27,14 +27,10 @@ type Rendered = Partial<SceneCard> & {
 };
 
 function sceneDescription(scene: SceneCard) {
-  const { type, itemName, itemId, style, hasControl, directions } = scene;
+  const { type, itemName, itemId, style } = scene;
   if (scene.staticSample || scene.styles) return itemName + ".";
   if (type === "furniture") {
-    return (
-      `${itemName} (${itemId === undefined ? "" : "item " + itemId + ", "}style ${style})` +
-      (directions ? ", facing left and right." : ".") +
-      (hasControl ? " The other style is shown for comparison." : "")
-    );
+    return `${itemName} (${itemId === undefined ? "" : "item " + itemId + ", "}style ${style}).`;
   }
   const material = itemName?.toLowerCase().replace(/ (block|wall)$/, "");
   const what =

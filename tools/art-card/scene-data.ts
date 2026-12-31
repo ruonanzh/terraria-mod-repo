@@ -24,8 +24,6 @@ export interface SceneCard {
   styles?: { total: number; shown: number[] };
   styleNames?: ({ itemName: string; itemNameZh?: string } | undefined)[];
   staticSample?: boolean;
-  directions?: boolean;
-  hasControl?: boolean;
   soilName?: string;
   totalFrames?: number;
   layerName?: string;

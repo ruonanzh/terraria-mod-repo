@@ -20,7 +20,7 @@ const titles = {
 const actionNames = new Set(["Stand", "Walk", "Run", "Fly", "Jump", "Idle", "Swim", "Animation"]);
 
 function notes(input: SceneCard) {
-  const { type, key, companion, companionFromPack, directions } = input;
+  const { type, key, companion, companionFromPack } = input;
   const text: string[] = [];
   if (type === "wearable" || type === "mount") {
     if (input.playerHidden)
@@ -51,8 +51,6 @@ function notes(input: SceneCard) {
           .join(" · "),
       );
     }
-    if (directions) text.push(label("Both directions are shown."));
-    if (input.hasControl) text.push(label("Another style appears alongside for comparison."));
   } else {
     text.push(label("Terraria may use different texture variants."));
   }
@@ -65,7 +63,7 @@ export function renderSceneCard(input: SceneCard): string {
   const { width: w, height: h } = readPngSize(frames[selected].after);
   const character = type === "wearable" || type === "mount";
   const zoom =
-    character || input.staticSample || input.styles
+    character || type === "furniture" || input.staticSample
       ? Math.max(1, Math.min(5, Math.floor(320 / h), Math.floor(380 / w)))
       : 1;
   const { texture, imageStyles } = cardImages();
@@ -119,10 +117,10 @@ export function renderSceneCard(input: SceneCard): string {
     (side, i) =>
       `<figure style="--src:var(--${side})"><figcaption>${captions[i]}</figcaption>
       <div class="stage"><div class="sprite"></div></div>
-      ${zoom > 1 ? '<div class="native"><div class="sprite"></div>1×</div>' : ""}
+      ${zoom > 1 && type !== "furniture" ? '<div class="native"><div class="sprite"></div>1×</div>' : ""}
     </figure>`,
   );
-  const markers = frames
+  const markers = type === "furniture" ? "" : frames
     .map(({ boxes }, i) =>
       boxes
         .map(
@@ -132,7 +130,7 @@ export function renderSceneCard(input: SceneCard): string {
         .join(""),
     )
     .join("");
-  const sheets = [original, finished].map(
+  const sheets = type === "furniture" ? [] : [original, finished].map(
     (bytes, i) =>
       `<div><small>${captions[i]}</small><div class="atlas" style="--src:${texture(bytes)}">${markers}</div></div>`,
   );
@@ -184,6 +182,6 @@ ${playbackStyles(rules)}
 <span class="tag">${label("Offline simulation")} · ${label("Source sheet")} ${dimensions}</span></header>
 ${controls}<div class="pair">${views.join("")}</div>
 ${notes(input)}
-<details><summary>${label("Complete sheets")} · ${dimensions}</summary><div class="pair">${sheets.join("")}</div></details>
+${sheets.length ? `<details><summary>${label("Complete sheets")} · ${dimensions}</summary><div class="pair">${sheets.join("")}</div></details>` : ""}
 <label>${label("What should change?")}<textarea name="feedback" rows="2"></textarea></label></div></body></html>`;
 }

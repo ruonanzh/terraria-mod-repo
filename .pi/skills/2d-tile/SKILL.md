@@ -26,7 +26,7 @@ Example: recolor both directions with a full-size mask that selects only the cha
 
 Use `image` to compare complete sheets. Keep neighboring styles and gaps unchanged.
 
-Example: preview both directions of the Wooden Chair.
+Example: preview the Wooden Chair after placement.
 
 `preview_2d_asset`
 

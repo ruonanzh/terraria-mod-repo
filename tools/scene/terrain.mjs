@@ -245,36 +245,16 @@ function furniture(id, original, replacement, itemId) {
           style: (variants.find((v) => v.changed) ?? variants[0]).style,
         };
 
-  // A placement can have several alternate anchors for one direction.
-  // Prefer the changed variant and show the opposite direction as well.
-  function select(style) {
-    const byDirection = new Map();
-    for (const v of variants) {
-      if (v.style !== style) continue;
-      if (!byDirection.has(v.direction) || v.changed) byDirection.set(v.direction, v);
-    }
-    return [...byDirection.values()];
-  }
-  const selected = strip
-    ? strip.styles.shown.map((style) => variants.find((v) => v.style === style && v.changed))
-    : select(item.style);
-  if (!selected.length) return;
-  const control =
-    !strip &&
-    variants.find(
-      (v) =>
-        !affected.has(v.style) &&
-        v.style !== item.style &&
-        v.width === selected[0].width &&
-        v.height === selected[0].height,
-    );
-  const shown = control ? [...selected, ...select(control.style)] : selected;
+  // Use the same pose on both sides. Prefer a changed direction or alternate.
+  const shown = (strip?.styles.shown ?? [item.style]).map((style) =>
+    variants.find((v) => v.style === style && v.changed) ?? variants.find((v) => v.style === style),
+  );
+  if (shown.some((v) => !v)) return;
   const x = 2081,
     y = 190,
     cells = [];
-  const gap = strip ? 1 : 3;
-  const padding = strip ? 0 : 2;
-  const width = shown.reduce((sum, s) => sum + s.width + gap, 2 * padding - gap);
+  const padding = strip ? 0 : 1;
+  const width = shown.reduce((sum, s) => sum + s.width + 1, 2 * padding - 1);
   const ceiling = shown.some((s) => s.anchorTop) ? 1 : 0;
   const floor = shown.some((s) => s.anchorBottom) ? 1 : 0;
   const height = ceiling + Math.max(...shown.map((s) => s.height)) + floor;
@@ -287,16 +267,13 @@ function furniture(id, original, replacement, itemId) {
       if (s.anchorWall) cells.push({ x: tx, y: ty, wallId: 4 });
       cells.push({ x: tx, y: ty, blockId: id, rect });
     });
-    left += s.width + gap;
+    left += s.width + 1;
   }
   for (let dx = 0; dx < width; dx++) {
     if (ceiling) cells.push({ x: x + dx, y, blockId: 30 });
     if (floor) cells.push({ x: x + dx, y: y + height - 1, blockId: 30 });
   }
-  const boxes = selected.flatMap((s) => s.rects.map((rect) => rect.slice(0, 4)));
-  const directions = ["PlaceLeft", "PlaceRight"].every((direction) =>
-    selected.some((s) => s.direction === direction),
-  );
+  const boxes = shown.flatMap((s) => s.rects.map((rect) => rect.slice(0, 4)));
   return {
     cells,
     width,
@@ -304,7 +281,7 @@ function furniture(id, original, replacement, itemId) {
     x,
     y,
     boxes,
-    meta: { ...(strip ?? item), directions: !strip && directions, hasControl: !!control },
+    meta: strip ?? item,
   };
 }
 
