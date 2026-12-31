@@ -159,22 +159,40 @@ function staticRects(id, original) {
   }
 }
 
+// Count placement styles, not items or alternate anchors for the same style.
+function styleStrip(id, items, styles, affected) {
+  const shown = [...affected].sort((a, b) => a - b).slice(0, 4);
+  return {
+    ...tileName(id),
+    styles: { total: new Set(styles).size, shown },
+    styleNames: shown.map((style) => {
+      const matches = items.filter((i) => i.style === style);
+      return matches.length === 1 ? matches[0] : undefined;
+    }),
+  };
+}
+
 function staticSample(id, rects, original, replacement, itemId) {
   const items = itemsForTile(id);
   const item = items.find((i) => i.itemId === itemId);
   if (itemId !== undefined && !item) return;
-  const candidates = rects.filter((rect) => inside(original, rect));
-  const modified = candidates.filter((rect) => changed(original, replacement, rect));
-  if (!item && items.length > 1 && modified.length > 1) return { ambiguous: true };
-  const rect = item ? rects[item.style] : (modified[0] ?? candidates[0]);
-  if (!rect || !inside(original, rect)) return;
-  const [sx, sy, w, h] = rect;
+  const candidates = rects.map((_, i) => i).filter((i) => inside(original, rects[i]));
+  const modified = candidates.filter((i) => changed(original, replacement, rects[i]));
+  // Some single objects use several animation frames, not separate styles.
+  const strip =
+    !item && items.length > 1 && modified.length > 1
+      ? styleStrip(id, items, candidates, modified)
+      : undefined;
+  const indices = strip?.styles.shown ?? [item?.style ?? modified[0] ?? candidates[0]];
+  if (!indices.every((i) => candidates.includes(i))) return;
+  const boxes = indices.map((i) => rects[i]);
+  const [, , w, h] = boxes[0];
   const [before, after] = [original, replacement].map((sheet) => {
-    const target = new Surface(w + 16, h + 16);
-    target.drawImage(sheet, sx, sy, w, h, 8, 8, w, h);
+    const target = new Surface((w + 8) * boxes.length + 8, h + 16);
+    boxes.forEach(([sx, sy], i) => target.drawImage(sheet, sx, sy, w, h, 8 + i * (w + 8), 8, w, h));
     return encodePng(target);
   });
-  return { ...(item ?? tileName(id)), staticSample: true, frames: [{ before, after, boxes: [rect] }] };
+  return { ...(strip ?? item ?? tileName(id)), staticSample: true, frames: [{ before, after, boxes }] };
 }
 
 // World frames can wrap into a different row/column in the actual sheet.
@@ -209,12 +227,23 @@ function furniture(id, original, replacement, itemId) {
   const matches = items.filter((item) =>
     itemId === undefined ? affected.has(item.style) : item.itemId === itemId,
   );
-  if (matches.length > 1) return { ambiguous: true };
   if (!variants.length || (!matches.length && itemId !== undefined)) return;
-  const item = matches[0] ?? {
-    ...tileName(id),
-    style: (variants.find((v) => v.changed) ?? variants[0]).style,
-  };
+  const strip =
+    itemId === undefined && affected.size > 1
+      ? styleStrip(
+          id,
+          items,
+          variants.map((v) => v.style),
+          affected,
+        )
+      : undefined;
+  const item =
+    matches.length === 1
+      ? matches[0]
+      : {
+          ...tileName(id),
+          style: (variants.find((v) => v.changed) ?? variants[0]).style,
+        };
 
   // A placement can have several alternate anchors for one direction.
   // Prefer the changed variant and show the opposite direction as well.
@@ -226,33 +255,39 @@ function furniture(id, original, replacement, itemId) {
     }
     return [...byDirection.values()];
   }
-  const selected = select(item.style);
+  const selected = strip
+    ? strip.styles.shown.map((style) => variants.find((v) => v.style === style && v.changed))
+    : select(item.style);
   if (!selected.length) return;
-  const control = variants.find(
-    (v) =>
-      !affected.has(v.style) &&
-      v.style !== item.style &&
-      v.width === selected[0].width &&
-      v.height === selected[0].height,
-  );
+  const control =
+    !strip &&
+    variants.find(
+      (v) =>
+        !affected.has(v.style) &&
+        v.style !== item.style &&
+        v.width === selected[0].width &&
+        v.height === selected[0].height,
+    );
   const shown = control ? [...selected, ...select(control.style)] : selected;
   const x = 2081,
     y = 190,
     cells = [];
-  const width = shown.reduce((sum, s) => sum + s.width + 3, 1);
+  const gap = strip ? 1 : 3;
+  const padding = strip ? 0 : 2;
+  const width = shown.reduce((sum, s) => sum + s.width + gap, 2 * padding - gap);
   const ceiling = shown.some((s) => s.anchorTop) ? 1 : 0;
   const floor = shown.some((s) => s.anchorBottom) ? 1 : 0;
   const height = ceiling + Math.max(...shown.map((s) => s.height)) + floor;
-  let left = x + 2;
+  let left = x + padding;
   for (const s of shown) {
-    const top = y + ceiling;
+    const top = floor ? y + height - floor - s.height : y + ceiling;
     s.rects.forEach((rect, i) => {
       const tx = left + (i % s.width),
         ty = top + Math.floor(i / s.width);
       if (s.anchorWall) cells.push({ x: tx, y: ty, wallId: 4 });
       cells.push({ x: tx, y: ty, blockId: id, rect });
     });
-    left += s.width + 3;
+    left += s.width + gap;
   }
   for (let dx = 0; dx < width; dx++) {
     if (ceiling) cells.push({ x: x + dx, y, blockId: 30 });
@@ -262,7 +297,15 @@ function furniture(id, original, replacement, itemId) {
   const directions = ["PlaceLeft", "PlaceRight"].every((direction) =>
     selected.some((s) => s.direction === direction),
   );
-  return { cells, width, height, x, y, boxes, meta: { ...item, directions, hasControl: !!control } };
+  return {
+    cells,
+    width,
+    height,
+    x,
+    y,
+    boxes,
+    meta: { ...(strip ?? item), directions: !strip && directions, hasControl: !!control },
+  };
 }
 
 export async function terrainScene({ cwd, type, key, original, replacement, itemId }) {
@@ -276,7 +319,7 @@ export async function terrainScene({ cwd, type, key, original, replacement, item
     if (rects) return staticSample(id, rects, original, replacement, itemId);
   }
   const scene = type === "furniture" ? furniture(id, original, replacement, itemId) : terrain(type, id);
-  if (!scene || scene.ambiguous) return scene;
+  if (!scene) return;
   const { cells, width, height, boxes, meta } = scene;
   const { sheet } = loadSheets(cwd);
   const images = [original, replacement];

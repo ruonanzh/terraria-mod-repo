@@ -23,13 +23,12 @@ export type SceneInput = {
   itemId?: number;
 };
 type Rendered = Partial<SceneCard> & {
-  ambiguous?: boolean;
   particles?: boolean;
 };
 
 function sceneDescription(scene: SceneCard) {
   const { type, itemName, itemId, style, hasControl, directions } = scene;
-  if (scene.staticSample) return itemName + ".";
+  if (scene.staticSample || scene.styles) return itemName + ".";
   if (type === "furniture") {
     return (
       `${itemName} (${itemId === undefined ? "" : "item " + itemId + ", "}style ${style})` +
@@ -195,7 +194,6 @@ export async function previewScene(
       : comparisonImage([[image]]).image;
     if (
       base &&
-      !result.ambiguous &&
       base.width === width &&
       base.height === height &&
       (type === "furniture" ||
@@ -222,15 +220,10 @@ export async function previewScene(
           "The vanilla resource key is missing. Showing the input PNG only.",
           "Supply key or use the Resource Pack path.",
         ]
-      : result.ambiguous
-        ? [
-            "Multiple furniture styles match this sheet. Showing the sheet comparison only.",
-            "Supply itemId to preview one style.",
-          ]
-        : [
-            `Scene preview unavailable for ${key}. Showing the available textures only.`,
-            "Check the resource key and the original layout.",
-          ];
+      : [
+          `Scene preview unavailable for ${key}. Showing the available textures only.`,
+          "Check the resource key and the original layout.",
+        ];
     return {
       ok: false,
       path,
@@ -266,6 +259,8 @@ export async function previewScene(
   };
   const artPreview = previewImages(scene, width, height);
   let sceneNote;
+  if (scene.styles)
+    sceneNote = `NOTE: This sheet contains ${scene.styles.total} styles. Showing ${scene.styles.shown.length} modified styles.`;
   if (type === "wearable" || type === "mount") {
     if (visible < 0)
       sceneNote = "NOTE: No visible change in the sampled poses.";
@@ -305,5 +300,6 @@ export async function previewScene(
     wing: frames[selected].wing,
     itemId: scene.itemId,
     style: scene.style,
+    styles: scene.styles,
   };
 }

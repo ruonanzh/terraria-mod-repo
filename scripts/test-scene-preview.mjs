@@ -142,7 +142,7 @@ test("missing source assets and incompatible layout keep a useful preview", asyn
 });
 
 test(
-  "a shared sheet needs a style only when the edits are ambiguous",
+  "a shared sheet previews four changed styles or one selected item",
   { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
   async (t) => {
     const { cwd, source, run } = fixture(t);
@@ -150,13 +150,16 @@ test(
     savePaths(cwd, { gameDir, gameAssembly, gameBuild });
     writeFileSync(join(cwd, source), image(72, 2038));
     const params = { type: "furniture", key: "Images/Tiles_15" };
-    const partial = await run(params);
+    const multi = await run(params);
+    assert.match(multi.content[0].text, /^PASS\n/);
     assert.match(
-      partial.content[0].text,
-      /^PARTIAL\nMultiple furniture styles.*\nNEXT: .*itemId/,
+      multi.content.at(-1).text,
+      /NOTE: This sheet contains 68 styles\. Showing 4 modified styles\./,
     );
-    assert.equal(partial.content[1].type, "image");
-    assert.equal(partial.details.card, undefined);
+    assert.doesNotMatch(multi.content.map((c) => c.text).join("\n"), /NEXT:/);
+    assert.equal(multi.content[1].type, "image");
+    assert.ok(multi.details.card && multi.details.preview);
+    assert.deepEqual(multi.details.styles.shown, [0, 1, 2, 3]);
     const chair = await run({ ...params, itemId: 34 });
     assert.equal(chair.details.style, 0);
     assert.match(
@@ -171,6 +174,15 @@ test(
       /^PARTIAL\nScene preview unavailable/,
     );
     assert.equal(mismatch.details.preview, undefined);
+    writeFileSync(join(cwd, source), image(90, 16));
+    const shared = await run({ ...params, key: "Images/Tiles_723" });
+    assert.ok(shared.details.card);
+    assert.equal(shared.details.style, 0);
+    assert.equal(shared.details.itemId, undefined);
+    assert.doesNotMatch(
+      shared.content.map((c) => c.text).join("\n"),
+      /This sheet contains|NEXT:/,
+    );
   },
 );
 
