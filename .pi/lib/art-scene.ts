@@ -14,7 +14,7 @@ import {
 } from "./art-tool-files.ts";
 import { runAssetWorker } from "./asset-worker.ts";
 import { vanillaKey } from "./replacement-layout.ts";
-import { gridNotes } from "./static-art.ts";
+import { previewGrid } from "./static-art.ts";
 
 export type SceneInput = {
   type: SceneType;
@@ -184,9 +184,9 @@ export async function previewScene(
   signal?.throwIfAborted();
   const key = supplied ?? result.key;
   const original = result.original && Buffer.from(result.original);
-  const notes = gridNotes(path, image);
+  const base = original && decodePng(original);
+  const grid = previewGrid(image, base, result.frames?.flatMap(f => f.boxes));
   if (!key || !original || !result.frames?.length) {
-    const base = original && decodePng(original);
     const imagePreview = base
       ? imagePair(base, image).imagePreview
       : comparisonImage([[image]]).image;
@@ -210,7 +210,7 @@ export async function previewScene(
         height,
         sceneFallback,
         imagePreview,
-        notes,
+        ...grid,
       };
     }
     const [sceneFallback, next] = !key
@@ -231,7 +231,7 @@ export async function previewScene(
       sceneFallback,
       next,
       imagePreview,
-      notes,
+      ...grid,
     };
   }
   // Worker messages contain Uint8Arrays. Convert the PNGs back to Buffers for the card.
@@ -263,7 +263,7 @@ export async function previewScene(
       `\nThe wooden ${supports.join(" and ")} ${plural ? "are" : "is"} part of the preview scene.\n` +
       `${plural ? "They are" : "It is"} not part of the furniture texture.`;
   }
-  if (!mod) return { ok: true, artPreview, notes, key };
+  if (!mod) return { ok: true, artPreview, ...grid, key };
   let sceneNote;
   if (type === "wearable" || type === "mount") {
     if (visible < 0)
@@ -299,7 +299,7 @@ export async function previewScene(
     key,
     artPreview,
     sceneNote,
-    notes,
+    ...grid,
     frame: frames[selected].pose,
     wing: frames[selected].wing,
     itemId: scene.itemId,

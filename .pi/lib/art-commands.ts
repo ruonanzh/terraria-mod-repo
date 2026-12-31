@@ -4,9 +4,9 @@ import { previewScene, type SceneInput } from "./art-scene.ts";
 import { imageEdge, imagePair, previewScale, zoomLabel } from "./art-context.ts";
 import { wrapSheet } from "./art-wrap.ts";
 import { processReplacement } from "./art-processing.ts";
-import { vanillaImage, vanillaKey } from "./replacement-layout.ts";
+import { vanillaKey, vanillaSheet } from "./replacement-layout.ts";
 import { decodePng, encodePng } from "./art-png.ts";
-import { gridNotes, resizeNearest } from "./static-art.ts";
+import { previewGrid, resizeNearest } from "./static-art.ts";
 import { markdownPath } from "./asset-worker.ts";
 import { runArtSheet } from "./art-sheet.ts";
 import { runStaticArtTool, type ArtParams } from "./static-art-tool.ts";
@@ -60,18 +60,19 @@ export async function previewArtwork(
       : modFile(root, findBoundMod(ctx, root, {}), input.out, ".png");
   const image = decodePng(bytes);
   const { width, height } = image;
-  const notes = gridNotes(path, image);
   const compareKey = vanillaKey(path, input.compareKey);
-  let comparison;
+  let original;
   if (compareKey) {
     try {
-      comparison = (await vanillaImage(root, compareKey, signal)).image;
+      original = await vanillaSheet(root, compareKey, signal);
     } catch (error) {
       signal?.throwIfAborted();
       if (!(error instanceof Error) || error.message !== "INPUT_NOT_FOUND")
         throw error;
     }
   }
+  const comparison = original?.image;
+  const grid = previewGrid(image, comparison, original?.table?.cells);
   const wrapped = wrapSheet(path, compareKey, comparison ? [comparison, image] : [image]);
   let preview;
   if (comparison) {
@@ -107,7 +108,7 @@ export async function previewArtwork(
     width,
     height,
     ...preview,
-    notes,
+    ...grid,
   };
 }
 
@@ -246,7 +247,10 @@ export async function artReply(
     details.ok && typeof output === "string" && /\.png$/i.test(output);
   const views = details.artPreview as
     { caption: string; image: Buffer }[] | undefined;
-  const lines: string[] = views?.length ? [] : [status];
+  const heading = status === "PASS" && details.gridWarning
+    ? "WARN: The original texture uses 2 × 2 pixel blocks.\nThe replacement has inconsistent pixel blocks.\nTry process_2d_asset with action=pixelate."
+    : status;
+  const lines: string[] = views?.length ? [] : [heading];
   const inline = details.imagePreview;
   delete details.imagePreview;
   delete details.artPreview;
@@ -280,7 +284,7 @@ export async function artReply(
     }
     lines.push(`Preview: ${zoomLabel(Number(details.scale))} nearest-neighbor (${size})`);
     if (wrap) lines.push("The preview is rearranged. Use the original PNG for coordinates.");
-    if (Array.isArray(details.notes) && !details.notes.length)
+    if (details.consistentGrid)
       lines.push(
         details.compareKey
           ? "Input pixel grid: Consistent 2 × 2"
@@ -339,7 +343,7 @@ export async function artReply(
   });
   const content = views?.length
     ? views.flatMap((view, i) => [
-        message((i ? "" : status + "\n") + view.caption),
+        message((i ? "" : heading + "\n") + view.caption),
         image(view.image),
       ])
     : [message(text), ...(Buffer.isBuffer(inline) ? [image(inline)] : [])];

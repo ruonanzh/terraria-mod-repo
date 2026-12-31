@@ -12,7 +12,7 @@ import { join } from "node:path";
 import register from "../.pi/extensions/preview-2d-asset.ts";
 import { decodePng, encodePng } from "../.pi/lib/art-png.ts";
 
-function setup(t, width = 52, height = 52) {
+function setup(t, width = 52, height = 52, layout) {
   const cwd = mkdtempSync(join(tmpdir(), "compare-png-"));
   t.after(() => rmSync(cwd, { force: true, recursive: true }));
   const cache = join(cwd, ".preview", "terraria-assets-v1"),
@@ -39,7 +39,7 @@ function setup(t, width = 52, height = 52) {
     const { cwd, params } = workerData;
     if (params.action !== "extract" || params.source !== "vanilla") throw Error("unexpected request");
     parentPort.postMessage(params.key === "Images/Inventory_Back"
-      ? {item:{png:join(cwd,".preview/terraria-assets-v1/Inventory_Back_12345678.png")}} : {});
+      ? {item:{png:join(cwd,".preview/terraria-assets-v1/Inventory_Back_12345678.png"),layout:${JSON.stringify(layout)}}} : {});
   `,
   );
   let tool;
@@ -63,7 +63,7 @@ function setup(t, width = 52, height = 52) {
     writeFileSync(join(cwd, source), bytes);
     return { source, bytes };
   }
-  return { run, tool, cwd, input, compareKey, modPath };
+  return { run, tool, cwd, input, compareKey, modPath, original: join(cache, "Inventory_Back_12345678.png") };
 }
 function view(result) {
   assert.deepEqual(
@@ -74,6 +74,69 @@ function view(result) {
   return decodePng(Buffer.from(result.content[1].data, "base64"));
 }
 const px = (image, x, y) => image.rgba.readUInt32BE(4 * (image.width * y + x));
+
+test("only a matching vanilla grid justifies a pixelate warning, even at reduced zoom", async (t) => {
+  const { run, cwd, input, compareKey, modPath, original } = setup(t, 4000, 4);
+  const { source, bytes } = input(4000, 4, modPath + "/pack/Content/Images/Inventory_Back.png");
+  const edit = decodePng(bytes);
+  edit.rgba[4] = 99;
+  const png = encodePng(edit);
+  writeFileSync(join(cwd, source), png);
+  const result = await run({ source });
+  assert.equal(result.details.ok, true);
+  assert.match(result.content[0].text, /^WARN: .*original texture.*2 × 2.*pixelate.*50%/s);
+  assert.equal(view(result).rgba.includes(99), false);
+  assert.deepEqual(readFileSync(join(cwd, source)), png);
+
+  const other = await run({ source, compareKey: "Images/Missing" });
+  assert.doesNotMatch(other.content[0].text, /WARN|Consistent|pixelate/);
+  const different = input(8, 8);
+  const tiny = decodePng(different.bytes);
+  tiny.rgba[0] = 43;
+  writeFileSync(join(cwd, different.source), encodePng(tiny));
+  const unrelated = await run({ source: different.source, compareKey });
+  assert.doesNotMatch(unrelated.content[0].text, /WARN|Consistent|pixelate/);
+  const vanilla = decodePng(readFileSync(original));
+  vanilla.rgba[12] = 47;
+  writeFileSync(original, encodePng(vanilla));
+  const mixed = await run({ source, compareKey });
+  assert.doesNotMatch(mixed.content[0].text, /WARN|Consistent|pixelate/);
+});
+
+test("image and animation check each visible frame before wrapping and ignore gaps", async (t) => {
+  const { run, cwd, input, compareKey } = setup(t, 8, 10, {
+    frameCount: 2, frameWidth: 8, frameHeight: 4, strideY: 5,
+  });
+  const { source, bytes } = input(8, 10);
+  const sheet = decodePng(bytes);
+  sheet.rgba[4 * 8 * 4] = 42; // One pixel in the first gap.
+  const cases = [{ source, compareKey }, { type: "animation", source, key: compareKey }];
+  writeFileSync(join(cwd, source), encodePng(sheet));
+  for (const params of cases)
+    assert.doesNotMatch((await run(params)).content[0].text, /WARN|pixelate/);
+  sheet.rgba[4 * 8 * 5] = 42; // First pixel in the second frame.
+  writeFileSync(join(cwd, source), encodePng(sheet));
+  for (const params of cases) {
+    const r = await run(params);
+    assert.match(r.content[0].text, /^WARN: .*pixelate/s);
+    assert.equal(r.details.ok, true);
+    assert.ok(r.content.some(part => part.type === "image"));
+    if (params.type === "animation") assert.ok(r.details.card);
+  }
+});
+
+test("a blank selected frame does not mean that the entire PNG is blank", async (t) => {
+  const { cwd, run, input, compareKey } = setup(t, 8, 8, {
+    frameCount: 2, frameWidth: 8, frameHeight: 4, strideY: 4,
+  });
+  const { source, bytes } = input(8, 8);
+  const sheet = decodePng(bytes);
+  sheet.rgba.fill(0, 0, 8 * 4 * 4);
+  writeFileSync(join(cwd, source), encodePng(sheet));
+  const r = await run({ type: "on_ground", source, key: compareKey, frame: 0 });
+  assert.match(r.content[0].text, /selected frame has no visible pixels/);
+  assert.doesNotMatch(r.content[0].text, /PNG has no visible pixels|pixelate/);
+});
 
 test("compareKey returns one labeled pair at a common scale without saving the pair", async (t) => {
   const { run, input, compareKey, cwd, modPath } = setup(t);

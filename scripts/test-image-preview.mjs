@@ -72,7 +72,7 @@ test("recolor reads a batch PNG by workspace path without a project copy", async
   assert.notDeepEqual(decodePng(bytes(out)).rgba, decodePng(original).rgba);
 });
 
-test("image preview checks the original grid and returns one inline PNG without writing files", async (t) => {
+test("image preview does not prescribe a grid for an unreferenced PNG", async (t) => {
   const { cwd, ctx, reference, bytes, inspect } = await fixture(t);
   const input = decodePng(bytes(reference));
   input.rgba[0] = 231;
@@ -87,11 +87,8 @@ test("image preview checks the original grid and returns one inline PNG without 
     content.map((c) => c.type),
     ["text", "image"],
   );
-  assert.match(
-    content[0].text,
-    /16 × 16.*16×.*WARN:.*inconsistent 2 × 2 pixel grid/s,
-  );
-  assert.doesNotMatch(content[0].text, /Art Card|modpage|pixelate/);
+  assert.match(content[0].text, /16 × 16.*16×/s);
+  assert.doesNotMatch(content[0].text, /WARN|Consistent|Art Card|modpage|pixelate/);
   assert.equal(details.card, undefined);
   assert.equal(details.imagePreview, undefined);
   const result = decodePng(Buffer.from(content[1].data, "base64"));
@@ -155,13 +152,14 @@ test("image preview keeps complete extracted sheets, including gaps and the last
   }
 });
 
-test("a source grid defect stays visible in the report even when scaling hides it", async (t) => {
+test("a reduced attachment without a reference has no grid warning", async (t) => {
   const { cwd, reference, inspect, png } = await fixture(t);
   const original = decodePng(png(4000, 4));
   original.rgba[4] = 99;
   writeFileSync(join(cwd, reference), encodePng(original));
   const r = await inspect({ type: "image", source: reference });
-  assert.match(r.content[0].text, /50%.*WARN:.*inconsistent 2 × 2 pixel grid/s);
+  assert.match(r.content[0].text, /50%/);
+  assert.doesNotMatch(r.content[0].text, /WARN|Consistent|pixelate/);
   const image = decodePng(Buffer.from(r.content[1].data, "base64"));
   assert.equal(image.width, 2000);
   assert.equal(image.rgba.includes(99), false);

@@ -506,11 +506,34 @@ function inspectGrid(
   return { mixed, visible, partial, samples };
 }
 
-export function gridNotes(path: string, image: PngImage): string[] {
-  const grid = inspectGrid(image, 2, visibleOrigin(image, 2));
-  if (grid.mixed)
-    return [`WARN: ${path} has an inconsistent 2 × 2 pixel grid.`];
-  return grid.visible ? [] : ["NOTE: This PNG has no visible pixels."];
+// Compare native samples before zoom or composition. Gaps are not sprite pixels.
+export function previewGrid(
+  image: PngImage,
+  original?: PngImage,
+  cells?: readonly ArtCrop[],
+) {
+  if (original && (original.width !== image.width || original.height !== image.height)) {
+    original = undefined;
+    cells = undefined;
+  }
+  let visible = false;
+  let mixed = false;
+  for (const cell of cells?.length ? cells : [undefined]) {
+    const sample = cell ? cropPixels(image, cell) : image;
+    const grid = inspectGrid(sample, 2, visibleOrigin(sample, 2));
+    if (grid.visible || grid.mixed) visible = true;
+    if (!grid.mixed) continue;
+    mixed = true;
+    if (!original) continue;
+    const ref = cell ? cropPixels(original, cell) : original;
+    const native = inspectGrid(ref, 2, visibleOrigin(ref, 2));
+    if (native.visible && !native.mixed) return { gridWarning: true };
+  }
+  if (!visible) {
+    if (cells?.length && image.rgba.some((v, i) => i % 4 === 3 && v)) return {};
+    return { notes: ["NOTE: This PNG has no visible pixels."] };
+  }
+  return { consistentGrid: !mixed };
 }
 
 // Adapted from the tModLoader pixel grid repair, one frame at a time.

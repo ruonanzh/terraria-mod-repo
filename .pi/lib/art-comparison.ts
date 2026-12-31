@@ -19,7 +19,7 @@ import { inspectFrame } from "./battle-art.ts";
 import { comparisonCaption } from "./comparison-caption.ts";
 import { guideScene, loadItemStage } from "./item-stage.ts";
 import { vanillaKey, vanillaSheet } from "./replacement-layout.ts";
-import { cropPixels, gridNotes } from "./static-art.ts";
+import { cropPixels, previewGrid } from "./static-art.ts";
 
 export type ComparisonInput = {
   type: "item" | "animated_item" | "food" | "animation" | "on_ground";
@@ -69,6 +69,7 @@ async function groundPreview(
   ctx: ArtToolContext,
   source: PngImage,
   table: Table,
+  original: PngImage | undefined,
   frame = 0,
   signal?: AbortSignal,
 ) {
@@ -120,6 +121,7 @@ async function groundPreview(
     );
   return {
     ...result,
+    ...previewGrid(pose, original && cropPixels(original, table.cells[frame])),
     visibleWidth,
     visibleHeight,
     bottomMargin,
@@ -160,7 +162,7 @@ export async function previewComparison(
     throw Error("SHEET_SIZE_MISMATCH");
   const table = original?.table ?? customTable(input, image);
   if (input.type === "on_ground")
-    return groundPreview(root, ctx, image, table, input.frame, signal);
+    return groundPreview(root, ctx, image, table, original?.image, input.frame, signal);
 
   const { cells } = table;
   const type =
@@ -236,8 +238,8 @@ export async function previewComparison(
     strideY: table.step[1],
   });
   const artPreview = [{ image: grid.image, caption }];
-  const notes = gridNotes(path, image);
-  if (!project) return { ok: true, artPreview, notes };
+  const review = previewGrid(image, original?.image, cells);
+  if (!project) return { ok: true, artPreview, ...review };
   const name = basename(path, extname(path));
   const html = renderComparisonCard({
     type,
@@ -267,6 +269,6 @@ export async function previewComparison(
     frameCount: cells.length,
     bottomMargin,
     artPreview,
-    notes,
+    ...review,
   };
 }

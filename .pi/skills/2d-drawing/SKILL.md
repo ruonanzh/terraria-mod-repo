@@ -43,3 +43,45 @@ Example: compare the edited slot with the original.
 ```
 
 Check the shape and the unchanged border. Use the selected PNG in the pack.
+
+### Edit a sprite sheet
+
+Example: brighten the center of the first Fallen Star frame. Each row has 24 visible pixels and a 2-pixel gap.
+
+`find_game_asset`
+
+```json
+{"action":"extract","key":"Images/Item_75"}
+```
+
+```python
+from PIL import Image
+
+im = Image.open("<item_75_png>").convert("RGBA")
+im.paste("#FFFFFF", (10, 10, 12, 12))
+im.save("your_mods/star/.preview/star_v1.png")
+```
+
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"your_mods/star/.preview/star_v1.png","compareKey":"Images/Item_75"}
+```
+
+### Repair the pixel grid
+
+If the preview reports a grid warning, try `pixelate` on a copy. Use the original key for a known sheet layout.
+
+`process_2d_asset`
+
+```json
+{"action":"pixelate","source":"your_mods/star/.preview/star_v1.png","key":"Images/Item_75","out":"your_mods/star/.preview/star_v2.png"}
+```
+
+`preview_2d_asset`
+
+```json
+{"type":"animated_item","source":"your_mods/star/.preview/star_v2.png","key":"Images/Item_75"}
+```
+
+Compare the frames and small details. Keep the version that fits the request.
