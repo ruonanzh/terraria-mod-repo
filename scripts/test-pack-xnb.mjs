@@ -66,7 +66,7 @@ test("CLI help works before configuring the workspace", (t) => {
 
 test("a sound from a chat URL survives a repeat edit, validation and WAV delivery", async (t) => {
   const { cli, mod, put } = setup(t);
-  const file = put("../../../音 效 #1.wav", wav());
+  const file = put("../../../\u97f3 \u6548 #1.wav", wav());
   const out = "your_mods/test/pack/Content/Sounds/Custom/chime.xnb";
   const listen = "your_mods/test/.preview/chime (2).wav";
   for (const source of [pathToFileURL(file).href, file])
@@ -160,12 +160,12 @@ test(
         "--out",
         dest,
       );
-    assert.match(edit("Death_Text", "A剑劍"), /NOTE: .*2 requested characters/);
+    assert.match(edit("Death_Text", "A\u5251\u528d"), /NOTE: .*2 requested characters/);
     const first = preview(dest, "A");
     edit(dest, "B");
     assert.deepEqual(preview(dest, "A"), first);
     assert.notDeepEqual(preview(dest, "AB"), original);
-    assert.deepEqual(preview(dest, "剑劍"), preview("Death_Text", "剑劍"));
+    assert.deepEqual(preview(dest, "\u5251\u528d"), preview("Death_Text", "\u5251\u528d"));
     assert.match(
       (await validate(mod)).text,
       /Font: Content\/Fonts\/Death_Text.xnb checked/,

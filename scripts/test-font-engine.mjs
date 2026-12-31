@@ -22,7 +22,7 @@ const run = (...args) =>
   );
 
 function files(t) {
-  const dir = mkdtempSync(join(tmpdir(), "字体 XNB "));
+  const dir = mkdtempSync(join(tmpdir(), "\u5b57\u4f53 XNB "));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return (...names) => join(dir, ...names);
 }
@@ -72,7 +72,7 @@ function fixture({ reader = dynamic, format = 5, x = 0 } = {}) {
     ints(3, 0, 10, 4, 24, 0, 10, 4, 24, 0, 10, 4, 24),
     bytes(5),
     ints(3),
-    Buffer.from("A中*"),
+    Buffer.from("A\u4e2d*"),
     bytes(7),
     ints(3),
     floats(0, 4, 2, 0, 4, 2, 0, 4, 2),
@@ -86,7 +86,7 @@ function fixture({ reader = dynamic, format = 5, x = 0 } = {}) {
 }
 
 test("font check distinguishes unsupported readers, non-fonts and corruption without Pillow", (t) => {
-  const path = files(t)("目标.xnb");
+  const path = files(t)("\u76ee\u6807.xnb");
   const short = fixture().subarray(0, -4);
   short.writeInt32LE(short.length, 6);
   for (const [data, status] of [
@@ -109,9 +109,9 @@ test(
   pillow,
   (t) => {
     const path = files(t);
-    const source = path("源.xnb"),
-      font = path("字体.ttf"),
-      out = path("新.xnb");
+    const source = path("\u6e90.xnb"),
+      font = path("\u5b57\u4f53.ttf"),
+      out = path("\u65b0.xnb");
     writeFileSync(source, fixture());
     execFileSync(python, [
       "-IB",
@@ -121,26 +121,26 @@ test(
     ]);
     const replace = (...args) =>
       run("replace", "--target", source, "--font", font, "--out", out, ...args);
-    const selected = replace("--characters", "AA中🪴");
+    const selected = replace("--characters", "AA\u4e2d🪴");
     assert.deepEqual(selected, { replaced: 1, preserved: 2, missing: 1 });
     const first = readFileSync(out);
     assert.equal(first[5], 1);
     assert.equal(first.readInt32LE(6), first.length);
     assert.deepEqual(run("check", out), { status: "ok" });
     const image = (input, text) => {
-      const png = path("预览.png");
+      const png = path("\u9884\u89c8.png");
       run("preview", "--source", input, "--text", text, "--out", png);
       return readFileSync(png);
     };
     assert.notDeepEqual(image(source, "A"), image(out, "A"));
-    assert.deepEqual(image(source, "中*"), image(out, "中*"));
+    assert.deepEqual(image(source, "\u4e2d*"), image(out, "\u4e2d*"));
     writeFileSync(source, first);
-    assert.throws(() => replace("--characters", "中🪴"), /FONT_NO_MATCH/);
+    assert.throws(() => replace("--characters", "\u4e2d🪴"), /FONT_NO_MATCH/);
     assert.deepEqual(readFileSync(out), first);
     replace("--characters", "A");
     assert.deepEqual(readFileSync(out), first);
     assert.deepEqual(replace(), { replaced: 2, preserved: 1, missing: 0 });
-    assert.deepEqual(image(source, "中"), image(out, "中"));
+    assert.deepEqual(image(source, "\u4e2d"), image(out, "\u4e2d"));
   },
 );
 
@@ -157,7 +157,7 @@ test(
       "--source",
       source,
       "--text",
-      "A中\n😀",
+      "A\u4e2d\n😀",
       "--out",
       png,
     );
@@ -200,12 +200,12 @@ from tools.font.xnb import read
 import sys
 source, out = sys.argv[1:]
 mask = Image.new("L", (3, 6), 127)
-result = replace_glyphs(source, out, {"中": (mask, -1, 8)})
+result = replace_glyphs(source, out, {"\u4e2d": (mask, -1, 8)})
 assert result == dict(replaced=1, preserved=2, missing=0)
 font = read(out)
 assert font.pages[0].pixels == read(source).pages[0].pixels
-page, = (page for page in font.pages if "中" in page.glyphs)
-box, crop, kern = page.glyphs["中"]
+page, = (page for page in font.pages if "\u4e2d" in page.glyphs)
+box, crop, kern = page.glyphs["\u4e2d"]
 assert box[2:] == mask.size and crop[1] == -1 and sum(kern) == 8
 assert page.decode().getpixel(box[:2]) == (127, 127, 127, 127)
 `,

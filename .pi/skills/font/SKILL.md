@@ -87,7 +87,7 @@ node tools/font.mjs preview --source "your_mods/retro/pack/Content/Fonts/Combat_
 Example: check English, Simplified Chinese and Traditional Chinese together.
 
 ```sh
-node tools/font.mjs preview --source "your_mods/retro/pack/Content/Fonts/Mouse_Text.xnb" --text "Star Blade 123 星光剑 星光劍" --out "your_mods/retro/.preview/menu_v1.png"
+node tools/font.mjs preview --source "your_mods/retro/pack/Content/Fonts/Mouse_Text.xnb" --text "Star Blade 123 <simplified_chinese_text> <traditional_chinese_text>" --out "your_mods/retro/.preview/menu_v1.png"
 ```
 
 Use `preview_2d_asset` for a closer look when needed.
