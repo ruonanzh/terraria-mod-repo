@@ -1,0 +1,257 @@
+import { realpathSync } from "node:fs";
+import { basename, extname, join, resolve, sep } from "node:path";
+import { renderSceneCard } from "../../tools/art-card/scene.ts";
+import type { SceneCard, SceneType } from "../../tools/art-card/scene-data.ts";
+import { comparisonImage, imagePair, zoomLabel } from "./art-context.ts";
+import { decodePng } from "./art-png.ts";
+import {
+  findBoundMod,
+  pathParts,
+  portablePath,
+  publishArtOutput,
+  readArtReference,
+  type ArtToolContext,
+} from "./art-tool-files.ts";
+import { runAssetWorker } from "./asset-worker.ts";
+import { vanillaKey } from "./replacement-layout.ts";
+import { gridNotes } from "./static-art.ts";
+
+export type SceneInput = {
+  type: SceneType;
+  source: string;
+  key?: string;
+  itemId?: number;
+};
+type Rendered = Partial<SceneCard> & { ambiguous?: boolean };
+
+function sceneDescription(scene: SceneCard) {
+  const { type, itemName, itemId, style, hasControl, directions } = scene;
+  if (type === "furniture") {
+    return (
+      `${itemName} (item ${itemId}, style ${style})` +
+      (directions ? ", facing left and right." : ".") +
+      (hasControl ? " The other style is shown for comparison." : "")
+    );
+  }
+  const material = itemName?.toLowerCase().replace(/ (block|wall)$/, "");
+  const what =
+    type === "grass"
+      ? `${itemName || "Grass"} on ${scene.soilName?.toLowerCase().replace(/ block$/, "") || "soil"}, including edges and corners.`
+      : "Connected " +
+        (material ? material + " " : "") +
+        (type === "wall" ? "walls around an opening." : "blocks.");
+  return what + " Texture variants may differ in the game.";
+}
+
+function captions(scene: SceneCard) {
+  const { key, type, frames, selected, companion, companionFromPack } = scene;
+  const { pose, wing } = frames[selected];
+  const action = scene.actions?.find((a) => a.frames.includes(selected))?.name;
+  const from = companionFromPack ? "this pack" : "the game";
+  if (type === "mount") {
+    const wings = scene.layerName === "backTextureExtra" && wing != null;
+    const layer = wing == null ? "Mount" : wings ? "Wing" : "Body";
+    const first = `${layer} layer, frame ${wings ? wing : pose} (${scene.totalFrames} frames total).`;
+    let second =
+      action === "Fly" ? "Same rider in flight." : "Same rider and pose.";
+    if (wing != null) second += ` Body frame ${pose}, wing frame ${wing}.`;
+    if (companion) {
+      const pair =
+        wing == null
+          ? "The related layer uses"
+          : wings
+            ? "The body uses"
+            : "The wings use";
+      second += ` ${pair} ${companion} from ${from}.`;
+    }
+    return [first, second];
+  }
+  if (type !== "wearable") return [sceneDescription(scene)];
+  const layer = key.startsWith("Images/Player_Hair")
+    ? "Hair before character tinting"
+    : key.startsWith("Images/Player_")
+      ? (key.endsWith("_0") ? "Head" : "Player layer") +
+        " before character tinting"
+      : key.startsWith("Images/Acc_Back_")
+        ? "Back layer"
+        : key.startsWith("Images/Armor/")
+          ? "Body armor"
+          : "Equipment layer";
+  const first =
+    layer +
+    ", " +
+    (pose === 0
+      ? "standing pose"
+      : (action?.toLowerCase() || "pose") + " frame " + pose) +
+    ".";
+  let second = layer.startsWith("Hair")
+    ? "Same character and hair color setting."
+    : key.startsWith("Images/Player_")
+      ? "Same character with the same skin color setting."
+      : layer === "Body armor"
+        ? "Same character wearing the armor."
+        : "Same character and pose.";
+  if (companion) {
+    const part = companion.startsWith("Images/Acc_Front_")
+      ? "front"
+      : "related";
+    second += ` The ${part} layer uses ${companion} from ${from}.`;
+  }
+  return [first, second];
+}
+
+function previewImages(scene: SceneCard, width: number, height: number) {
+  const { type, key, frames, selected } = scene;
+  const { before, after, layerBefore, layerAfter } = frames[selected];
+  const pairs = [[before, after]];
+  if (layerBefore && layerAfter) pairs.unshift([layerBefore, layerAfter]);
+  const words = captions(scene);
+  const intro =
+    `Offline ${type} preview. ${key} (${width} × ${height} px).\nLeft: Original. Right: Replacement.` +
+    (words.length === 2 && (type === "mount" || frames[selected].pose !== 0)
+      ? " Frame numbers start at 0."
+      : "") +
+    "\n";
+  return pairs.map(([a, b], i) => {
+    const { imagePreview, scale, previewWidth, previewHeight } = imagePair(
+      decodePng(a),
+      decodePng(b),
+    );
+    const name = pairs.length === 2 ? "Image " + (i + 1) : "Sample scene";
+    return {
+      image: imagePreview,
+      caption:
+        (i ? "" : intro) +
+        `${name} (${zoomLabel(scale)}, ${previewWidth} × ${previewHeight} px): ${words[i]}`,
+    };
+  });
+}
+
+export async function previewScene(
+  input: SceneInput,
+  ctx: ArtToolContext,
+  signal?: AbortSignal,
+) {
+  signal?.throwIfAborted();
+  const { source, type, itemId } = input;
+  const cwd = resolve(ctx.cwd),
+    root = realpathSync.native(cwd);
+  const mod = findBoundMod(ctx, root, {});
+  const path = source.startsWith(cwd + sep)
+    ? portablePath(cwd, source)
+    : source.replaceAll("\\", "/");
+  const finished = readArtReference(root, mod, path);
+  const image = decodePng(finished);
+  const { width, height } = image;
+  const key = vanillaKey(path, input.key);
+  const result = key
+    ? await runAssetWorker<Rendered>(
+        {
+          cwd: root,
+          mod,
+          key: pathParts(key).join("/"),
+          type,
+          itemId,
+          bytes: finished,
+        },
+        signal,
+        new URL("../../tools/scene/worker.mjs", import.meta.url),
+      )
+    : {};
+  signal?.throwIfAborted();
+  const original = result.original && Buffer.from(result.original);
+  const notes = gridNotes(path, image);
+  if (!key || !original || !result.frames?.length) {
+    const [sceneFallback, next] = !key
+      ? [
+          "The vanilla resource key is missing. Showing the input PNG only.",
+          "Supply key or use the Resource Pack path.",
+        ]
+      : result.ambiguous
+        ? [
+            "Multiple furniture styles match this sheet. Showing the sheet comparison only.",
+            "Supply itemId to preview one style.",
+          ]
+        : [
+            `Scene preview unavailable for ${key}. Showing the available textures only.`,
+            "Check the resource key and the original layout.",
+          ];
+    const imagePreview = original
+      ? imagePair(decodePng(original), image).imagePreview
+      : comparisonImage([[image]]).image;
+    return {
+      ok: false,
+      path,
+      key,
+      width,
+      height,
+      sceneFallback,
+      next,
+      imagePreview,
+      notes,
+    };
+  }
+  // Worker messages contain Uint8Arrays. Convert the PNGs back to Buffers for the card.
+  const frames = result.frames.map((f) => ({
+    ...f,
+    before: Buffer.from(f.before),
+    after: Buffer.from(f.after),
+    layerBefore: f.layerBefore && Buffer.from(f.layerBefore),
+    layerAfter: f.layerAfter && Buffer.from(f.layerAfter),
+  }));
+  const visible = frames.findIndex((f) => !f.before.equals(f.after));
+  const selected = Math.max(0, visible);
+  const name = basename(path, extname(path));
+  const scene: SceneCard = {
+    ...result,
+    type,
+    key,
+    original,
+    finished,
+    frames,
+    selected,
+    name: result.itemName || basename(key),
+  };
+  const artPreview = previewImages(scene, width, height);
+  let sceneNote;
+  if (type === "wearable" || type === "mount") {
+    if (visible < 0)
+      sceneNote = "NOTE: No visible change in the sampled poses.";
+    else if (selected) {
+      const start =
+        type === "wearable" && frames[0].pose === 0
+          ? "the standing pose"
+          : "the first pose";
+      const action = scene.actions
+        ?.find((a) => a.frames.includes(selected))
+        ?.name.toLowerCase();
+      sceneNote = `NOTE: No visible change in ${start}. Showing ${action ? action + " " : ""}frame ${frames[selected].pose}.`;
+    }
+  }
+  const card = publishArtOutput(
+    root,
+    join(mod, ".preview", name + ".modpage.html"),
+    Buffer.from(renderSceneCard(scene)),
+  );
+  const preview = publishArtOutput(
+    root,
+    resolve(root, card.replace(/\.modpage\.html$/, ".preview.png")),
+    frames[selected].after,
+  );
+  return {
+    ok: true,
+    path,
+    card,
+    preview,
+    width,
+    height,
+    key,
+    artPreview,
+    sceneNote,
+    notes,
+    frame: frames[selected].pose,
+    wing: frames[selected].wing,
+    itemId: scene.itemId,
+    style: scene.style,
+  };
+}

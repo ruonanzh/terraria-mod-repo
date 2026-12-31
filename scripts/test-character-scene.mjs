@@ -1,0 +1,224 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { decodePng, encodePng } from "../.pi/lib/art-png.ts";
+import { newImage } from "../.pi/lib/static-art.ts";
+
+test("mount table preserves independent texture names, frame ranges and seat offsets", () => {
+  const [header, ...rows] = readFileSync(new URL("../docs/game-data/mounts.tsv", import.meta.url), "utf8")
+    .trimEnd()
+    .split(/\r?\n/);
+  const columns = header.split("\t");
+  const records = rows.map((s) => Object.fromEntries(s.split("\t").map((v, i) => [columns[i], v])));
+  const bee = records.find((x) => x.backTexture === "Images/Mount_Bee");
+  assert.equal(bee.backTextureExtra, "Images/Mount_BeeWings");
+  assert.deepEqual(
+    [+bee.totalFrames, +bee.flyingFrameStart, +bee.flyingFrameCount, +bee.bodyFrame],
+    [12, 5, 3, 3],
+  );
+  assert.equal(+bee.playerYOffsets.split(",")[8], 18);
+  assert.ok(records.some((x) => x.frontTexture === "Images/Mount_Minecart"));
+  for (const row of records) assert.equal(row.playerYOffsets.split(",").length, +row.totalFrames);
+});
+
+// A plain XNB, as in test-world-preview.mjs. The fixture does not need a game installation.
+function xnb({ width, height, rgba }) {
+  const name = Buffer.from("Microsoft.Xna.Framework.Content.Texture2DReader");
+  const header = Buffer.concat([
+    Buffer.from("XNBw\x05\0"),
+    Buffer.alloc(4),
+    Buffer.from([1, name.length]),
+    name,
+    Buffer.alloc(5),
+    Buffer.from([1]),
+    Buffer.alloc(20),
+  ]);
+  [0, width, height, 1, rgba.length].forEach((v, i) => header.writeUInt32LE(v, header.length - 20 + i * 4));
+  header.writeUInt32LE(header.length + rgba.length, 6);
+  return Buffer.concat([header, rgba]);
+}
+
+function fixture(t) {
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), "character scene ")));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const gameDir = join(cwd, "Terraria"),
+    gameAssembly = join(gameDir, "Terraria.exe");
+  const mod = join(cwd, "your_mods", "test");
+  mkdirSync(mod, { recursive: true });
+  function texture(name, image, pack = false) {
+    const path = join(pack ? join(mod, "pack") : gameDir, "Content/Images", name + (pack ? ".png" : ".xnb"));
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, pack ? encodePng(image) : xnb(image));
+  }
+  for (const n of [0, 1, 2, 10, 11, 12, 15]) texture("Player_0_" + n, newImage(40, n === 15 ? 168 : 1120));
+  for (const n of [3, 4, 5, 6, 7, 8, 9, 13]) texture("Player_0_" + n, newImage(360, 224));
+  texture("Player_Hair_1", newImage(40, 784));
+  writeFileSync(gameAssembly, "");
+  writeFileSync(join(cwd, ".gamer-agent.local.json"), JSON.stringify({ gameDir, gameAssembly }));
+  async function scene(name, original, replacement = original, type = "wearable") {
+    const { characterScene } = await import("../tools/scene/character.mjs");
+    return characterScene({ cwd, mod, type, key: "Images/" + name, original, replacement });
+  }
+  return { texture, scene };
+}
+
+const point = (image, x, y, rgba) => image.rgba.writeUInt32BE(rgba, (y * image.width + x) * 4);
+const pixel = (bytes, x, y) => {
+  const img = decodePng(bytes);
+  return img.rgba.readUInt32BE((y * img.width + x) * 4);
+};
+
+test("vanilla poses use the same character, front and back split at the arm, companion can come from the pack", async (t) => {
+  const { texture, scene } = fixture(t);
+  const back = newImage(40, 1120),
+    changed = newImage(40, 1120),
+    front = newImage(40, 1120);
+  for (const y of [16, 7 * 56 + 16]) {
+    point(back, 14, y, 0xff0000ff);
+    point(changed, 14, y, 0x00ff00ff);
+  }
+  point(front, 14, 16, 0x0000ffff);
+  texture("Acc_Front_3", front);
+  const cape = await scene("Acc_Back_5", back, changed);
+  assert.equal(cape.companion, "Images/Acc_Front_3");
+  assert.deepEqual(cape.frames[0].before, cape.frames[0].after);
+  const walk = cape.frames.find((f) => f.pose === 7);
+  assert.deepEqual(walk.boxes, [[0, 392, 40, 56]]);
+  assert.equal(pixel(walk.before, 18, 18), 0xff0000ff);
+  assert.equal(pixel(walk.after, 18, 18), 0x00ff00ff);
+  point(front, 14, 16, 0xffff00ff);
+  texture("Acc_Front_3", front, true);
+  const packed = await scene("Acc_Back_5", back, changed);
+  assert.equal(packed.companionFromPack, true);
+  assert.equal(pixel(packed.frames[0].before, 18, 18), 0x0000ffff);
+  assert.equal(pixel(packed.frames[0].after, 18, 18), 0xffff00ff);
+  texture("Acc_Front_3", newImage(40, 60), true);
+  assert.equal(await scene("Acc_Back_5", back, changed), undefined);
+});
+
+test("sampled layer uses the game's five armor crops and hair before character tint", async (t) => {
+  const { scene } = fixture(t);
+  const armor = newImage(360, 224);
+  point(armor, 82, 120, 0xff0000ff);
+  const coat = await scene("Armor/Armor_1", armor);
+  const stand = coat.frames[0];
+  assert.deepEqual(
+    stand.boxes,
+    [
+      [40, 56],
+      [80, 112],
+      [0, 0],
+      [80, 0],
+      [0, 56],
+    ].map((a) => [...a, 40, 56]),
+  );
+  assert.equal(pixel(stand.layerBefore, 2, 8), 0xff0000ff);
+  assert.equal(pixel(stand.before, 6, 10), 0xff0000ff);
+  const hair = newImage(40, 784);
+  point(hair, 20, 10, 0xffffffff);
+  const sample = await scene("Player_Hair_2", hair);
+  assert.equal(pixel(sample.frames[0].layerBefore, 20, 10), 0xffffffff);
+  assert.equal(pixel(sample.frames[0].before, 24, 12), 0x7f4829ff);
+  assert.deepEqual(sample.frames.find((f) => f.pose === 7).boxes, [[0, 56, 40, 54]]);
+  assert.equal(await scene("Player_Hair_2", newImage(40, 999)), undefined);
+  assert.equal(await scene("Armor/Armor_9999", armor), undefined);
+});
+
+test("mounted flight decouples body, wings and rider, excludes two spacer rows", async (t) => {
+  const { texture, scene } = fixture(t);
+  const body = newImage(78, 696),
+    wing = newImage(78, 696);
+  for (let i = 0; i < 12; i++) {
+    point(body, 12, i * 58 + 12, 0xff0000ff);
+    point(wing, 13, i * 58 + 12, (i + 1) * 256 + 255);
+  }
+  texture("Mount_BeeWings", wing);
+  texture("Mount_Bee", body);
+  const bee = await scene("Mount_Bee", body, body, "mount");
+  const fly = bee.actions.find((a) => a.name === "Fly").frames.map((i) => bee.frames[i]);
+  assert.equal(new Set(fly.map((f) => [f.pose, f.wing].join("/"))).size, 9);
+  assert.equal(bee.totalFrames, 12);
+  assert.deepEqual(fly[0].boxes, [[0, 5 * 58, 78, 56]]);
+  assert.equal(fly[0].wing, 6);
+  assert.equal(pixel(fly[0].before, 18, 26), 0xff0000ff);
+  assert.equal(pixel(fly[0].before, 19, 26), 0x000007ff);
+  const other = await scene("Mount_BeeWings", wing, wing, "mount");
+  assert.equal(other.companion, "Images/Mount_Bee");
+  assert.deepEqual(other.frames.find((f) => f.pose === 5 && f.wing === 6).boxes, [[0, 6 * 58, 78, 56]]);
+  const bunny = newImage(62, 434);
+  const sceneB = await scene("Mount_Bunny", bunny, bunny, "mount");
+  assert.equal(sceneB.totalFrames, 7);
+  assert.ok(sceneB.actions.some((a) => a.name === "Run"));
+  assert.equal(await scene("Mount_Bunny", newImage(62, 432), undefined, "mount"), undefined);
+});
+
+test("shared equipment lookup handles standard slots, pose-specific companion and special-sheet fallback", async (t) => {
+  const { texture, scene } = fixture(t);
+  for (const name of [
+    "Armor_Head",
+    "Armor_Legs",
+    "Acc_Shoes",
+    "Acc_Waist",
+    "Acc_Neck",
+    "Acc_Shield",
+    "Acc_Face",
+    "Acc_Beard",
+  ]) {
+    const sheet = newImage(40, 1120);
+    const s = await scene(name + "_1", sheet);
+    assert.ok(s, name);
+    assert.deepEqual(s.frames.find((f) => f.pose === 11).boxes, [[0, 11 * 56, 40, 56]], name);
+  }
+  const hand = await scene("Accessories/Acc_HandsOn_1", newImage(360, 224));
+  assert.deepEqual(hand.frames.find((f) => f.pose === 7).boxes, [[160, 56, 40, 56]]);
+  const b = await scene("Acc_Balloon_1", newImage(52, 224));
+  assert.equal(b.actions[0].frames.length, 4);
+  const w = await scene("Wings_1", newImage(86, 248));
+  assert.equal(w.actions.find((a) => a.name === "Fly").frames.length, 4);
+  assert.equal(await scene("Wings_40", newImage(86, 1204)), undefined);
+  texture("Armor_Head_13", newImage(40, 1120));
+  const hat = await scene("Player_HairAlt_1", newImage(40, 784));
+  assert.equal(hat.companion, "Images/Armor_Head_13");
+  const robe = newImage(360, 224);
+  texture("Armor_Legs_88", newImage(40, 1120));
+  assert.equal((await scene("Armor/Armor_15", robe)).companion, "Images/Armor_Legs_88");
+  texture("Armor/Armor_15", robe);
+  assert.equal((await scene("Armor_Legs_88", newImage(40, 1120))).companion, "Images/Armor/Armor_15");
+});
+
+test("front-mounted translucent pixels use both Mount.Draw submissions while the raw layer stays untinted", async (t) => {
+  const { scene } = fixture(t);
+  const cart = newImage(50, 102);
+  point(cart, 25, 16, 0x88221180);
+  const s = await scene("Mount_Minecart", cart, cart, "mount");
+  const raw = decodePng(s.frames[0].layerBefore);
+  assert.equal(raw.rgba.readUInt32BE((16 * 50 + 25) * 4), 0x88221180);
+  const drawn = decodePng(s.frames[0].before);
+  const visible = Array.from(drawn.rgba).filter((a, i) => i % 4 === 3 && a);
+  assert.deepEqual(visible, [192]);
+  assert.equal(await scene("Extra_253", newImage(48, 450), undefined, "mount"), undefined);
+});
+
+test("matching shirt sleeves reload from the pack, unrelated hair and clothes stay constant", async (t) => {
+  const { texture, scene } = fixture(t);
+  const shirt = newImage(360, 224),
+    sleeve = newImage(360, 224),
+    hair = newImage(40, 784);
+  point(hair, 22, 8, 0xffffffff);
+  point(sleeve, 92, 18, 0xffffffff);
+  texture("Player_Hair_1", hair, true);
+  texture("Player_0_13", sleeve, true);
+  const preview = await scene("Player_0_6", shirt);
+  assert.equal(preview.companion, "Images/Player_0_13");
+  assert.equal(preview.companionFromPack, true);
+  assert.equal(pixel(preview.frames[0].before, 16, 20), 0);
+  assert.equal(pixel(preview.frames[0].after, 16, 20), 0x4c8abeff);
+  assert.equal(pixel(preview.frames[0].after, 26, 10), 0);
+  const hat = await scene("Armor_Head_1", newImage(40, 1120));
+  assert.deepEqual(hat.frames[0].before, hat.frames[0].after);
+  texture("Player_0_13", newImage(360, 224), true);
+  const next = await scene("Player_0_6", shirt);
+  assert.deepEqual(next.frames[0].before, next.frames[0].after);
+});

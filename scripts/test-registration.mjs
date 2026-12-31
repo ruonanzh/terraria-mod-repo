@@ -52,6 +52,7 @@ test("fresh extension inventory, skill metadata and editor identity", () => {
     "2d-equipment",
     "2d-hair",
     "2d-item",
+    "2d-mount",
     "2d-npc",
     "2d-player-skin",
     "2d-projectile",

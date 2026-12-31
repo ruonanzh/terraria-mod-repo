@@ -50,11 +50,12 @@ Choose by what the player sees. Use the game tables and the original PNG first.
 Check the drawing code when the asset, layout or shared use is unclear.
 
 - [Items](../2d-item/SKILL.md) for new or changed items, including items that reuse game art.
-- [Tiles and furniture](../2d-tile/SKILL.md) for sprites displayed in the world after placement. Use Items for their inventory icons.
+- [Tiles, furniture and walls](../2d-tile/SKILL.md) for furniture, terrain blocks, grass and background walls. Use Items for inventory icons.
 - [Enemies, critters and bosses](../2d-npc/SKILL.md) for NPC sprites, parts and phases.
 - [Town NPCs](../2d-town-npc/SKILL.md) for residents, town pets, heads, variants and walk cycles.
 - [Projectiles](../2d-projectile/SKILL.md) for projectile sprites, pets, minions and sentries.
 - [Equipment](../2d-equipment/SKILL.md) for sprites displayed on the player when equipped.
+- [Mounts](../2d-mount/SKILL.md) for mount layers and riding previews.
 - [Hair](../2d-hair/SKILL.md) for normal and under-hat styles.
 - [Player skin](../2d-player-skin/SKILL.md) for shared base parts.
 
@@ -133,6 +134,8 @@ If generation is unavailable, use an approved local image or report the missing 
 
 Compare the artwork with the player's request.
 For a replacement, compare the finished PNG with the original vanilla texture.
+Use `image` for a complete PNG or sheet. Use the relevant scene preview to see the replacement in context.
+For a draft outside `pack/Content/`, supply the original resource `key`.
 
 Example: compare an inventory slot with the vanilla texture.
 

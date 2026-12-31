@@ -1,0 +1,175 @@
+import assert from "node:assert/strict";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import test from "node:test";
+import register from "../.pi/extensions/preview-2d-asset.ts";
+import { encodePng, decodePng } from "../.pi/lib/art-png.ts";
+import { readPaths, savePaths } from "../.pi/lib/game-paths.ts";
+
+let tool;
+register({
+  registerTool(t) {
+    tool = t;
+  },
+});
+const image = (width, height) =>
+  encodePng({ width, height, rgba: Buffer.alloc(width * height * 4, 255) });
+function fixture(t) {
+  const cwd = mkdtempSync(join(tmpdir(), "scene preview "));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const mod = "your_mods/Trial",
+    modPath = join(cwd, mod);
+  mkdirSync(join(modPath, ".preview"), { recursive: true });
+  const ctx = {
+    cwd,
+    sessionManager: {
+      getEntries: () => [
+        { type: "custom", customType: "mod", data: { modPath } },
+      ],
+    },
+  };
+  const source = mod + "/.preview/sample #1.png";
+  const run = (params) =>
+    tool.execute("test", { source, ...params }, undefined, undefined, ctx);
+  return { cwd, modPath, source, run };
+}
+
+test("a draft without a vanilla key keeps a readable PNG, without claiming a card", async (t) => {
+  const { cwd, source, run } = fixture(t);
+  writeFileSync(join(cwd, source), image(32, 32));
+  const basic = await run({ type: "image" });
+  for (const type of [
+    "wearable",
+    "mount",
+    "furniture",
+    "wall",
+    "grass",
+    "block",
+  ]) {
+    const r = await run({ type });
+    assert.deepEqual(
+      r.content.map((x) => x.type),
+      ["text", "image"],
+    );
+    assert.match(r.content[0].text, /^PARTIAL\n.*key.*\nNEXT: .*key/);
+    assert.equal(r.content[1].data, basic.content[1].data);
+    assert.equal(r.details.card, undefined);
+  }
+});
+
+test("scene previews cannot write to another project or use image-only out", async (t) => {
+  const { cwd, run } = fixture(t);
+  mkdirSync(join(cwd, "your_mods/Other"));
+  writeFileSync(join(cwd, "your_mods/Other/x.png"), image(16, 16));
+  await assert.rejects(
+    run({ type: "mount", source: "your_mods/Other/x.png" }),
+    /INVALID_PATH|WRONG_MOD/,
+  );
+  await assert.rejects(
+    run({ type: "mount", out: "your_mods/Trial/x.png" }),
+    /INVALID_ACTION/,
+  );
+});
+
+test(
+  "a replacement returns a separate PNG with a versioned card, including when used again",
+  { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
+  async (t) => {
+    const { cwd, source, run } = fixture(t);
+    const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
+    savePaths(cwd, { gameDir, gameAssembly, gameBuild });
+    for (const [type, key, w, h, views] of [
+      ["wearable", "Images/Armor/Armor_1", 360, 224, 2],
+      ["mount", "Images/Mount_Bee", 78, 696, 2],
+      ["block", "Images/Tiles_1", 288, 270, 1],
+    ]) {
+      const bytes = image(w, h);
+      writeFileSync(join(cwd, source), bytes);
+      const seen = new Set();
+      for (let i = 0; i < 2; i++) {
+        const { content, details } = await run({ type, key });
+        assert.deepEqual(
+          content.map((x) => x.type),
+          views === 1
+            ? ["text", "image", "text"]
+            : ["text", "image", "text", "image", "text"],
+        );
+        assert.match(content[0].text, /^PASS\nOffline/);
+        assert.match(content[0].text, /Left: Original. Right: Replacement/);
+        for (let j = 0; j < views; j++) {
+          const png = decodePng(Buffer.from(content[2 * j + 1].data, "base64"));
+          assert(Math.max(png.width, png.height) <= 1600);
+          assert.ok(
+            content[j * 2].text.includes(
+              png.width + " × " + png.height + " px",
+            ),
+          );
+        }
+        assert.match(
+          content.at(-1).text,
+          /\[Art Card\].*\n\n\[Preview PNG\].*\n\n\[Finished PNG\].*sample%20%231.png/,
+        );
+        for (const path of [details.card, details.preview]) {
+          assert(!seen.has(path));
+          seen.add(path);
+          assert(existsSync(resolve(cwd, path)));
+        }
+        assert.deepEqual(readFileSync(join(cwd, source)), bytes);
+      }
+    }
+  },
+);
+
+test("missing source assets and incompatible layout keep a useful preview", async (t) => {
+  const { cwd, source, run } = fixture(t);
+  writeFileSync(join(cwd, source), image(26, 38));
+  const result = await run({ type: "wearable", key: "Images/Armor/Armor_1" });
+  assert.match(result.content[0].text, /^PARTIAL\nScene preview unavailable/);
+  assert.equal(result.content[1].type, "image");
+  assert.equal(result.details.preview, undefined);
+  await assert.rejects(
+    run({ type: "mount", key: "Images/../../escape" }),
+    /INVALID_PATH/,
+  );
+});
+
+test(
+  "a shared sheet needs a style only when the edits are ambiguous",
+  { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
+  async (t) => {
+    const { cwd, source, run } = fixture(t);
+    const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
+    savePaths(cwd, { gameDir, gameAssembly, gameBuild });
+    writeFileSync(join(cwd, source), image(72, 2038));
+    const params = { type: "furniture", key: "Images/Tiles_15" };
+    const partial = await run(params);
+    assert.match(
+      partial.content[0].text,
+      /^PARTIAL\nMultiple furniture styles.*\nNEXT: .*itemId/,
+    );
+    assert.equal(partial.content[1].type, "image");
+    assert.equal(partial.details.card, undefined);
+    const chair = await run({ ...params, itemId: 34 });
+    assert.equal(chair.details.style, 0);
+    assert.match(
+      chair.content[0].text,
+      /Wooden Chair .*style 0.*left and right/,
+    );
+    assert(!chair.content[0].text.includes("other style"));
+    writeFileSync(join(cwd, source), image(24, 38));
+    const mismatch = await run(params);
+    assert.match(
+      mismatch.content[0].text,
+      /^PARTIAL\nScene preview unavailable/,
+    );
+    assert.equal(mismatch.details.preview, undefined);
+  },
+);

@@ -21,4 +21,21 @@ Example: compare the complete coat sheets.
 {"type":"image","source":"your_mods/copper/.preview/coat_v1.png","compareKey":"Images/Armor/Armor_1"}
 ```
 
-This preview shows the sheets. If the layer order or pose is unclear, check `PlayerDrawSet` and `PlayerDrawLayers`.
+Example: compare the original and replacement Copper Chainmail on the same character.
+
+`preview_2d_asset`
+
+```json
+{"type":"wearable","source":"your_mods/copper/.preview/coat_v1.png","key":"Images/Armor/Armor_1"}
+```
+
+Example: preview the back of the Red Cape with its front layer.
+
+`preview_2d_asset`
+
+```json
+{"type":"wearable","source":"your_mods/cape/pack/Content/Images/Acc_Back_5.png"}
+```
+
+Another layer can hide the change in a standing pose. Check the walking poses when needed.
+If the layer order or pose is unclear, check `PlayerDrawSet` and `PlayerDrawLayers`.

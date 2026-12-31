@@ -53,6 +53,7 @@ const host = globalThis as typeof globalThis & { [workerSlot]?: Promise<void> };
 export async function runAssetWorker<T>(
   workerData: Record<string, unknown>,
   signal?: AbortSignal,
+  entry?: URL,
 ): Promise<T> {
   signal?.throwIfAborted();
   const previous = host[workerSlot] ?? Promise.resolve();
@@ -73,7 +74,8 @@ export async function runAssetWorker<T>(
     signal?.throwIfAborted();
     signal?.removeEventListener("abort", aborted!);
     worker = new Worker(
-      resolve(String(workerData.cwd), "tools/find-game-asset-worker.ts"),
+      entry ??
+        resolve(String(workerData.cwd), "tools/find-game-asset-worker.ts"),
       {
         workerData,
         resourceLimits: { maxOldGenerationSizeMb: 384 },

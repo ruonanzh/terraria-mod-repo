@@ -3,10 +3,11 @@ import { drawSprites } from "../../../vendor/tmodmanager/sprites.mjs";
 import { MAX_IMAGE_PIXELS } from "../../../.pi/lib/art-png.ts";
 import { loadSheets } from "./sheets.mjs";
 import { shade } from "./light.mjs";
+import { frameChoices, variantAt } from "./frames.mjs";
 
 // tModManager uses Canvas drawImage. These crops use nearest-neighbor sampling
 // on an opaque RGBA surface. No browser or native canvas is needed.
-class Surface {
+export class Surface {
   globalAlpha = 1;
   constructor(width, height) {
     this.width = width;
@@ -61,20 +62,34 @@ function chunks(tiles, cellAt, types) {
     if (cache.has(key)) return cache.get(key);
     const width = Math.min(edge, tiles.width - cx * edge),
       height = Math.min(edge, tiles.height - cy * edge);
+    // Read each tile once, including a one-cell border for frames that
+    // cross the crop or a chunk boundary.
+    const left = cx * edge, top = cy * edge;
+    const cells = new Array((width + 2) * (height + 2));
+    const slot = (x, y) => (y - top + 1) * (width + 2) + x - left + 1;
+    const at = (x, y) => cells[slot(x, y)];
+    for (let y = Math.max(0, top - 1); y < Math.min(tiles.height, top + height + 1); y++)
+      for (let x = Math.max(0, left - 1); x < Math.min(tiles.width, left + width + 1); x++)
+        cells[slot(x, y)] = cellAt(x, y);
     const data = new DataView(new ArrayBuffer(width * height * 16));
     for (let y = 0; y < height; y++)
       for (let x = 0; x < width; x++) {
-        const k = (y * width + x) * 16,
-          cell = cellAt(cx * edge + x, cy * edge + y);
+        const k = (y * width + x) * 16, tx = left + x, ty = top + y;
+        const cell = at(tx, ty);
         const id = cell.invisibleBlock ? 65535 : (cell.blockId ?? 65535);
+        const wall = cell.invisibleWall ? 0 : (cell.wallId ?? 0);
         const framed = types.frameImportant[id];
+        const v = variantAt(tx, ty);
+        const tileFrame = id === 65535 || framed || cell.slope ? undefined : frameChoices("tiles", id, tx, ty, at)?.[v];
+        const wallFrame = wall ? frameChoices("walls", wall, tx, ty, at)?.[v] : undefined;
         data.setUint16(k, id, true);
-        data.setInt16(k + 2, framed ? (cell.frameX ?? 0) : -1, true);
-        data.setInt16(k + 4, framed ? (cell.frameY ?? 0) : -1, true);
-        data.setUint16(k + 6, cell.invisibleWall ? 0 : (cell.wallId ?? 0), true);
+        data.setInt16(k + 2, framed ? (cell.frameX ?? 0) : (tileFrame?.[0] ?? -1), true);
+        data.setInt16(k + 4, framed ? (cell.frameY ?? 0) : (tileFrame?.[1] ?? -1), true);
+        data.setUint16(k + 6, wall, true);
         data.setUint8(k + 8, (cell.slope ?? 0) | (cell.actuated ? 8 : 0) | (cell.liquidAmount ? 16 : 0));
         data.setUint8(k + 9, cell.blockColor ?? 0);
-        data.setUint16(k + 10, 65535, true); // Infer wall frames from neighbors.
+        data.setUint8(k + 10, wallFrame ? wallFrame[0] / 36 : 255);
+        data.setUint8(k + 11, wallFrame ? wallFrame[1] / 36 : 255);
         data.setUint8(k + 12, (cell.liquidType ?? 1) - 1);
         data.setUint8(k + 13, cell.liquidAmount ?? 0);
         data.setUint8(k + 14, cell.wallColor ?? 0);

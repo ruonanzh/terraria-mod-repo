@@ -76,7 +76,7 @@ function applyLanguage(locale) {
   updateBar();
 }
 
-// Only translate renderer labels. Keep the title, custom actions and player input intact.
+// Only translate renderer labels and game names. Preserve custom titles, actions and player input.
 function translateCard() {
   const card = page.querySelector(":scope > .art-card");
   if (!card) return;
@@ -86,7 +86,9 @@ function translateCard() {
     const text = Array.from(node.childNodes).find(child => child.nodeType === Node.TEXT_NODE && child.nodeValue.trim());
     if (!text) continue;
     node.dataset.original ??= text.nodeValue;
-    text.nodeValue = translate(node.dataset.original);
+    text.nodeValue = node.dataset.gameZh
+      ? language === "en-US" ? node.dataset.original : node.dataset.gameZh
+      : translate(node.dataset.original);
   }
 }
 
@@ -444,18 +446,18 @@ document.addEventListener("selectionchange", () => {
 });
 
 page.addEventListener("change", (event) => {
-  if (event.target.closest("[data-preview-only]")) {
-    if (event.target.name === "action") {
-      const play = page.querySelector(".comparison [name=pose][value=play]");
-      if (play) play.checked = true;
-    }
-    return;
-  }
+  if (event.target.closest("[data-preview-only]")) return;
   updateBar();
   if (comments.length === 0) say("Options changed. Click Send to agent to share them.");
 });
 
 page.addEventListener("click", (event) => {
+  // Selecting the current action after a manual frame does not fire a change event.
+  if (event.target.name === "action" && event.target.closest("[data-preview-only]")) {
+    const play = page.querySelector(".comparison [name=pose][value=play]");
+    if (play) play.checked = true;
+    return;
+  }
   const step = event.target.closest(".comparison button[data-step]");
   if (step) {
     const card = step.closest(".comparison");

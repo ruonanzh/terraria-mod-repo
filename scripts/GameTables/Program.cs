@@ -134,7 +134,7 @@ object Names(string culture)
 
 var data = new {
     game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, music, tileObjects,
-    soundTypes, soundStyles,
+    soundTypes, soundStyles, mounts = Mounts.Export(T), terrainFrames = TerrainFrames.Export(T, tileObjects),
     en = Names("en-US"), zh = Names("zh-Hans")
 };
 File.WriteAllBytes(args[1], JsonSerializer.SerializeToUtf8Bytes(data));

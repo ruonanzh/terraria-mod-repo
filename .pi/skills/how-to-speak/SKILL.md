@@ -41,6 +41,16 @@ Use the returned paths. Translate the labels and skip files that do not exist.
 [Mod Page](<summary_path>)
 ```
 
+When the tool returns a Preview PNG, show it in chat. Keep the Art Card and Finished PNG links.
+
+```md
+![Riding preview](your_mods/bee/.preview/Mount_Bee.preview.png)
+
+[Art Card](your_mods/bee/.preview/Mount_Bee.modpage.html)
+
+[Finished PNG](your_mods/bee/pack/Content/Images/Mount_Bee.png)
+```
+
 ## Deliver audio and fonts
 
 Link each distinct recording once.

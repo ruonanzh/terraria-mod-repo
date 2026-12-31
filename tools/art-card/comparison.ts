@@ -26,6 +26,44 @@ const speeds = [0.5, 1, 2];
 const radio = (name: string, value: string | number, text: string, checked = false) =>
   `<label${name === "pose" && typeof value === "number" ? ` style="--index:${value}"` : ""}><input type="radio" name="${name}" value="${value}"${checked ? " checked" : ""}>${text}</label>`;
 
+export { escape, label, radio };
+
+export function cardImages() {
+  // Share one image across the enlarged pose, native pose and complete sheet.
+  const sources = new Map<string, string>();
+  function texture(bytes: Buffer) {
+    const data = bytes.toString("base64");
+    if (!sources.has(data)) sources.set(data, "--sheet-" + sources.size);
+    return "var(" + sources.get(data) + ")";
+  }
+  const imageStyles = () => [...sources].map(([png, id]) => `${id}:url("data:image/png;base64,${png}");`).join("");
+  return { texture, imageStyles };
+}
+
+export function playbackControls(controls: string[], autoplay = true) {
+  return `<div class="bar" data-preview-only>
+    <div class="group">${controls.join("")}</div>
+    <div class="group">${radio("pose", "play", label("Play"), autoplay)}${radio("pose", "pause", label("Pause"))}</div>
+    <div class="group">${speeds.map((s) => radio("speed", s, s + "×", s === 1)).join("")}</div>
+  </div>`;
+}
+
+export function playbackStyles(rules: string[]) {
+  return `.comparison .group label{cursor:pointer;background:#19283e;color:#c5d6eb;border-radius:6px;border:1px solid var(--line);padding:6px 10px;position:relative;text-align:center}
+.comparison .group label:has(:checked){background:#183e41;border-color:var(--accent);color:var(--accent)}
+.comparison .group label:focus-within{outline:2px solid #ffce65}
+.comparison .group input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.comparison .frames{flex-wrap:nowrap;overflow:auto;padding:4px;scroll-padding-inline:7em}
+.comparison .frames label{flex:none;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 2px color-mix(in srgb,transparent min(100%,calc(abs(var(--cell) - var(--index))*100%)),#ffce65)}
+.comparison .frames button{flex:none;position:sticky;z-index:1;background:#19283e;color:var(--accent);border-color:var(--line);padding:6px 10px}
+.comparison .frames button:first-child{left:0}.comparison .frames button:last-child{right:0}
+.comparison textarea{display:block;width:100%;margin-top:8px;padding:10px;resize:vertical;background:#172339;color:inherit;border:1px solid var(--line);border-radius:8px;font:inherit}
+${rules.join("\n")}
+.comparison:has([name=speed][value="0.5"]:checked){--rate:2}
+.comparison:has([name=speed][value="2"]:checked){--rate:0.5}
+.comparison:has([name=pose][value=pause]:checked){animation-play-state:paused}`;
+}
+
 export function renderComparisonCard(input: ComparisonCard): string {
   const { name, key, type, original, finished, cells, states, scenes, duration } = input;
   const { width, height } = readPngSize(finished);
@@ -37,13 +75,7 @@ export function renderComparisonCard(input: ComparisonCard): string {
   const dimensions = [...new Set(cells.map(([, , cw, ch]) => `${cw} × ${ch}`))];
   const sides = original ? (["original", "finished"] as const) : (["finished"] as const);
   const sheets = { original: original ?? finished, finished };
-  // Share one image across the enlarged pose, native pose and complete sheet.
-  const sources = new Map<string, string>();
-  function texture(bytes: Buffer) {
-    const data = bytes.toString("base64");
-    if (!sources.has(data)) sources.set(data, "--sheet-" + sources.size);
-    return "var(" + sources.get(data) + ")";
-  }
+  const { texture, imageStyles } = cardImages();
   function pair(render: (side: "original" | "finished") => string) {
     return `<div class="pair">${sides.map(render).join("")}</div>`;
   }
@@ -100,13 +132,7 @@ export function renderComparisonCard(input: ComparisonCard): string {
       }
     }
   }
-  const actionsBar = animated
-    ? `<div class="bar" data-preview-only>
-    <div class="group">${controls.join("")}</div>
-    <div class="group">${radio("pose", "play", label("Play"), true)}${radio("pose", "pause", label("Pause"))}</div>
-    <div class="group">${speeds.map((s) => radio("speed", s, s + "×", s === 1)).join("")}</div>
-  </div>`
-    : "";
+  const actionsBar = animated ? playbackControls(controls) : "";
   const frames =
     n > 1
       ? cells
@@ -145,7 +171,7 @@ export function renderComparisonCard(input: ComparisonCard): string {
     : type !== "animation"
       ? `<p>${label("Game textures unavailable.")}</p>`
       : "";
-  const images = [...sources].map(([png, id]) => `${id}:url("data:image/png;base64,${png}");`).join("");
+  const images = imageStyles();
   const title = escape(name);
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><style>
@@ -176,19 +202,7 @@ ${fit}
 .comparison summary{cursor:pointer}.comparison .atlases{max-height:460px;overflow:auto}
 .comparison .atlas{margin:auto;width:${width}px;aspect-ratio:${width}/${height};background-color:#2b3f5e;background-size:100% 100%;position:relative}
 .comparison .atlas:after{content:"";position:absolute;left:calc(var(--x)*${100 / width}%);top:calc(var(--y)*${100 / height}%);width:${(100 * w) / width}%;height:calc(var(--cell-h)*${100 / height}%);box-shadow:0 0 0 2px #ffce65,inset 0 0 0 1px #3e2808}
-.comparison .group label{cursor:pointer;background:#19283e;color:#c5d6eb;border-radius:6px;border:1px solid var(--line);padding:6px 10px;position:relative;text-align:center}
-.comparison .group label:has(:checked){background:#183e41;border-color:var(--accent);color:var(--accent)}
-.comparison .group label:focus-within{outline:2px solid #ffce65}
-.comparison .group input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
-.comparison .frames{flex-wrap:nowrap;overflow:auto;padding:4px;scroll-padding-inline:7em}
-.comparison .frames label{flex:none;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 2px color-mix(in srgb,transparent min(100%,calc(abs(var(--cell) - var(--index))*100%)),#ffce65)}
-.comparison .frames button{flex:none;position:sticky;z-index:1;background:#19283e;color:var(--accent);border-color:var(--line);padding:6px 10px}
-.comparison .frames button:first-child{left:0}.comparison .frames button:last-child{right:0}
-.comparison textarea{display:block;width:100%;margin-top:8px;padding:10px;resize:vertical;background:#172339;color:inherit;border:1px solid var(--line);border-radius:8px;font:inherit}
-${rules.join("\n")}
-.comparison:has([name=speed][value="0.5"]:checked){--rate:2}
-.comparison:has([name=speed][value="2"]:checked){--rate:0.5}
-.comparison:has([name=pose][value=pause]:checked){animation-play-state:paused}
+${playbackStyles(rules)}
 </style><body class="art-document"><div class="art-card comparison">
 <header><h1>${title}</h1>${key ? `<small>${escape(key)}</small>` : ""}</header>
 <div class="stats"><span>${label("Frame size")} · ${dimensions.join(" / ")} px · <span class="zoom"></span></span>

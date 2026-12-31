@@ -1,0 +1,67 @@
+id	key	backTexture	backTextureExtra	frontTexture	frontTextureExtra	backTextureGlow	backTextureExtraGlow	frontTextureGlow	frontTextureExtraGlow	heightBoost	xOffset	yOffset	bodyFrame	totalFrames	playerYOffsets	playerHidden	standingFrameStart	standingFrameCount	standingFrameDelay	runningFrameStart	runningFrameCount	runningFrameDelay	inAirFrameStart	inAirFrameCount	inAirFrameDelay	flyingFrameStart	flyingFrameCount	flyingFrameDelay	idleFrameStart	idleFrameCount	idleFrameDelay	swimFrameStart	swimFrameCount	swimFrameDelay
+0	Rudolph	Images/Rudolph_0		Images/Rudolph_1	Images/Rudolph_2					20	13	-7	3	12	30,32,30,30,30,30,30,30,30,30,30,32	false	0	1	12	6	6	12	1	1	12	6	6	6	2	4	30	1	1	12
+1	Bunny	Images/Mount_Bunny								20	1	4	3	7	14,14,16,18,22,22,14	false	0	1	12	0	7	12	5	1	12	1	6	6	0	0	0	5	1	12
+2	Pigron	Images/Mount_Pigron								20	1	8	3	16	22,22,22,22,22,22,22,22,22,22,22,22,24,26,24,22	false	7	1	12	11	5	12	0	1	12	1	6	6	8	3	20	0	1	12
+3	Slime	Images/Mount_Slime								20	1	11	3	4	20,22,20,18	false	0	1	12	0	4	12	1	1	12	0	0	0	0	0	0	0	0	0
+4	Turtle	Images/Mount_Turtle								26	1	13	3	12	26,26,26,26,26,26,26,26,26,26,26,26	false	0	1	12	0	6	12	3	1	12	0	0	0	0	0	0	6	6	12
+5	Bee	Images/Mount_Bee	Images/Mount_BeeWings							16	1	4	3	12	16,16,16,16,16,16,16,16,18,16,16,16	false	0	1	12	0	5	12	5	3	12	5	3	12	8	4	12	0	0	12
+6	Minecart			Images/Mount_Minecart						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+7	UFO			Images/Mount_UFO	Images/Mount_UFOGlow					16	1	4	3	8	16,16,16,16,16,16,16,16	false	0	8	4	0	8	4	0	8	4	0	8	4	0	0	12	0	0	12
+8	Drill	Images/Mount_DrillRing		Images/Mount_DrillSeat	Images/Mount_DrillDiode	Images/Mount_Glow_DrillRing		Images/Mount_Glow_DrillSeat	Images/Mount_Glow_DrillDiode	16	1	4	3	1	4	false	0	1	12	0	1	12	0	1	12	0	1	12	8	0	12	0	0	12
+9	Scutlix	Images/Mount_Scutlix		Images/Mount_ScutlixEyes	Images/Mount_ScutlixEyeGlow					16	1	6	3	12	16,16,16,16,16,16,16,16,16,16,16,16	false	6	6	12	0	6	12	1	1	12	0	0	12	6	0	12	0	0	12
+10	Unicorn	Images/Mount_Unicorn								34	5	1	3	16	28,28,28,30,30,28,28,30,30,28,28,28,30,30,28,32	false	0	1	12	1	7	15	15	1	12	1	6	6	0	0	0	15	1	12
+11	MinecartMech			Images/Mount_MinecartMech				Images/Mount_MinecartMechGlow		12	-1	11	3	3	9,9,9	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+12	CuteFishron	Images/Mount_CuteFishron1				Images/Mount_CuteFishron2				14	2	16	3	23	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12	false	8	1	12	8	7	14	0	8	6	0	8	16	0	0	0	15	8	4
+13	MinecartWood			Images/Mount_MinecartWood						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+14	Basilisk	Images/Mount_Basilisk								6	4	8	3	8	8,10,8,10,8,8,10,8	false	0	1	12	2	6	30	1	1	12	0	0	0	0	0	0	1	1	12
+15	DesertMinecart			Images/Mount_MinecartDesert						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+16	FishMinecart			Images/Mount_MinecartMineCarp						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+17	GolfCartSomebodySaveMe	Images/Extra_97	Images/Extra_96							16	2	1	3	4	8,8,8,8	false	0	1	12	0	4	12	1	1	12	0	0	0	0	0	0	1	1	12
+18	BeeMinecart			Images/Extra_108						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+19	LadybugMinecart			Images/Extra_109						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+20	PigronMinecart			Images/Extra_110						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+21	SunflowerMinecart			Images/Extra_111						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+22	HellMinecart			Images/Extra_112						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+23	WitchBroom	Images/Extra_113								0	-2	8	0	6	6,6,6,6,6,6	false	0	1	0	0	1	0	0	6	8	0	1	0	0	0	0	0	0	0
+24	ShroomMinecart			Images/Extra_115				Images/Extra_116		10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+25	AmethystMinecart			Images/Extra_117						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+26	TopazMinecart			Images/Extra_118						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+27	SapphireMinecart			Images/Extra_119						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+28	EmeraldMinecart			Images/Extra_120						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+29	RubyMinecart			Images/Extra_121						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+30	DiamondMinecart			Images/Extra_122						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+31	AmberMinecart			Images/Extra_123						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+32	BeetleMinecart			Images/Extra_124						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+33	MeowmereMinecart			Images/Extra_125						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+34	PartyMinecart			Images/Extra_126						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+35	PirateMinecart			Images/Extra_127						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+36	SteampunkMinecart			Images/Extra_128						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+37	Flamingo	Images/Extra_149								12	5	1	4	10	20,20,20,20,20,20,20,20,20,20	false	0	1	12	2	7	20	1	1	12	0	0	0	0	0	0	2	7	10
+38	CoffinMinecart	Images/Extra_150		Images/Extra_150						10	1	13	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+39	DiggingMoleMinecart			Images/Extra_155	Images/Extra_165					10	1	11	3	3	8,8,8	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+40	PaintedHorse	Images/Extra_161								34	5	1	3	16	28,28,28,30,30,28,28,30,30,28,28,28,30,30,28,32	false	0	1	12	1	7	15	15	1	12	1	6	6	0	0	0	15	1	12
+41	MajesticHorse	Images/Extra_162								34	5	1	3	16	28,28,28,30,30,28,28,30,30,28,28,28,30,30,28,32	false	0	1	12	1	7	15	15	1	12	1	6	6	0	0	0	15	1	12
+42	DarkHorse	Images/Extra_163								34	5	1	3	16	28,28,28,30,30,28,28,30,30,28,28,28,30,30,28,32	false	0	1	12	1	7	15	15	1	12	1	6	6	0	0	0	15	1	12
+43	PogoStick			Images/Extra_164						12	5	10	4	4	14,14,14,14	false	0	1	5	0	4	5	0	1	5	0	0	0	0	0	0	0	1	5
+44	PirateShip			Images/Extra_166						24	0	8	3	10	9,9,9,9,9,9,9,9,9,9	false	0	0	0	0	10	8	0	0	0	0	0	0	0	0	0	0	0	0
+45	SpookyWood	Images/Extra_167				Images/Glow_283				25	2	1	0	8	30,30,30,30,30,30,30,30	false	0	1	20	2	6	20	1	1	20	0	0	0	0	0	0	2	6	20
+46	Santank			Images/Extra_168	Images/Extra_168					0	1	1	3	27	4,6,6,4,4,4,4,6,6,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	false	0	1	12	0	11	12	1	11	12	0	0	0	0	0	0	0	11	12
+47	WallOfFleshGoat	Images/Extra_169				Images/Glow_284				34	5	-1	3	16	30,30,30,32,32,30,30,32,32,30,30,30,32,32,30,34	false	0	1	12	1	7	15	15	1	12	1	6	6	0	0	0	15	1	12
+48	DarkMageBook	Images/Extra_170								14	1	16	0	6	15,15,13,13,13,15	false	0	0	0	0	6	8	0	0	0	0	0	0	0	0	0	0	0	0
+49	LavaShark	Images/Extra_172				Images/Glow_285				8	2	1	3	8	10,10,10,10,10,10,10,10	false	4	1	12	4	4	14	4	1	6	0	0	0	0	0	0	0	4	16
+50	QueenSlime	Images/Extra_204								20	1	-1	3	8	20,22,20,20,22,22,20,20	false	0	1	12	0	5	16	5	1	12	0	0	0	0	0	0	0	0	0
+51	FartMinecart			Images/Extra_246						10	1	3	3	3	10,10,10	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+52	Wolf			Images/Extra_253	Images/Extra_254					0	4	-1	3	15	0,-14,-10,-8,18,-2,0,2,4,4,2,0,4,2,-4	true	0	1	12	5	6	20	12	3	12	0	0	0	0	0	0	12	3	12
+53	TerraFartMinecart			Images/Extra_251						10	1	3	3	3	10,10,10	false	0	1	12	0	3	12	0	0	0	0	0	0	0	0	0	0	0	0
+54	Velociraptor			Images/Extra_271	Images/Extra_272					0	4	-4	0	21	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	true	0	1	12	8	7	20	5	2	6	16	5	6	0	0	0	5	2	6
+55	Rat			Images/Extra_273						0	0	-2	3	16	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	true	0	1	12	4	7	12	12	3	6	0	0	0	0	4	16	12	3	6
+56	Bat			Images/Extra_274				Images/Glow_370		0	-4	-1	3	16	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	true	0	1	6	1	8	5	1	8	5	1	8	5	0	0	0	1	8	5
+57	RollerSkates									0	0	0	3	1	2	false	0	1	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+58	RollerSkatesGreen									0	0	0	3	1	2	false	0	1	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+59	RollerSkatesWhite									0	0	0	3	1	2	false	0	1	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+60	RollerSkatesPink									0	0	0	3	1	2	false	0	1	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+61	Pixie			Images/Extra_290	Images/Extra_291					0	-2	-1	0	4	0,0,0,0	true	0	4	8	0	4	6	0	4	6	0	4	6	0	4	8	0	4	6
+62	Chillet	Images/Extra_301								4	7	-10	3	13	10,10,10,10,12,16,12,10,12,16,16,14,10	false	0	4	12	6	6	30	4	1	12	1	6	6	0	4	4	4	1	12
+63	ChilletIgnis	Images/Extra_302								4	7	-10	3	13	10,10,10,10,12,16,12,10,12,16,16,14,10	false	0	4	12	6	6	30	4	1	12	1	6	6	0	4	4	4	1	12
+64	TrustyChillet	Images/Extra_301								4	7	-10	3	13	10,10,10,10,12,16,12,10,12,16,16,14,10	false	0	4	12	6	6	30	4	1	12	1	6	6	0	4	4	4	1	12
+65	TrustyChilletIgnis	Images/Extra_302								4	7	-10	3	13	10,10,10,10,12,16,12,10,12,16,16,14,10	false	0	4	12	6	6	30	4	1	12	1	6	6	0	4	4	4	1	12

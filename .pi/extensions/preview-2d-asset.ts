@@ -7,9 +7,9 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Preview Terraria artwork offline. Use image to inspect a PNG or a complete sprite sheet. Use compareKey to display another texture alongside the input PNG at the same scale. The images can have different dimensions. Use out to save an exact copy of the input PNG. Use on_ground to compare a sprite with the Guide NPC and check its bottom transparent margin. Create an Art Card for a static item icon, an animated item icon, a food sheet or a character animation. For an Art Card, use key to identify the original texture and its frame layout. A Resource Pack path provides the vanilla resource key automatically. Use the original frame layout when available. Preview timing does not change playback in Terraria. Inline previews target a short side of 256 pixels. The longest side is at most 1600 pixels. The grid check uses the original PNG.",
+      "Preview Terraria artwork offline. Use image to inspect a PNG or compare complete textures with compareKey. The images can have different dimensions. Use out to save an exact copy of the input PNG. Use on_ground to compare a sprite with the Guide NPC and check its bottom transparent margin. Use key for a draft. Resource Pack paths provide the vanilla key automatically. Use the original frame layout when available. Create Art Cards for item icons, food, animations, characters and scenery. Wearable and mount previews show the selected layer and the character. Furniture, block, grass and wall previews show a sample scene. These six previews return an Art Card, a Preview PNG and a link to the source PNG. Preview timing does not change playback in Terraria. Inline previews target a short side of 256 pixels. The longest side is at most 1600 pixels. The grid check uses the original PNG.",
     promptSnippet:
-      "Inspect PNGs, compare vanilla and replacement textures, preview animations and create Art Cards offline.",
+      "Inspect PNGs, compare replacements on characters and in sample scenes, and create Art Cards offline.",
     promptGuidelines: [
       "Use preview_2d_asset with image to inspect a PNG or sprite sheet. Use out to keep a copy of a player attachment. Use the matching art type to create an Art Card.",
     ],
@@ -22,11 +22,23 @@ export default function register(pi: ExtensionAPI) {
           Type.Literal("animated_item"),
           Type.Literal("food"),
           Type.Literal("animation"),
+          Type.Literal("wearable"),
+          Type.Literal("mount"),
+          Type.Literal("furniture"),
+          Type.Literal("block"),
+          Type.Literal("grass"),
+          Type.Literal("wall"),
         ],
         {
           description:
-            "Use item for a static inventory icon, animated_item for an animated item sheet, food for the three food states and animation for other sprite sheets.",
+            "Use item for a static inventory icon, animated_item for an animated item sheet, food for the three food states and animation for other animated sprites. Use wearable for equipment, hair or player parts. Use mount for riding. Use furniture for furniture after placement, block for terrain blocks, grass for grass surfaces and wall for background walls.",
         },
+      ),
+      itemId: Type.Optional(
+        Type.Integer({
+          description:
+            "Optional. For furniture only. Use the vanilla item ID to select one style from a shared tile sheet.",
+        }),
       ),
       compareKey: Type.Optional(
         Type.String({
@@ -75,7 +87,7 @@ export default function register(pi: ExtensionAPI) {
       ),
       source: Type.String({
         description:
-          "A project PNG or an extracted game PNG. For image and on_ground, you can also supply an absolute path to a local PNG or chat attachment.",
+          "A project PNG or an extracted game PNG. For image and on_ground, you can also supply an absolute path to a local PNG or chat attachment. For wearable and mount, the preview uses matching layers from the same pack and fills missing layers with vanilla textures.",
       }),
       out: Type.Optional(
         Type.String({

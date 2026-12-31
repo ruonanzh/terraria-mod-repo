@@ -22,6 +22,7 @@ test("vanilla game tables are versioned and match the export", () => {
   for (const name of [
     "items",
     "equipment",
+    "mounts",
     "npcs",
     "projectiles",
     "tiles",

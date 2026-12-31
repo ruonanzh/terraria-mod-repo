@@ -133,6 +133,7 @@ const tables = {
   equipment: tsv(equipment),
   buffs: tsv(localized("buffs")),
   music: tsv(music),
+  mounts: tsv(data.mounts),
   sounds: tsv(
     soundRows(readdirSync(join(content, "Sounds"), { recursive: true }), data),
   ),
@@ -167,6 +168,15 @@ publishTable(
   "tile-objects",
   renderObjects(data.tileObjects),
   Object.keys(data.tileObjects).length,
+  ".json",
+);
+publishTable(
+  "terrain-frames",
+  JSON.stringify(data.terrainFrames) + "\n",
+  ["tiles", "walls", "furniture"].reduce(
+    (sum, key) => sum + Object.keys(data.terrainFrames[key]).length,
+    0,
+  ),
   ".json",
 );
 publish("manifest.json", JSON.stringify(manifest, null, 2) + "\n");

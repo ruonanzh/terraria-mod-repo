@@ -1,6 +1,6 @@
 ---
 name: 2d-tile
-description: Replace Terraria tile and furniture sprites while preserving neighboring styles.
+description: Replace furniture, terrain blocks, grass and background walls. Preview the result in a sample scene.
 ---
 
 # Terraria tiles and furniture
@@ -22,5 +22,49 @@ Example: recolor both directions with a full-size mask that selects only the cha
 {"action":"recolor","source":"<tiles_15_png>","mask":"your_mods/walnut/.preview/chair_mask.png","mode":"gradient","gradient":["#211310","#603825","#B57C50"],"out":"your_mods/walnut/.preview/chairs_v1.png"}
 ```
 
-Use an image preview to compare the full sheet. Keep neighboring styles and gaps unchanged.
+## Preview a replacement
+
+Use `image` to compare complete sheets. Keep neighboring styles and gaps unchanged.
+
+Example: preview both directions of the Wooden Chair.
+
+`preview_2d_asset`
+
+```json
+{"type":"furniture","source":"your_mods/walnut/pack/Content/Images/Tiles_15.png"}
+```
+
+Example: select the Wooden Chair from a shared sheet in a draft.
+
+`preview_2d_asset`
+
+```json
+{"type":"furniture","source":"your_mods/walnut/.preview/chairs_v1.png","key":"Images/Tiles_15","itemId":34}
+```
+
+Example: check connected Stone Blocks.
+
+`preview_2d_asset`
+
+```json
+{"type":"block","source":"your_mods/stone/pack/Content/Images/Tiles_1.png"}
+```
+
+Example: check the edges between grass and dirt.
+
+`preview_2d_asset`
+
+```json
+{"type":"grass","source":"your_mods/meadow/pack/Content/Images/Tiles_2.png"}
+```
+
+Example: check a Gray Brick Wall around an opening.
+
+`preview_2d_asset`
+
+```json
+{"type":"wall","source":"your_mods/hall/pack/Content/Images/Wall_5.png"}
+```
+
+The game can select different texture variants.
 Check the drawing code if the [sheet layout](../2d-sheet/SKILL.md#check-the-original-layout) is unclear.

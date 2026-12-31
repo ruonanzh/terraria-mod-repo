@@ -75,8 +75,12 @@ test("the trusted workspace exposes direct art tools without loading project art
     assert.deepEqual(preview.required, ["type", "source"]);
     assert.deepEqual(
       preview.properties.type.anyOf.map((v) => v.const),
-      ["image", "on_ground", "item", "animated_item", "food", "animation"],
+      [
+        "image", "on_ground", "item", "animated_item", "food", "animation",
+        "wearable", "mount", "furniture", "block", "grass", "wall",
+      ],
     );
+    assert.equal(preview.properties.itemId.type, "integer");
     const registered = definitions.map((tool) => tool.name);
     assert.equal(registered.includes("subagent"), false);
     assert.deepEqual(

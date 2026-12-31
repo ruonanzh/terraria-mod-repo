@@ -22,4 +22,14 @@ Example: compare the replacement part with the original.
 {"type":"image","source":"your_mods/skin/.preview/skin_v1.png","compareKey":"Images/Player_0_0"}
 ```
 
+Example: check the head texture on the character.
+
+`preview_2d_asset`
+
+```json
+{"type":"wearable","source":"your_mods/skin/.preview/skin_v1.png","key":"Images/Player_0_0"}
+```
+
+The same skin color applies to both previews.
+
 If another character changes unexpectedly, check which file both characters use.

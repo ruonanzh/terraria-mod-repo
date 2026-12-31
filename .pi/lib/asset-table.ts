@@ -9,7 +9,7 @@ import { readPaths } from "./game-paths.ts";
 const run = promisify(execFile);
 export { reader };
 
-const slots = {
+export const slots = {
   headSlot: ["Armor_Head"],
   bodySlot: ["Armor/Armor"],
   legSlot: ["Armor_Legs"],

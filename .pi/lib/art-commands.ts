@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { previewComparison, type ComparisonInput } from "./art-comparison.ts";
+import { previewScene, type SceneInput } from "./art-scene.ts";
 import { imagePair, previewScale, zoomLabel } from "./art-context.ts";
 import { processReplacement } from "./art-processing.ts";
 import { vanillaImage, vanillaKey } from "./replacement-layout.ts";
@@ -36,7 +37,9 @@ function binding(ctx: ArtToolContext) {
 
 export async function previewArtwork(
   input: (
-    ComparisonInput | { type: "image"; source: string; compareKey?: string }
+    | ComparisonInput
+    | SceneInput
+    | { type: "image"; source: string; compareKey?: string }
   ) & {
     out?: string;
   },
@@ -45,7 +48,17 @@ export async function previewArtwork(
 ): Promise<Result> {
   if (input.type !== "image") {
     if (input.out !== undefined) throw Error("INVALID_ACTION");
-    return previewComparison(input, ctx, signal);
+    switch (input.type) {
+      case "wearable":
+      case "mount":
+      case "furniture":
+      case "block":
+      case "grass":
+      case "wall":
+        return previewScene(input, ctx, signal);
+      default:
+        return previewComparison(input, ctx, signal);
+    }
   }
   const { root, bytes, path } = readPreviewPng(ctx, input.source);
   const target =
@@ -364,7 +377,7 @@ export async function artReply(
     ? details.warning || details.review
       ? "WARN"
       : "PASS"
-    : details.raw || code === "VIDEO_TASK_PENDING"
+    : details.sceneFallback || details.raw || code === "VIDEO_TASK_PENDING"
       ? "PARTIAL"
       : "FAIL";
   const output = details.output ?? details.path;
@@ -376,7 +389,9 @@ export async function artReply(
   const inline = details.imagePreview;
   delete details.imagePreview;
   delete details.artPreview;
-  if (Array.isArray(details.groundInfo)) {
+  if (typeof details.sceneFallback === "string") {
+    lines.push(details.sceneFallback);
+  } else if (Array.isArray(details.groundInfo)) {
     lines.push(...details.groundInfo);
     delete details.groundInfo;
   } else if (Buffer.isBuffer(inline)) {
@@ -406,11 +421,11 @@ export async function artReply(
       );
   } else if (png) {
     if (typeof details.card === "string") {
-      lines.push(
-        "[Art Card](" + markdownPath(details.card) + ")",
-        "",
-        "[Finished PNG](" + markdownPath(output) + ")",
-      );
+      if (details.sceneNote) lines.push(String(details.sceneNote), "");
+      lines.push("[Art Card](" + markdownPath(details.card) + ")", "");
+      if (typeof details.preview === "string")
+        lines.push("[Preview PNG](" + markdownPath(details.preview) + ")", "");
+      lines.push("[Finished PNG](" + markdownPath(output) + ")");
     } else {
       lines.push("PNG: " + output);
     }
