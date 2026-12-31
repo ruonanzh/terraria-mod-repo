@@ -49,14 +49,20 @@ function furnitureCells(id: number, images: PngImage[]): ArtCrop[] | undefined {
   return cells;
 }
 
-function frameCells(key: string | undefined, stem: string, { width, height }: PngImage): ArtCrop[] | undefined {
+export function frameCells(path: string, key: string | undefined, { width, height }: PngImage, includeGap = false): ArtCrop[] | undefined {
+  const stem = extractedStem(path);
+  if (!key && !stem) return;
   const table = readFileSync(new URL("../../docs/game-data/asset-frames.tsv", import.meta.url), "utf8");
   for (const row of table.split(/\r?\n/)) {
     const [name, , , , , count, fw, fh, stride] = row.split("\t");
-    if (key ? name !== key : stem !== basename(name) && !stem.startsWith(basename(name) + "_")) continue;
+    if (key ? name !== key : stem !== basename(name) && !stem?.startsWith(basename(name) + "_")) continue;
     if (+count > 1 && +fw === width && +fh > 0 && +fh <= +stride && +count * +stride === height)
-      return Array.from({ length: +count }, (_, i) => [0, i * +stride, width, +stride]);
+      return Array.from({ length: +count }, (_, i) => [0, i * +stride, width, includeGap ? +stride : +fh]);
   }
+}
+
+function extractedStem(path: string) {
+  return path.match(/^\.preview\/terraria-assets-v1\/(.+)_[a-f0-9]{8}\.png$/)?.[1];
 }
 
 export function wrapSheet(path: string, key: string | undefined, images: PngImage[]) {
@@ -64,10 +70,10 @@ export function wrapSheet(path: string, key: string | undefined, images: PngImag
   if (Math.max(width, height) < 8 * Math.min(width, height)) return;
   if (images.some(p => p.width !== width || p.height !== height)) return;
   // Only an extracted PNG has a resource name in its cache stem.
-  const stem = path.match(/^\.preview\/terraria-assets-v1\/(.+)_[a-f0-9]{8}\.png$/)?.[1];
+  const stem = extractedStem(path);
   if (!key && !stem) return;
   const tile = key ? /^Images\/Tiles_(\d+)$/.exec(key) : /^Tiles_(\d+)(?:_|$)/.exec(stem!);
-  const cells = tile ? furnitureCells(+tile[1], images) : frameCells(key, stem ?? "", images[0]);
+  const cells = tile ? furnitureCells(+tile[1], images) : frameCells(path, key, images[0], true);
   if (!cells) return;
   const w = Math.max(...cells.map(c => c[2])), h = Math.max(...cells.map(c => c[3]));
   const grid = rowGrid(w, h, cells.length, images.length, false);

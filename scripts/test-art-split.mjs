@@ -126,10 +126,39 @@ for (const action of ["recolor", "animate"]) {
         assert.match(item.content[0].text, /Frames: 6/);
         assert.match(html, /FPS/);
       }
-      assert.equal(readdirSync(join(cwd, file(""))).length, 4);
+      if (action === "animate") {
+        assert.match(item.details.animationPreview, /\.preview\.apng$/);
+        assert.ok(item.content[2].text.includes("[Animation preview](" + item.details.animationPreview + ")"));
+        assert.ok(bytes(item.details.animationPreview).includes("acTL"));
+        assert.ok(!Buffer.from(item.content[1].data, "base64").includes("acTL"));
+      } else assert.equal(item.details.animationPreview, undefined);
+      assert.equal(readdirSync(join(cwd, file(""))).length, action === "animate" ? 5 : 4);
     },
   );
 }
+
+test("the APNG uses the first moving action and keeps previous exports intact", async (t) => {
+  const { ctx, file, cwd, bytes, reference } = await fixture(t, "preview");
+  const inspect = await previewTool(ctx);
+  const args = {
+    type: "animation", source: reference, frames: 4, duration: 0.6,
+    actions: { Standing: [0], Jump: [2, 3, 1], Other: [0, 1] },
+  };
+  const r = await inspect(args);
+  assert.equal(r.details.animationPreview, file("ref.preview.apng"));
+  const png = bytes(r.details.animationPreview);
+  assert.equal(png.readUInt32BE(png.indexOf("acTL") + 4), 3);
+  const d = png.indexOf("fcTL") + 24;
+  assert.equal(png.readUInt16BE(d) / png.readUInt16BE(d + 2), 0.2);
+  assert.match(bytes(r.details.card).toString(), /Other/);
+  const second = await inspect(args);
+  assert.notEqual(second.details.animationPreview, r.details.animationPreview);
+  assert.deepEqual(bytes(r.details.animationPreview), png);
+  assert.ok(second.content.at(-1).text.includes(second.details.animationPreview));
+  const single = await inspect({ ...args, actions: { Standing: [0] } });
+  assert.equal(single.details.animationPreview, undefined);
+  assert.equal(readdirSync(join(cwd, file(""))).filter(f => f.endsWith(".apng")).length, 2);
+});
 
 test("an existing card stays intact and a packaged PNG keeps its card outside the package", async (t) => {
   const { cwd, ctx, file, reference, call, bytes } = await fixture(

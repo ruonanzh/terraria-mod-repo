@@ -154,6 +154,7 @@ For a replacement, compare the finished PNG with the original vanilla texture.
 Use `image` to inspect a PNG or sprite sheet.
 The preview can arrange long sheets into rows.
 Use the original PNG for pixel coordinates.
+For a closer look at one frame or its coordinates, see [local drawing](../2d-drawing/SKILL.md#inspect-one-frame).
 
 Use the relevant scene preview to see the replacement in context.
 For a draft, use `compareKey` with `image`.

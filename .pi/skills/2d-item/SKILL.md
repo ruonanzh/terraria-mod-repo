@@ -173,6 +173,7 @@ Example: preview a new item icon.
 
 Check the finished icon and Art Card against the player's requested design.
 
+For an animated item, use the returned Animation preview for the player.
 Share the returned Art Card and finished PNG links with the player.
 Use the actual returned paths and translate the labels into the player's language.
 

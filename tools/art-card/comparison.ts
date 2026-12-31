@@ -1,4 +1,4 @@
-import type { State } from "../../.pi/lib/art-layout.ts";
+import { loopSeconds, type State } from "../../.pi/lib/art-layout.ts";
 import type { ItemScenes, ScenePair } from "../../.pi/lib/item-scenes.ts";
 import type { ArtCrop } from "../../.pi/lib/static-art.ts";
 import { readPngSize } from "../../.pi/lib/art-png.ts";
@@ -101,9 +101,8 @@ export function renderComparisonCard(input: ComparisonCard): string {
   };
   if (animated) {
     for (const [i, action] of actions.entries()) {
-      const { frames, threshold, counterStep = 1, fps } = action;
-      const rate = threshold ? 60 / Math.ceil(threshold / counterStep) : (fps ?? 10);
-      const seconds = threshold || fps ? frames.length / rate : (duration ?? frames.length / rate);
+      const { frames } = action;
+      const seconds = loopSeconds(action, duration);
       const steps = frames.map((index, j) => `${(100 * j) / frames.length}%{${frame(index)}}`).join("");
       const selected = `.comparison:has([name=action][value="${i}"]:checked)`;
       rules.push(`@keyframes comparison-${i}{${steps}100%{${frame(frames[0])}}}

@@ -75,6 +75,50 @@ function view(result) {
 }
 const px = (image, x, y) => image.rgba.readUInt32BE(4 * (image.width * y + x));
 
+test("image selects the physical frame without the gap and out copies the full source", async (t) => {
+  const { run, input, compareKey, cwd, modPath } = setup(t, 22, 208, {
+    frameCount: 8, frameWidth: 22, frameHeight: 24, strideY: 26,
+  });
+  const { source, bytes } = input(22, 208);
+  const sheet = decodePng(bytes);
+  sheet.rgba.fill(Buffer.from([7, 8, 9, 255]), 52 * 22 * 4, 76 * 22 * 4);
+  const saved = encodePng(sheet);
+  writeFileSync(join(cwd, source), saved);
+  const out = modPath + "/full.png";
+  const r = await run({ source, compareKey, frame: 2, out });
+  assert.match(r.content[0].text, /Frame index: 2\nSource rectangle: \[0, 52, 22, 24\]/);
+  const im = view(r);
+  assert.equal(px(im, 0, 0), 0x3f4197ff);
+  assert.equal(px(im, im.width - 1, im.height - 1), 0x070809ff);
+  assert.deepEqual(readFileSync(join(cwd, out)), saved);
+  assert.deepEqual(readFileSync(join(cwd, source)), saved);
+  const grid = await run({ source, compareKey, frame: 2, grid: true });
+  assert.match(grid.content[0].text, /11 columns × 12 rows.*2 × 2 PNG pixels/s);
+  assert.doesNotMatch(grid.content[0].text, /Left:|Right:|Art Card/);
+  const diagram = view(grid);
+  assert.ok(diagram.rgba.includes(Buffer.from([7, 8, 9, 255])));
+  assert.ok(!diagram.rgba.includes(Buffer.from([63, 65, 151, 255])));
+  await assert.rejects(run({source, compareKey, frame: 8}), /INVALID_FRAME.*0 to 7/);
+});
+
+test("unbound frame zero and pixel grids work with a supplied vertical count", async (t) => {
+  const { run, input, cwd } = setup(t);
+  const {source, bytes} = input(8, 20, "local.png");
+  const sheet = decodePng(bytes);
+  sheet.rgba[0] = 1;
+  writeFileSync(join(cwd, source), encodePng(sheet));
+  const args = { source: join(cwd, source), frame: 0 };
+  await assert.rejects(run(args, false), /FRAME_LAYOUT_REQUIRED/);
+  const grid = await run({ ...args, grid: true, frames: 2 }, false);
+  assert.match(grid.content[0].text, /0, 0, 8, 10.*8 columns × 10 rows.*1 × 1 PNG pixels/s);
+  const alone = await run({ source: args.source, grid: true }, false);
+  assert.match(alone.content[0].text, /8 columns × 20 rows/);
+  assert.ok(!alone.details.card);
+  const large = input(2200, 90);
+  const big = view(await run({source:large.source, grid:true}));
+  assert.ok(Math.max(big.width,big.height) <= 2000);
+});
+
 test("only a matching vanilla grid justifies a pixelate warning, even at reduced zoom", async (t) => {
   const { run, cwd, input, compareKey, modPath, original } = setup(t, 4000, 4);
   const { source, bytes } = input(4000, 4, modPath + "/pack/Content/Images/Inventory_Back.png");

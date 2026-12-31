@@ -7,7 +7,7 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Preview Terraria artwork offline. Use image to inspect a PNG or compare two PNGs. The preview selects the comparison layout automatically. Long sprite sheets with known layouts can wrap into rows. The original PNG stays unchanged. Use on_ground to check a sprite against the ground. Without a bound project, return inline previews only. With a bound project, other types also create an Art Card. Wearable, mount, furniture, block, grass and wall also save a Preview PNG. Preview timing does not change playback in Terraria.",
+      "Preview Terraria artwork offline. Use image to inspect a PNG, compare textures or view one frame with an optional pixel grid. Long sheets with known layouts can wrap into rows. Use on_ground to check ground alignment. Without a bound project, return inline previews only. In a bound project, types other than image and on_ground create an Art Card. The animation and animated_item types also save an APNG for the first action with multiple frames. Wearable, mount, furniture, block, grass and wall save a Preview PNG. Preview timing does not change playback in Terraria.",
     promptSnippet:
       "Inspect PNGs, compare replacements on characters and in sample scenes, and create Art Cards offline.",
     promptGuidelines: [
@@ -43,7 +43,7 @@ export default function register(pi: ExtensionAPI) {
       compareKey: Type.Optional(
         Type.String({
           description:
-            "Optional. For image only. Resource key of the comparison texture. The tool also uses this key to find the sheet layout. Defaults to the key in a Resource Pack source path.",
+            "Optional. For image only. Use this texture for comparison, frame layout and pixel scale. With grid=true, show only the input. Defaults to the key in a Resource Pack source path.",
         }),
       ),
       key: Type.Optional(
@@ -56,14 +56,20 @@ export default function register(pi: ExtensionAPI) {
         Type.Integer({
           minimum: 1,
           description:
-            "Optional. Frame count for a vertical sprite sheet. Required for animation and animated_item when the original layout is unavailable.",
+            "Optional. Frame count for a vertical sprite sheet. Use with frame for image when the layout is unknown. Required for animation and animated_item when the original layout is unavailable.",
         }),
       ),
       frame: Type.Optional(
         Type.Integer({
           minimum: 0,
           description:
-            "Optional. Zero-based frame index for on_ground. Defaults to 0.",
+            "Optional. Zero-based frame index for image and on_ground. With image, the default is the complete PNG. With on_ground, the default is frame 0.",
+        }),
+      ),
+      grid: Type.Optional(
+        Type.Boolean({
+          description:
+            "Optional. For image only. Show the input with zero-based logical pixel coordinates. Use the reference grid when available. Defaults to false.",
         }),
       ),
       duration: Type.Optional(
@@ -92,7 +98,7 @@ export default function register(pi: ExtensionAPI) {
       out: Type.Optional(
         Type.String({
           description:
-            "Optional. For image only. Save an exact copy of the original PNG in the bound project. Use the returned path.",
+            "Optional. For image only. Save an exact copy of the complete input PNG, including when the preview shows one frame or a grid. Use the returned path.",
         }),
       ),
     }),

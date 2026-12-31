@@ -1,12 +1,12 @@
 import { realpathSync } from "node:fs";
 import { previewComparison, type ComparisonInput } from "./art-comparison.ts";
 import { previewScene, type SceneInput } from "./art-scene.ts";
-import { imageEdge, imagePair, previewScale, zoomLabel } from "./art-context.ts";
-import { wrapSheet } from "./art-wrap.ts";
+import { coordinateGrid, frameRow, imageEdge, imagePair, previewScale, zoomLabel } from "./art-context.ts";
+import { frameCells, wrapSheet } from "./art-wrap.ts";
 import { processReplacement } from "./art-processing.ts";
 import { vanillaKey, vanillaSheet } from "./replacement-layout.ts";
 import { decodePng, encodePng } from "./art-png.ts";
-import { previewGrid, resizeNearest } from "./static-art.ts";
+import { cropPixels, previewGrid, resizeNearest, type ArtCrop } from "./static-art.ts";
 import { markdownPath } from "./asset-worker.ts";
 import { runArtSheet } from "./art-sheet.ts";
 import { runStaticArtTool, type ArtParams } from "./static-art-tool.ts";
@@ -32,7 +32,7 @@ export async function previewArtwork(
   input: (
     | ComparisonInput
     | SceneInput
-    | { type: "image"; source: string; compareKey?: string }
+    | { type: "image"; source: string; compareKey?: string; frame?: number; frames?: number; grid?: boolean }
   ) & {
     out?: string;
   },
@@ -72,6 +72,36 @@ export async function previewArtwork(
     }
   }
   const comparison = original?.image;
+  if (input.frame !== undefined || input.grid) {
+    const ref = comparison?.width === width && comparison.height === height ? comparison : undefined;
+    let rect: ArtCrop | undefined;
+    if (input.frame !== undefined) {
+      const cells = (ref && original?.table?.cells) ?? frameCells(path, compareKey, image);
+      const count = cells?.length ?? input.frames;
+      if (!count || !Number.isSafeInteger(count) || count < 1 || (!cells && height % count))
+        throw Error("FRAME_LAYOUT_REQUIRED: Supply compareKey or frames for this sheet.");
+      if (!Number.isSafeInteger(input.frame) || input.frame < 0 || input.frame >= count)
+        throw Error(`INVALID_FRAME: Choose a frame index from 0 to ${count - 1}.`);
+      const stride = height / count;
+      rect = cells?.[input.frame] ?? [0, input.frame * stride, width, stride];
+    }
+    const sample = rect ? cropPixels(image, rect) : image;
+    const before = rect && ref ? cropPixels(ref, rect) : ref;
+    const grid = previewGrid(sample, before);
+    const nativeGrid = input.grid && before ? previewGrid(before) : grid;
+    const block = sample.width % 2 === 0 && sample.height % 2 === 0 && nativeGrid.consistentGrid ? 2 : 1;
+    const { canvas, scale, ...info } = input.grid
+      ? coordinateGrid(sample, block)
+      : frameRow(before ? [before, sample] : [sample], imageEdge, imageEdge);
+    signal?.throwIfAborted();
+    return {
+      ok: true, path: target ? publishArtOutput(root, target, bytes) : path,
+      ...(target ? {source: path} : {}), width, height, frame: input.frame, rect,
+      compareKey: before && compareKey, scale, ...info,
+      previewWidth: canvas.width, previewHeight: canvas.height, imagePreview: encodePng(canvas),
+      ...grid,
+    };
+  }
   const grid = previewGrid(image, comparison, original?.table?.cells);
   const wrapped = wrapSheet(path, compareKey, comparison ? [comparison, image] : [image]);
   let preview;
@@ -263,7 +293,19 @@ export async function artReply(
     const size = `${details.previewWidth} × ${details.previewHeight} px`;
     const source = details.source ?? output;
     const wrap = details.wrap as { count: number; columns: number; unit: string } | undefined;
-    if (details.compareKey)
+    if (Array.isArray(details.rect))
+      lines.push(`Frame index: ${details.frame}`, `Source rectangle: [${details.rect.join(", ")}]`);
+    if (details.logicalGrid) {
+      const {columns, rows, block} = details.logicalGrid as { columns: number; rows: number; block: number };
+      lines.push(
+        `Input only. Logical grid: ${columns} columns × ${rows} rows.`,
+        `Each cell represents ${block} × ${block} PNG pixels.`,
+        "Coordinates start at (0, 0) in the top left of this frame.",
+      );
+    } else if (details.rect) {
+      if (details.compareKey) lines.push(`Left: Comparison texture (${details.compareKey})`, `Right: ${source}`);
+      else lines.push("Image: " + source);
+    } else if (details.compareKey)
       lines.push(
         wrap
           ? `Comparison texture: ${details.compareKey}`
@@ -272,7 +314,7 @@ export async function artReply(
         `Comparison size: ${details.comparisonWidth} × ${details.comparisonHeight} px`,
       );
     else lines.push("Image: " + source);
-    lines.push(`Input size: ${details.width} × ${details.height} px`);
+    if (!details.rect && !details.logicalGrid) lines.push(`Input size: ${details.width} × ${details.height} px`);
     if (wrap) {
       lines.push("");
       if (details.compareKey) lines.push("Each pair shows the original above the replacement.");
@@ -284,7 +326,7 @@ export async function artReply(
     }
     lines.push(`Preview: ${zoomLabel(Number(details.scale))} nearest-neighbor (${size})`);
     if (wrap) lines.push("The preview is rearranged. Use the original PNG for coordinates.");
-    if (details.consistentGrid)
+    if (details.consistentGrid && !details.rect && !details.logicalGrid)
       lines.push(
         details.compareKey
           ? "Input pixel grid: Consistent 2 × 2"
@@ -307,6 +349,8 @@ export async function artReply(
       );
       if (typeof details.preview === "string")
         lines.push("[Preview PNG](" + markdownPath(details.preview) + ")", "");
+      if (typeof details.animationPreview === "string")
+        lines.push("[Animation preview](" + markdownPath(details.animationPreview) + ")", "");
       lines.push("[Finished PNG](" + markdownPath(output) + ")");
     } else {
       lines.push("PNG: " + output);

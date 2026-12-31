@@ -68,6 +68,27 @@ im.save("your_mods/star/.preview/star_v1.png")
 {"type":"image","source":"your_mods/star/.preview/star_v1.png","compareKey":"Images/Item_75"}
 ```
 
+### Inspect one frame
+
+Example: compare frame 3 of the Bunny.
+
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"your_mods/bunny/.preview/bunny_v1.png","compareKey":"Images/NPC_46","frame":3}
+```
+
+Example: locate the eyes in frame 2 of the Fallen Star.
+
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"your_mods/star/.preview/star_v1.png","compareKey":"Images/Item_75","frame":2,"grid":true}
+```
+
+Use the reported source rectangle and cell size to map grid coordinates to the PNG.
+In this example, cell (5, 7) starts at PNG pixel (10, 66).
+
 ### Repair the pixel grid
 
 If the preview reports a grid warning, try `pixelate` on a copy. Use the original key for a known sheet layout.

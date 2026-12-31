@@ -7,6 +7,13 @@ export type State = {
   counterStep?: number;
   threshold?: number;
 };
+
+// Use the same clock for the Art Card and the standalone animation.
+export function loopSeconds(action: State, duration?: number) {
+  const { frames, threshold, counterStep = 1, fps } = action;
+  const rate = threshold ? 60 / Math.ceil(threshold / counterStep) : fps;
+  return rate ? frames.length / rate : (duration ?? frames.length / 10);
+}
 type Piece = {
   source?: string;
   crop?: ArtCrop;

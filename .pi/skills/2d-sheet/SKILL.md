@@ -215,4 +215,13 @@ Example: check the bottom margin of a standing character.
 ```
 
 Check the requested movement. Sheet order can differ from the sequence in the game.
+Example: preview the Bunny animation.
+
+`preview_2d_asset`
+
+```json
+{"type":"animation","source":"your_mods/bunny/.preview/bunny_v1.png","key":"Images/NPC_46"}
+```
+
+The Animation preview shows the first action with multiple frames. The Art Card keeps all actions.
 Share the Animation Art Card and the finished sprite sheet.

@@ -72,8 +72,9 @@ For music and sound effects, name the affected scenes or actions.
 Keep audio files separate from the page.
 For fonts, show the original and finished text samples.
 
-Use the returned Preview PNG for a character or scene example. Keep the Finished PNG as the game texture.
-Embed each final preview as an image data URL for new or changed art. Use the animation when available.
+Embed each final preview as an image data URL for new or changed art. Use the returned Animation preview or Preview PNG when available.
+For an APNG, use the original file bytes to preserve playback.
+Keep the Finished PNG as the game texture.
 Match the images to the textures the mod uses. Open the page offline and check each image.
 Follow [how-to-speak](../how-to-speak/SKILL.md).
 

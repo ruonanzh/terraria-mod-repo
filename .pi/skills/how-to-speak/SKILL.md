@@ -30,7 +30,7 @@ If the editor is open, tell the player to refresh it.
 
 ## Deliver finished art
 
-Show the Preview PNG when available.
+Show the Animation preview or Preview PNG when available.
 Link the Art Card so the player can compare the artwork and leave comments.
 Include the Finished PNG and the finished Mod Page.
 
@@ -47,6 +47,18 @@ Example: deliver a furniture replacement.
 [Finished PNG](your_mods/walnut/pack/Content/Images/Tiles_15.png)
 
 [Mod Page](your_mods/walnut/.preview/summary.modpage.html)
+```
+
+Example: deliver an animated replacement.
+
+```md
+![Bunny animation](your_mods/bunny/.preview/bunny_v1.preview.apng)
+
+[Art Card](your_mods/bunny/.preview/bunny_v1.modpage.html)
+
+[Finished PNG](your_mods/bunny/.preview/bunny_v1.png)
+
+[Mod Page](your_mods/bunny/.preview/summary.modpage.html)
 ```
 
 ## Deliver audio and fonts

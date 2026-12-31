@@ -1,11 +1,12 @@
 import { realpathSync } from "node:fs";
 import { basename, extname, join, resolve, sep } from "node:path";
 import { renderComparisonCard } from "../../tools/art-card/render.ts";
-import { comparisonImage, marginRange } from "./art-context.ts";
+import { comparisonImage, frameRow, marginRange } from "./art-context.ts";
 import { animationGrid } from "./art-wrap.ts";
 import { itemCardScenes } from "./art-item-preview.ts";
-import { layout } from "./art-layout.ts";
-import { decodePng, type PngImage } from "./art-png.ts";
+import { layout, loopSeconds, type State } from "./art-layout.ts";
+import { decodePng, encodeApng, type PngImage } from "./art-png.ts";
+import type { ScenePair } from "./item-scenes.ts";
 import {
   findBoundMod,
   portablePath,
@@ -32,6 +33,32 @@ export type ComparisonInput = {
 };
 
 type Table = ReturnType<typeof layout> & { template?: string };
+
+function animationPreview(
+  action: State,
+  duration: number | undefined,
+  groups: PngImage[][],
+  slot?: ScenePair,
+) {
+  const seconds = loopSeconds(action, duration) / action.frames.length;
+  // APNG represents the delay as a pair of unsigned 16-bit integers.
+  const hz = Math.round(1 / seconds);
+  const denominator = Math.abs(seconds * hz - 1) < 1e-10 && hz <= 65535
+    ? hz : Math.max(1, Math.min(60000, Math.floor(65535 / seconds)));
+  const delay = [Math.max(1, Math.min(65535, Math.round(seconds * denominator))), denominator] as const;
+  const strip = slot?.strip;
+  const slots = strip && (groups.length === 2 ? [strip.original, strip.finished] : [strip.finished]).map(decodePng);
+  const width = slots?.[0].width ?? groups[0][0].width;
+  const height = slots ? slots[0].height / groups[0].length : groups[0][0].height;
+  function draw(index: number) {
+    const parts = groups.map((group, side) =>
+      slots ? cropPixels(slots[side], [0, index * height, width, height]) : group[index],
+    );
+    return frameRow(parts, 600, 300, 8).canvas;
+  }
+  // Render one step at a time so long actions do not retain every enlarged frame.
+  return encodeApng(action.frames.map(index => ({ get image() { return draw(index); }, delay })), true);
+}
 
 function customTable(
   input: ComparisonInput,
@@ -258,10 +285,18 @@ export async function previewComparison(
     join(project, ".preview", name + ".modpage.html"),
     Buffer.from(html),
   );
+  const action = (type === "animation" || type === "animated_item") && cells.length > 1
+    ? states.find(s => s.frames.length > 1) : undefined;
+  const preview = action && publishArtOutput(
+    root,
+    resolve(root, card.replace(/\.modpage\.html$/, ".preview.apng")),
+    animationPreview(action, input.duration, groups, scenes?.slot),
+  );
   return {
     ok: true,
     path,
     card,
+    animationPreview: preview,
     width,
     height,
     frameWidth,
