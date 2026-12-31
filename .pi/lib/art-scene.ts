@@ -24,6 +24,7 @@ export type SceneInput = {
 };
 type Rendered = Partial<SceneCard> & {
   particles?: boolean;
+  supports?: string[];
 };
 
 function sceneDescription(scene: SceneCard) {
@@ -255,6 +256,13 @@ export async function previewScene(
     name: result.itemName || basename(key),
   };
   const artPreview = previewImages(scene, width, height);
+  const { supports } = result;
+  if (type === "furniture" && supports?.length) {
+    const plural = supports.length > 1;
+    artPreview[0].caption +=
+      `\nThe wooden ${supports.join(" and ")} ${plural ? "are" : "is"} part of the preview scene.\n` +
+      `${plural ? "They are" : "It is"} not part of the furniture texture.`;
+  }
   if (!mod) return { ok: true, artPreview, notes, key };
   let sceneNote;
   if (type === "wearable" || type === "mount") {

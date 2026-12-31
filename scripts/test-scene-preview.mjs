@@ -179,6 +179,37 @@ test("missing source assets and incompatible layout keep a useful preview", asyn
   );
 });
 
+test("only furniture with visible supports describes them in the inline caption", {
+  skip: process.env.TERRARIA_ASSET_LIVE !== "1",
+}, async (t) => {
+  const { cwd, source, run } = fixture(t);
+  const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
+  savePaths(cwd, { gameDir, gameAssembly, gameBuild });
+  for (const [id, w, h, support] of [
+    [18, 2048, 40, "floor"],
+    [91, 1998, 162, "ceiling"],
+    [245, 1152, 54, "wall"],
+    [10, 106, 1982, "floor and ceiling"],
+    [31, 70, 144, null],
+    [380, 72, 144, null],
+    [1, 288, 270, null],
+  ]) {
+    writeFileSync(join(cwd, source), image(w, h));
+    const { content, details } = await run({
+      type: id === 1 ? "block" : "furniture",
+      key: "Images/Tiles_" + id,
+    });
+    assert.ok(details.card, String(id));
+    if (support) {
+      assert.ok(content[0].text.includes("The wooden " + support + " "), String(id));
+      assert.match(content[0].text, /not part of the furniture texture/);
+    } else {
+      assert.doesNotMatch(content[0].text, /The wooden|part of the furniture texture/);
+    }
+    assert.doesNotMatch(readFileSync(join(cwd, details.card), "utf8"), /part of the furniture texture/);
+  }
+});
+
 test("itemId locates the furniture sheet before and after binding", {
   skip: process.env.TERRARIA_ASSET_LIVE !== "1",
 }, async (t) => {

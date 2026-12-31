@@ -233,6 +233,7 @@ function furniture(id, original, replacement, itemId) {
     if (floor) cells.push({ x: x + dx, y: y + height - 1, blockId: 30 });
   }
   const boxes = pose.rects.map((rect) => rect.slice(0, 4));
+  const supports = [floor && "floor", ceiling && "ceiling", pose.anchorWall && "wall"].filter(Boolean);
   return {
     cells,
     width,
@@ -240,7 +241,7 @@ function furniture(id, original, replacement, itemId) {
     x,
     y,
     boxes,
-    meta,
+    meta: { ...meta, supports },
   };
 }
 
