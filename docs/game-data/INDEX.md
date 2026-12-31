@@ -33,10 +33,13 @@ Category names and shared textures can refer to several items.
 Use `ui.tsv` to find the textures for a control and its states.
 Use `environment.tsv` to find related layers and textures.
 
+Background groups come from Terraria's `WorldGen.setBG`.
+
 A texture can appear in several groups.
 Use the exact resource key with `find_game_asset`.
 
-For other textures, check the game code when the drawing rules are unclear.
+Check the game code when the table lacks the requested information
+or the drawing rules are unclear.
 
 ## Tile textures and placement
 

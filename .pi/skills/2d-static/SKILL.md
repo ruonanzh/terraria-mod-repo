@@ -61,6 +61,22 @@ Example: compare a second shade.
 
 `<inventory_back_png>` is the `item.png` returned by `find_game_asset`.
 
+### Select a connected region
+
+Pillow provides `ImageDraw.floodfill` for connected pixels.
+
+Example: exclude a uniform ground region before selecting the colors to change.
+
+```python
+from PIL import Image, ImageDraw
+
+im = Image.open("<source_png>").convert("RGBA")
+ImageDraw.floodfill(im, (0, im.height - 1), (0, 0, 0, 0))
+```
+
+Choose a starting pixel inside the region you want to exclude.
+Use the remaining pixels to prepare a mask.
+
 ## Optional finishing
 
 Use pixel grid repair when the image has inconsistent pixel blocks.
