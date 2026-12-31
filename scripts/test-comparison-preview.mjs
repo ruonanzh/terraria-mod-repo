@@ -168,6 +168,63 @@ test("the Agent compares the original above the replacement at the same zoom", a
   assert.ok(decodePng(huge.image).width <= 1600);
 });
 
+test("animation pairs every row with its replacement and keeps all 26 frames in sheet order", async (t) => {
+  const { previewComparison } = await import("../.pi/lib/art-comparison.ts");
+  const { ctx, mod, save } = workspace(t);
+  const sheet = (channel) => {
+    const im = newImage(40, 1456);
+    for (let i = 0; i < 26; i++) {
+      im.rgba.fill(Buffer.from([channel, i, 0, 255]), i * 56 * 160, (i * 56 + 54) * 160);
+    }
+    return encodePng(im);
+  };
+  save("original.png", sheet(1));
+  const source = save(mod + "/pack/Content/Images/NPC_404.png", sheet(2));
+  const result = await previewComparison({
+    type: "animation", source, frames: 26, actions: { Walk: [2, 3, 4] },
+  }, ctx);
+  const [{ image, caption }] = result.artPreview;
+  const view = decodePng(image);
+  assert.deepEqual([view.width, view.height], [960, 708]);
+  assert.match(caption, /margin: 2 px.*Walk \[2, 3, 4\].*original above the replacement.*12 frames per row.*2×.*960 × 708.*original PNG/s);
+  for (let i = 0; i < 26; i++) {
+    const x = (i % 12) * 80, y = Math.floor(i / 12) * 240;
+    for (const side of [0, 1]) {
+      const top = y + side * 116;
+      const color = ((side + 1) << 24) + (i << 16) + 255;
+      assert.equal(pixel(view, x, top), color);
+      assert.equal(pixel(view, x + 79, top + 107), color);
+      assert.equal(pixel(view, x + 79, top + 111), 0);
+    }
+  }
+});
+
+test("animation without an original keeps its own frame order and short clips need no wrap", async (t) => {
+  const { previewComparison } = await import("../.pi/lib/art-comparison.ts");
+  const { ctx, mod, save } = workspace(t);
+  for (const frames of [3, 26]) {
+    const source = save(mod + "/.preview/clip.png", encodePng(newImage(40, 56 * frames)));
+    const result = await previewComparison({ type: "animation", source, frames }, ctx);
+    const [{ caption, image }] = result.artPreview;
+    assert.doesNotMatch(caption, /Each pair|Top row: original/);
+    if (frames === 3) assert.doesNotMatch(caption, /rearranged/);
+    else {
+      assert.match(caption, /12 frames per row/);
+      assert.equal(decodePng(image).height, 360);
+    }
+  }
+});
+
+test("animation prefers integer zoom but fits large frames within 2000 px", async () => {
+  const { animationGrid } = await import("../.pi/lib/art-wrap.ts");
+  for (const [count, w, h, zoom] of [[4, 200, 160, "2×"], [2, 700, 470, "1×"], [1, 2500, 50, "80%"]]) {
+    const frames = Array(count).fill(newImage(w, h));
+    const grid = animationGrid([frames, frames]);
+    assert.equal(grid.zoom, zoom);
+    assert.ok(grid.width <= 2000 && grid.height <= 2000);
+  }
+});
+
 test("a star comparison uses the original samples, ignores gap pixels and leaves both PNGs intact", async (t) => {
   const { previewComparison } = await import("../.pi/lib/art-comparison.ts");
   const { cwd, mod, ctx, save } = workspace(t);

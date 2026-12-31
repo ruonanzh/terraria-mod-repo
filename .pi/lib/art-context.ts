@@ -10,11 +10,12 @@ export function previewScale(
   height: number,
   maxWidth = edge,
   maxHeight = edge,
+  minZoom = 1,
 ) {
   const fit = Math.min(maxWidth / width, maxHeight / height);
   return fit < 1
     ? fit
-    : Math.min(Math.floor(fit), Math.ceil(256 / Math.min(width, height)));
+    : Math.min(Math.floor(fit), Math.max(minZoom, Math.ceil(256 / Math.min(width, height))));
 }
 
 // Both complete PNGs use the same scale. Reduce large inputs before allocating the strip.

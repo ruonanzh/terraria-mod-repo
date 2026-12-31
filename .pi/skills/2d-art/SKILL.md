@@ -204,7 +204,10 @@ Example: compare a draft before packaging.
 ```
 
 Check the original dimensions and the zoom shown in the preview.
-For animations, check transitions and the loop. Verify that untouched regions and empty cells remain unchanged.
+
+Check that each requested change appears in the intended frames and variants.
+Keep unrelated regions and empty cells unchanged.
+For animations, check transitions and the loop.
 Use [mod-page](../mod-page/SKILL.md) for annotations and revisions.
 Keep the previous valid result until the revision passes.
 

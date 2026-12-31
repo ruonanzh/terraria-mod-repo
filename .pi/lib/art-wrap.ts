@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { placements } from "../../tools/scene/placements.ts";
-import { imageEdge, previewScale } from "./art-context.ts";
+import { imageEdge, previewScale, zoomLabel } from "./art-context.ts";
 import { encodePng, type PngImage } from "./art-png.ts";
-import { blitNearest, cropPixels, type ArtCrop, newImage } from "./static-art.ts";
+import { blitNearest, cropPixels, type ArtCrop, newImage, resizeNearest } from "./static-art.ts";
 
 // Use the actual PNG offsets. Keep all directions of one style together.
 function furnitureCells(id: number, images: PngImage[]): ArtCrop[] | undefined {
@@ -70,24 +70,61 @@ export function wrapSheet(path: string, key: string | undefined, images: PngImag
   const cells = tile ? furnitureCells(+tile[1], images) : frameCells(key, stem ?? "", images[0]);
   if (!cells) return;
   const w = Math.max(...cells.map(c => c[2])), h = Math.max(...cells.map(c => c[3]));
-  const columns = Math.max(1, Math.min(Math.floor(512 / w), Math.ceil(cells.length / 2)));
-  const rows = Math.ceil(cells.length / columns);
-  const paired = images.length === 2;
-  const separation = paired ? 4 : 0;
-  const gaps = rows * separation + (rows - 1) * 12;
-  const scale = previewScale(columns * w, rows * h * images.length, imageEdge, imageEdge - gaps);
-  if (scale < 1) return;
-  const rowHeight = h * scale * images.length + separation;
-  const canvas = newImage(columns * w * scale, rows * rowHeight + (rows - 1) * 12);
-  cells.forEach((rect, i) => {
-    const x = (i % columns) * w * scale;
-    const y = Math.floor(i / columns) * (rowHeight + 12);
-    images.forEach((image, side) =>
-      blitNearest(canvas, cropPixels(image, rect), x, y + side * (h * scale + separation), scale),
-    );
-  });
+  const grid = rowGrid(w, h, cells.length, images.length, false);
+  if (grid.scale < 1) return;
+  const canvas = grid.draw((side, i) => cropPixels(images[side], cells[i]));
   return {
-    wrap: { count: cells.length, columns, unit: tile ? "styles" : "frames" },
-    scale, previewWidth: canvas.width, previewHeight: canvas.height, imagePreview: encodePng(canvas),
+    wrap: { count: cells.length, columns: grid.columns, unit: tile ? "styles" : "frames" },
+    scale: grid.scale, previewWidth: canvas.width, previewHeight: canvas.height, imagePreview: encodePng(canvas),
+  };
+}
+
+// Paired rows share the same scale and frame order. Keep short clips on one row.
+function rowGrid(w: number, h: number, count: number, sides: number, animation: boolean) {
+  let columns = animation && count * w <= 512
+    ? count
+    : Math.max(1, Math.min(Math.floor(512 / w), Math.ceil(count / 2)));
+  const separation = sides === 2 ? 4 : 0;
+  function zoom(cols: number) {
+    const rows = Math.ceil(count / cols);
+    const gaps = rows * separation + (rows - 1) * 12;
+    return previewScale(cols * w, rows * h * sides, imageEdge, imageEdge - gaps, animation ? 2 : 1);
+  }
+  let scale = zoom(columns);
+  // Large frames can fit at a higher zoom with fewer rows.
+  if (animation && scale < 2) {
+    for (let c = 1; c <= count; c++) {
+      const candidate = zoom(c);
+      if (candidate > scale) {
+        scale = candidate;
+        columns = c;
+      }
+    }
+  }
+  const draw = (frame: (side: number, index: number) => PngImage) => {
+    const cw = Math.max(1, Math.floor(w * scale)), ch = Math.max(1, Math.floor(h * scale));
+    const rowHeight = ch * sides + separation + 12;
+    const canvas = newImage(columns * cw, Math.ceil(count / columns) * rowHeight - 12);
+    for (let i = 0; i < count; i++) {
+      const x = (i % columns) * cw, y = Math.floor(i / columns) * rowHeight;
+      for (let side = 0; side < sides; side++) {
+        const src = frame(side, i);
+        const part = scale < 1 ? resizeNearest(src, cw, ch) : src;
+        blitNearest(canvas, part, x, y + side * (ch + separation), Math.max(1, scale));
+      }
+    }
+    return canvas;
+  };
+  return { columns, scale, draw };
+}
+
+export function animationGrid(groups: PngImage[][]) {
+  const { width, height } = groups[0][0];
+  const count = groups[0].length;
+  const grid = rowGrid(width, height, count, groups.length, true);
+  const canvas = grid.draw((side, i) => groups[side][i]);
+  return {
+    image: encodePng(canvas), zoom: zoomLabel(grid.scale), wrapped: grid.columns < count,
+    columns: grid.columns, width: canvas.width, height: canvas.height,
   };
 }

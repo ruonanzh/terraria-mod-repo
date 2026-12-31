@@ -11,6 +11,7 @@ export function comparisonCaption(p: {
   actions?: Record<string, number[]>;
   zoom: string;
   wrapped: boolean;
+  rows?: { columns: number; width: number; height: number };
   scenes: boolean;
   original: boolean;
 }) {
@@ -35,6 +36,17 @@ export function comparisonCaption(p: {
           .map(([name, indices]) => name + " [" + indices.join(", ") + "]")
           .join(", "),
     );
+  if (p.rows) {
+    lines.push("");
+    if (p.original) lines.push("Each pair shows the original above the replacement.");
+    lines.push(
+      "Read from left to right, then top to bottom.",
+      `${p.rows.columns} frames per row, in sprite sheet order.`,
+      `Preview: ${p.zoom} nearest-neighbor (${p.rows.width} × ${p.rows.height} px).`,
+      "The preview is rearranged. Use the original PNG for coordinates.",
+    );
+    return lines.join("\n");
+  }
   if (p.original)
     lines.push(
       "",

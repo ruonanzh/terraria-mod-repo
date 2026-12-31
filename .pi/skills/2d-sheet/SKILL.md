@@ -121,6 +121,29 @@ For an example, see [custom drawing rules](../2d-tile/SKILL.md#check-custom-draw
 
 For a Resource Pack, preserve the complete sheet, frame order and gaps.
 
+## Edit part of a sprite sheet
+
+Use the original sheet coordinates to read and write pixels.
+Use frame-relative coordinates to select a part within each frame.
+
+Example: make a clothing mask for a vertical sprite sheet.
+Use the frame stride and height from the original layout.
+Adapt the clothing selection to the sprite.
+
+```python
+for y in range(image.height):
+    frame_y = y % stride_y
+    if frame_y >= frame_height:
+        continue
+
+    for x in range(image.width):
+        pixel = image.getpixel((x, y))
+        if is_clothing(x, frame_y, pixel):
+            mask.putpixel((x, y), (255, 255, 255, 255))
+```
+
+Use the mask with [recolor](../2d-static/SKILL.md#recolor-offline).
+
 ## Assemble locally
 
 Use a local script from the workspace root. Import `decodePng` and `encodePng` from `.pi/lib/art-png.ts`.
@@ -150,6 +173,10 @@ Keep the other cells, gaps and unrelated styles unchanged.
 For layered previews, combine the layers from back to front.
 
 ## Preview an animation
+
+Use `animation` to compare the frames and create an Art Card.
+Long animations can wrap into rows.
+The Art Card plays the selected actions.
 
 Example: compare both sets of Dark Caster poses.
 These groups help you inspect the sheet. Terraria selects a pose from movement, AI and form.

@@ -2,6 +2,7 @@ import { realpathSync } from "node:fs";
 import { basename, extname, join, resolve, sep } from "node:path";
 import { renderComparisonCard } from "../../tools/art-card/render.ts";
 import { comparisonImage, marginRange } from "./art-context.ts";
+import { animationGrid } from "./art-wrap.ts";
 import { itemCardScenes } from "./art-item-preview.ts";
 import { layout } from "./art-layout.ts";
 import { decodePng, type PngImage } from "./art-png.ts";
@@ -210,7 +211,8 @@ export async function previewComparison(
     groups.unshift(
       parts ? parts.map((p) => decodePng(p.original)) : sample(original.image),
     );
-  const grid = comparisonImage(groups);
+  const animation = type === "animation" ? animationGrid(groups) : undefined;
+  const grid = animation ?? comparisonImage(groups);
   const bottomMargin =
     type === "animation" || type === "animated_item"
       ? marginRange(finished)
@@ -226,6 +228,7 @@ export async function previewComparison(
     frameWidth,
     frameHeight,
     wrapped: grid.wrapped,
+    rows: animation?.wrapped ? animation : undefined,
     scenes: !!parts,
     original: !!original,
     bottomMargin,
