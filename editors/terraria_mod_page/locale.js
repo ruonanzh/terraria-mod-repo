@@ -48,6 +48,7 @@ const translations = new Map([
   ["Item preview",["\u7269\u54c1\u9884\u89c8","\u7269\u54c1\u9810\u89bd"]],
   ["Try-on preview",["\u8bd5\u7a7f\u9884\u89c8","\u8a66\u7a7f\u9810\u89bd"]],
   ["Mount preview",["\u9a91\u4e58\u9884\u89c8","\u9a0e\u4e58\u9810\u89bd"]],
+  ["Terraria hides the player in this form.",["Terraria \u5728\u6b64\u5f62\u6001\u4e0b\u9690\u85cf\u73a9\u5bb6\u89d2\u8272\u3002","Terraria \u5728\u6b64\u5f62\u614b\u4e0b\u96b1\u85cf\u73a9\u5bb6\u89d2\u8272\u3002"]],
   ["Furniture preview",["\u5bb6\u5177\u9884\u89c8","\u5bb6\u5177\u9810\u89bd"]],
   ["Block preview",["\u65b9\u5757\u9884\u89c8","\u65b9\u584a\u9810\u89bd"]],
   ["Grass preview",["\u8349\u5730\u9884\u89c8","\u8349\u5730\u9810\u89bd"]],

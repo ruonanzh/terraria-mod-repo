@@ -173,3 +173,37 @@ test(
     assert.equal(mismatch.details.preview, undefined);
   },
 );
+
+test(
+  "mount responses distinguish the selected component from the pose and keep transformations rider-free",
+  { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
+  async (t) => {
+    const { cwd, source, run } = fixture(t);
+    const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
+    savePaths(cwd, { gameDir, gameAssembly, gameBuild });
+    for (const [key, w, h, caption, pose] of [
+      [
+        "Images/Extra_165",
+        54,
+        228,
+        /drill .*6 frames/i,
+        /body frame 0, drill frame 0/i,
+      ],
+      ["Images/Extra_253", 90, 780, /15 frames/, /transformation/i],
+    ]) {
+      writeFileSync(join(cwd, source), image(w, h));
+      const { content, details } = await run({ type: "mount", key });
+      assert.deepEqual(
+        content.map((c) => c.type),
+        ["text", "image", "text", "image", "text"],
+      );
+      assert.match(content[0].text, caption);
+      assert.match(content[2].text, pose);
+      assert.doesNotMatch(
+        content.map((c) => c.text).join(" "),
+        /same rider|NEXT:|NOTE:/i,
+      );
+      assert.ok(existsSync(resolve(cwd, details.preview)));
+    }
+  },
+);

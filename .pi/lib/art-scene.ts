@@ -49,6 +49,20 @@ function captions(scene: SceneCard) {
   const action = scene.actions?.find((a) => a.frames.includes(selected))?.name;
   const from = companionFromPack ? "this pack" : "the game";
   if (type === "mount") {
+    if (scene.staticPose || scene.playerHidden) {
+      const { part, frame } = scene.staticPose ?? {};
+      const extra =
+        part &&
+        (scene.layerName === "frontTextureExtra" ||
+          (part === "eye" && scene.layerName === "frontTexture"));
+      const layer = extra ? part[0].toUpperCase() + part.slice(1) : "Mount";
+      const first = `${layer} layer, frame ${extra ? frame : pose} (${scene.totalFrames} frames total).`;
+      const second = scene.playerHidden
+        ? `Transformation preview. Frame ${pose}.`
+        : `Riding preview. Body frame ${pose}` +
+          (part ? `, ${part} frame ${frame}.` : ".");
+      return [first, second];
+    }
     const wings = scene.layerName === "backTextureExtra" && wing != null;
     const layer = wing == null ? "Mount" : wings ? "Wing" : "Body";
     const first = `${layer} layer, frame ${wings ? wing : pose} (${scene.totalFrames} frames total).`;

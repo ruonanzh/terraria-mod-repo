@@ -192,3 +192,32 @@ test("furniture only identifies a second style if a control is present", () => {
     /another style/i,
   );
 });
+
+test("transformations explain the hidden player on the card only", () => {
+  const input = {
+    ...cape,
+    type: "mount",
+    playerHidden: true,
+    frames: [frame(0)],
+    selected: 0,
+    companion: undefined,
+  };
+  const html = renderSceneCard(input);
+  assert.match(html, /Terraria hides the player/);
+  assert.doesNotMatch(html, /name="(?:action|pose|speed)"/);
+  const translate = runInNewContext(
+    readFileSync(
+      new URL("../editors/terraria_mod_page/locale.js", import.meta.url),
+      "utf8",
+    ) + "\n;translate",
+  );
+  const line = html.match(
+    /<span data-label>(Terraria hides the player[^<]*)<\/span>/,
+  )[1];
+  for (const lang of ["zh-CN", "zh-TW"])
+    assert.notEqual(translate(line, lang), line);
+  assert.doesNotMatch(
+    renderSceneCard({ ...input, playerHidden: false }),
+    /Terraria hides the player/,
+  );
+});

@@ -26,6 +26,8 @@ export interface SceneCard {
   soilName?: string;
   totalFrames?: number;
   layerName?: string;
+  playerHidden?: boolean;
+  staticPose?: { part?: string; frame?: number };
   itemName?: string;
   itemNameZh?: string;
   companion?: string;

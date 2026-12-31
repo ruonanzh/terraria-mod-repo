@@ -23,6 +23,8 @@ function notes(input: SceneCard) {
   const { type, key, companion, companionFromPack, directions } = input;
   const text: string[] = [];
   if (type === "wearable" || type === "mount") {
+    if (input.playerHidden)
+      text.push(label("Terraria hides the player in this form."));
     if (companion) {
       text.push(
         `${label(companionFromPack ? "Related layer from this pack" : "Related layer from Terraria")} · ${escape(companion)}`,

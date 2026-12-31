@@ -99,7 +99,14 @@ export function playerLayers(gear, pose, legRow = pose, phase = 0) {
   const regular = cell(pose),
     legs = cell(legRow);
   const equip = (slot, crop = regular, dx = 0, dy = 0, tint) => add(keys[slot], crop, dx, dy, tint);
-  const player = (n, tint, crop = regular, dy = 0) => add(playerKey(variant, n), crop, 0, dy, tint);
+  const player = (n, tint, crop = regular, dy = 0) => {
+    const key = playerKey(variant, n);
+    if (gear.sitting && crop === legs) {
+      // PlayerDrawLayers.DrawSittingLegs bends the legs in three strips.
+      for (let i = 2; i >= 0; i--)
+        add(key, [0, legs[1] + 42 + 2 * i, 40, i === 2 ? 10 : 2], 2 + 2 * i, 42, tint);
+    } else add(key, crop, 0, dy, tint);
+  };
   const bob = [7, 8, 9, 14, 15, 16].includes(pose) ? -2 : 0;
   const female = male.has(variant) ? 0 : 2;
   const torso = cell(female, pose === 5 ? 1 : 0),

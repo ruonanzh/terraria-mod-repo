@@ -222,3 +222,74 @@ test("matching shirt sleeves reload from the pack, unrelated hair and clothes st
   const next = await scene("Player_0_6", shirt);
   assert.deepEqual(next.frames[0].before, next.frames[0].after);
 });
+
+test("one Molecart pose pairs the three-row body with the six-row drill from either source", async (t) => {
+  const { texture, scene } = fixture(t);
+  const body = newImage(54, 114),
+    drill = newImage(54, 228);
+  point(body, 20, 20, 0xff0000ff);
+  point(drill, 41, 14, 0x00ff00ff);
+  point(drill, 41, 52, 0x0000ffff);
+  texture("Extra_155", body);
+  texture("Extra_165", drill);
+  const cart = await scene("Extra_155", body, body, "mount");
+  const tip = await scene("Extra_165", drill, drill, "mount");
+  assert.equal(cart.frames.length, 1);
+  assert.equal(tip.frames.length, 1);
+  assert.equal(cart.totalFrames, 3);
+  assert.equal(tip.totalFrames, 6);
+  assert.deepEqual(tip.frames[0].boxes, [[0, 0, 54, 36]]);
+  assert.deepEqual(cart.frames[0].after, tip.frames[0].after);
+  assert.equal(pixel(tip.frames[0].layerAfter, 41, 14), 0x00ff00ff);
+  assert.equal(pixel(cart.frames[0].layerAfter, 41, 14), 0);
+  assert.ok(decodePng(cart.frames[0].after).rgba.includes(Buffer.from([0, 255, 0, 255])));
+});
+
+test("a static toy tank uses body and turret rows of the same sheet", async (t) => {
+  const { scene } = fixture(t);
+  const tank = newImage(70, 1296);
+  point(tank, 30, 12 * 48 + 4, 0xaa42ccff);
+  const result = await scene("Extra_168", tank, tank, "mount");
+  assert.equal(result.frames.length, 1);
+  assert.deepEqual(result.frames[0].boxes, [
+    [0, 0, 70, 46],
+    [0, 576, 70, 46],
+  ]);
+  assert.equal(pixel(result.frames[0].layerAfter, 30, 4), 0xaa42ccff);
+});
+
+test("a transformed player shows both wolf layers, with no human pixels", async (t) => {
+  const { texture, scene } = fixture(t);
+  const head = newImage(40, 1118),
+    body = newImage(90, 780),
+    arm = newImage(90, 780);
+  point(head, 10, 3 * 56 + 10, 0xff00ffff);
+  point(body, 20, 20, 0xcc3020ff);
+  point(arm, 25, 25, 0x362bacff);
+  texture("Player_0_0", head);
+  texture("Extra_254", arm);
+  const wolf = await scene("Extra_253", body, body, "mount");
+  assert.ok(wolf.playerHidden);
+  assert.ok(wolf.frames.length > 1);
+  const pixels = decodePng(wolf.frames[0].before).rgba;
+  assert.equal(pixels.filter((v, i) => i % 4 === 3 && v).length, 2);
+});
+
+test("glow affects the riding scene without changing the raw layer or hiding the base", async (t) => {
+  const { texture, scene } = fixture(t);
+  const base = newImage(54, 114),
+    glow = newImage(54, 114),
+    modGlow = newImage(54, 114);
+  point(base, 4, 30, 0x800000ff);
+  point(glow, 4, 30, 0x004000ff);
+  point(modGlow, 4, 30, 0x000040ff);
+  texture("Mount_MinecartMechGlow", glow);
+  texture("Mount_MinecartMechGlow", modGlow, true);
+  const cart = await scene("Mount_MinecartMech", base, base, "mount");
+  assert.ok(cart.frames.length > 1);
+  const [f] = cart.frames;
+  assert.deepEqual(f.layerBefore, f.layerAfter);
+  assert.equal(pixel(f.layerBefore, 4, 30), 0x800000ff);
+  assert.ok(decodePng(f.before).rgba.includes(Buffer.from([64, 64, 0, 255])));
+  assert.ok(decodePng(f.after).rgba.includes(Buffer.from([64, 0, 64, 255])));
+});

@@ -138,38 +138,58 @@ function worn(key, original) {
 }
 
 const mountParts = ["backTexture", "backTextureExtra", "frontTexture", "frontTextureExtra"];
+// Mount.Draw uses separate animation counters or draw calls for these mounts.
+// Use one right-facing pose. Frame numbers here refer to the moving part.
+const staticPoses = {
+  Scutlix: { part: "eye", frame: 8 },
+  Santank: { part: "turret", frame: 12 },
+  DiggingMoleMinecart: { part: "drill", frame: 0 },
+  QueenSlime: { part: "wing", frame: 3 },
+  GolfCartSomebodySaveMe: {},
+  WitchBroom: {},
+  CoffinMinecart: {},
+  PirateMinecart: {},
+};
+
+// RGBA multipliers at full brightness, before any player dyes.
+const glowColors = {
+  MinecartMech: [255, 255, 255, 127],
+  CuteFishron: [255, 255, 255, 127],
+  ShroomMinecart: [67, 103, 117, 20],
+  Bat: [255, 255, 255, 0],
+};
+
 function mounted(key, { width, height }) {
-  const row = table("mounts").find((m) => mountParts.some((p) => m[p] === key));
-  if (!row || row.playerHidden === "true") return;
-  // Skip mounts needing a second origin, a render target, a moving extra part
-  // or a separate lighting pass. Mount.Draw treats these as special cases.
-  if (
-    mountParts.some((p) => row[p + "Glow"]) ||
-    [
-      "QueenSlime",
-      "Scutlix",
-      "WitchBroom",
-      "CoffinMinecart",
-      "PirateMinecart",
-      "Santank",
-      "DiggingMoleMinecart",
-      "GolfCartSomebodySaveMe",
-    ].includes(row.key)
-  )
-    return;
+  const fields = mountParts.flatMap((p) => [p, p + "Glow"]);
+  const row = table("mounts").find((m) => fields.some((p) => m[p] === key));
+  if (!row) return;
+  const name = row.key;
+  const playerHidden = row.playerHidden === "true";
+  const staticPose = staticPoses[name];
   const totalFrames = +row.totalFrames;
   const seats = row.playerYOffsets.split(",").map(Number);
-  const h = height / totalFrames;
+  const layerName = fields.find((p) => row[p] === key);
+  const sheetFrames = name === "DiggingMoleMinecart" && layerName === "frontTextureExtra" ? 6 : totalFrames;
+  const h = height / sheetFrames;
   if (!Number.isInteger(h) || h <= 2 || seats.length !== totalFrames || width % 2 || h % 2) return;
-  const layerName = mountParts.find((p) => row[p] === key);
-  const keys = mountParts.map((p) => row[p]).filter(Boolean);
+  const keys = fields.map((p) => row[p]).filter(Boolean);
+  const result = {
+    frames: [],
+    actions: [],
+    totalFrames: sheetFrames,
+    layerName,
+    keys,
+    playerHidden,
+    staticPose,
+  };
   const xOffset = +row.xOffset;
   const yOffset = +row.yOffset - Math.floor((42 + Number(row.heightBoost)) / 2) - h / 2;
   const cx = Math.max(24, width / 2 + Math.abs(xOffset) + 4);
   const bottom = Math.max(68, 50 + Math.max(...seats), 4 - yOffset);
-  const size = [2 * cx, bottom + Math.max(8, yOffset + h + 2)];
-  const frames = [],
-    actions = [];
+  const size = playerHidden ? [width, h - 2] : [2 * cx, bottom + Math.max(8, yOffset + h + 2)];
+  const { frames, actions } = result;
+  const dx = playerHidden ? 0 : cx + xOffset - width / 2;
+  const dy = playerHidden ? 0 : bottom + yOffset;
   const independent = !!row.backTextureExtra && +row.flyingFrameCount > 0;
   function index(pose, wing) {
     const existing = frames.findIndex((f) => f.pose === pose && f.wing === wing);
@@ -178,7 +198,9 @@ function mounted(key, { width, height }) {
       front = [];
     for (const part of mountParts) {
       if (!row[part]) continue;
-      const n = part === "backTextureExtra" ? wing : pose;
+      let n = part === "backTextureExtra" ? (wing ?? pose) : pose;
+      if (staticPose && (part === "frontTextureExtra" || (name === "Scutlix" && part === "frontTexture")))
+        n = staticPose.frame;
       if (
         row.key === "Rudolph" &&
         part === "frontTexture" &&
@@ -188,24 +210,42 @@ function mounted(key, { width, height }) {
         continue;
       // Mount.Draw adds a second draw call even when no glow texture is
       // present. This matters for semi-transparent replacement pixels.
+      if (name === "CoffinMinecart" && part === "backTexture") continue;
+      const target = part.startsWith("back") ? rear : front;
+      const glowKey = row[part + "Glow"];
       const layer = {
         key: row[part],
         crop: [0, n * h, width, h - 2],
-        dx: cx + xOffset - width / 2,
-        dy: bottom + yOffset,
-        repeat: 2,
+        dx,
+        dy,
+        flip: name === "Drill" && part === "frontTexture",
       };
-      if (part.startsWith("back")) rear.push(layer);
-      else front.push(layer);
+      if (name === "Scutlix" && part === "frontTextureExtra") layer.glow = [255, 255, 255, 0];
+      target.push({ ...layer, repeat: glowKey || layer.glow ? 1 : 2 });
+      if (glowKey) target.push({ ...layer, key: glowKey, glow: glowColors[name] });
     }
-    const legRow = ["SpookyWood", "DarkMageBook", "WitchBroom"].includes(row.key) ? 0 : 6;
-    const rider = playerLayers({ mountFront: front }, +row.bodyFrame, legRow);
+    if (staticPose) {
+      addMountDetails(name, rear, front, dx, dy, seats[pose]);
+      for (const layer of [...rear, ...front]) if (!keys.includes(layer.key)) keys.push(layer.key);
+    }
+    const sitting = ["WitchBroom", "GolfCartSomebodySaveMe", "SpookyWood"].includes(name);
+    const legRow = sitting || name === "DarkMageBook" ? 0 : 6;
+    const rider = playerHidden ? front : playerLayers({ mountFront: front, sitting }, +row.bodyFrame, legRow);
     for (const layer of rider) {
       if (front.includes(layer)) continue;
       layer.dx += cx - 20;
       layer.dy += bottom - 52 - seats[pose];
     }
     return frames.push({ pose, ...(independent ? { wing } : {}), layers: [...rear, ...rider] }) - 1;
+  }
+  if (staticPose) {
+    index(+row.standingFrameStart);
+    const layers = frames[0].layers;
+    const left = Math.min(0, ...layers.map((l) => l.dx)),
+      top = Math.min(0, ...layers.map((l) => l.dy));
+    size[0] = Math.max(size[0], ...layers.map((l) => l.dx + l.crop[2])) - left;
+    size[1] = Math.max(size[1], ...layers.map((l) => l.dy + l.crop[3])) - top;
+    return { ...result, size, offset: [-left, -top] };
   }
   const seq = (field) => range(+row[field + "FrameStart"], +row[field + "FrameCount"]);
   if (independent) {
@@ -233,7 +273,39 @@ function mounted(key, { width, height }) {
     if (!indices.length || actions.some((a) => a.frames.join() === indices.join())) continue;
     actions.push({ name, frames: indices });
   }
-  return { frames, actions, totalFrames, layerName, size, offset: [0, 0], keys };
+  return { ...result, size, offset: [0, 0] };
+}
+
+// Additional textures drawn outside the four MountData slots by Mount.Draw.
+function addMountDetails(name, rear, front, dx, dy, seat) {
+  const extra = (id, crop, x = 0, y = 0) => ({ key: "Images/Extra_" + id, crop, dx: dx + x, dy: dy + y });
+  switch (name) {
+    case "PirateMinecart":
+      front.unshift(extra(142, [0, 5 * 34, 50, 32], -36, -26));
+      break;
+    case "CoffinMinecart":
+      rear.push(extra(151, [0, 0, 28, 16], 0, -10));
+      break;
+    case "GolfCartSomebodySaveMe":
+      rear.push({ ...extra(96, [0, 3 * 64, 72, 62]), glow: [255, 255, 255, 0] });
+      break;
+    case "WitchBroom":
+      rear.push(extra(114, [0, 0, 14, 18], 58, 12));
+      for (const [x, y] of [
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+        [0, -1],
+      ])
+        rear.push({ ...extra(114, [16, 0, 14, 18], 58 + x, 12 + y), glow: [40, 34, 20, 0] });
+      break;
+    case "QueenSlime": {
+      const wing = [0, staticPoses.QueenSlime.frame * 72, 70, 70];
+      rear.unshift(extra(207, wing, 0, 28 - seat));
+      rear.push(extra(205, [0, 0, 70, 70]), extra(206, wing, 0, 28 - seat));
+      break;
+    }
+  }
 }
 
 const sameSize = (a, b) => a.width === b.width && a.height === b.height;
@@ -259,7 +331,7 @@ function textures({ cwd, mod, key, original, replacement }, plan) {
         } catch {
           return;
         }
-        if (!sameSize(base, changed) || (plan.totalFrames && related && !sameSize(base, original))) return;
+        if (!sameSize(base, changed)) return;
         if (bytes) packed.push(name);
         before.set(name, base);
         after.set(name, changed);
@@ -275,8 +347,15 @@ function textures({ cwd, mod, key, original, replacement }, plan) {
 }
 
 function draw(layers, size, [ox, oy], images) {
-  const pieces = layers.flatMap(({ key, crop, dx, dy, tint, repeat = 1 }) =>
-    Array.from({ length: repeat }, () => ({ source: key, crop, tint, offset: [dx + ox, dy + oy] })),
+  const pieces = layers.flatMap(({ key, crop, dx, dy, tint, glow, flip, repeat = 1 }) =>
+    Array.from({ length: repeat }, () => ({
+      source: key,
+      crop,
+      tint,
+      glow,
+      flip,
+      offset: [dx + ox, dy + oy],
+    })),
   );
   // The high seat on an idle mount may move transparent rider padding above the panel.
   const pad = Math.max(0, ...pieces.map((p) => -p.offset[1]));
@@ -324,6 +403,8 @@ export async function characterScene(options) {
     companion,
     companionFromPack,
     layerName: plan.layerName,
+    playerHidden: plan.playerHidden,
+    staticPose: plan.staticPose,
     totalFrames: plan.totalFrames,
   };
 }
