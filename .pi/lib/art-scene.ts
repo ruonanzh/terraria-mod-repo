@@ -69,7 +69,7 @@ function captions(scene: SceneCard) {
     let second =
       action === "Fly" ? "Same rider in flight." : "Same rider and pose.";
     if (wing != null) second += ` Body frame ${pose}, wing frame ${wing}.`;
-    if (companion) {
+    if (companion && companionFromPack) {
       const pair =
         wing == null
           ? "The related layer uses"
@@ -120,6 +120,10 @@ function previewImages(scene: SceneCard, width: number, height: number) {
   const pairs = [[before, after]];
   if (layerBefore && layerAfter) pairs.unshift([layerBefore, layerAfter]);
   const words = captions(scene);
+  if (type === "mount" && scene.originalLayers?.length)
+    words[1] +=
+      "\n\nNOTE: This mount also uses these original Terraria textures:\n" +
+      scene.originalLayers.join("\n");
   const intro =
     `Offline ${type} preview. ${key} (${width} × ${height} px).\nLeft: Original. Right: Replacement.` +
     (words.length === 2 && (type === "mount" || frames[selected].pose !== 0)

@@ -251,11 +251,26 @@ test("a static toy tank uses body and turret rows of the same sheet", async (t) 
   point(tank, 30, 12 * 48 + 4, 0xaa42ccff);
   const result = await scene("Extra_168", tank, tank, "mount");
   assert.equal(result.frames.length, 1);
+  assert.deepEqual(result.originalLayers, []);
   assert.deepEqual(result.frames[0].boxes, [
     [0, 0, 70, 46],
     [0, 576, 70, 46],
   ]);
   assert.equal(pixel(result.frames[0].layerAfter, 30, 4), 0xaa42ccff);
+});
+
+test("only vanilla mount layers remain in the list when some parts come from the pack", async (t) => {
+  const { texture, scene } = fixture(t);
+  const sheet = newImage(90, 648);
+  const preview = () => scene("Mount_Scutlix", sheet, sheet, "mount");
+  texture("Mount_ScutlixEyes", sheet);
+  texture("Mount_ScutlixEyeGlow", sheet);
+  assert.deepEqual((await preview()).originalLayers, [
+    "Images/Mount_ScutlixEyes",
+    "Images/Mount_ScutlixEyeGlow",
+  ]);
+  texture("Mount_ScutlixEyes", sheet, true);
+  assert.deepEqual((await preview()).originalLayers, ["Images/Mount_ScutlixEyeGlow"]);
 });
 
 test("a transformed player shows both wolf layers, with no human pixels", async (t) => {

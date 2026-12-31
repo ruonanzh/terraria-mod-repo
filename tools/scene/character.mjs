@@ -315,7 +315,8 @@ function textures({ cwd, mod, key, original, replacement }, plan) {
   const content = vanillaContentDir(gameDir, gameAssembly ?? join(gameDir, "Terraria.exe"));
   const before = new Map([[key, original]]),
     after = new Map([[key, replacement]]);
-  const packed = [];
+  const packed = [],
+    originalLayers = [];
   for (const { layers } of plan.frames)
     for (const layer of layers) {
       const name = layer.key;
@@ -333,6 +334,7 @@ function textures({ cwd, mod, key, original, replacement }, plan) {
         }
         if (!sameSize(base, changed)) return;
         if (bytes) packed.push(name);
+        else if (related) originalLayers.push(name);
         before.set(name, base);
         after.set(name, changed);
       }
@@ -343,7 +345,7 @@ function textures({ cwd, mod, key, original, replacement }, plan) {
       if (x + w > width || y + layer.crop[3] > height) return;
     }
   const companion = packed[0] ?? plan.keys.find((k) => k !== key && before.has(k));
-  return { before, after, companion, companionFromPack: packed.length > 0 };
+  return { before, after, companion, companionFromPack: packed.length > 0, originalLayers };
 }
 
 function draw(layers, size, [ox, oy], images) {
@@ -402,6 +404,7 @@ export async function characterScene(options) {
     actions,
     companion,
     companionFromPack,
+    originalLayers: images.originalLayers,
     layerName: plan.layerName,
     playerHidden: plan.playerHidden,
     staticPose: plan.staticPose,

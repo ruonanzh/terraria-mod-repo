@@ -32,4 +32,5 @@ export interface SceneCard {
   itemNameZh?: string;
   companion?: string;
   companionFromPack?: boolean;
+  originalLayers?: string[];
 }

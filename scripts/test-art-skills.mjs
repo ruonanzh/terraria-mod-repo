@@ -33,6 +33,16 @@ const routes = {
 }
 const examples = text => [...text.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)].map(m => JSON.parse(m[1]))
 const read = name => readFileSync(new URL('../' + name + '/SKILL.md', overview), 'utf8')
+test('mount examples recolor both wolf sheets and preview the assembled pack', () => {
+  const calls = examples(read('2d-mount'))
+  const keys = ['Images/Extra_253', 'Images/Extra_254']
+  assert.ok(calls.some(c => c.action === 'batch' && keys.every(k => c.keys.includes(k))))
+  const layers = keys.map(k => calls.find(c => c.action === 'recolor' && c.out.endsWith('/pack/Content/'+k+'.png')))
+  assert.ok(layers.every(Boolean))
+  assert.notEqual(layers[0].source, layers[1].source)
+  assert.deepEqual(layers[0].gradient, layers[1].gradient)
+  assert.ok(calls.some(c => c.type === 'mount' && c.source === layers[0].out))
+})
 const pages = ['static', 'sheet', 'tile', 'item', ...Object.keys(routes)]
 function checkPage(name) {
   const text = read(name)

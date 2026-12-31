@@ -181,15 +181,23 @@ test(
     const { cwd, source, run } = fixture(t);
     const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
     savePaths(cwd, { gameDir, gameAssembly, gameBuild });
-    for (const [key, w, h, caption, pose] of [
+    for (const [key, w, h, caption, pose, related] of [
       [
         "Images/Extra_165",
         54,
         228,
         /drill .*6 frames/i,
         /body frame 0, drill frame 0/i,
+        "Images/Extra_155",
       ],
-      ["Images/Extra_253", 90, 780, /15 frames/, /transformation/i],
+      [
+        "Images/Extra_253",
+        90,
+        780,
+        /15 frames/,
+        /transformation/i,
+        "Images/Extra_254",
+      ],
     ]) {
       writeFileSync(join(cwd, source), image(w, h));
       const { content, details } = await run({ type: "mount", key });
@@ -199,11 +207,55 @@ test(
       );
       assert.match(content[0].text, caption);
       assert.match(content[2].text, pose);
+      assert.match(content[0].text, /^PASS\n/);
       assert.doesNotMatch(
         content.map((c) => c.text).join(" "),
-        /same rider|NEXT:|NOTE:/i,
+        /same rider|NEXT:/i,
+      );
+      assert.equal(
+        content[2].text.split("NOTE: ")[1],
+        "This mount also uses these original Terraria textures:\n" + related,
       );
       assert.ok(existsSync(resolve(cwd, details.preview)));
+    }
+  },
+);
+
+test(
+  "mount notes follow the current pack when a companion is added and removed",
+  { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
+  async (t) => {
+    const { cwd, modPath, run } = fixture(t);
+    const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
+    savePaths(cwd, { gameDir, gameAssembly, gameBuild });
+    const dir = join(modPath, "pack/Content/Images");
+    mkdirSync(dir, { recursive: true });
+    for (const [body, extra, width, height] of [
+      ["Extra_253", "Extra_254", 90, 780],
+      ["Mount_Bee", "Mount_BeeWings", 78, 696],
+    ]) {
+      const primary = join(dir, body + ".png");
+      const companion = join(dir, extra + ".png");
+      writeFileSync(primary, image(width, height));
+      const inspect = async (source) => {
+        const { content } = await run({ type: "mount", source });
+        assert.match(content[0].text, /^PASS\n/);
+        assert.equal(content.filter((c) => c.type === "image").length, 2);
+        return content.map((c) => c.text).join("\n");
+      };
+      const single = await inspect(primary);
+      assert.match(single, /NOTE: .*original Terraria textures/);
+      assert.equal(single.split("Images/" + extra).length, 2);
+      writeFileSync(companion, image(width, height));
+      assert.doesNotMatch(
+        await inspect(primary),
+        /original Terraria textures|NEXT:/,
+      );
+      rmSync(primary);
+      assert.ok(
+        (await inspect(companion)).includes("textures:\nImages/" + body),
+      );
+      rmSync(companion);
     }
   },
 );
