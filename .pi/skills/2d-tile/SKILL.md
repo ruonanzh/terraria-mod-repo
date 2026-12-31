@@ -31,7 +31,7 @@ Example: preview the Wooden Chair after placement.
 `preview_2d_asset`
 
 ```json
-{"type":"furniture","source":"your_mods/walnut/pack/Content/Images/Tiles_15.png"}
+{"type":"furniture","source":"your_mods/walnut/pack/Content/Images/Tiles_15.png","itemId":34}
 ```
 
 Example: select the Wooden Chair from a shared sheet in a draft.

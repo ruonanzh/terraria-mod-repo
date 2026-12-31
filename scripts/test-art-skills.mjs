@@ -67,6 +67,9 @@ test('Image examples cover optional comparison and ordinary previews', () => {
   assert.ok(images.some(p => p.compareKey?.startsWith('Images/') && p.source))
   assert.ok(images.some(p => !p.compareKey && p.source.includes('/pack/Content/Images/')))
   assert.ok(images.every(p => !p.key))
+  const calls = examples(read('2d-static'))
+  const finished = calls.find(p => p.action === 'outline')
+  assert.ok(calls.some(p => p.type === 'image' && p.source === finished.out))
 })
 
 test('Art approval covers the design, video first frame and paid requests without fixed pose gates', () => {
@@ -78,8 +81,6 @@ test('Art approval covers the design, video first frame and paid requests withou
   assert.match(text, /cancel/i)
   for (const name of pages)
     assert.doesNotMatch(read('2d-' + name), /(?:approval|confirm).*poses? \d/i)
-  const review = read('2d-static').toLowerCase()
-  for (const term of ['shading','pixel scale','transparency']) assert.ok(review.includes(term), term)
 })
 test('Item art explains shared textures', () => {
   assert.match(read('2d-item'), /inventory.*world.*held.*share.*texture/i)

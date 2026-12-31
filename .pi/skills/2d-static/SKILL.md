@@ -93,4 +93,13 @@ Keep the approved inputs, raw PNG and request record. Use the actual returned ou
 
 To process the cached PNG offline, use the returned raw path as `source`. Keep the matching reference.
 
-Review the result at native size. Check shading, silhouette, transparency, pixel scale and unchanged regions.
+Use `preview_2d_asset` to review the finished PNG.
+
+`preview_2d_asset`
+
+```json
+{
+  "type": "image",
+  "source": "your_mods/star/.preview/star_v3.png"
+}
+```

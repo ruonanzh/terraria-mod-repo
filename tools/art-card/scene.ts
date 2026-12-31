@@ -39,19 +39,7 @@ function notes(input: SceneCard) {
     } else if (input.frames.some((f) => f.pose === 0 && f.before.equals(f.after))) {
       text.push(label("No visible change while standing. Try another pose."));
     }
-  } else if (type === "furniture") {
-    if (input.styles) {
-      text.push(
-        input.styles.shown
-          .map((style, i) => {
-            const name = input.styleNames?.[i];
-            const zh = name?.itemNameZh ? ` data-label data-game-zh="${escape(name.itemNameZh)}"` : "";
-            return `#${style}` + (name ? ` <span${zh}>${escape(name.itemName)}</span>` : "");
-          })
-          .join(" · "),
-      );
-    }
-  } else {
+  } else if (type !== "furniture") {
     text.push(label("Terraria may use different texture variants."));
   }
   return text.length ? `<p>${text.join(" ")}</p>` : "";

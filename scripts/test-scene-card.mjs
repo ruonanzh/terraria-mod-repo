@@ -72,23 +72,6 @@ test("mount poses keep both frame numbers and escape custom action labels", () =
   assert.doesNotMatch(html, /<script/);
 });
 
-test("a furniture strip labels the displayed styles in sheet order without playback controls", () => {
-  const html = renderSceneCard({
-    ...cape,
-    type: "furniture",
-    selected: 0,
-    frames: [frame(0)],
-    styles: { total: 68, shown: [0, 1] },
-    styleNames: [
-      { itemName: "Wooden Chair", itemNameZh: "Chair translated" },
-      { itemName: "Toilet" },
-    ],
-  });
-  assert.match(html, /#0.*Wooden Chair.*#1.*Toilet/);
-  assert.match(html, /data-game-zh="Chair translated"/);
-  assert.doesNotMatch(html, /name="pose"/);
-});
-
 test("terrain and furniture show just the scene comparison", () => {
   for (const type of ["furniture", "block", "grass", "wall"]) {
     const html = renderSceneCard({

@@ -135,7 +135,8 @@ If generation is unavailable, use an approved local image or report the missing 
 Compare the artwork with the player's request.
 For a replacement, compare the finished PNG with the original vanilla texture.
 Use `image` for a complete PNG or sheet. Use the relevant scene preview to see the replacement in context.
-For a draft outside `pack/Content/`, supply the original resource `key`.
+For a draft, use `compareKey` with `image`.
+Use `key` for other previews that compare a replacement with the original.
 
 Example: compare an inventory slot with the vanilla texture.
 

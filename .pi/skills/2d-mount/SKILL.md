@@ -76,4 +76,5 @@ Preview both replacement layers together.
 {"type":"mount","source":"your_mods/wolf/pack/Content/Images/Extra_253.png"}
 ```
 
-Check the rider position and the visible layers in the Art Card.
+Check the visible layers in the Art Card.
+Check the rider position when the rider is visible.

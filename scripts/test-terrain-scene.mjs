@@ -146,39 +146,31 @@ test("each style shows one changed direction, even when only the second directio
   assert.deepEqual(changed, [0xaabbccff]);
   replacement.rgba.writeUInt32BE(0xaabbccff, 4 * 40 * 72);
   const pair = await terrainScene(input);
-  assert.deepEqual(pair.styles, { total: 68, shown: [0, 1] });
-  assert.equal(pair.itemId, undefined);
-  assert.equal(pair.frames[0].boxes.length, 4);
-  assert.ok(pair.frames[0].boxes.some(([, y]) => y === 40));
+  assert.equal(pair.itemId, 34);
+  assert.deepEqual(pair.frames[0], result.frames[0]);
   for (const row of [5, 7, 9]) replacement.rgba.writeUInt32BE(0xaa2233ff, 4 * row * 40 * 72);
   const many = await terrainScene(input);
-  assert.deepEqual(many.styles.shown, [0, 1, 5, 7]);
-  // Four narrow styles fit the two-column card at integer 2x zoom.
-  assert.ok(decodePng(many.frames[0].after).width * 2 <= 320);
-  assert.ok(many.frames[0].boxes.every(([, y]) => y < 9 * 40));
-  const explicit = await terrainScene({ ...input, itemId: 34 });
-  assert.equal(explicit.style, 0);
-  assert.equal(explicit.styles, undefined);
-  assert.deepEqual(explicit.frames[0].boxes, boxes);
+  assert.deepEqual(many.frames[0], result.frames[0]);
+  const explicit = await terrainScene({ ...input, itemId: 806 });
+  assert.equal(explicit.style, 5);
+  assert.deepEqual(explicit.frames[0].boxes.map((r) => r[1]), [200, 218]);
   const unmodified = await terrainScene({ ...input, itemId: 5718 });
   assert.equal(unmodified.frames[0].boxes.length, 2);
   assert.deepEqual(unmodified.frames[0].before, unmodified.frames[0].after);
   assert.equal(await terrainScene({ ...input, itemId: 3 }), undefined);
 });
 
-test("static samples select the first changed styles and respect the requested item", async (t) => {
+test("static samples show one changed style or the requested item", async (t) => {
   const { cwd } = fixture(t);
   const original = image(72, 144),
     replacement = image(72, 144);
   const input = { cwd, type: "furniture", key: "Images/Tiles_380", original, replacement };
   for (const row of [1, 3, 6]) replacement.rgba.writeUInt32BE(0xabcdefff, 4 * (row * 18 * 72 + 54));
   const result = await terrainScene(input);
-  assert.deepEqual(result.styles, { total: 8, shown: [1, 3, 6] });
-  assert.deepEqual(
-    result.frames[0].boxes.map((r) => r[1]),
-    [18, 54, 108],
-  );
-  assert.equal((await terrainScene({ ...input, itemId: 3216 })).style, 1);
+  assert.deepEqual(result.frames[0].boxes, [[54, 18, 16, 16]]);
+  const selected = await terrainScene({ ...input, itemId: 3218 });
+  assert.equal(selected.style, 3);
+  assert.deepEqual(selected.frames[0].boxes, [[54, 54, 16, 16]]);
 });
 
 test("terrain metadata and the support texture follow the selected tile, grass or wall", async (t) => {

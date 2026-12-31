@@ -28,7 +28,7 @@ type Rendered = Partial<SceneCard> & {
 
 function sceneDescription(scene: SceneCard) {
   const { type, itemName, itemId, style } = scene;
-  if (scene.staticSample || scene.styles) return itemName + ".";
+  if (scene.staticSample) return itemName + ".";
   if (type === "furniture") {
     return `${itemName} (${itemId === undefined ? "" : "item " + itemId + ", "}style ${style}).`;
   }
@@ -255,8 +255,6 @@ export async function previewScene(
   };
   const artPreview = previewImages(scene, width, height);
   let sceneNote;
-  if (scene.styles)
-    sceneNote = `NOTE: This sheet contains ${scene.styles.total} styles. Showing ${scene.styles.shown.length} modified styles.`;
   if (type === "wearable" || type === "mount") {
     if (visible < 0)
       sceneNote = "NOTE: No visible change in the sampled poses.";
@@ -296,6 +294,5 @@ export async function previewScene(
     wing: frames[selected].wing,
     itemId: scene.itemId,
     style: scene.style,
-    styles: scene.styles,
   };
 }

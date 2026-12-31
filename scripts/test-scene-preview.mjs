@@ -142,7 +142,7 @@ test("missing source assets and incompatible layout keep a useful preview", asyn
 });
 
 test(
-  "a shared sheet previews four changed styles or one selected item",
+  "a shared sheet previews just the first changed style by default",
   { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
   async (t) => {
     const { cwd, source, run } = fixture(t);
@@ -152,15 +152,16 @@ test(
     const params = { type: "furniture", key: "Images/Tiles_15" };
     const multi = await run(params);
     assert.match(multi.content[0].text, /^PASS\n/);
-    assert.match(
-      multi.content.at(-1).text,
-      /NOTE: This sheet contains 68 styles\. Showing 4 modified styles\./,
-    );
-    assert.doesNotMatch(multi.content.map((c) => c.text).join("\n"), /NEXT:/);
+    assert.doesNotMatch(multi.content.map((c) => c.text).join("\n"), /modified styles|NEXT:/);
     assert.equal(multi.content[1].type, "image");
     assert.ok(multi.details.card && multi.details.preview);
-    assert.deepEqual(multi.details.styles.shown, [0, 1, 2, 3]);
+    assert.equal(multi.details.itemId, 34);
     const chair = await run({ ...params, itemId: 34 });
+    assert.deepEqual(multi.content[1], chair.content[1]);
+    assert.deepEqual(
+      readFileSync(join(cwd, multi.details.preview)),
+      readFileSync(join(cwd, chair.details.preview)),
+    );
     assert.equal(chair.details.style, 0);
     assert.match(chair.content[0].text, /Wooden Chair .*style 0/);
     assert.doesNotMatch(chair.content[0].text, /left and right|other style/);

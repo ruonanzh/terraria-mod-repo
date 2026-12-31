@@ -159,45 +159,24 @@ function staticRects(id, original) {
   }
 }
 
-// Count placement styles, not items or alternate anchors for the same style.
-function styleStrip(id, items, styles, affected) {
-  const shown = [...affected].sort((a, b) => a - b).slice(0, 4);
-  return {
-    ...tileName(id),
-    styles: { total: new Set(styles).size, shown },
-    styleNames: shown.map((style) => {
-      const matches = items.filter((i) => i.style === style);
-      return matches.length === 1 ? matches[0] : undefined;
-    }),
-  };
-}
-
 function staticSample(id, rects, original, replacement, itemId) {
-  const items = itemsForTile(id);
-  const item = items.find((i) => i.itemId === itemId);
+  const item = itemsForTile(id).find((i) => i.itemId === itemId);
   if (itemId !== undefined && !item) return;
-  const candidates = rects.map((_, i) => i).filter((i) => inside(original, rects[i]));
-  const modified = candidates.filter((i) => changed(original, replacement, rects[i]));
-  // Some single objects use several animation frames, not separate styles.
-  const strip =
-    !item && items.length > 1 && modified.length > 1
-      ? styleStrip(id, items, candidates, modified)
-      : undefined;
-  const indices = strip?.styles.shown ?? [item?.style ?? modified[0] ?? candidates[0]];
-  if (!indices.every((i) => candidates.includes(i))) return;
-  const boxes = indices.map((i) => rects[i]);
-  const [, , w, h] = boxes[0];
+  const candidates = rects.filter((r, i) => (!item || item.style === i) && inside(original, r));
+  const rect = candidates.find((r) => changed(original, replacement, r)) ?? candidates[0];
+  if (!rect) return;
+  const [sx, sy, w, h] = rect;
   const [before, after] = [original, replacement].map((sheet) => {
-    const target = new Surface((w + 8) * boxes.length + 8, h + 16);
-    boxes.forEach(([sx, sy], i) => target.drawImage(sheet, sx, sy, w, h, 8 + i * (w + 8), 8, w, h));
+    const target = new Surface(w + 16, h + 16);
+    target.drawImage(sheet, sx, sy, w, h, 8, 8, w, h);
     return encodePng(target);
   });
-  return { ...(strip ?? item ?? tileName(id)), staticSample: true, frames: [{ before, after, boxes }] };
+  return { ...(item ?? tileName(id)), staticSample: true, frames: [{ before, after, boxes: [rect] }] };
 }
 
 // World frames can wrap into a different row/column in the actual sheet.
 // The companion table uses the same placement and cell order as tile-objects.
-function placements(id, original, replacement) {
+function placements(id, original) {
   const objects = JSON.parse(
     readFileSync(new URL("../../docs/game-data/tile-objects.json", import.meta.url), "utf8"),
   );
@@ -214,66 +193,39 @@ function placements(id, original, replacement) {
       return [x + dx, y + dy, w, h, top];
     });
     if (rects.some((rect) => !rect || !inside(original, rect))) continue;
-    result.push({ ...style, rects, changed: rects.some((r) => changed(original, replacement, r)) });
+    result.push({ ...style, rects });
   }
   return result;
 }
 
 function furniture(id, original, replacement, itemId) {
   if (!data.furniture[id]) return;
-  const variants = placements(id, original, replacement);
   const items = itemsForTile(id);
-  const affected = new Set(variants.filter((v) => v.changed).map((v) => v.style));
-  const matches = items.filter((item) =>
-    itemId === undefined ? affected.has(item.style) : item.itemId === itemId,
-  );
-  if (!variants.length || (!matches.length && itemId !== undefined)) return;
-  const strip =
-    itemId === undefined && affected.size > 1
-      ? styleStrip(
-          id,
-          items,
-          variants.map((v) => v.style),
-          affected,
-        )
-      : undefined;
-  const item =
-    matches.length === 1
-      ? matches[0]
-      : {
-          ...tileName(id),
-          style: (variants.find((v) => v.changed) ?? variants[0]).style,
-        };
-
-  // Use the same pose on both sides. Prefer a changed direction or alternate.
-  const shown = (strip?.styles.shown ?? [item.style]).map((style) =>
-    variants.find((v) => v.style === style && v.changed) ?? variants.find((v) => v.style === style),
-  );
-  if (shown.some((v) => !v)) return;
+  const item = items.find((i) => i.itemId === itemId);
+  if (itemId !== undefined && !item) return;
+  const variants = placements(id, original).filter((v) => !item || v.style === item.style);
+  const pose = variants.find((v) => v.rects.some((r) => changed(original, replacement, r))) ?? variants[0];
+  if (!pose) return;
+  const matches = items.filter((i) => i.style === pose.style);
+  const meta = item ?? (matches.length === 1 ? matches[0] : { ...tileName(id), style: pose.style });
   const x = 2081,
     y = 190,
     cells = [];
-  const padding = strip ? 0 : 1;
-  const width = shown.reduce((sum, s) => sum + s.width + 1, 2 * padding - 1);
-  const ceiling = shown.some((s) => s.anchorTop) ? 1 : 0;
-  const floor = shown.some((s) => s.anchorBottom) ? 1 : 0;
-  const height = ceiling + Math.max(...shown.map((s) => s.height)) + floor;
-  let left = x + padding;
-  for (const s of shown) {
-    const top = floor ? y + height - floor - s.height : y + ceiling;
-    s.rects.forEach((rect, i) => {
-      const tx = left + (i % s.width),
-        ty = top + Math.floor(i / s.width);
-      if (s.anchorWall) cells.push({ x: tx, y: ty, wallId: 4 });
-      cells.push({ x: tx, y: ty, blockId: id, rect });
-    });
-    left += s.width + 1;
-  }
+  const width = pose.width + 2;
+  const ceiling = pose.anchorTop ? 1 : 0;
+  const floor = pose.anchorBottom ? 1 : 0;
+  const height = ceiling + pose.height + floor;
+  pose.rects.forEach((rect, i) => {
+    const tx = x + 1 + (i % pose.width),
+      ty = y + ceiling + Math.floor(i / pose.width);
+    if (pose.anchorWall) cells.push({ x: tx, y: ty, wallId: 4 });
+    cells.push({ x: tx, y: ty, blockId: id, rect });
+  });
   for (let dx = 0; dx < width; dx++) {
     if (ceiling) cells.push({ x: x + dx, y, blockId: 30 });
     if (floor) cells.push({ x: x + dx, y: y + height - 1, blockId: 30 });
   }
-  const boxes = shown.flatMap((s) => s.rects.map((rect) => rect.slice(0, 4)));
+  const boxes = pose.rects.map((rect) => rect.slice(0, 4));
   return {
     cells,
     width,
@@ -281,7 +233,7 @@ function furniture(id, original, replacement, itemId) {
     x,
     y,
     boxes,
-    meta: strip ?? item,
+    meta,
   };
 }
 

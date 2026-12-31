@@ -7,7 +7,7 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Preview Terraria artwork offline. Use image to inspect a PNG or compare complete textures with compareKey. The images can have different dimensions. Use out to save an exact copy of the input PNG. Use on_ground to compare a sprite with the Guide NPC and check its bottom transparent margin. Use key for a draft. Resource Pack paths provide the vanilla key automatically. Use the original frame layout when available. Create Art Cards for item icons, food, animations, characters and scenery. Wearable and mount previews show the selected layer and the character. Furniture, block, grass and wall previews show a sample scene. These six previews return an Art Card, a Preview PNG and a link to the source PNG. Preview timing does not change playback in Terraria. Inline previews target a short side of 256 pixels. The longest side is at most 1600 pixels. The grid check uses the original PNG.",
+      "Preview Terraria artwork offline. Use image to inspect complete textures or compare two PNGs. Use on_ground to check a sprite against the ground. Other types create an Art Card for the player. Wearable, mount, furniture, block, grass and wall also save a Preview PNG. Preview timing does not change playback in Terraria.",
     promptSnippet:
       "Inspect PNGs, compare replacements on characters and in sample scenes, and create Art Cards offline.",
     promptGuidelines: [
@@ -56,7 +56,7 @@ export default function register(pi: ExtensionAPI) {
         Type.Integer({
           minimum: 1,
           description:
-            "Optional. Frame count for a vertical sprite sheet when the original layout is unavailable.",
+            "Optional. Frame count for a vertical sprite sheet. Required for animation and animated_item when the original layout is unavailable.",
         }),
       ),
       frame: Type.Optional(
