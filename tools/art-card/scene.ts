@@ -53,7 +53,7 @@ export function renderSceneCard(input: SceneCard): string {
   const { width, height } = readPngSize(original);
   const { width: w, height: h } = readPngSize(frames[selected].after);
   const character = type === "wearable" || type === "mount";
-  const zoom = character ? Math.max(1, Math.min(5, Math.floor(320 / h), Math.floor(380 / w))) : 1;
+  const zoom = character || input.staticSample ? Math.max(1, Math.min(5, Math.floor(320 / h), Math.floor(380 / w))) : 1;
   const { texture, imageStyles } = cardImages();
   // One discrete animation drives both sides, the native views and all sheet markers.
   const cells = frames.map(

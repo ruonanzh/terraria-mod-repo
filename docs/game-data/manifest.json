@@ -4,7 +4,7 @@
   "tables": {
     "items": {
       "rows": 6195,
-      "sha256": "a581cd0663a0150037adcaf3d55c26527b82f5e041fd1195fb4ad6ba31e12029"
+      "sha256": "bb490799bf07147696bdccc166363dc949da8b0374200d723e46f1778eba06cf"
     },
     "npcs": {
       "rows": 696,
@@ -56,11 +56,11 @@
     },
     "tile-objects": {
       "rows": 389,
-      "sha256": "119602a7e6f023cc429a822cd68bd55377dc4638fac0c9c72718474f99f9af50"
+      "sha256": "17dae00c5979ffa97731d1696b035501970bd9ff99fa6cfb520d523a91b645c3"
     },
     "terrain-frames": {
-      "rows": 1054,
-      "sha256": "cf1bf86bb549e7f2913f46cf8f7765adc6fb0db392aee2339e14043e8b6891ca"
+      "rows": 1096,
+      "sha256": "42af3b3d7f83641ed3eb8dbb6668317e565d6aa0a6c7cc4bfaedb12a79dd96f0"
     }
   }
 }

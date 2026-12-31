@@ -35,6 +35,7 @@ var language = Get("Localization.LanguageManager", "Instance");
 language.SetLanguage("en-US");
 Call("Lang", "InitializeLegacyLocalization");
 Call("Main", "InitializeItemAnimations");
+Call("Animation", "Initialize");
 Call("DataStructures.TileEntity", "InitializeAll");
 Call("ObjectData.TileObjectData", "Initialize");
 Call("Main", "Initialize_TileAndNPCData1");
@@ -74,6 +75,10 @@ var itemSamples = Get("ID.ContentSamples", "ItemsByType");
 var deprecated = Get("ID.ItemID+Sets", "Deprecated");
 var food = Get("ID.ItemID+Sets", "IsFood");
 var animations = Get("Main", "itemAnimations");
+// Player overrides placeStyle for leashed critters before choosing the anchor.
+var anchor = T("GameContent.Tile_Entities.TECritterAnchor").GetMethod("GetLeashedCritterPrototype");
+int PlacementStyle(int id, dynamic item) => item.createTile == 724
+    ? (int)((dynamic)anchor.Invoke(null, [id])).anchorStyle : (int)item.placeStyle;
 var items = Entries("Item").Select(row => {
     var (id, key) = row;
     var i = itemSamples[id];
@@ -81,7 +86,7 @@ var items = Entries("Item").Select(row => {
         id, key, i.createTile, i.createWall, i.buffType, i.shoot, i.useAmmo, i.mountType,
         food = food[id], i.accessory, i.headSlot, i.bodySlot, i.legSlot, i.wingSlot,
         animationFrameCount = animations[id]?.FrameCount ?? 1,
-        i.placeStyle, deprecated = deprecated[id],
+        placeStyle = PlacementStyle(id, i), deprecated = deprecated[id],
         accessorySlots = new {
             i.handOnSlot, i.handOffSlot, i.backSlot, i.frontSlot, i.shoeSlot, i.waistSlot,
             i.shieldSlot, i.neckSlot, i.faceSlot, i.balloonSlot, i.beardSlot

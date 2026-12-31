@@ -22,13 +22,17 @@ export type SceneInput = {
   key?: string;
   itemId?: number;
 };
-type Rendered = Partial<SceneCard> & { ambiguous?: boolean };
+type Rendered = Partial<SceneCard> & {
+  ambiguous?: boolean;
+  particles?: boolean;
+};
 
 function sceneDescription(scene: SceneCard) {
   const { type, itemName, itemId, style, hasControl, directions } = scene;
+  if (scene.staticSample) return itemName + ".";
   if (type === "furniture") {
     return (
-      `${itemName} (item ${itemId}, style ${style})` +
+      `${itemName} (${itemId === undefined ? "" : "item " + itemId + ", "}style ${style})` +
       (directions ? ", facing left and right." : ".") +
       (hasControl ? " The other style is shown for comparison." : "")
     );
@@ -135,7 +139,12 @@ function previewImages(scene: SceneCard, width: number, height: number) {
       decodePng(a),
       decodePng(b),
     );
-    const name = pairs.length === 2 ? "Image " + (i + 1) : "Sample scene";
+    const name =
+      pairs.length === 2
+        ? "Image " + (i + 1)
+        : scene.staticSample
+          ? "Static sample"
+          : "Sample scene";
     return {
       image: imagePreview,
       caption:
@@ -180,6 +189,34 @@ export async function previewScene(
   const original = result.original && Buffer.from(result.original);
   const notes = gridNotes(path, image);
   if (!key || !original || !result.frames?.length) {
+    const base = original && decodePng(original);
+    const imagePreview = base
+      ? imagePair(base, image).imagePreview
+      : comparisonImage([[image]]).image;
+    if (
+      base &&
+      !result.ambiguous &&
+      base.width === width &&
+      base.height === height &&
+      (type === "furniture" ||
+        type === "block" ||
+        type === "grass" ||
+        type === "wall")
+    ) {
+      const sceneFallback = result.particles
+        ? "NOTE: Terraria draws this effect with particles."
+        : "NOTE: Showing the original and replacement sheets only.";
+      return {
+        ok: true,
+        path,
+        key,
+        width,
+        height,
+        sceneFallback,
+        imagePreview,
+        notes,
+      };
+    }
     const [sceneFallback, next] = !key
       ? [
           "The vanilla resource key is missing. Showing the input PNG only.",
@@ -194,9 +231,6 @@ export async function previewScene(
             `Scene preview unavailable for ${key}. Showing the available textures only.`,
             "Check the resource key and the original layout.",
           ];
-    const imagePreview = original
-      ? imagePair(decodePng(original), image).imagePreview
-      : comparisonImage([[image]]).image;
     return {
       ok: false,
       path,

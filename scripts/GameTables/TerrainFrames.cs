@@ -26,9 +26,11 @@ internal static class TerrainFrames
         var special = Flag("GrassSpecial");
         var extra = Flag("NeedsGrassFraming");
         var substrate = (int[])Get("ID.TileID+Sets", "NeedsGrassFramingDirt");
+        var moss = (bool[])Get("Main", "tileMoss");
+        var mossBrick = Flag("tileMossBrick");
         var soils = Enumerable.Range(0, solid.Length)
-            .Where(i => grass[i] || special[i] || extra[i])
-            .ToDictionary(i => i, i => special[i] ? 59 : substrate[i]);
+            .Where(i => grass[i] || special[i] || extra[i] || moss[i] || mossBrick[i])
+            .ToDictionary(i => i, i => moss[i] ? 1 : mossBrick[i] ? 38 : special[i] ? 59 : substrate[i]);
         var truncates = Flag("TruncatesWalls");
         var truncatesWalls = Enumerable.Range(0, truncates.Length).Where(i => truncates[i]).ToArray();
 
@@ -115,7 +117,8 @@ internal static class TerrainFrames
         var tiles = new Dictionary<int, int>();
         for (int id = 0; id < solid.Length; ++id)
         {
-            if (!solid[id] || important[id]) continue;
+            // Non-solid tiles also use TileFrameCosmetic. CactusFrame needs the whole cactus.
+            if (important[id] || id == 80) continue;
             int pattern = soils.TryGetValue(id, out int soil) ? Sample(id, false, soil, id) : Sample(id, false);
             if (pattern >= 0) tiles[id] = pattern;
         }

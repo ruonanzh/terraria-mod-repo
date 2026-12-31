@@ -21,6 +21,7 @@ export interface SceneCard {
   actions?: { name: string; frames: number[]; duration?: number }[];
   itemId?: number;
   style?: number;
+  staticSample?: boolean;
   directions?: boolean;
   hasControl?: boolean;
   soilName?: string;

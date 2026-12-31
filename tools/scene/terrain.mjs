@@ -55,12 +55,22 @@ function table(name) {
   return { columns: head.split("\t"), rows: rows.map((row) => row.split("\t")) };
 }
 
+function tileName(id) {
+  const [, key, en, zh] = table("tiles").rows.find((row) => +row[0] === id);
+  return { itemName: en || key, itemNameZh: zh };
+}
+
 function terrain(type, id) {
   const wall = type === "wall";
   if (!Object.hasOwn(shapes, type)) return;
   if (data[wall ? "walls" : "tiles"][id] === undefined) return;
   if (type === "grass" && data.soils[id] === undefined) return;
-  const { x, y, rows } = shapes[type];
+  const { x, y } = shapes[type];
+  // Use separate upright strands for ropes, columns and vines.
+  const labels = table(wall ? "walls" : "tiles").rows;
+  const [, key, itemName, itemNameZh] = labels.find((row) => +row[0] === id);
+  const upright = /Rope|Chain|Vines?|Beam|Column|Thorns|SillyStreamer/.test(key);
+  const rows = type === "block" && upright ? Array(6).fill("#..#..#") : shapes[type].rows;
   const cells = [];
   rows.forEach((row, dy) =>
     [...row].forEach((c, dx) => {
@@ -69,8 +79,6 @@ function terrain(type, id) {
       cells.push({ ...value, x: x + dx, y: y + dy });
     }),
   );
-  const labels = table(wall ? "walls" : "tiles").rows;
-  const [, , itemName, itemNameZh] = labels.find((row) => +row[0] === id);
   const meta = { itemName, itemNameZh };
   if (type === "grass") meta.soilName = labels.find((row) => +row[0] === data.soils[id])[2];
   return { cells, width: rows[0].length, height: rows.length, x, y, boxes: [], meta };
@@ -82,7 +90,12 @@ function itemsForTile(id) {
     style = columns.indexOf("placeStyle");
   return rows
     .filter((fields) => +fields[tile] === id)
-    .map((fields) => ({ itemId: +fields[0], itemName: fields[2], itemNameZh: fields[3], style: +fields[style] }));
+    .map((fields) => ({
+      itemId: +fields[0],
+      itemName: fields[2],
+      itemNameZh: fields[3],
+      style: +fields[style],
+    }));
 }
 
 function inside(img, [x, y, w, h]) {
@@ -102,10 +115,74 @@ function changed(original, replacement, [x, y, w, h]) {
   return false;
 }
 
+// Representative sprite regions for objects drawn outside the normal cell grid.
+// The coordinates are PNG pixels, not world frames (TileDrawing and Minecart).
+function staticRects(id, original) {
+  switch (id) {
+    case 137:
+      return Array.from({ length: 6 }, (_, i) => [0, i * 18, 16, 18]);
+    case 380:
+      // WorldGen.TileFrame selects column three when neither side joins.
+      return Array.from({ length: 8 }, (_, i) => [54, i * 18, 16, 16]);
+    case 314:
+      return [
+        [18, 0, 16, 16],
+        [18, 72, 16, 16],
+        [36, 54, 16, 16],
+      ];
+    case 726:
+    case 752:
+      return [[0, 0, original.width, original.height]];
+    case 751:
+      return Array.from({ length: 7 }, (_, i) => [0, i * 46, 56, 46]);
+    case 637:
+      return [[0, 0, 16, 20]];
+    case 529:
+      return [[0, 0, 16, 32]];
+    case 80:
+      return [[0, 0, 16, 34]];
+    case 72:
+    case 129:
+    case 518:
+    case 519:
+    case 549:
+    case 571:
+      return [[0, 0, 16, 16]];
+    case 5:
+    case 323:
+    case 596:
+    case 616:
+    case 634:
+      return [[0, 0, 20, 20]];
+    default:
+      if (id >= 583 && id <= 589) return [[0, 0, 20, 20]];
+  }
+}
+
+function staticSample(id, rects, original, replacement, itemId) {
+  const items = itemsForTile(id);
+  const item = items.find((i) => i.itemId === itemId);
+  if (itemId !== undefined && !item) return;
+  const candidates = rects.filter((rect) => inside(original, rect));
+  const modified = candidates.filter((rect) => changed(original, replacement, rect));
+  if (!item && items.length > 1 && modified.length > 1) return { ambiguous: true };
+  const rect = item ? rects[item.style] : (modified[0] ?? candidates[0]);
+  if (!rect || !inside(original, rect)) return;
+  const [sx, sy, w, h] = rect;
+  const [before, after] = [original, replacement].map((sheet) => {
+    const target = new Surface(w + 16, h + 16);
+    target.drawImage(sheet, sx, sy, w, h, 8, 8, w, h);
+    return encodePng(target);
+  });
+  return { ...(item ?? tileName(id)), staticSample: true, frames: [{ before, after, boxes: [rect] }] };
+}
+
 // World frames can wrap into a different row/column in the actual sheet.
 // The companion table uses the same placement and cell order as tile-objects.
 function placements(id, original, replacement) {
-  const objects = JSON.parse(readFileSync(new URL("../../docs/game-data/tile-objects.json", import.meta.url), "utf8"));
+  const objects = JSON.parse(
+    readFileSync(new URL("../../docs/game-data/tile-objects.json", import.meta.url), "utf8"),
+  );
   const object = Object.values(objects).find((o) => o.id === id);
   const { offsets, index } = data.furniture[id];
   const choices = Buffer.from(index, "base64");
@@ -129,10 +206,15 @@ function furniture(id, original, replacement, itemId) {
   const variants = placements(id, original, replacement);
   const items = itemsForTile(id);
   const affected = new Set(variants.filter((v) => v.changed).map((v) => v.style));
-  const matches = items.filter((item) => (itemId === undefined ? affected.has(item.style) : item.itemId === itemId));
+  const matches = items.filter((item) =>
+    itemId === undefined ? affected.has(item.style) : item.itemId === itemId,
+  );
   if (matches.length > 1) return { ambiguous: true };
-  const item = matches[0];
-  if (!item) return;
+  if (!variants.length || (!matches.length && itemId !== undefined)) return;
+  const item = matches[0] ?? {
+    ...tileName(id),
+    style: (variants.find((v) => v.changed) ?? variants[0]).style,
+  };
 
   // A placement can have several alternate anchors for one direction.
   // Prefer the changed variant and show the opposite direction as well.
@@ -177,7 +259,9 @@ function furniture(id, original, replacement, itemId) {
     if (floor) cells.push({ x: x + dx, y: y + height - 1, blockId: 30 });
   }
   const boxes = selected.flatMap((s) => s.rects.map((rect) => rect.slice(0, 4)));
-  const directions = ["PlaceLeft", "PlaceRight"].every((direction) => selected.some((s) => s.direction === direction));
+  const directions = ["PlaceLeft", "PlaceRight"].every((direction) =>
+    selected.some((s) => s.direction === direction),
+  );
   return { cells, width, height, x, y, boxes, meta: { ...item, directions, hasControl: !!control } };
 }
 
@@ -186,6 +270,11 @@ export async function terrainScene({ cwd, type, key, original, replacement, item
   if (!match || (type === "wall") !== (match[1] === "Wall")) return;
   if (original.width !== replacement.width || original.height !== replacement.height) return;
   const id = +match[2];
+  if (type === "furniture" || (type === "block" && id === 80)) {
+    if ([373, 374, 375, 461, 709].includes(id)) return { particles: true };
+    const rects = staticRects(id, original);
+    if (rects) return staticSample(id, rects, original, replacement, itemId);
+  }
   const scene = type === "furniture" ? furniture(id, original, replacement, itemId) : terrain(type, id);
   if (!scene || scene.ambiguous) return scene;
   const { cells, width, height, boxes, meta } = scene;
@@ -207,7 +296,10 @@ export async function terrainScene({ cwd, type, key, original, replacement, item
     const size = wallId ? 32 : 16;
     const frame = rect ?? frameChoices(kind, tile, x, y, at)?.[variantAt(x, y)];
     if (!frame) return;
-    const [sx, sy, w = size, h = size, top = wallId ? -8 : 0] = frame;
+    // TileDrawing.GetTileDrawData extends beam and thorn sprites below the cell.
+    const beam = blockId === 124 || (blockId >= 574 && blockId <= 578);
+    const height = beam || [32, 69, 352].includes(blockId) ? 18 : size;
+    const [sx, sy, w = size, h = height, top = wallId ? -8 : 0] = frame;
     const dx = (x - scene.x + 1) * 16 - (w - 16) / 2;
     const dy = (y - scene.y + 1) * 16 + top;
     const main = tile === id && !!wallId === (type === "wall");

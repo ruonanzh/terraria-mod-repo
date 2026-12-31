@@ -221,3 +221,15 @@ test("transformations explain the hidden player on the card only", () => {
     /Terraria hides the player/,
   );
 });
+
+test("small static sprites use zoom and native size without playback controls", () => {
+  const html = renderSceneCard({
+    ...cape,
+    type: "furniture",
+    staticSample: true,
+    frames: [frame(0)],
+    selected: 0,
+  });
+  assert.match(html, /class="native"/);
+  assert.doesNotMatch(html, /name="pose"/);
+});

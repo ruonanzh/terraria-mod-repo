@@ -259,7 +259,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 258	NinjaPants	Ninja Pants	忍者裤	-1	-1	0	0	0	-1	false	false	-1	-1	14	-1	1	0	false
 259	Leather	Leather	皮革	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 260	RedHat	Red Hat	红帽	-1	-1	0	0	0	-1	false	false	24	-1	-1	-1	1	0	false
-261	Goldfish	Goldfish	金鱼	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+261	Goldfish	Goldfish	金鱼	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
 262	Robe	Robe	长袍	-1	-1	0	0	0	-1	false	false	-1	15	-1	-1	1	0	false
 263	RobotHat	Robot Hat	机器人帽	-1	-1	0	0	0	-1	false	false	25	-1	-1	-1	1	0	false
 264	GoldCrown	Gold Crown	金冠	-1	-1	0	0	0	-1	false	false	26	-1	-1	-1	1	0	false
@@ -1990,22 +1990,22 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 1989	Womannquin	Womannequin	女性人体模型	470	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 1990	HairDyeRemover	Hair Dye Remover	染发剂清除剂	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 1991	BugNet	Bug Net	虫网	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-1992	Firefly	Firefly	萤火虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+1992	Firefly	Firefly	萤火虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 1993	FireflyinaBottle	Firefly in a Bottle	萤火虫瓶	270	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-1994	MonarchButterfly	Monarch Butterfly	帝王蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
-1995	PurpleEmperorButterfly	Purple Emperor Butterfly	紫蛱蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
-1996	RedAdmiralButterfly	Red Admiral Butterfly	红蛱蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
+1994	MonarchButterfly	Monarch Butterfly	帝王蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+1995	PurpleEmperorButterfly	Purple Emperor Butterfly	紫蛱蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+1996	RedAdmiralButterfly	Red Admiral Butterfly	红蛱蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 1997	UlyssesButterfly	Ulysses Butterfly	翠凤蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
-1998	SulphurButterfly	Sulphur Butterfly	黄粉蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	5	false
-1999	TreeNymphButterfly	Tree Nymph Butterfly	帛斑蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	6	false
-2000	ZebraSwallowtailButterfly	Zebra Swallowtail Butterfly	带凤蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	7	false
-2001	JuliaButterfly	Julia Butterfly	珠袖蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	8	false
-2002	Worm	Worm	蠕虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2003	Mouse	Mouse	老鼠	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2004	LightningBug	Lightning Bug	荧光虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+1998	SulphurButterfly	Sulphur Butterfly	黄粉蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+1999	TreeNymphButterfly	Tree Nymph Butterfly	帛斑蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+2000	ZebraSwallowtailButterfly	Zebra Swallowtail Butterfly	带凤蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+2001	JuliaButterfly	Julia Butterfly	珠袖蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+2002	Worm	Worm	蠕虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+2003	Mouse	Mouse	老鼠	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+2004	LightningBug	Lightning Bug	荧光虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 2005	LightningBuginaBottle	Lightning Bug in a Bottle	荧光虫瓶	271	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2006	Snail	Snail	蜗牛	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2007	GlowingSnail	Glowing Snail	发光蜗牛	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+2006	Snail	Snail	蜗牛	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+2007	GlowingSnail	Glowing Snail	发光蜗牛	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 2008	FancyGreyWallpaper	Fancy Gray Wallpaper	别致灰壁纸	-1	126	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2009	IceFloeWallpaper	Ice Floe Wallpaper	浮冰壁纸	-1	127	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2010	MusicWallpaper	Music Wallpaper	音符壁纸	-1	128	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -2013,9 +2013,9 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 2012	RainbowWallpaper	Rainbow Wallpaper	彩虹壁纸	-1	130	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2013	SparkleStoneWallpaper	Sparkle Stone Wallpaper	烁石壁纸	-1	131	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2014	StarlitHeavenWallpaper	Starlit Heaven Wallpaper	星光天堂壁纸	-1	132	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2015	Bird	Bird	鸟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2016	BlueJay	Blue Jay	冠蓝鸦	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2017	Cardinal	Cardinal	红雀	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+2015	Bird	Bird	鸟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
+2016	BlueJay	Blue Jay	冠蓝鸦	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
+2017	Cardinal	Cardinal	红雀	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 2018	Squirrel	Squirrel	松鼠	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2019	Bunny	Bunny	兔兔	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2020	CactusBookcase	Cactus Bookcase	仙人掌书架	101	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	6	false
@@ -2120,8 +2120,8 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 2119	StoneSlab	Stone Slab	石板	273	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2120	SandstoneSlab	Sandstone Slab	沙岩板	274	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2121	Frog	Frog	青蛙	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2122	MallardDuck	Mallard Duck	野鸭	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2123	Duck	Duck	鸭	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+2122	MallardDuck	Mallard Duck	野鸭	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
+2123	Duck	Duck	鸭	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 2124	HoneyBathtub	Honey Bathtub	蜂蜜浴缸	90	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	11	false
 2125	SteampunkBathtub	Steampunk Bathtub	蒸汽朋克浴缸	90	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	12	false
 2126	LivingWoodBathtub	Living Wood Bathtub	生命木浴缸	90	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	13	false
@@ -2887,13 +2887,13 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 2886	ViciousPowder	Vicious Powder	毒粉	-1	-1	0	463	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2887	ViciousMushroom	Vicious Mushroom	毒蘑菇	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2888	BeesKnees	The Bee's Knees	蜂膝弓	-1	-1	0	469	40	-1	false	false	-1	-1	-1	-1	1	0	false
-2889	GoldBird	Gold Bird	金鸟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+2889	GoldBird	Gold Bird	金鸟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 2890	GoldBunny	Gold Bunny	金兔兔	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2891	GoldButterfly	Gold Butterfly	金蝴蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+2891	GoldButterfly	Gold Butterfly	金蝴蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 2892	GoldFrog	Gold Frog	金蛙	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2893	GoldGrasshopper	Gold Grasshopper	金蚱蜢	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2894	GoldMouse	Gold Mouse	金老鼠	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-2895	GoldWorm	Gold Worm	金蠕虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+2894	GoldMouse	Gold Mouse	金老鼠	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+2895	GoldWorm	Gold Worm	金蠕虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 2896	StickyDynamite	Sticky Dynamite	粘性雷管	-1	-1	0	470	0	-1	false	false	-1	-1	-1	-1	1	0	false
 2897	AngryTrapperBanner	Angry Trapper Banner	愤怒捕手旗	91	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	109	false
 2898	ArmoredVikingBanner	Armored Viking Banner	装甲维京海盗旗	91	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	110	false
@@ -3189,10 +3189,10 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 3188	GladiatorBreastplate	Gladiator Breastplate	角斗士胸甲	-1	-1	0	0	0	-1	false	false	-1	182	-1	-1	1	0	false
 3189	GladiatorLeggings	Gladiator Leggings	角斗士护腿	-1	-1	0	0	0	-1	false	false	-1	-1	122	-1	1	0	false
 3190	ReflectiveDye	Reflective Dye	反光染料	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-3191	EnchantedNightcrawler	Enchanted Nightcrawler	附魔夜行者	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-3192	Grubby	Grubby	蛆虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-3193	Sluggy	Sluggy	鼻涕虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-3194	Buggy	Buggy	蚜虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+3191	EnchantedNightcrawler	Enchanted Nightcrawler	附魔夜行者	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+3192	Grubby	Grubby	蛆虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+3193	Sluggy	Sluggy	鼻涕虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+3194	Buggy	Buggy	蚜虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 3195	GrubSoup	Grub Soup	蛆虫汤	-1	-1	206	0	0	-1	true	false	-1	-1	-1	-1	3	0	false
 3196	BombFish	Bomb Fish	炸弹鱼	-1	-1	0	519	0	-1	false	false	-1	-1	-1	-1	1	0	false
 3197	FrostDaggerfish	Frost Daggerfish	寒霜飞鱼	-1	-1	0	520	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -4066,9 +4066,9 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4065	PicnicTableWithCloth	Fancy Picnic Table	精致野餐桌	487	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 4066	DesertMinecart	Desert Minecart	沙漠矿车	-1	-1	0	0	0	15	false	false	-1	-1	-1	-1	1	0	false
 4067	FishMinecart	Minecarp	鲤鱼矿车	-1	-1	0	0	0	16	false	false	-1	-1	-1	-1	1	0	false
-4068	FairyCritterPink	Pink Fairy	粉仙灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	4	0	false
-4069	FairyCritterGreen	Green Fairy	绿仙灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	4	0	false
-4070	FairyCritterBlue	Blue Fairy	蓝仙灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	4	0	false
+4068	FairyCritterPink	Pink Fairy	粉仙灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	4	4	false
+4069	FairyCritterGreen	Green Fairy	绿仙灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	4	4	false
+4070	FairyCritterBlue	Blue Fairy	蓝仙灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	4	4	false
 4071	JunoniaShell	Junonia Shell	涡螺壳	324	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	12	false
 4072	LightningWhelkShell	Lightning Whelk Shell	香螺壳	324	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	6	false
 4073	TulipShell	Tulip Shell	旋螺壳	324	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	9	false
@@ -4272,7 +4272,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4271	BloodMoonStarter	Bloody Tear	血泪	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4272	DripplerFlail	Drippler Crippler	滴滴怪致残者	-1	-1	0	757	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4273	VampireFrogStaff	Vampire Frog Staff	吸血鬼青蛙法杖	-1	-1	214	758	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4274	GoldGoldfish	Gold Goldfish	金金鱼	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4274	GoldGoldfish	Gold Goldfish	金金鱼	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
 4275	GoldGoldfishBowl	Gold Fish Bowl	金鱼缸	505	-1	0	0	0	-1	false	false	221	-1	-1	-1	1	0	false
 4276	CatBast	Bast Statue	巴斯特雕像	506	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4277	GoldStarryGlassBlock	Gold Starry Block	金星块	507	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -4332,13 +4332,13 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4331	RedDragonflyJar	Red Dragonfly Jar	红蜻蜓罐	525	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4332	YellowDragonflyJar	Yellow Dragonfly Jar	黄蜻蜓罐	526	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4333	GoldDragonflyJar	Gold Dragonfly Jar	金蜻蜓罐	527	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4334	BlackDragonfly	Black Dragonfly	黑蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4335	BlueDragonfly	Blue Dragonfly	蓝蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4336	GreenDragonfly	Green Dragonfly	绿蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4337	OrangeDragonfly	Orange Dragonfly	橙蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4338	RedDragonfly	Red Dragonfly	红蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4339	YellowDragonfly	Yellow Dragonfly	黄蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4340	GoldDragonfly	Gold Dragonfly	金蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4334	BlackDragonfly	Black Dragonfly	黑蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4335	BlueDragonfly	Blue Dragonfly	蓝蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4336	GreenDragonfly	Green Dragonfly	绿蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4337	OrangeDragonfly	Orange Dragonfly	橙蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4338	RedDragonfly	Red Dragonfly	红蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4339	YellowDragonfly	Yellow Dragonfly	黄蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4340	GoldDragonfly	Gold Dragonfly	金蜻蜓	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 4341	PortableStool	Step Stool	梯凳	-1	-1	0	0	0	-1	false	true	-1	-1	-1	-1	1	0	false
 4342	DragonflyStatue	Dragonfly Statue	蜻蜓雕像	105	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	78	false
 4343	PaperAirplaneA	Paper Airplane	纸飞机	-1	-1	0	761	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -4357,11 +4357,11 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4356	MusicBoxTitleAlt	Music Box (Journey's Beginning)	八音盒（旅程开始）	139	-1	0	0	0	-1	false	true	-1	-1	-1	-1	1	47	false
 4357	MusicBoxStorm	Music Box (Storm)	八音盒（暴风雨）	139	-1	0	0	0	-1	false	true	-1	-1	-1	-1	1	48	false
 4358	MusicBoxGraveyard	Music Box (Graveyard)	八音盒（墓地）	139	-1	0	0	0	-1	false	true	-1	-1	-1	-1	1	49	false
-4359	Seagull	Seagull	海鸥	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4359	Seagull	Seagull	海鸥	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 4360	SeagullStatue	Seagull Statue	海鸥雕像	105	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	77	false
-4361	LadyBug	Ladybug	瓢虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4362	GoldLadyBug	Gold Ladybug	金瓢虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4363	Maggot	Maggot	蝇蛆	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4361	LadyBug	Ladybug	瓢虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4362	GoldLadyBug	Gold Ladybug	金瓢虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
+4363	Maggot	Maggot	蝇蛆	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 4364	MaggotCage	Maggot Cage	蝇蛆笼	532	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4365	CelestialWand	Celestial Wand	天界魔棒	-1	-1	217	764	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4366	EucaluptusSap	Eucalyptus Sap	桉树汁	-1	-1	218	765	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -4371,9 +4371,9 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4370	KiteRedAndYellow	Red and Yellow Kite	红黄风筝	723	-1	0	769	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4371	KiteYellow	Yellow Kite	黄风筝	723	-1	0	770	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4372	IvyGuitar	Ivy	常春藤	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4373	Pupfish	Pupfish	鳉鱼	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4374	Grebe	Grebe	䴙䴘	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4375	Rat	Rat	大鼠	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4373	Pupfish	Pupfish	鳉鱼	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
+4374	Grebe	Grebe	䴙䴘	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
+4375	Rat	Rat	大鼠	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 4376	RatCage	Rat Cage	大鼠笼	533	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4377	KryptonMoss	Krypton Moss	氪苔藓	534	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4378	XenonMoss	Xenon Moss	氙苔藓	536	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -4393,7 +4393,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4392	EchoBlock	Echo Block	回声块	541	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4393	ScarabFish	Scarab Fish	甲虫鱼	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4394	ScorpioFish	Scorpio Fish	蝎子鱼	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4395	Owl	Owl	猫头鹰	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4395	Owl	Owl	猫头鹰	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 4396	OwlCage	Owl Cage	猫头鹰笼	542	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4397	OwlStatue	Owl Statue	猫头鹰雕像	105	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	76	false
 4398	PupfishBowl	Pupfish Bowl	鳉鱼缸	543	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -4462,8 +4462,8 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4461	TurtleCage	Turtle Cage	龟笼	550	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4462	TurtleJungleCage	Jungle Turtle Cage	丛林龟笼	551	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4463	Gladius	Gladius	罗马短剑	-1	-1	0	802	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4464	Turtle	Turtle	龟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4465	TurtleJungle	Jungle Turtle	丛林龟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4464	Turtle	Turtle	龟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
+4465	TurtleJungle	Jungle Turtle	丛林龟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 4466	TurtleStatue	Turtle Statue	龟雕像	105	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	79	false
 4467	AmberMinecart	Amber Minecart	琥珀矿车	-1	-1	0	0	0	31	false	false	-1	-1	-1	-1	1	0	false
 4468	BeetleMinecart	Beetle Minecart	甲虫矿车	-1	-1	0	0	0	32	false	false	-1	-1	-1	-1	1	0	false
@@ -4478,9 +4478,9 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4477	LuckPotionLesser	Lesser Luck Potion	弱效幸运药水	-1	-1	257	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4478	LuckPotion	Luck Potion	幸运药水	-1	-1	257	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4479	LuckPotionGreater	Greater Luck Potion	强效幸运药水	-1	-1	257	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4480	Seahorse	Seahorse	海马	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4480	Seahorse	Seahorse	海马	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
 4481	SeahorseCage	Seahorse Cage	海马笼	558	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4482	GoldSeahorse	Gold Seahorse	金海马	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4482	GoldSeahorse	Gold Seahorse	金海马	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
 4483	GoldSeahorseCage	Gold Seahorse Cage	金海马笼	559	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4484	TimerOneHalfSecond	1/2 Second Timer	1/2秒计时器	144	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
 4485	TimerOneFourthSecond	1/4 Second Timer	1/4秒计时器	144	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
@@ -4843,11 +4843,11 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4842	GemBunnyRuby	Ruby Bunny	红玉兔兔	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4843	GemBunnyDiamond	Diamond Bunny	钻石兔兔	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4844	GemBunnyAmber	Amber Bunny	琥珀兔兔	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4845	HellButterfly	Hell Butterfly	地狱蝴蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4845	HellButterfly	Hell Butterfly	地狱蝴蝶	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 4846	HellButterflyJar	Hell Butterfly Jar	地狱蝴蝶罐	580	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4847	Lavafly	Lavafly	熔岩萤火虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4847	Lavafly	Lavafly	熔岩萤火虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 4848	LavaflyinaBottle	Lavafly in a Bottle	熔岩萤火虫瓶	581	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4849	MagmaSnail	Magma Snail	岩浆蜗牛	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4849	MagmaSnail	Magma Snail	岩浆蜗牛	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
 4850	MagmaSnailCage	Magma Snail Cage	岩浆蜗牛笼	582	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4851	GemTreeTopazSeed	Topaz Gemcorn	黄玉宝石果	590	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4852	GemTreeAmethystSeed	Amethyst Gemcorn	紫晶宝石果	590	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	1	false
@@ -4959,7 +4959,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 4958	QueenSlimeTrophy	Queen Slime Trophy	史莱姆皇后纪念章	240	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	73	false
 4959	QueenSlimeMask	Queen Slime Mask	史莱姆皇后面具	-1	-1	0	0	0	-1	false	false	260	-1	-1	-1	1	0	false
 4960	QueenSlimePetItem	Regal Delicacy	王室美食	-1	-1	317	934	0	-1	false	false	-1	-1	-1	-1	1	0	false
-4961	EmpressButterfly	Prismatic Lacewing	七彩草蛉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+4961	EmpressButterfly	Prismatic Lacewing	七彩草蛉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 4962	AccentSlab	Stone Accent Slab	石材板	618	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4963	TruffleWormCage	Truffle Worm Cage	松露虫笼	619	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 4964	EmpressButterflyJar	Prismatic Lacewing Jar	七彩草蛉罐	620	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -5130,7 +5130,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 5129	Flymeal	Flymeal	臭虫剑	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5130	WolfMountItem	Lilith's Necklace	Lilith的项链	-1	-1	0	0	0	52	false	false	-1	-1	-1	-1	1	0	false
 5131	ResplendentDessert	Resplendent Dessert	华美甜点	-1	-1	341	881	0	-1	false	false	-1	-1	-1	-1	1	0	false
-5132	Stinkbug	Stinkbug	臭虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+5132	Stinkbug	Stinkbug	臭虫	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 5133	StinkbugCage	Stinkbug Cage	臭虫笼	629	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5134	Clentaminator2	Terraformer	泰拉改造枪	-1	-1	0	145	780	-1	false	false	-1	-1	-1	-1	1	0	false
 5135	VenomDartTrap	Venom Dart Trap	毒液飞镖机关	137	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	5	false
@@ -5210,7 +5210,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 5209	Fake_AshWoodChest	Trapped Ash Wood Chest	机关灰烬木箱	468	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	16	false
 5210	AshWoodToilet	Ash Wood Toilet	灰烬木马桶	497	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	42	false
 5211	BiomeSightPotion	Biome Sight Potion	生物群系视觉药水	-1	-1	343	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-5212	ScarletMacaw	Scarlet Macaw	绯红金刚鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+5212	ScarletMacaw	Scarlet Macaw	绯红金刚鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 5213	ScarletMacawCage	Scarlet Macaw Cage	绯红金刚鹦鹉笼	632	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5214	AshGrassSeeds	Ash Grass Seeds	灰烬草种子	633	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5215	AshWood	Ash Wood	灰烬木	635	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -5298,7 +5298,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 5297	BlueEgg	Blue Chicken Egg	蓝鸡蛋	-1	-1	349	998	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5298	Trimarang	Trimarang	三尖回旋镖	-1	-1	0	1000	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5299	MushroomCampfire	Mushroom Campfire	蘑菇篝火	215	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	14	false
-5300	BlueMacaw	Blue Macaw	蓝金刚鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+5300	BlueMacaw	Blue Macaw	蓝金刚鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 5301	BlueMacawCage	Blue Macaw Cage	蓝金刚鹦鹉笼	640	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5302	BottomlessHoneyBucket	Bottomless Honey Bucket	无底蜂蜜桶	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5303	HoneyAbsorbantSponge	Honey Absorbant Sponge	蜂蜜吸收绵	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -5309,9 +5309,9 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 5308	PlacePainting	r/Terraria	r/Terraria	242	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	63	false
 5309	DontHurtNatureBook	Guide to Environmental Preservation	环境保护指南	-1	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5310	PrincessStyle	Princess Style	公主风	242	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	64	false
-5311	Toucan	Toucan	巨嘴鸟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-5312	YellowCockatiel	Yellow Cockatiel	黄玄凤鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-5313	GrayCockatiel	Gray Cockatiel	灰玄凤鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+5311	Toucan	Toucan	巨嘴鸟	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
+5312	YellowCockatiel	Yellow Cockatiel	黄玄凤鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
+5313	GrayCockatiel	Gray Cockatiel	灰玄凤鹦鹉	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	2	false
 5314	ToucanCage	Toucan Cage	巨嘴鸟笼	643	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5315	YellowCockatielCage	Yellow Cockatiel Cage	黄玄凤鹦鹉笼	644	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5316	GrayCockatielCage	Gray Cockatiel Cage	灰玄凤鹦鹉笼	645	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
@@ -5348,7 +5348,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 5347	ShimmerMonolith	Aether Monolith	以太天塔柱	658	-1	0	0	0	-1	false	true	-1	-1	-1	-1	1	0	false
 5348	ShimmerArrow	Shimmer Arrow	微光箭	-1	-1	0	1006	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5349	ShimmerBlock	Aetherium Block	以太块	659	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
-5350	Shimmerfly	Faeling	飞灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+5350	Shimmerfly	Faeling	飞灵	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	4	false
 5351	ShimmerflyinaBottle	Faeling in a Bottle	飞灵瓶	660	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5352	ShimmerSlimeBanner	Shimmer Slime Banner	微光史莱姆旗	91	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	310	false
 5353	ShimmerTorch	Aether Torch	以太火把	4	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	23	false
@@ -5509,7 +5509,7 @@ id	key	en	zh	createTile	createWall	buffType	shoot	useAmmo	mountType	food	accesso
 5508	PlayerVoiceUndeadItem	Grim Old Barb	冷酷旧铁刺	-1	-1	0	0	0	-1	false	true	-1	-1	-1	-1	1	0	false
 5509	PlayerVoiceVampireItem	Vampire Pendant	吸血鬼吊坠	-1	-1	0	0	0	-1	false	true	-1	-1	-1	-1	1	0	false
 5510	VelociraptorMountItem	Slasher's Mysterious Skull	砍杀者的神秘骷髅头	-1	-1	0	0	0	54	false	false	-1	-1	-1	-1	1	0	false
-5511	Pufferfish	Pufferfish	河豚	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
+5511	Pufferfish	Pufferfish	河豚	724	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	3	false
 5512	PufferfishCage	Pufferfish Cage	河豚笼	710	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5513	PufferfishPet	Puffer Shrimp	河豚虾	-1	-1	371	1046	0	-1	false	false	-1	-1	-1	-1	1	0	false
 5514	RainbowBoulder	Rainbow Boulder	彩虹巨石	711	-1	0	0	0	-1	false	false	-1	-1	-1	-1	1	0	false

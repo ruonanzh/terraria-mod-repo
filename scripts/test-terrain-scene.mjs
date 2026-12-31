@@ -11,13 +11,22 @@ import { frameChoices } from "../tools/world/texture/frames.mjs";
 
 test("exported framing data covers every furniture cell and matches the game manifest", () => {
   const read = (name) =>
-    readFileSync(new URL("../docs/game-data/" + name + ".json", import.meta.url), "utf8").replaceAll("\r\n", "\n");
-  assert.match(readFileSync(new URL("../docs/game-data/INDEX.md", import.meta.url), "utf8"), /terrain-frames\.json/);
+    readFileSync(new URL("../docs/game-data/" + name + ".json", import.meta.url), "utf8").replaceAll(
+      "\r\n",
+      "\n",
+    );
+  assert.match(
+    readFileSync(new URL("../docs/game-data/INDEX.md", import.meta.url), "utf8"),
+    /terrain-frames\.json/,
+  );
   const text = read("terrain-frames");
   const { tiles, walls, furniture } = JSON.parse(text);
   const meta = JSON.parse(read("manifest")).tables["terrain-frames"];
   assert.equal(meta.sha256, createHash("sha256").update(text).digest("hex"));
-  assert.equal(meta.rows, Object.keys(tiles).length + Object.keys(walls).length + Object.keys(furniture).length);
+  assert.equal(
+    meta.rows,
+    Object.keys(tiles).length + Object.keys(walls).length + Object.keys(furniture).length,
+  );
   for (const { id, styles, frameImportant } of Object.values(JSON.parse(read("tile-objects")))) {
     if (!frameImportant) continue;
     const { index, offsets } = furniture[id];
@@ -178,7 +187,10 @@ test("terrain metadata and the support texture follow the selected tile, grass o
     assert.ok(!a.rgba.equals(b.rgba));
     if (soilName)
       for (const img of [a, b])
-        assert.equal(img.rgba.readUInt32BE(4 * (Math.floor(img.height / 2) * img.width + img.width / 2)), soil);
+        assert.equal(
+          img.rgba.readUInt32BE(4 * (Math.floor(img.height / 2) * img.width + img.width / 2)),
+          soil,
+        );
     const off = await terrainScene({ ...input, replacement: input.original });
     assert.deepEqual(off.frames[0].after, before);
   }
@@ -196,7 +208,13 @@ test("a wrapped style and a single-style work station use actual drawing rectang
     const original = image(w, h),
       replacement = image(w, h);
     replacement.rgba.writeUInt32BE(0x443322ff, 4 * (y * w + x));
-    const scene = await terrainScene({ cwd, type: "furniture", key: "Images/Tiles_" + tile, original, replacement });
+    const scene = await terrainScene({
+      cwd,
+      type: "furniture",
+      key: "Images/Tiles_" + tile,
+      original,
+      replacement,
+    });
     assert.equal(scene.itemId, itemId);
     assert.equal(scene.style, style);
     assert.equal(scene.hasControl, tile !== 17);
@@ -222,4 +240,79 @@ test("missing supports, unknown sheets and incompatible scene types stay unresol
     ["block", "Item_34"],
   ])
     assert.equal(await terrainScene({ cwd, type, key: "Images/" + key, original, replacement }), undefined);
+});
+
+test("exported samples cover animated storage, boulders, grass on stone and non-solid tiles", () => {
+  const data = JSON.parse(readFileSync(new URL("../docs/game-data/terrain-frames.json", import.meta.url)));
+  for (const id of [349, 441, 468, 593, 594, 711])
+    assert.ok(data.furniture[id].offsets.every(Boolean), String(id));
+  assert.equal(data.soils[179], 1);
+  assert.equal(data.soils[512], 38);
+  for (const id of [51, 124, 213]) assert.ok(data.tiles[id] >= 0);
+  const rows = readFileSync(new URL("../docs/game-data/items.tsv", import.meta.url), "utf8")
+    .trim()
+    .split(/\r?\n/)
+    .map((s) => s.split("\t"));
+  const style = rows[0].indexOf("placeStyle");
+  assert.equal(rows.find((r) => r[0] === "1998")[style], "4");
+  assert.equal(rows.find((r) => r[0] === "261")[style], "3");
+});
+
+test("a tile can preview a changed style without a placing item", async (t) => {
+  const { cwd, install } = fixture(t);
+  install("Tiles_30", image(288, 270));
+  const original = image(142, 1982),
+    replacement = image(142, 1982);
+  replacement.rgba.writeUInt32BE(0xffcc99ff, 4 * 54 * 142);
+  const result = await terrainScene({
+    cwd,
+    type: "furniture",
+    key: "Images/Tiles_11",
+    original,
+    replacement,
+  });
+  assert.equal(result?.style, 1);
+  assert.equal(result.itemId, undefined);
+  assert.ok(result.itemName);
+  assert.ok(!result.frames[0].before.equals(result.frames[0].after));
+});
+
+test("special furniture uses the selected sprite without cutting the sheet into tile cells", async (t) => {
+  const { cwd } = fixture(t);
+  for (const [id, w, h, itemId] of [
+    [751, 56, 322],
+    [752, 38, 36],
+    [726, 20, 20],
+    [380, 72, 144, 3215],
+  ]) {
+    const result = await terrainScene({
+      cwd,
+      type: "furniture",
+      key: "Images/Tiles_" + id,
+      itemId,
+      original: image(w, h),
+      replacement: image(w, h, 0xf02332ff),
+    });
+    assert.ok(result?.frames?.length, String(id));
+    assert.ok(!result.frames[0].before.equals(result.frames[0].after));
+  }
+});
+
+test("standalone planters use both end caps and beams retain their lower two rows", async (t) => {
+  const { cwd } = fixture(t);
+  const sample = async (id, type, w, h) =>
+    (
+      await terrainScene({
+        cwd,
+        type,
+        key: "Images/Tiles_" + id,
+        itemId: id === 380 ? 3215 : undefined,
+        original: image(w, h),
+        replacement: image(w, h, 0xee55ddff),
+      })
+    ).frames[0];
+  const planter = await sample(380, "furniture", 72, 144);
+  assert.deepEqual(planter.boxes, [[54, 0, 16, 16]]);
+  const beam = decodePng((await sample(124, "block", 234, 90)).after);
+  assert.equal(beam.rgba.readUInt32BE(((16 + 96 + 1) * beam.width + 24) * 4), 0xee55ddff);
 });

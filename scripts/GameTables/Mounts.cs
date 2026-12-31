@@ -21,6 +21,8 @@ internal static class Mounts
         // Only bind the mount-specific texture names from its 1.4.6.2 registry here.
         Fill("Extra", i => "Extra_" + i);
         Fill("GlowMask", i => "Glow_" + i);
+        // GetTileDrawData also reads the tile itself for the rainbow boulder.
+        Fill("Tile", i => "Tiles_" + i);
         Fill("RudolphMount", i => "Rudolph_" + i);
         void Bind(string field, params string[] keys)
         {

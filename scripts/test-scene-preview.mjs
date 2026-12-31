@@ -259,3 +259,22 @@ test(
     }
   },
 );
+
+test(
+  "a particle tile returns the sheets and an explanation without asking for another lookup",
+  { skip: process.env.TERRARIA_ASSET_LIVE !== "1" },
+  async (t) => {
+    const { cwd, source, run } = fixture(t);
+    const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
+    savePaths(cwd, { gameDir, gameAssembly, gameBuild });
+    writeFileSync(join(cwd, source), image(18, 18));
+    const { content, details } = await run({
+      type: "furniture",
+      key: "Images/Tiles_373",
+    });
+    assert.match(content[0].text, /^PASS\nNOTE: .*particles/);
+    assert.doesNotMatch(content[0].text, /NEXT:/);
+    assert.equal(content[1].type, "image");
+    assert.equal(details.card, undefined);
+  },
+);
