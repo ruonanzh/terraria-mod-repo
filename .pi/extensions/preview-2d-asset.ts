@@ -7,7 +7,7 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Preview Terraria artwork offline. Use image to inspect complete textures or compare two PNGs. Use on_ground to check a sprite against the ground. Without a bound project, return inline previews only. With a bound project, other types also create an Art Card. Wearable, mount, furniture, block, grass and wall also save a Preview PNG. Preview timing does not change playback in Terraria.",
+      "Preview Terraria artwork offline. Use image to inspect a PNG or compare two PNGs. The preview selects the comparison layout automatically. Long sprite sheets with known layouts can wrap into rows. The original PNG stays unchanged. Use on_ground to check a sprite against the ground. Without a bound project, return inline previews only. With a bound project, other types also create an Art Card. Wearable, mount, furniture, block, grass and wall also save a Preview PNG. Preview timing does not change playback in Terraria.",
     promptSnippet:
       "Inspect PNGs, compare replacements on characters and in sample scenes, and create Art Cards offline.",
     promptGuidelines: [
@@ -43,7 +43,7 @@ export default function register(pi: ExtensionAPI) {
       compareKey: Type.Optional(
         Type.String({
           description:
-            "Optional. For image only. Resource key of the texture to compare with the input PNG. Defaults to the key in a Resource Pack source path.",
+            "Optional. For image only. Resource key of the comparison texture. The tool also uses this key to find the sheet layout. Defaults to the key in a Resource Pack source path.",
         }),
       ),
       key: Type.Optional(

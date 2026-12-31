@@ -56,8 +56,27 @@ Read `items` in the returned manifest to get the PNG paths.
 ## Check the original layout
 
 A sprite sheet can contain styles, directions, states or animation frames.
-Use `image` to inspect the complete sheet.
+Use `image` to inspect the sheet.
 Use `animation` for frames that play in sequence.
+
+The preview can wrap complete styles or frames into rows.
+Keep the original sheet layout when editing.
+
+Example: compare all Work Bench styles in a draft.
+
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"your_mods/teal/.preview/workbenches_v1.png","compareKey":"Images/Tiles_18"}
+```
+
+Example: compare the complete Guide animation sheet in a Resource Pack.
+
+`preview_2d_asset`
+
+```json
+{"type":"image","source":"your_mods/forest/pack/Content/Images/TownNPCs/Guide_Default.png"}
+```
 
 Example: each row of the planter box sheet represents a different style.
 The columns represent different connections.

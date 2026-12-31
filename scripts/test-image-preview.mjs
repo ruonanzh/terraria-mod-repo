@@ -123,12 +123,12 @@ test("image preview keeps complete extracted sheets, including gaps and the last
     [22, 26, 264, 312, "12"],
     [112, 100, 336, 300, "3"],
     [256, 512, 256, 512, "1"],
-    [32, 640, 64, 1280, "2"],
-    [200, 3200, 100, 1600, "50%"],
-    [400, 60, 1600, 240, "4"],
-    [402, 60, 1206, 180, "3"],
+    [32, 640, 96, 1920, "3"],
+    [200, 3200, 125, 2000, "63%"],
+    [400, 60, 2000, 300, "5"],
+    [402, 60, 1608, 240, "4"],
     [1600, 80, 1600, 80, "1"],
-    [2000, 100, 1600, 80, "80%"],
+    [2000, 100, 2000, 100, "1"],
   ]) {
     const source = join(dir, "Sheet_01234567.png");
     const sheet = decodePng(png(w, h));
@@ -157,13 +157,13 @@ test("image preview keeps complete extracted sheets, including gaps and the last
 
 test("a source grid defect stays visible in the report even when scaling hides it", async (t) => {
   const { cwd, reference, inspect, png } = await fixture(t);
-  const original = decodePng(png(3200, 4));
+  const original = decodePng(png(4000, 4));
   original.rgba[4] = 99;
   writeFileSync(join(cwd, reference), encodePng(original));
   const r = await inspect({ type: "image", source: reference });
   assert.match(r.content[0].text, /50%.*WARN:.*inconsistent 2 × 2 pixel grid/s);
   const image = decodePng(Buffer.from(r.content[1].data, "base64"));
-  assert.equal(image.width, 1600);
+  assert.equal(image.width, 2000);
   assert.equal(image.rgba.includes(99), false);
 });
 
@@ -215,7 +215,7 @@ test("image preview reads a local attachment before binding and saves original b
   );
   rmSync(local);
   assert.equal(view.details.path, source);
-  assert.match(view.content[0].text, /72 × 2548.*63%.*45 × 1600/s);
+  assert.match(view.content[0].text, /72 × 2548.*78%.*57 × 2000/s);
   assert.doesNotMatch(view.content[0].text, /Saved original|Art Card/);
   assert.equal(
     (await inspect({ type: "image", source, out })).details.code,

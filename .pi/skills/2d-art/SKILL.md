@@ -156,7 +156,11 @@ If generation is unavailable, use an approved local image or report the missing 
 
 Compare the artwork with the player's request.
 For a replacement, compare the finished PNG with the original vanilla texture.
-Use `image` for a complete PNG or sheet. Use the relevant scene preview to see the replacement in context.
+Use `image` to inspect a PNG or sprite sheet.
+The preview can arrange long sheets into rows.
+Use the original PNG for pixel coordinates.
+
+Use the relevant scene preview to see the replacement in context.
 For a draft, use `compareKey` with `image`.
 For other previews, use `key` or the furniture `itemId`.
 

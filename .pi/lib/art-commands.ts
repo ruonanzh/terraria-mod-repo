@@ -3,7 +3,8 @@ import { readdirSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { previewComparison, type ComparisonInput } from "./art-comparison.ts";
 import { previewScene, type SceneInput } from "./art-scene.ts";
-import { imagePair, previewScale, zoomLabel } from "./art-context.ts";
+import { imageEdge, imagePair, previewScale, zoomLabel } from "./art-context.ts";
+import { wrapSheet } from "./art-wrap.ts";
 import { processReplacement } from "./art-processing.ts";
 import { vanillaImage, vanillaKey } from "./replacement-layout.ts";
 import { decodePng, encodePng } from "./art-png.ts";
@@ -79,16 +80,19 @@ export async function previewArtwork(
         throw error;
     }
   }
+  const wrapped = wrapSheet(path, compareKey, comparison ? [comparison, image] : [image]);
   let preview;
   if (comparison) {
     preview = {
-      ...imagePair(comparison, image),
+      ...(wrapped ?? imagePair(comparison, image, true)),
       compareKey,
       comparisonWidth: comparison.width,
       comparisonHeight: comparison.height,
     };
+  } else if (wrapped) {
+    preview = { ...wrapped, ...(compareKey ? { missingComparison: true } : {}) };
   } else {
-    const scale = previewScale(width, height);
+    const scale = previewScale(width, height, imageEdge, imageEdge);
     const previewWidth = Math.max(1, Math.round(width * scale));
     const previewHeight = Math.max(1, Math.round(height * scale));
     const imagePreview =
@@ -397,17 +401,28 @@ export async function artReply(
   } else if (Buffer.isBuffer(inline)) {
     const size = `${details.previewWidth} × ${details.previewHeight} px`;
     const source = details.source ?? output;
+    const wrap = details.wrap as { count: number; columns: number; unit: string } | undefined;
     if (details.compareKey)
       lines.push(
-        `Left: Comparison texture (${details.compareKey})`,
-        "Right: " + source,
+        wrap
+          ? `Comparison texture: ${details.compareKey}`
+          : `${details.stacked ? "Top" : "Left"}: Comparison texture (${details.compareKey})`,
+        `${wrap ? "Input" : details.stacked ? "Bottom" : "Right"}: ${source}`,
         `Comparison size: ${details.comparisonWidth} × ${details.comparisonHeight} px`,
       );
     else lines.push("Image: " + source);
-    lines.push(
-      `Input size: ${details.width} × ${details.height} px`,
-      `Preview: ${zoomLabel(Number(details.scale))} nearest-neighbor (${size})`,
-    );
+    lines.push(`Input size: ${details.width} × ${details.height} px`);
+    if (wrap) {
+      lines.push("");
+      if (details.compareKey) lines.push("Each pair shows the original above the replacement.");
+      lines.push(
+        "Read from left to right, then top to bottom.",
+        `${wrap.count} ${wrap.unit}, ${wrap.columns} per row.`,
+        "",
+      );
+    }
+    lines.push(`Preview: ${zoomLabel(Number(details.scale))} nearest-neighbor (${size})`);
+    if (wrap) lines.push("The preview is rearranged. Use the original PNG for coordinates.");
     if (Array.isArray(details.notes) && !details.notes.length)
       lines.push(
         details.compareKey

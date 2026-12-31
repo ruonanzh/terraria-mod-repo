@@ -3,6 +3,7 @@ import { encodePng, type PngImage } from "./art-png.ts";
 import { blitNearest, newImage, resizeNearest } from "./static-art.ts";
 
 const edge = 1600;
+export const imageEdge = 2000;
 
 export function previewScale(
   width: number,
@@ -17,14 +18,20 @@ export function previewScale(
 }
 
 // Both complete PNGs use the same scale. Reduce large inputs before allocating the strip.
-export function imagePair(left: PngImage, right: PngImage) {
+export function imagePair(left: PngImage, right: PngImage, autoLayout = false) {
   const gap = 8;
-  const scale = previewScale(
+  const limit = autoLayout ? imageEdge : edge;
+  const across = previewScale(
     left.width + right.width,
     Math.max(left.height, right.height),
-    edge - gap,
-    edge,
+    limit - gap,
+    limit,
   );
+  const down = autoLayout
+    ? previewScale(Math.max(left.width, right.width), left.height + right.height, limit, limit - gap)
+    : 0;
+  const stacked = down > across;
+  const scale = Math.max(across, down);
   const fit = (image: PngImage) =>
     scale < 1
       ? resizeNearest(
@@ -36,21 +43,17 @@ export function imagePair(left: PngImage, right: PngImage) {
   const a = fit(left),
     b = fit(right);
   const zoom = Math.max(1, scale);
-  const previewWidth = (a.width + b.width) * zoom + gap;
-  const previewHeight = Math.max(a.height, b.height) * zoom;
+  const previewWidth = stacked ? Math.max(a.width, b.width) * zoom : (a.width + b.width) * zoom + gap;
+  const previewHeight = stacked ? (a.height + b.height) * zoom + gap : Math.max(a.height, b.height) * zoom;
   const strip = newImage(previewWidth, previewHeight);
-  for (const [part, x] of [
-    [a, 0],
-    [b, a.width * zoom + gap],
-  ] as const)
-    blitNearest(
-      strip,
-      part,
-      x,
-      Math.floor((previewHeight - part.height * zoom) / 2),
-      zoom,
-    );
-  return { scale, previewWidth, previewHeight, imagePreview: encodePng(strip) };
+  let offset = 0;
+  for (const part of [a, b]) {
+    const x = stacked ? Math.floor((previewWidth - part.width * zoom) / 2) : offset;
+    const y = stacked ? offset : Math.floor((previewHeight - part.height * zoom) / 2);
+    blitNearest(strip, part, x, y, zoom);
+    offset += (stacked ? part.height : part.width) * zoom + gap;
+  }
+  return { scale, stacked, previewWidth, previewHeight, imagePreview: encodePng(strip) };
 }
 
 export function zoomLabel(scale: number) {

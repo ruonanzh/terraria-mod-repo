@@ -3,6 +3,7 @@ import { encodePng } from "../../.pi/lib/art-png.ts";
 import data from "../../docs/game-data/terrain-frames.json" with { type: "json" };
 import { frameChoices, variantAt } from "../world/texture/frames.mjs";
 import { Surface } from "../world/texture/render.mjs";
+import { placements } from "./placements.ts";
 import { loadSheets } from "../world/texture/sheets.mjs";
 
 // Coordinates are fixed so both sides show the same variants. They match
@@ -181,36 +182,12 @@ function staticSample(id, rects, original, replacement, itemId) {
   return { ...(item ?? tileName(id)), staticSample: true, frames: [{ before, after, boxes: [rect] }] };
 }
 
-// World frames can wrap into a different row/column in the actual sheet.
-// The companion table uses the same placement and cell order as tile-objects.
-function placements(id, original) {
-  const objects = JSON.parse(
-    readFileSync(new URL("../../docs/game-data/tile-objects.json", import.meta.url), "utf8"),
-  );
-  const object = Object.values(objects).find((o) => o.id === id);
-  const { offsets, index } = data.furniture[id];
-  const choices = Buffer.from(index, "base64");
-  let i = 0;
-  const result = [];
-  for (const style of object.styles) {
-    const rects = style.frames.flat().map(([x, y]) => {
-      const offset = offsets[choices[i++]];
-      if (!offset) return;
-      const [dx, dy, w, h, top] = offset;
-      return [x + dx, y + dy, w, h, top];
-    });
-    if (rects.some((rect) => !rect || !inside(original, rect))) continue;
-    result.push({ ...style, rects });
-  }
-  return result;
-}
-
 function furniture(id, original, replacement, itemId) {
   if (!data.furniture[id]) return;
   const items = itemsForTile(id);
   const item = items.find((i) => i.itemId === itemId);
   if (itemId !== undefined && !item) return;
-  const variants = placements(id, original).filter((v) => !item || v.style === item.style);
+  const variants = placements(id, original, data.furniture).filter((v) => !item || v.style === item.style);
   const pose = variants.find((v) => v.rects.some((r) => changed(original, replacement, r))) ?? variants[0];
   if (!pose) return;
   const matches = items.filter((i) => i.style === pose.style);
