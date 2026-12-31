@@ -10,13 +10,15 @@ const skill = (name) =>
 const markdownExamples = (text) =>
   [...text.matchAll(/^```(?:md|markdown)\r?\n([\s\S]*?)\r?\n```/gm)].map(m => m[1]);
 
-test("General delivery shows the final PNG, optional Art Card and summary together", () => {
+test("General delivery shows an inline preview, Art Card, finished PNG and summary together", () => {
   const reply = skill("how-to-speak");
-  const targets = ["<finished_png_path>", "<art_card_path>", "<summary_path>"];
-  assert.ok(markdownExamples(reply).some(example =>
-    targets.every(path => example.includes("](" + path + ")")),
-  ));
-  assert.match(reply, /Art Card.*if available|if .*Art Card/i);
+  assert.ok(markdownExamples(reply).some(example => {
+    const stem = example.match(/!\[.*?\]\((your_mods\/[^)]+)\.preview\.png\)/)?.[1];
+    return stem && example.includes("[Art Card](" + stem + ".modpage.html)") &&
+      /\[Finished PNG\]\(your_mods\/[^)]+\.png\)/.test(example) &&
+      /\[Mod Page\]\(your_mods\/[^)]+\.modpage\.html\)/.test(example);
+  }));
+  assert.match(reply, /skip files that do not exist/i);
   assert.doesNotMatch(reply, /design_card_path|"preview":"item"|<preview_path>/i);
 });
 

@@ -6,11 +6,12 @@ import { decodePng, encodePng } from "../../.pi/lib/art-png.ts";
 import { readPaths, vanillaContentDir } from "../../.pi/lib/game-paths.ts";
 import { readXnbTexture } from "../../vendor/tmodmanager/sprites.mjs";
 import { characterScene } from "./character.mjs";
-import { terrainScene } from "./terrain.mjs";
+import { furnitureKey, terrainScene } from "./terrain.mjs";
 
 async function render({ cwd, mod, type, key, bytes, itemId }) {
   const { gameDir, gameAssembly } = readPaths(cwd);
-  if (!gameDir || !key.startsWith("Images/")) return {};
+  if (!key && type === "furniture") key = furnitureKey(itemId);
+  if (!gameDir || !key?.startsWith("Images/")) return {};
   const content = vanillaContentDir(
     gameDir,
     gameAssembly ?? join(gameDir, "Terraria.exe"),
@@ -21,7 +22,7 @@ async function render({ cwd, mod, type, key, bytes, itemId }) {
   } catch {
     return {};
   }
-  const result = { original: encodePng(original) };
+  const result = { key, original: encodePng(original) };
   const replacement = decodePng(Buffer.from(bytes));
   if (
     original.width !== replacement.width ||

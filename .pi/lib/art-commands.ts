@@ -422,7 +422,13 @@ export async function artReply(
   } else if (png) {
     if (typeof details.card === "string") {
       if (details.sceneNote) lines.push(String(details.sceneNote), "");
-      lines.push("[Art Card](" + markdownPath(details.card) + ")", "");
+      lines.push(
+        "Share the Art Card for the selected version in chat.",
+        "The player can compare the artwork and leave comments.",
+        "",
+        "[Art Card](" + markdownPath(details.card) + ")",
+        "",
+      );
       if (typeof details.preview === "string")
         lines.push("[Preview PNG](" + markdownPath(details.preview) + ")", "");
       lines.push("[Finished PNG](" + markdownPath(output) + ")");
@@ -439,7 +445,7 @@ export async function artReply(
     }
     if (details.warning) lines.push(String(details.warning));
     if (Array.isArray(details.issues)) lines.push(...details.issues);
-  } else {
+  } else if (!views?.length) {
     lines[0] += " " + truncate(JSON.stringify(details), 120, 32000);
   }
   let text = lines.join("\n");

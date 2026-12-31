@@ -31,7 +31,7 @@ function relativeWithin(root: string, path: string) {
 }
 export function readArtReference(
   workspace: string,
-  mod: string | (() => string),
+  mod: string | (() => string) | undefined,
   input: string,
 ) {
   const cache = assetCacheDir(workspace);
@@ -40,6 +40,7 @@ export function readArtReference(
     : join(workspace, ...pathParts(input));
   if (dirname(file) === cache && isExtractedPng(basename(file)))
     return readRequired(workspace, file);
+  if (!mod) throw Error("NO_BOUND_MOD");
   const project = typeof mod === "string" ? mod : mod();
   return readRequired(workspace, modFile(workspace, project, input, ".png"));
 }
@@ -274,6 +275,15 @@ export function publishArtwork(
     }
   }
   throw Error("OUTPUT_CONFLICT");
+}
+
+export function previewProject(ctx: ArtToolContext, workspace: string) {
+  try {
+    return findBoundMod(ctx, workspace, {});
+  } catch (error) {
+    if (error instanceof Error && error.message === "NO_BOUND_MOD") return undefined;
+    throw error;
+  }
 }
 
 export function findBoundMod(

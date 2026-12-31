@@ -322,7 +322,7 @@ function textures({ cwd, mod, key, original, replacement }, plan) {
       const name = layer.key;
       if (!before.has(name)) {
         const related = plan.keys.includes(name);
-        const bytes = related ? readChecked(cwd, join(mod, "pack", "Content", name + ".png")) : undefined;
+        const bytes = related && mod ? readChecked(cwd, join(mod, "pack", "Content", name + ".png")) : undefined;
         let base, changed;
         try {
           const xnb = readFileSync(join(content, name + ".xnb"));

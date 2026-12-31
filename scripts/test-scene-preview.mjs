@@ -4,6 +4,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -13,6 +14,7 @@ import test from "node:test";
 import register from "../.pi/extensions/preview-2d-asset.ts";
 import { encodePng, decodePng } from "../.pi/lib/art-png.ts";
 import { readPaths, savePaths } from "../.pi/lib/game-paths.ts";
+import { assetCacheDir } from "../.pi/lib/asset-worker.ts";
 
 let tool;
 register({
@@ -41,6 +43,34 @@ function fixture(t) {
     tool.execute("test", { source, ...params }, undefined, undefined, ctx);
   return { cwd, modPath, source, run };
 }
+
+test("unbound artwork shows the extracted PNG inline without publishing files", async (t) => {
+  const { cwd, modPath } = fixture(t);
+  const source = join(assetCacheDir(cwd), "Fox_f00df00d.png");
+  mkdirSync(assetCacheDir(cwd), { recursive: true });
+  writeFileSync(source, image(24, 72));
+  const ctx = { cwd, sessionManager: { getEntries: () => [] } };
+  const run = (args) => tool.execute("preview", { source, ...args }, undefined, undefined, ctx);
+  for (const type of ["item", "food", "animated_item", "animation"]) {
+    const r = await run({ type, frames: type.includes("animat") ? 3 : undefined });
+    assert.match(r.content[0].text, new RegExp("^PASS\\nOffline " + type.replace("_", " ")));
+    assert.deepEqual(r.content.map(c => c.type), ["text", "image"]);
+    assert.equal(r.details.card, undefined);
+    assert.equal(r.details.preview, undefined);
+  }
+  assert.deepEqual(readdirSync(assetCacheDir(cwd)), ["Fox_f00df00d.png"]);
+  assert.deepEqual(readdirSync(join(modPath, ".preview")), []);
+  assert.equal((await run({ type: "image", out: "your_mods/Trial/test.png" })).details.ok, false);
+  assert.equal(existsSync(join(modPath, "test.png")), false);
+});
+
+test("a published card invites feedback before its links", async (t) => {
+  const { cwd, source, run } = fixture(t);
+  writeFileSync(join(cwd, source), image(24, 72));
+  const card = await run({ type: "animation", frames: 3 });
+  assert.match(card.content.at(-1).text, /Share the Art Card.*comments\..*\[Art Card\]/s);
+  assert.doesNotMatch((await run({ type: "image" })).content[0].text, /Art Card/);
+});
 
 test("a draft without a vanilla key keeps a readable PNG, without claiming a card", async (t) => {
   const { cwd, source, run } = fixture(t);
@@ -93,9 +123,17 @@ test(
     ]) {
       const bytes = image(w, h);
       writeFileSync(join(cwd, source), bytes);
+      const cached = join(assetCacheDir(cwd), type + "_1234abcd.png");
+      mkdirSync(assetCacheDir(cwd), { recursive: true });
+      writeFileSync(cached, bytes);
+      const inline = await tool.execute("test", { type, key, source: cached }, undefined, undefined,
+        { cwd, sessionManager: { getEntries: () => [] } });
+      assert.equal(inline.details.card, undefined);
+      assert.equal(inline.details.preview, undefined);
       const seen = new Set();
       for (let i = 0; i < 2; i++) {
         const { content, details } = await run({ type, key });
+        assert.deepEqual(inline.content, content.slice(0, -1));
         assert.deepEqual(
           content.map((x) => x.type),
           views === 1
@@ -139,6 +177,31 @@ test("missing source assets and incompatible layout keep a useful preview", asyn
     run({ type: "mount", key: "Images/../../escape" }),
     /INVALID_PATH/,
   );
+});
+
+test("itemId locates the furniture sheet before and after binding", {
+  skip: process.env.TERRARIA_ASSET_LIVE !== "1",
+}, async (t) => {
+  const { cwd, source, run } = fixture(t);
+  const { gameDir, gameAssembly, gameBuild } = readPaths(process.cwd());
+  savePaths(cwd, { gameDir, gameAssembly, gameBuild });
+  const bytes = image(72, 2038);
+  const cached = join(assetCacheDir(cwd), "Tiles_15_f00df00d.png");
+  mkdirSync(assetCacheDir(cwd), { recursive: true });
+  writeFileSync(cached, bytes);
+  writeFileSync(join(cwd, source), bytes);
+  const params = { type: "furniture", itemId: 5718 };
+  const draft = await run(params);
+  assert.equal(draft.details.key, "Images/Tiles_15");
+  assert.equal(draft.details.style, 51);
+  assert.ok(draft.details.card && draft.details.preview);
+  const before = await tool.execute("test", { ...params, source: cached }, undefined, undefined,
+    { cwd, sessionManager: { getEntries: () => [] } });
+  assert.deepEqual(before.content, draft.content.slice(0, 2));
+  assert.equal(before.details.card, undefined);
+  assert.equal(before.details.preview, undefined);
+  const explicit = await run({ ...params, key: "Images/Tiles_79" });
+  assert.equal(explicit.details.key, "Images/Tiles_79");
 });
 
 test(

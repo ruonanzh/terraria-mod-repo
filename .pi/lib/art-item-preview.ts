@@ -63,7 +63,7 @@ export function validateItemPreview(
 
 export async function itemCardScenes(
   workspace: string,
-  mod: string,
+  mod: string | undefined,
   p: Pick<ArtParams, "type" | "itemPreview">,
   original: Buffer | PngImage,
   finished: Buffer | PngImage,

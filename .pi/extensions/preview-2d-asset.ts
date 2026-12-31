@@ -7,11 +7,11 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Preview Terraria artwork offline. Use image to inspect complete textures or compare two PNGs. Use on_ground to check a sprite against the ground. Other types create an Art Card for the player. Wearable, mount, furniture, block, grass and wall also save a Preview PNG. Preview timing does not change playback in Terraria.",
+      "Preview Terraria artwork offline. Use image to inspect complete textures or compare two PNGs. Use on_ground to check a sprite against the ground. Without a bound project, return inline previews only. With a bound project, other types also create an Art Card. Wearable, mount, furniture, block, grass and wall also save a Preview PNG. Preview timing does not change playback in Terraria.",
     promptSnippet:
       "Inspect PNGs, compare replacements on characters and in sample scenes, and create Art Cards offline.",
     promptGuidelines: [
-      "Use preview_2d_asset with image to inspect a PNG or sprite sheet. Use out to keep a copy of a player attachment. Use the matching art type to create an Art Card.",
+      "Use preview_2d_asset with image to inspect a PNG or sprite sheet. Use image with out to save a player attachment in the bound project. Use the matching art type for a scene preview.",
     ],
     parameters: Type.Object({
       type: Type.Union(
@@ -37,7 +37,7 @@ export default function register(pi: ExtensionAPI) {
       itemId: Type.Optional(
         Type.Integer({
           description:
-            "Optional. For furniture only. Use the vanilla item ID to select one style from a shared tile sheet.",
+            "Optional. For furniture only. Use the vanilla item ID to select one style. The tool can also find the tile texture key from this ID.",
         }),
       ),
       compareKey: Type.Optional(
@@ -49,7 +49,7 @@ export default function register(pi: ExtensionAPI) {
       key: Type.Optional(
         Type.String({
           description:
-            "Optional. For Art Cards and on_ground. Vanilla resource key for the original texture and frame layout. Defaults to the key in a Resource Pack source path.",
+            "Optional. Vanilla resource key for the original texture and frame layout. Defaults to the key in the Resource Pack source path. For furniture, the tool can also use itemId to find the key.",
         }),
       ),
       frames: Type.Optional(

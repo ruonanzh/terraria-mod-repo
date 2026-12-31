@@ -84,6 +84,13 @@ function terrain(type, id) {
   return { cells, width: rows[0].length, height: rows.length, x, y, boxes: [], meta };
 }
 
+export function furnitureKey(itemId) {
+  const { columns, rows } = table("items");
+  const item = rows.find((fields) => +fields[0] === itemId);
+  const tile = item?.[columns.indexOf("createTile")];
+  if (tile && +tile >= 0) return "Images/Tiles_" + tile;
+}
+
 function itemsForTile(id) {
   const { columns, rows } = table("items");
   const tile = columns.indexOf("createTile"),

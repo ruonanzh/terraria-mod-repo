@@ -26,6 +26,14 @@ Example: recolor both directions with a full-size mask that selects only the cha
 
 Use `image` to compare complete sheets. Keep neighboring styles and gaps unchanged.
 
+Example: inspect the original Hallowed Chair.
+
+`preview_2d_asset`
+
+```json
+{"type":"furniture","source":"<tiles_15_png>","itemId":5718}
+```
+
 Example: preview the Wooden Chair after placement.
 
 `preview_2d_asset`
@@ -39,7 +47,7 @@ Example: select the Wooden Chair from a shared sheet in a draft.
 `preview_2d_asset`
 
 ```json
-{"type":"furniture","source":"your_mods/walnut/.preview/chairs_v1.png","key":"Images/Tiles_15","itemId":34}
+{"type":"furniture","source":"your_mods/walnut/.preview/chairs_v1.png","itemId":34}
 ```
 
 Example: check connected Stone Blocks.

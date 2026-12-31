@@ -5,7 +5,7 @@ import type { SceneCard, SceneType } from "../../tools/art-card/scene-data.ts";
 import { comparisonImage, imagePair, zoomLabel } from "./art-context.ts";
 import { decodePng } from "./art-png.ts";
 import {
-  findBoundMod,
+  previewProject,
   pathParts,
   portablePath,
   publishArtOutput,
@@ -158,20 +158,20 @@ export async function previewScene(
   const { source, type, itemId } = input;
   const cwd = resolve(ctx.cwd),
     root = realpathSync.native(cwd);
-  const mod = findBoundMod(ctx, root, {});
+  const mod = previewProject(ctx, root);
   const path = source.startsWith(cwd + sep)
     ? portablePath(cwd, source)
     : source.replaceAll("\\", "/");
   const finished = readArtReference(root, mod, path);
   const image = decodePng(finished);
   const { width, height } = image;
-  const key = vanillaKey(path, input.key);
-  const result = key
+  const supplied = vanillaKey(path, input.key);
+  const result = supplied || (type === "furniture" && itemId !== undefined)
     ? await runAssetWorker<Rendered>(
         {
           cwd: root,
           mod,
-          key: pathParts(key).join("/"),
+          key: supplied ? pathParts(supplied).join("/") : undefined,
           type,
           itemId,
           bytes: finished,
@@ -181,6 +181,7 @@ export async function previewScene(
       )
     : {};
   signal?.throwIfAborted();
+  const key = supplied ?? result.key;
   const original = result.original && Buffer.from(result.original);
   const notes = gridNotes(path, image);
   if (!key || !original || !result.frames?.length) {
@@ -254,6 +255,7 @@ export async function previewScene(
     name: result.itemName || basename(key),
   };
   const artPreview = previewImages(scene, width, height);
+  if (!mod) return { ok: true, artPreview, notes, key };
   let sceneNote;
   if (type === "wearable" || type === "mount") {
     if (visible < 0)

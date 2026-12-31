@@ -185,7 +185,7 @@ test("preview publishes only the card and links the existing PNG", async (t) => 
   );
   assert.match(content[0].text, /^PASS/);
   assert.equal(
-    content[2].text,
+    content[2].text.slice(content[2].text.indexOf("[Art Card]")),
     "[Art Card](your_mods/Star/.preview/Red%20%28A%29%231.modpage.html)\n\n[Finished PNG](your_mods/Star/src/Star/Red%20%28A%29%231.png)",
   );
   const html = bytes(details.card).toString();

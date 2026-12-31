@@ -8,6 +8,7 @@ import { decodePng, type PngImage } from "./art-png.ts";
 import {
   findBoundMod,
   portablePath,
+  previewProject,
   publishArtOutput,
   readArtReference,
   readPreviewPng,
@@ -136,11 +137,11 @@ export async function previewComparison(
   const path = source.startsWith(resolve(ctx.cwd) + sep)
     ? portablePath(resolve(ctx.cwd), source)
     : source.replaceAll("\\", "/");
-  const project =
-    input.type === "on_ground" ? undefined : findBoundMod(ctx, root, {});
-  const bytes = project
-    ? readArtReference(root, project, path)
-    : readPreviewPng(ctx, source).bytes;
+  const ground = input.type === "on_ground";
+  const project = ground ? undefined : previewProject(ctx, root);
+  const bytes = ground
+    ? readPreviewPng(ctx, source).bytes
+    : readArtReference(root, project, path);
   const image = decodePng(bytes);
   const { width, height } = image;
   const key = vanillaKey(path, input.key);
@@ -157,7 +158,7 @@ export async function previewComparison(
   )
     throw Error("SHEET_SIZE_MISMATCH");
   const table = original?.table ?? customTable(input, image);
-  if (input.type === "on_ground" || !project)
+  if (input.type === "on_ground")
     return groundPreview(root, ctx, image, table, input.frame, signal);
 
   const { cells } = table;
@@ -193,7 +194,7 @@ export async function previewComparison(
           original?.image ?? image,
           image,
           signal,
-          { ...table, sceneStrip: type === "animated_item" },
+          { ...table, sceneStrip: !!project && type === "animated_item" },
         );
   const sample = (sheet: PngImage) =>
     cells.map((cell) => cropPixels(sheet, cell));
@@ -231,6 +232,9 @@ export async function previewComparison(
     actions: input.actions,
     strideY: table.step[1],
   });
+  const artPreview = [{ image: grid.image, caption }];
+  const notes = gridNotes(path, image);
+  if (!project) return { ok: true, artPreview, notes };
   const name = basename(path, extname(path));
   const html = renderComparisonCard({
     type,
@@ -259,7 +263,7 @@ export async function previewComparison(
     frameHeight,
     frameCount: cells.length,
     bottomMargin,
-    artPreview: [{ image: grid.image, caption }],
-    notes: gridNotes(path, image),
+    artPreview,
+    notes,
   };
 }

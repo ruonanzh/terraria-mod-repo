@@ -110,12 +110,21 @@ Example: find a texture in a Workshop resource pack.
 
 For a single extraction, use the returned `item.png` path. For a batch, read `items` in the returned manifest.
 Use `process_2d_asset` for recoloring, optional pixel grid repair, outlines and item animation.
-Use `preview_2d_asset` to inspect artwork or create an Art Card.
+Use `preview_2d_asset` to inspect original or finished artwork.
+You can preview original textures before binding a project.
 Use `generate_2d_asset` only when the player requests AI artwork.
 
 For a Resource Pack, preserve the canvas, frame layout, gaps and unrelated sprites.
 For custom layouts, use local scripts with the PNG helpers in [sprite sheets](../2d-sheet/SKILL.md).
 Use the same selected PNG for scene previews and packaging.
+
+Example: inspect the original Roasted Duck before planning a replacement.
+
+`preview_2d_asset`
+
+```json
+{"type":"food","source":"<roasted_duck_png>","key":"Images/Item_4032"}
+```
 
 ## Agree on the design
 
@@ -136,7 +145,7 @@ Compare the artwork with the player's request.
 For a replacement, compare the finished PNG with the original vanilla texture.
 Use `image` for a complete PNG or sheet. Use the relevant scene preview to see the replacement in context.
 For a draft, use `compareKey` with `image`.
-Use `key` for other previews that compare a replacement with the original.
+For other previews, use `key` or the furniture `itemId`.
 
 Example: compare an inventory slot with the vanilla texture.
 

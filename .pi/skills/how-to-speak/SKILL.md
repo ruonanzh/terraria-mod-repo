@@ -30,25 +30,23 @@ If the editor is open, tell the player to refresh it.
 
 ## Deliver finished art
 
-Share the selected PNG, its Art Card if available, and the finished Mod Page.
-Use the returned paths. Translate the labels and skip files that do not exist.
+Show the Preview PNG when available.
+Link the Art Card so the player can compare the artwork and leave comments.
+Include the Finished PNG and the finished Mod Page.
+
+Use the returned paths for the selected version.
+Translate the labels and skip files that do not exist.
+
+Example: deliver a furniture replacement.
 
 ```md
-[Finished PNG](<finished_png_path>)
+![Wooden Chair](your_mods/walnut/.preview/Tiles_15.preview.png)
 
-[Art Card](<art_card_path>)
+[Art Card](your_mods/walnut/.preview/Tiles_15.modpage.html)
 
-[Mod Page](<summary_path>)
-```
+[Finished PNG](your_mods/walnut/pack/Content/Images/Tiles_15.png)
 
-When the tool returns a Preview PNG, show it in chat. Keep the Art Card and Finished PNG links.
-
-```md
-![Riding preview](your_mods/bee/.preview/Mount_Bee.preview.png)
-
-[Art Card](your_mods/bee/.preview/Mount_Bee.modpage.html)
-
-[Finished PNG](your_mods/bee/pack/Content/Images/Mount_Bee.png)
+[Mod Page](your_mods/walnut/.preview/summary.modpage.html)
 ```
 
 ## Deliver audio and fonts
