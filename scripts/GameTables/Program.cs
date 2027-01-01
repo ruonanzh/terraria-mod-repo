@@ -173,8 +173,28 @@ Styles(6, "Desert", "", 0,1,2,3,4,51,52,53);
 Styles(7, "Ocean", "oceanBG", 0,1,2,3,4,5,6,7);
 Styles(8, "Mushroom", "mushroomBG", 0,1,2,3,4);
 
+// Track frames are route IDs. Read the same arrays that FrameTrack uses.
+Call("Minecart", "Initialize");
+object TrackField(string name) =>
+    T("Minecart").GetField(name, BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+var trackTypes = (int[])TrackField("_trackType");
+var trackLeft = (int[])TrackField("_leftSideConnection");
+var trackRight = (int[])TrackField("_rightSideConnection");
+var boostLeft = (bool[])TrackField("_boostLeft");
+var heights = (int[][])TrackField("_tileHeight");
+string[] connections = ["None", "Top", "Middle", "Bottom"];
+string[] types = ["Normal", "Pressure", "Booster"];
+string[] ends = ["", "Bumper", "Bouncy", "Ramp", "Open"];
+var tracks = trackTypes.Select((kind, frame) => new {
+    frame, type = types[kind],
+    left = connections[trackLeft[frame] + 1],
+    right = connections[trackRight[frame] + 1],
+    end = ends[-heights[frame].FirstOrDefault(h => h < 0)],
+    boost = kind == 2 ? (boostLeft[frame] ? "Left" : "Right") : ""
+});
+
 var data = new {
-    backgrounds,
+    backgrounds, tracks,
     game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, music, tileObjects,
     soundTypes, soundStyles, mounts = Mounts.Export(T), terrainFrames = TerrainFrames.Export(T, tileObjects),
     en = Names("en-US"), zh = Names("zh-Hans")

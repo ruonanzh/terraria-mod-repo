@@ -1,0 +1,37 @@
+frame	type	left	right	end	boost
+0	Normal	None	None	Open	
+1	Normal	Middle	Middle		
+2	Normal	None	Middle	Bumper	
+3	Normal	Middle	None	Bumper	
+4	Normal	Bottom	Middle		
+5	Normal	Middle	Bottom		
+6	Normal	Middle	Top		
+7	Normal	Top	Middle		
+8	Normal	Top	Bottom		
+9	Normal	Bottom	Top		
+10	Normal	Bottom	None	Bumper	
+11	Normal	None	Bottom	Bumper	
+12	Normal	Top	None	Bumper	
+13	Normal	None	Top	Bumper	
+14	Normal	None	Middle	Open	
+15	Normal	Middle	None	Open	
+16	Normal	Bottom	None	Ramp	
+17	Normal	None	Bottom	Ramp	
+18	Normal	Top	None	Ramp	
+19	Normal	None	Top	Ramp	
+20	Pressure	None	None	Open	
+21	Pressure	Middle	Middle		
+22	Pressure	None	Middle	Open	
+23	Pressure	Middle	None	Open	
+24	Normal	None	Middle	Bouncy	
+25	Normal	Middle	None	Bouncy	
+26	Normal	Bottom	None	Bouncy	
+27	Normal	None	Bottom	Bouncy	
+28	Normal	Top	None	Bouncy	
+29	Normal	None	Top	Bouncy	
+30	Booster	Middle	Middle		Right
+31	Booster	Middle	Middle		Left
+32	Booster	Top	Bottom		Right
+33	Booster	Bottom	Top		Left
+34	Booster	Top	Bottom		Left
+35	Booster	Bottom	Top		Right

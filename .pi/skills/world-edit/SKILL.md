@@ -1,6 +1,6 @@
 ---
 name: world-edit
-description: Inspect and edit project worlds with JavaScript. Use for World Editor selections, terrain, buildings and furniture.
+description: Inspect and edit project worlds with JavaScript. Use for World Editor selections, terrain, buildings, furniture, mechanisms and minecart tracks.
 ---
 
 # World editing
@@ -155,17 +155,35 @@ node tools/world/examples/inspect-area.mjs \
 
 Check the liquid name and cell count in the result.
 
-## Wiring
+## Mechanisms and wiring
+
+Choose the devices that produce the effect the player wants.
+Check how to place each device, what activates it and what it does.
+
+Use the [game data](../../../docs/game-data/INDEX.md#mechanisms-and-wiring) for placement and behavior.
+
+- [Mechanisms](../../../docs/game-data/mechanisms.tsv) for trap directions, timers and cooldowns.
+- [Statues](../../../docs/game-data/statues.tsv) for statue effects and cooldowns.
+- [Minecart tracks](../../../docs/game-data/tracks.tsv) for track shapes and connections.
+
+Some devices need a world record or a connection to another device.
+Check existing connections when you change the surrounding area.
+
+Use [Game Inspector](../game-inspector/SKILL.md) when the tables do not explain the behavior you need.
+
+### Connect devices
 
 Wire colors are independent layers.
-An actuator can change a block between its active and inactive states.
 
 Example: connect two points with red wire on the same row.
+The following examples reuse this function.
 
 ```js
-for (let x = left; x <= right; x++) {
-  const tile = tiles.getTile(x, y);
-  tiles.setTile(x, y, { ...tile, wireRed: true });
+function wireRow(left, right, y) {
+  for (let x = left; x <= right; x++) {
+    const tile = tiles.getTile(x, y);
+    tiles.setTile(x, y, { ...tile, wireRed: true });
+  }
 }
 ```
 
@@ -182,11 +200,142 @@ tiles.setTile(x, y, {
 });
 ```
 
+### Traps and timers
+
+A timer sends signals at a fixed interval.
+A device can ignore signals during its cooldown.
+Terraria resets timers to the off state when it loads a world.
+
+Example: connect an existing Lever to a 1 Second Timer and a Spear Trap that fires to the right.
+The floor is at Y = `250`.
+
+```js
+tiles.setTile(2004, 249, {
+  blockId: 144, frameX: 0, frameY: 0
+});
+
+tiles.setTile(2008, 249, {
+  blockId: 137, frameX: 72, frameY: 72
+});
+
+wireRow(2000, 2008, 249);
+```
+
+The timer sends a signal every 60 ticks.
+The trap has a 90-tick cooldown.
+In this example, it fires every 120 ticks.
+
+Example: use a Gray Pressure Plate to activate a Dart Trap when a player steps on the plate.
+
+```js
+tiles.setTile(2012, 249, {
+  blockId: 135, frameX: 0, frameY: 36
+});
+
+tiles.setTile(2018, 249, {
+  blockId: 137, frameX: 0, frameY: 0
+});
+
+wireRow(2012, 2018, 249);
+```
+
+### Statues and chests
+
+Use the [furniture layout](#place-furniture) to place the device.
+
+Example: connect a timer to an existing Heart Statue.
+
+```js
+tiles.setTile(2022, 249, {
+  blockId: 144, frameX: 0, frameY: 0
+});
+
+wireRow(2022, 2026, 249);
+```
+
+The Heart Statue has a 600-tick cooldown.
+Nearby hearts can prevent it from producing another heart.
+
+Example: connect a timer to an existing Chest to collect nearby drops.
+
+```js
+tiles.setTile(2032, 249, {
+  blockId: 144, frameX: 0, frameY: 0
+});
+
+wireRow(2032, 2036, 249);
+```
+
+Use an unlocked chest with free inventory space.
+
+### Logic sensors
+
+Example: place a Logic Sensor (Player Above) and add its TileEntity.
+
+```js
+const entities = world.wld.tileEntities.entities;
+
+tiles.setTile(x, y, {
+  blockId: 423,
+  frameX: 0,
+  frameY: 36,
+  wireRed: true
+});
+
+entities.push({
+  type: 2,
+  id: entities.reduce((n, e) => Math.max(n, e.id + 1), 0),
+  position: { x, y },
+  logicCheck: 3,
+  on: false
+});
+```
+
+### Minecart tracks
+
+Choose a frame that connects to the neighboring tracks.
+Use the [track fields](../../../tools/world/README.md#minecart-tracks) for the main and alternate routes.
+
+Example: build a short horizontal track with a right-facing booster and a pressure plate track.
+
+```js
+const frames = [2, 30, 21, 1, 3];
+
+for (const [i, frameX] of frames.entries()) {
+  tiles.setTile(2044 + i, 249, {
+    blockId: 314,
+    frameX,
+    frameY: -1,
+    wireRed: frameX === 21
+  });
+}
+```
+
+Connect the red wire to the device that the minecart should activate.
+
+Example: add a switch between a horizontal route and an uphill route.
+The connecting tracks are already in place.
+
+```js
+tiles.setTile(x, y, {
+  blockId: 314,
+  frameX: 1,
+  frameY: 6,
+  wireRed: true
+});
+```
+
+A wire signal exchanges the two routes.
+
 ## Place furniture
 
-Match `createTile` and `placeStyle` in [items.tsv](../../../docs/game-data/items.tsv)
-with the ID and style in [tile-objects.json](../../../docs/game-data/tile-objects.json).
+Use `createTile` and `placeStyle` in [items.tsv](../../../docs/game-data/items.tsv)
+to find the tile and style.
+
+For tiles with TileObjectData, use [tile-objects.json](../../../docs/game-data/tile-objects.json).
 Check direction, supports and `frames[row][column]`.
+
+For traps and tracks, see [mechanisms and wiring](#mechanisms-and-wiring).
 
 Example: place a table between two chairs that face each other.
 Here `2000` is the leftmost tile's X coordinate. The floor is at Y = `250`.

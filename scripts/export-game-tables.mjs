@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import { readPaths, vanillaContentDir } from "../.pi/lib/game-paths.ts";
 import { assetFrames } from "./asset-frames.mjs";
 import { soundRows } from "./sounds.mjs";
+import { mechanisms, statues } from "./mechanisms.mjs";
 import { terrainNames } from "./terrain-names.mjs";
 import { uiTextures, environmentTextures } from "./scene-textures.mjs";
 
@@ -132,6 +133,9 @@ const tables = {
   npcs: tsv(localized("npcs")),
   projectiles: tsv(localized("projectiles")),
   equipment: tsv(equipment),
+  mechanisms: tsv(mechanisms(items, data.tileObjects)),
+  statues: tsv(statues(items, data.npcs)),
+  tracks: tsv(data.tracks),
   buffs: tsv(localized("buffs")),
   music: tsv(music),
   ui: tsv(uiTextures(files)),

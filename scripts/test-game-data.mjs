@@ -8,7 +8,7 @@ const file = (name) =>
   readFileSync(join(import.meta.dirname, "../docs/game-data", name), "utf8");
 function table(name) {
   const [head, ...rows] = file(name + ".tsv")
-    .trimEnd()
+    .replace(/\r?\n$/, "")
     .split(/\r?\n/);
   const columns = head.split("\t");
   return rows.map((line) => {
@@ -27,6 +27,9 @@ test("vanilla game tables are versioned and match the export", () => {
     "projectiles",
     "tiles",
     "walls",
+    "mechanisms",
+    "statues",
+    "tracks",
     "buffs",
     "music",
     "ui",
@@ -46,6 +49,51 @@ test("vanilla game tables are versioned and match the export", () => {
     assert.ok(file("INDEX.md").includes(name + ".tsv"));
   }
 });
+test("trap directions, timers and routing use saved frames and separate tick values", () => {
+  const devices = table("mechanisms");
+  const traps = devices.filter(row => row.tileId === "137");
+  for (const item of table("items").filter(row => row.createTile === "137")) {
+    const rows = traps.filter(row => row.key === item.key && row.style === item.placeStyle);
+    assert.deepEqual(rows.map(r => r.variant).sort(), ["Down", "Left", "Right", "Up"]);
+    assert.ok(rows.every(r => +r.frameY === +item.placeStyle * 18 && +r.cooldownTicks > 0));
+  }
+  const spear = traps.find(r => r.key === "SpearTrap" && r.variant === "Right");
+  const timer = devices.find(r => r.key === "Timer1Second");
+  assert.deepEqual([spear.frameX, spear.cooldownTicks, timer.intervalTicks], ["72", "90", "60"]);
+  assert.equal(timer.cooldownTicks, "");
+  assert.deepEqual(devices.filter(r => r.key === "WirePipe").map(r => +r.frameX).sort((a,b) => a-b), [0,18,36]);
+  const geysers = devices.filter(r => r.key === "GeyserTrap");
+  const layouts = JSON.parse(file("tile-objects.json"))["Terraria/GeyserTrap"].styles;
+  assert.deepEqual(geysers.map(r => +r.frameX), layouts.map(s => s.frames[0][0][0]));
+});
+
+test("wired statues resolve to item styles and possible spawn targets", () => {
+  const statues = table("statues");
+  const items = table("items"), npcs = table("npcs");
+  for (const s of statues) {
+    const item = items.find(i => i.key === s.key);
+    assert.deepEqual([s.tileId, s.style], [item.createTile, item.placeStyle]);
+    if (!["SpawnNPC", "SpawnItem"].includes(s.effect)) continue;
+    const targets = s.effect === "SpawnNPC" ? npcs : items;
+    for (const key of s.target.split("|")) assert.ok(targets.some(r => r.key === key), s.key);
+  }
+  const heart = statues.find(r => r.key === "HeartStatue");
+  assert.deepEqual([heart.target, heart.cooldownTicks], ["Heart", "600"]);
+  assert.equal(statues.find(r => r.key === "KingStatue").effect, "TeleportNPC");
+  assert.equal(statues.find(r => r.key === "BirdStatue").target.split("|").length, 3);
+  assert.ok(!statues.some(r => r.key === "AngelStatue"));
+});
+
+test("track IDs identify routes, pressure plates, ends and boost directions", () => {
+  const tracks = new Map(table("tracks").map(r => [+r.frame, r]));
+  assert.deepEqual([tracks.get(1).left, tracks.get(1).right], ["Middle", "Middle"]);
+  assert.deepEqual([tracks.get(6).left, tracks.get(6).right], ["Middle", "Top"]);
+  assert.equal(tracks.get(21).type, "Pressure");
+  assert.equal(tracks.get(24).end, "Bouncy");
+  assert.deepEqual([tracks.get(30).boost, tracks.get(31).boost], ["Right", "Left"]);
+  assert.ok(!tracks.has(36)); // Decoration, not a track.
+});
+
 test("UI states and environmental layers keep the actual resource keys", () => {
   const ui = table("ui"), env = table("environment");
   assert.deepEqual(ui.filter(r => r.control === "Hotbar" && r.state === "Selected").map(r => r.key),

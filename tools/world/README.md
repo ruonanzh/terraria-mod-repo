@@ -118,7 +118,7 @@ A cell can contain a block, a background wall, liquid and wires.
 |---|---|
 | `blockId` | Block ID from `tiles.tsv`. An absent value means air. `0` means Dirt. |
 | `wallId` | Background wall ID from `walls.tsv`. `0` means no wall. |
-| `frameX`, `frameY` | Frame coordinates in PNG pixels for tiles with `frameImportant=true`. |
+| `frameX`, `frameY` | Saved frame values for tiles with `frameImportant=true`. Most tiles use PNG pixel coordinates. [Minecart tracks](#minecart-tracks) use track IDs. |
 | `blockColor` | Block paint ID. |
 | `wallColor` | Wall paint ID. |
 | `liquidType` | Liquid ID from the world file table below. |
@@ -130,6 +130,29 @@ A cell can contain a block, a background wall, liquid and wires.
 
 `getTile` can leave out fields with default values.
 Use `setTile` with the complete cell data you want to keep.
+
+### Minecart tracks
+
+Minecart tracks use `blockId: 314`.
+
+| Field | Meaning |
+|---|---|
+| `frameX` | Main track frame ID |
+| `frameY` | Alternate track frame ID. Use `-1` when there is no alternate route. |
+
+See [tracks.tsv](../../docs/game-data/tracks.tsv) for the frame IDs.
+
+Example: a horizontal track.
+
+```js
+{ blockId: 314, frameX: 1, frameY: -1 }
+```
+
+Example: a track with two routes.
+
+```js
+{ blockId: 314, frameX: 1, frameY: 6 }
+```
 
 ### Liquids
 

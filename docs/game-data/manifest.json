@@ -18,6 +18,18 @@
       "rows": 1227,
       "sha256": "4c3b52d9ab9c7a13bffd0503f9cf8fbda98b7182dd828b747a99ed38b5c3bf2a"
     },
+    "mechanisms": {
+      "rows": 36,
+      "sha256": "b056f787751002553b2e0425eee3fd0aa05f4423bdcbb4a7251272e0287c392a"
+    },
+    "statues": {
+      "rows": 53,
+      "sha256": "0f2b7205349abb7d010d67abfa934f56752ce24ec351b6e270fd3443bd11e26c"
+    },
+    "tracks": {
+      "rows": 36,
+      "sha256": "807f1acb1e1c2fa05ae584349f755663c13b9ec8ae425a12e473c1591b3270ac"
+    },
     "buffs": {
       "rows": 400,
       "sha256": "5f02380e83dfe644d8a38f9b908472d2ee7fff5c8e02c02b83ffdb33c7db1acc"

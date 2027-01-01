@@ -1,0 +1,37 @@
+tileId	style	key	variant	frameX	frameY	intervalTicks	cooldownTicks
+137	0	DartTrap	Left	0	0		200
+137	0	DartTrap	Right	18	0		200
+137	0	DartTrap	Up	36	0		200
+137	0	DartTrap	Down	72	0		200
+137	1	SuperDartTrap	Left	0	18		200
+137	1	SuperDartTrap	Right	18	18		200
+137	1	SuperDartTrap	Up	36	18		200
+137	1	SuperDartTrap	Down	72	18		200
+137	2	FlameTrap	Left	0	36		200
+137	2	FlameTrap	Right	18	36		200
+137	2	FlameTrap	Up	36	36		200
+137	2	FlameTrap	Down	72	36		200
+137	3	SpikyBallTrap	Left	54	54		300
+137	3	SpikyBallTrap	Right	72	54		300
+137	3	SpikyBallTrap	Up	36	54		300
+137	3	SpikyBallTrap	Down	0	54		300
+137	4	SpearTrap	Left	54	72		90
+137	4	SpearTrap	Right	72	72		90
+137	4	SpearTrap	Up	36	72		90
+137	4	SpearTrap	Down	0	72		90
+137	5	VenomDartTrap	Left	0	90		200
+137	5	VenomDartTrap	Right	18	90		200
+137	5	VenomDartTrap	Up	36	90		200
+137	5	VenomDartTrap	Down	72	90		200
+144	0	Timer1Second	Off	0	0	60	
+144	1	Timer3Second	Off	18	0	180	
+144	2	Timer5Second	Off	36	0	300	
+144	3	TimerOneHalfSecond	Off	54	0	30	
+144	4	TimerOneFourthSecond	Off	72	0	15	
+424	0	WirePipe	Straight	0	0		
+424	0	WirePipe	TopLeft	18	0		
+424	0	WirePipe	TopRight	36	0		
+443	0	GeyserTrap	Up	0	0		200
+443	0	GeyserTrap	Up	36	0		200
+443	0	GeyserTrap	Down	72	0		200
+443	0	GeyserTrap	Down	108	0		200
