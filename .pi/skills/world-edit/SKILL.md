@@ -63,6 +63,10 @@ Keep the layers you need.
 Check `frameImportant` in [tiles.tsv](../../../docs/game-data/tiles.tsv).
 For tiles with `frameImportant=false`, leave `frameX` and `frameY` at zero.
 
+For standard platforms, use `frameY` from the selected style in
+[tile-objects.json](../../../docs/game-data/tile-objects.json).
+Terraria updates `frameX` to match adjacent tiles.
+
 Example: add a rope to an empty cell.
 
 ```js
@@ -174,6 +178,10 @@ Use [Game Inspector](../game-inspector/SKILL.md) when the tables do not explain 
 ### Connect devices
 
 Wire colors are independent layers.
+
+A switch can also activate devices on the same wire.
+To control a timer independently, use one wire color from the
+switch to the timer and another from the timer to the devices.
 
 Example: connect two points with red wire on the same row.
 The following examples reuse this function.
