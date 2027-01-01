@@ -7,7 +7,7 @@ export default function register(pi: ExtensionAPI) {
     name: "preview_2d_asset",
     label: "Preview Terraria artwork",
     description:
-      "Preview Terraria artwork offline. Use image to inspect a PNG, compare textures or view one frame with an optional pixel grid. Long sheets with known layouts can wrap into rows. Use on_ground to check ground alignment. Without a bound project, return inline previews only. In a bound project, types other than image and on_ground create an Art Card. The animation and animated_item types also save an APNG for the first action with multiple frames. Wearable, mount, furniture, block, grass and wall save a Preview PNG. Preview timing does not change playback in Terraria.",
+      "Preview Terraria artwork offline. Use image to inspect a PNG, compare textures or view one frame with an optional pixel grid. Long sheets with known layouts can wrap into rows. Use on_ground to check ground alignment. Without a bound project, return inline previews only. In a bound project, types other than image and on_ground create an Art Card. With wearable and frame, return only the two inline images. The animation and animated_item types also save an APNG for the first action with multiple frames. Wearable previews show the equipment layer and the character wearing it. Use frame to inspect a specific player pose. Wearable also saves an APNG of the available actions. Wearable, mount, furniture, block, grass and wall save a Preview PNG. Preview timing does not change playback in Terraria.",
     promptSnippet:
       "Inspect PNGs, compare replacements on characters and in sample scenes, and create Art Cards offline.",
     promptGuidelines: [
@@ -63,7 +63,7 @@ export default function register(pi: ExtensionAPI) {
         Type.Integer({
           minimum: 0,
           description:
-            "Optional. Zero-based frame index for image and on_ground. With image, the default is the complete PNG. With on_ground, the default is frame 0.",
+            "Optional. Zero-based frame index for image, on_ground and wearable. With image, the default is the complete PNG. With on_ground, the default is frame 0. For wearable, use the player pose number. The default is the first pose that shows the change.",
         }),
       ),
       grid: Type.Optional(
@@ -87,7 +87,7 @@ export default function register(pi: ExtensionAPI) {
               minItems: 1,
             }),
             description:
-              "Optional. Named animation sequences in display order. Use zero-based frame numbers.",
+              "Optional. For animation and animated_item. Named animation sequences in display order. Use zero-based frame numbers.",
           },
         ),
       ),

@@ -59,6 +59,7 @@ const translations = new Map([
   ["Replacement",["\u66ff\u6362\u540e","\u66ff\u63db\u5f8c"]],
   ["Stand",["\u7ad9\u7acb","\u7ad9\u7acb"]],
   ["Walk",["\u884c\u8d70","\u884c\u8d70"]],
+  ["Swing",["\u6325\u5251","\u63ee\u528d"]],
   ["Run",["\u5954\u8dd1","\u5954\u8dd1"]],
   ["Fly",["\u98de\u884c","\u98db\u884c"]],
   ["Jump",["\u8df3\u8dc3","\u8df3\u8e8d"]],

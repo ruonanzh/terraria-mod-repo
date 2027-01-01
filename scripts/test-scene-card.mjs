@@ -101,6 +101,8 @@ test("scene labels are translated in both Chinese locales while user text stays 
   const translate = runInNewContext(
     readFileSync(file, "utf8") + "\n;translate",
   );
+  assert.equal(translate("Swing", "zh-CN"), "\u6325\u5251");
+  assert.equal(translate("Swing", "zh-TW"), "\u63ee\u528d");
   for (const type of [
     "wearable",
     "mount",

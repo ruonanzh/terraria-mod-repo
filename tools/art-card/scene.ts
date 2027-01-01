@@ -17,7 +17,7 @@ const titles = {
   grass: "Grass preview",
   wall: "Wall preview",
 };
-const actionNames = new Set(["Stand", "Walk", "Run", "Fly", "Jump", "Idle", "Swim", "Animation"]);
+const actionNames = new Set(["Stand", "Walk", "Swing", "Run", "Fly", "Jump", "Idle", "Swim", "Animation"]);
 
 function notes(input: SceneCard) {
   const { type, key, companion, companionFromPack } = input;

@@ -114,7 +114,7 @@ function worn(key, original) {
     actions = [];
   function action(name, poses) {
     const indices = poses.map(
-      ([pose, phase]) => frames.push({ pose, layers: playerLayers(gear, pose, pose, phase) }) - 1,
+      ([pose, phase, legs = pose]) => frames.push({ pose, layers: playerLayers(gear, pose, legs, phase) }) - 1,
     );
     actions.push({ name, frames: indices });
   }
@@ -123,6 +123,8 @@ function worn(key, original) {
     "Walk",
     range(7, 13).map((p, i) => [p, moving ? i % 4 : wing ? 2 : 0]),
   );
+  // Player.PlayerFrame advances only the upper body for a standing swing.
+  action("Swing", [1, 2, 3].map((pose) => [pose, wing ? 2 : 0, 0]));
   if (wing)
     action(
       "Fly",

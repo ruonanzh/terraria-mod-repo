@@ -130,6 +130,7 @@ test(
         { cwd, sessionManager: { getEntries: () => [] } });
       assert.equal(inline.details.card, undefined);
       assert.equal(inline.details.preview, undefined);
+      assert.equal(inline.details.animationPreview, undefined);
       const seen = new Set();
       for (let i = 0; i < 2; i++) {
         const { content, details } = await run({ type, key });
@@ -151,11 +152,17 @@ test(
             ),
           );
         }
-        assert.match(
-          content.at(-1).text,
-          /\[Art Card\].*\n\n\[Preview PNG\].*\n\n\[Finished PNG\].*sample%20%231.png/,
-        );
-        for (const path of [details.card, details.preview]) {
+        const links = content.at(-1).text;
+        assert.match(links, /\[Art Card\].*\n\n\[Preview PNG\]/);
+        assert.match(links, /\[Finished PNG\].*sample%20%231.png/);
+        const paths = [details.card, details.preview];
+        if (type === "wearable") {
+          assert.match(links, /\[Animation preview\].*\.preview\.apng/);
+          paths.push(details.animationPreview);
+        } else {
+          assert.equal(details.animationPreview, undefined);
+        }
+        for (const path of paths) {
           assert(!seen.has(path));
           seen.add(path);
           assert(existsSync(resolve(cwd, path)));

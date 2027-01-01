@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { decodePng, encodePng } from "../.pi/lib/art-png.ts";
@@ -61,7 +61,7 @@ function fixture(t) {
     const { characterScene } = await import("../tools/scene/character.mjs");
     return characterScene({ cwd, mod, type, key: "Images/" + name, original, replacement });
   }
-  return { texture, scene };
+  return { texture, scene, cwd, mod };
 }
 
 const point = (image, x, y, rgba) => image.rgba.writeUInt32BE(rgba, (y * image.width + x) * 4);
@@ -124,6 +124,56 @@ test("sampled layer uses the game's five armor crops and hair before character t
   assert.deepEqual(sample.frames.find((f) => f.pose === 7).boxes, [[0, 56, 40, 54]]);
   assert.equal(await scene("Player_Hair_2", newImage(40, 999)), undefined);
   assert.equal(await scene("Armor/Armor_9999", armor), undefined);
+});
+
+test("a sword swing uses body poses 1–3 with standing legs, separate from walking", async (t) => {
+  const { scene } = fixture(t);
+  const coat = await scene("Armor/Armor_3", newImage(360, 224));
+  const poses = (s, name) => s.actions.find(a => a.name === name)?.frames.map(i => s.frames[i].pose);
+  assert.deepEqual(poses(coat, "Swing"), [1, 2, 3]);
+  assert.deepEqual(poses(coat, "Walk"), Array.from({length: 13}, (_, i) => i + 7));
+  assert.deepEqual(poses(coat, "Jump"), [5]);
+  const legs = await scene("Armor_Legs_1", newImage(40, 1120));
+  for (const pose of [1, 2, 3]) {
+    const cells = coat.frames.find(f => f.pose === pose).boxes;
+    assert.ok(cells.some(([x, y]) => x === (pose + 2) * 40 && y === 0));
+    assert.ok(cells.some(([x, y]) => x === (pose + 2) * 40 && y === 112));
+    assert.equal(legs.frames.find(f => f.pose === pose).boxes[0][1], 0);
+  }
+});
+
+test("wearable frame selects a body pose, returns both images and publishes nothing", async (t) => {
+  const { texture, cwd, mod } = fixture(t);
+  const register = (await import("../.pi/extensions/preview-2d-asset.ts")).default;
+  let tool;
+  register({registerTool(t) { tool = t; }});
+  const coat = newImage(360, 224);
+  texture("Armor/Armor_3", coat);
+  point(coat, 170, 8, 0xff0000ff);
+  texture("Armor/Armor_3", coat, true);
+  const source = "your_mods/test/pack/Content/Images/Armor/Armor_3.png";
+  const ctx = { cwd, sessionManager: { getEntries: () => [{type:"custom", customType:"mod", data:{modPath:mod}}] } };
+  const run = (frame) => tool.execute("preview", {type:"wearable", source, frame}, undefined, undefined, ctx);
+  const swing = await run(2);
+  assert.deepEqual(swing.content.map(c=>c.type), ["text","image","text","image"]);
+  assert.match(swing.content[0].text, /swing pose 2/);
+  assert.equal(swing.details.frame, 2);
+  assert.notEqual((await run(14)).content[3].data, swing.content[3].data);
+  assert.equal((await run(0)).details.frame, 0);
+  assert.equal((await run(5)).details.frame, 5);
+  await assert.rejects(run(99), /INVALID_FRAME: Player poses: .*Swing 1–3/);
+  assert.deepEqual(readdirSync(mod), ["pack"]);
+  const full = await run(undefined);
+  assert.equal(full.details.frame, 2);
+  assert.match(full.content[0].text, /Player poses: Stand 0, Swing 1–3, Jump 5, Walk 7–19/);
+  assert.equal(full.content[3].data, swing.content[3].data);
+  assert.match(full.content.at(-1).text, /\[Animation preview\]/);
+  const apng = readFileSync(join(cwd, full.details.animationPreview));
+  assert.ok(apng.indexOf("acTL") > 0);
+  assert.ok(apng.readUInt32BE(apng.indexOf("acTL") + 4) >= 18);
+  assert.match(readFileSync(join(cwd, full.details.card), "utf8"), /data-label>Swing</);
+  await run(2);
+  assert.equal(readdirSync(join(mod, ".preview")).length, 3);
 });
 
 test("mounted flight decouples body, wings and rider, excludes two spacer rows", async (t) => {

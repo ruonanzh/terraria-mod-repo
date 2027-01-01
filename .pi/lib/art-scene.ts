@@ -2,8 +2,8 @@ import { realpathSync } from "node:fs";
 import { basename, extname, join, resolve, sep } from "node:path";
 import { renderSceneCard } from "../../tools/art-card/scene.ts";
 import type { SceneCard, SceneType } from "../../tools/art-card/scene-data.ts";
-import { comparisonImage, imagePair, zoomLabel } from "./art-context.ts";
-import { decodePng } from "./art-png.ts";
+import { comparisonImage, frameRow, imagePair, zoomLabel } from "./art-context.ts";
+import { decodePng, encodeApng } from "./art-png.ts";
 import {
   previewProject,
   pathParts,
@@ -21,6 +21,7 @@ export type SceneInput = {
   source: string;
   key?: string;
   itemId?: number;
+  frame?: number;
 };
 type Rendered = Partial<SceneCard> & {
   particles?: boolean;
@@ -41,6 +42,40 @@ function sceneDescription(scene: SceneCard) {
         (material ? material + " " : "") +
         (type === "wall" ? "walls around an opening." : "blocks.");
   return what + " Texture variants may differ in the game.";
+}
+
+function playerPoses(scene: SceneCard) {
+  const actions = (scene.actions ?? []).map(({ name, frames }) => ({
+    name,
+    poses: [...new Set(frames.map(i => scene.frames[i].pose!))],
+  }));
+  actions.sort((a, b) => a.poses[0] - b.poses[0]);
+  const labels = actions.map(({ name, poses }) => {
+    const last = poses[poses.length - 1];
+    const range = poses.length > 1 && last - poses[0] === poses.length - 1
+      ? poses[0] + "–" + last : poses.join(", ");
+    return name + " " + range;
+  });
+  return "Player poses: " + labels.join(", ") + ".";
+}
+
+function wearableAnimation(scene: SceneCard) {
+  const stand = scene.actions?.find(a => a.name === "Stand")?.frames[0];
+  const steps = (scene.actions ?? []).flatMap(({ name, frames }) => {
+    const indices = name === "Swing" && stand !== undefined ? [stand, ...frames] : frames;
+    return indices.map(index => ({
+      index,
+      ticks: (index === stand && frames.length === 1) || name === "Jump" ? 3 : 1,
+    }));
+  });
+  if (stand !== undefined) steps.push({ index: stand, ticks: 2 });
+  return encodeApng(steps.map(({ index, ticks }) => ({
+    get image() {
+      const { before, after } = scene.frames[index];
+      return frameRow([decodePng(before), decodePng(after)], 600, 300, 8).canvas;
+    },
+    delay: [ticks, 10] as const,
+  })), true);
 }
 
 function captions(scene: SceneCard) {
@@ -96,7 +131,7 @@ function captions(scene: SceneCard) {
     ", " +
     (pose === 0
       ? "standing pose"
-      : (action?.toLowerCase() || "pose") + " frame " + pose) +
+      : (action?.toLowerCase() || "player") + " pose " + pose) +
     ".";
   let second = layer.startsWith("Hair")
     ? "Same character and hair color setting."
@@ -126,9 +161,8 @@ function previewImages(scene: SceneCard, width: number, height: number) {
       scene.originalLayers.join("\n");
   const intro =
     `Offline ${type} preview. ${key} (${width} × ${height} px).\nLeft: Original. Right: Replacement.` +
-    (words.length === 2 && (type === "mount" || frames[selected].pose !== 0)
-      ? " Frame numbers start at 0."
-      : "") +
+    (type === "wearable" ? "\n" + playerPoses(scene) :
+      type === "mount" && words.length === 2 ? " Frame numbers start at 0." : "") +
     "\n";
   return pairs.map(([a, b], i) => {
     const { imagePreview, scale, previewWidth, previewHeight } = imagePair(
@@ -243,7 +277,10 @@ export async function previewScene(
     layerAfter: f.layerAfter && Buffer.from(f.layerAfter),
   }));
   const visible = frames.findIndex((f) => !f.before.equals(f.after));
-  const selected = Math.max(0, visible);
+  const pose = type === "wearable" ? input.frame : undefined;
+  const selected = pose === undefined
+    ? Math.max(0, visible)
+    : frames.findIndex(f => f.pose === pose);
   const name = basename(path, extname(path));
   const scene: SceneCard = {
     ...result,
@@ -255,6 +292,7 @@ export async function previewScene(
     selected,
     name: result.itemName || basename(key),
   };
+  if (selected < 0) throw Error("INVALID_FRAME: " + playerPoses(scene));
   const artPreview = previewImages(scene, width, height);
   const { supports } = result;
   if (type === "furniture" && supports?.length) {
@@ -263,7 +301,8 @@ export async function previewScene(
       `\nThe wooden ${supports.join(" and ")} ${plural ? "are" : "is"} part of the preview scene.\n` +
       `${plural ? "They are" : "It is"} not part of the furniture texture.`;
   }
-  if (!mod) return { ok: true, artPreview, ...grid, key };
+  if (!mod || pose !== undefined)
+    return { ok: true, artPreview, ...grid, key, frame: frames[selected].pose };
   let sceneNote;
   if (type === "wearable" || type === "mount") {
     if (visible < 0)
@@ -289,11 +328,15 @@ export async function previewScene(
     resolve(root, card.replace(/\.modpage\.html$/, ".preview.png")),
     frames[selected].after,
   );
+  const animationPreview = type === "wearable" && frames.length > 1
+    ? publishArtOutput(root, resolve(root, card.replace(/\.modpage\.html$/, ".preview.apng")), wearableAnimation(scene))
+    : undefined;
   return {
     ok: true,
     path,
     card,
     preview,
+    animationPreview,
     width,
     height,
     key,
