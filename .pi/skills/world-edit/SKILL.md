@@ -239,6 +239,55 @@ tiles.setTile(2018, 249, {
 wireRow(2012, 2018, 249);
 ```
 
+### Pumps
+
+Connect an Inlet Pump and an Outlet Pump to the same wire.
+Use a timer for continuous transfer.
+
+Place the inlet near the bottom of the source pool.
+Place the outlet near the top of the destination tank.
+Water cannot enter an outlet cell that is already full.
+
+Example: support an Outlet Pump with two wooden platforms.
+Water passes through the platforms into the tank below.
+
+Use the [furniture layout](#place-furniture) for the pump.
+This example uses an empty tank with a blue wire
+in the right wall at X = `2133`.
+
+```js
+import { readFileSync } from "node:fs";
+
+const objects = JSON.parse(
+  readFileSync("docs/game-data/tile-objects.json", "utf8")
+);
+
+const pump = objects["Terraria/OutletPump"];
+const layout = pump.styles.find(s => s.style === 0);
+
+layout.frames.forEach((row, dy) => {
+  row.forEach(([frameX, frameY], dx) => {
+    tiles.setTile(2131 + dx, 224 + dy, {
+      blockId: pump.id,
+      frameX,
+      frameY,
+      wireBlue: dy === 0
+    });
+  });
+});
+
+tiles.setTile(2131, 226, {
+  blockId: 19, frameX: 36, frameY: 0
+});
+
+tiles.setTile(2132, 226, {
+  blockId: 19, frameX: 72, frameY: 0
+});
+```
+
+The platform frames in this example match the glass wall
+on the right and the open space on the left.
+
 ### Statues and chests
 
 Find the statue and its effect in [statues.tsv](../../../docs/game-data/statues.tsv).

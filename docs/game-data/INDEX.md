@@ -108,6 +108,18 @@ Choose a pressure plate for the intended trigger.
 | Red, Green | Players, NPCs and projectiles |
 | Orange | Players. The plate breaks after activation. |
 
+### Pumps
+
+Use `Terraria/InletPump` (142) and `Terraria/OutletPump` (143)
+in `tile-objects.json` for placement.
+
+Both pumps occupy 2 × 2 tiles.
+They need support under both columns.
+Platforms can support pumps and let liquids pass through.
+
+Each signal transfers liquid into available outlet cells.
+A full outlet cannot receive more liquid.
+
 ### Statues
 
 Use [statues.tsv](statues.tsv) to find the effect and possible targets.
@@ -137,6 +149,7 @@ Use the game code when the tables do not cover the requested behavior.
 | Switches and timers | `Wiring.HitSwitch`, `Wiring.UpdateMech` |
 | Device activation | `Wiring.HitWireSingle` |
 | Wire connections | `Wiring.HitWire` |
+| Liquid transfer | `Wiring.XferWater` |
 | Logic gates | `Wiring.CheckLogicGate` |
 | Pressure plates | `Collision.SwitchTiles` |
 | Chest collection | `Wiring.Hopper` |
