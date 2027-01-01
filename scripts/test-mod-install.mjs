@@ -137,7 +137,7 @@ test("invalid records cannot claim occupied directories or escape the install ro
   }
 });
 
-test("an update retires old pack files and keeps unrelated Workshop metadata", async (t) => {
+test("a pack update replaces the entire directory, including old Workshop metadata", async (t) => {
   const s = registered(t);
   const extra = "Content/Localization/fr-FR.json";
   const previous = join(s.packRoot, "my_pack", extra);
@@ -147,12 +147,15 @@ test("an update retires old pack files and keeps unrelated Workshop metadata", a
   assert.ok(existsSync(previous));
   const metadata = join(s.packRoot, "my_pack", "workshop.json");
   writeFileSync(metadata, '{"id":42}');
+  const stray = join(s.packRoot, "my_pack/Content/Localization/extra.json");
+  writeFileSync(stray, "{}");
   rmSync(join(s.mod, "pack", extra));
   writeFileSync(s.file, readFileSync(s.file, "utf8") + " ");
   assertPass(await s.validate());
   assertPass(await s.install());
   assert.ok(!existsSync(previous));
-  assert.equal(readFileSync(metadata, "utf8"), '{"id":42}');
+  assert.ok(!existsSync(metadata));
+  assert.ok(!existsSync(stray));
   assert.deepEqual(readFileSync(s.target), readFileSync(s.file));
 });
 
@@ -367,12 +370,15 @@ test(
     const receipt = join(s.mod, ".pi-mod.json"),
       before = readFileSync(receipt);
     assertPass(await s.put("modder"));
+    const extra = join(s.player, "ResourcePacks/my_pack/extra.txt");
+    writeFileSync(extra, "old");
     writeFileSync(
       s.file,
       JSON.stringify({ ...JSON.parse(first), Name: "New Title" }),
     );
     assertPass(await s.validate());
     assertPass(await s.put("modder"));
+    assert.ok(!existsSync(extra));
     assert.deepEqual(readFileSync(fallback), first);
     assert.deepEqual(readFileSync(receipt), before);
     assert.deepEqual(readFileSync(s.other), readFileSync(s.file));

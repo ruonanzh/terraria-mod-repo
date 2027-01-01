@@ -13,13 +13,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { readPaths, saveRoot } from "./game-paths.ts";
-import {
-  files,
-  requirePlain,
-  treeHash,
-  verified,
-  project,
-} from "./mod-artifacts.ts";
+import { requirePlain, treeHash, verified, project } from "./mod-artifacts.ts";
 import { modInstallDir } from "./modder-runtime.ts";
 import { withModderPlayer, withPlayerClosed } from "./player.ts";
 
@@ -30,7 +24,6 @@ type InstallRecord = {
   name: string;
   installedDir: string;
   hash?: string;
-  files?: string[];
 };
 
 function libraryRoot(cwd: string) {
@@ -99,10 +92,7 @@ function installedManifest(dir: string) {
   const path = join(dir, "manifest.json");
   if (!lstatSync(path, { throwIfNoEntry: false })?.isFile()) return;
   try {
-    return JSON.parse(readFileSync(path, "utf8")) as {
-      id?: string;
-      entry_dll?: string;
-    };
+    return JSON.parse(readFileSync(path, "utf8")) as { id?: string };
   } catch (e) {
     if (!(e instanceof SyntaxError)) throw e;
   }
@@ -244,31 +234,16 @@ async function replacePackage(
     name: pack ? projectName : next.name,
     installedDir,
     hash: pack ? undefined : next.artifactHash,
-    files: next.list,
   };
   let moved = false,
     placed = false,
     prepared = false;
   let restoreSelection: (() => void) | undefined;
   try {
-    const copy = (source: string, file: string) => {
+    for (const file of next.list) {
       const dest = join(stage, file);
       mkdirSync(dirname(dest), { recursive: true });
-      copyFileSync(join(source, file), dest, constants.COPYFILE_EXCL);
-    };
-    for (const file of next.list) copy(next.root, file);
-    if (old) {
-      // Preserve files outside the package (for example workshop.json).
-      const managed = new Set<string>(next.list);
-      if (Array.isArray(prior?.files)) {
-        for (const file of prior.files) managed.add(file);
-      } else if (!pack) {
-        // Legacy records have no file list. A second DLL would prevent loading.
-        const entry = installedManifest(target)?.entry_dll;
-        if (entry && /\.dll$/i.test(entry)) managed.add(entry);
-      }
-      for (const file of files(target))
-        if (!managed.has(file)) copy(target, file);
+      copyFileSync(join(next.root, file), dest, constants.COPYFILE_EXCL);
     }
     writeFileSync(tmp, JSON.stringify(record, null, 2), { flag: "wx" });
     prepared = true;

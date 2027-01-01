@@ -177,6 +177,17 @@ dest="$work/build/mac/TerrariaModder/mods/$id"
     );
     await verifiedInstallation(a);
     await t.test(
+      "a code mod update removes files outside the validated build",
+      async (t) => {
+        const extra = join(bb.root, ".DS_Store");
+        t.after(() => rmSync(extra, { force: true }));
+        writeFileSync(extra, "metadata");
+        await install(b);
+        assert.ok(!existsSync(extra));
+        assert.equal((await verifiedInstallation(b)).root, bb.root);
+      },
+    );
+    await t.test(
       "an upgrade replaces the entry DLL from a legacy installation",
       async () => {
         const file = join(aa.root, "manifest.json");
@@ -188,9 +199,8 @@ dest="$work/build/mac/TerrariaModder/mods/$id"
         );
         rmSync(join(aa.root, "X.dll"));
         writeFileSync(previous, "previous");
-        // Receipts from the old installer contain a digest but no file list.
         const legacy = JSON.parse(readFileSync(receiptFile, "utf8"));
-        delete legacy.files;
+        legacy.files = ["Previous.dll", "manifest.json"];
         legacy.hash = treeHash(aa.root);
         writeFileSync(receiptFile, JSON.stringify(legacy));
         await install(a);
