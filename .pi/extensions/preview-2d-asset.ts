@@ -49,7 +49,7 @@ export default function register(pi: ExtensionAPI) {
       key: Type.Optional(
         Type.String({
           description:
-            "Optional. Vanilla resource key for the original texture and frame layout. Defaults to the key in the Resource Pack source path. For furniture, the tool can also use itemId to find the key.",
+            "Optional. Vanilla resource key for the original texture and frame layout. For image, use key for the frame layout and compareKey for comparison. Defaults to the key in the Resource Pack source path. For furniture, the tool can also use itemId to find the key.",
         }),
       ),
       frames: Type.Optional(

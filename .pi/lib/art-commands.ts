@@ -32,7 +32,7 @@ export async function previewArtwork(
   input: (
     | ComparisonInput
     | SceneInput
-    | { type: "image"; source: string; compareKey?: string; frame?: number; frames?: number; grid?: boolean }
+    | { type: "image"; source: string; key?: string; compareKey?: string; frame?: number; frames?: number; grid?: boolean }
   ) & {
     out?: string;
   },
@@ -60,7 +60,8 @@ export async function previewArtwork(
       : modFile(root, findBoundMod(ctx, root, {}), input.out, ".png");
   const image = decodePng(bytes);
   const { width, height } = image;
-  const compareKey = vanillaKey(path, input.compareKey);
+  const compareKey = input.compareKey ?? (input.key ? undefined : vanillaKey(path));
+  const layoutKey = compareKey ?? input.key;
   let original;
   if (compareKey) {
     try {
@@ -76,10 +77,10 @@ export async function previewArtwork(
     const ref = comparison?.width === width && comparison.height === height ? comparison : undefined;
     let rect: ArtCrop | undefined;
     if (input.frame !== undefined) {
-      const cells = (ref && original?.table?.cells) ?? frameCells(path, compareKey, image);
+      const cells = (ref && original?.table?.cells) ?? frameCells(path, layoutKey, image);
       const count = cells?.length ?? input.frames;
       if (!count || !Number.isSafeInteger(count) || count < 1 || (!cells && height % count))
-        throw Error("FRAME_LAYOUT_REQUIRED: Supply compareKey or frames for this sheet.");
+        throw Error("FRAME_LAYOUT_REQUIRED: Supply key, compareKey or frames for this sheet.");
       if (!Number.isSafeInteger(input.frame) || input.frame < 0 || input.frame >= count)
         throw Error(`INVALID_FRAME: Choose a frame index from 0 to ${count - 1}.`);
       const stride = height / count;
@@ -103,7 +104,7 @@ export async function previewArtwork(
     };
   }
   const grid = previewGrid(image, comparison, original?.table?.cells);
-  const wrapped = wrapSheet(path, compareKey, comparison ? [comparison, image] : [image]);
+  const wrapped = wrapSheet(path, layoutKey, comparison ? [comparison, image] : [image]);
   let preview;
   if (comparison) {
     preview = {

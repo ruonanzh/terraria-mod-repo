@@ -23,7 +23,7 @@ export function comparisonCaption(p: {
   if (p.frames > 1) {
     if (p.type !== "food")
       lines.push(`Frame size: ${p.frameWidth} × ${p.frameHeight} px`);
-    lines.push("Frames: " + p.frames);
+    lines.push("Frame count: " + p.frames);
     if (p.strideY && p.strideY !== p.frameHeight)
       lines.push("Stride: " + p.strideY + " px");
   }

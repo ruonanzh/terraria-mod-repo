@@ -125,8 +125,9 @@ test("comparison captions explain paired rows and distinguish a sheet from a cro
   const text = comparisonCaption(data);
   assert.match(
     text,
-    /Original sheet: 40 × 336 px.*Frame size: 40 × 56 px.*Frames: 6.*Top row.*Bottom row.*3×/s,
+    /Original sheet: 40 × 336 px.*Frame size: 40 × 56 px.*Frame count: 6.*Top row.*Bottom row.*3×/s,
   );
+  assert.doesNotMatch(text, /Frame indices|playback/i);
   assert.match(
     comparisonCaption({ ...data, wrapped: true }),
     /Top group.*Bottom group/s,

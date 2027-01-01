@@ -101,6 +101,34 @@ test("image selects the physical frame without the gap and out copies the full s
   await assert.rejects(run({source, compareKey, frame: 8}), /INVALID_FRAME.*0 to 7/);
 });
 
+test("an image key supplies the sprite layout without adding a comparison", async (t) => {
+  const { run, input } = setup(t);
+  const { source } = input(22, 208);
+  const key = "Images/Item_75";
+  const frame = await run({ source, key, frame: 2 });
+  assert.deepEqual(frame.details.rect, [0, 52, 22, 24]);
+  assert.doesNotMatch(frame.content[0].text, /Left:|Right:|Comparison/);
+  assert.equal(view(frame).width, 22 * frame.details.scale);
+  const grid = await run({ source, key, frame: 7, grid: true });
+  assert.deepEqual(grid.details.rect, [0, 182, 22, 24]);
+  assert.match(grid.content[0].text, /11 columns × 12 rows/);
+  assert.equal((await run({ source, key })).details.wrap.count, 8);
+  const custom = input(8, 20);
+  const other = await run({ source: custom.source, key, frames: 2, frame: 1 });
+  assert.deepEqual(other.details.rect, [0, 10, 8, 10]);
+});
+
+test("compareKey takes priority over a layout key for a single frame", async (t) => {
+  const { run, input, compareKey } = setup(t, 22, 208, {
+    frameCount: 4, frameWidth: 22, frameHeight: 50, strideY: 52,
+  });
+  const { source } = input(22, 208);
+  const args = { source, compareKey, frame: 1 };
+  const both = await run({ ...args, key: "Images/Item_75" });
+  assert.deepEqual(both.details.rect, [0, 52, 22, 50]);
+  assert.deepEqual(view(both), view(await run(args)));
+});
+
 test("unbound frame zero and pixel grids work with a supplied vertical count", async (t) => {
   const { run, input, cwd } = setup(t);
   const {source, bytes} = input(8, 20, "local.png");
@@ -108,7 +136,7 @@ test("unbound frame zero and pixel grids work with a supplied vertical count", a
   sheet.rgba[0] = 1;
   writeFileSync(join(cwd, source), encodePng(sheet));
   const args = { source: join(cwd, source), frame: 0 };
-  await assert.rejects(run(args, false), /FRAME_LAYOUT_REQUIRED/);
+  await assert.rejects(run(args, false), /FRAME_LAYOUT_REQUIRED: Supply key, compareKey or frames/);
   const grid = await run({ ...args, grid: true, frames: 2 }, false);
   assert.match(grid.content[0].text, /0, 0, 8, 10.*8 columns × 10 rows.*1 × 1 PNG pixels/s);
   const alone = await run({ source: args.source, grid: true }, false);

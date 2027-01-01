@@ -123,7 +123,7 @@ for (const action of ["recolor", "animate"]) {
       assert.ok(html.includes(bytes(png).toString("base64")));
       if (action === "animate") {
         assert.match(second.content[0].text, /Frames: 6\nTicks per frame: 10/);
-        assert.match(item.content[0].text, /Frames: 6/);
+        assert.match(item.content[0].text, /Frame count: 6/);
         assert.match(html, /FPS/);
       }
       if (action === "animate") {

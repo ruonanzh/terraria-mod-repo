@@ -1,6 +1,6 @@
 ---
 name: 2d-drawing
-description: Edit shapes and patterns on existing Terraria textures with a local script.
+description: After design approval, edit shapes and patterns on existing Terraria textures with a local script.
 ---
 
 # Edit an existing texture
@@ -70,6 +70,9 @@ im.save("your_mods/star/.preview/star_v1.png")
 
 ### Inspect one frame
 
+Use the complete sheet for review.
+Inspect individual frames when you need exact drawing coordinates.
+
 Example: compare frame 3 of the Bunny.
 
 `preview_2d_asset`
@@ -83,7 +86,7 @@ Example: locate the eyes in frame 2 of the Fallen Star.
 `preview_2d_asset`
 
 ```json
-{"type":"image","source":"your_mods/star/.preview/star_v1.png","compareKey":"Images/Item_75","frame":2,"grid":true}
+{"type":"image","source":"your_mods/star/.preview/star_v1.png","key":"Images/Item_75","frame":2,"grid":true}
 ```
 
 Use the reported source rectangle and cell size to map grid coordinates to the PNG.
