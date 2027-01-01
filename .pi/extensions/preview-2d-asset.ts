@@ -43,20 +43,20 @@ export default function register(pi: ExtensionAPI) {
       compareKey: Type.Optional(
         Type.String({
           description:
-            "Optional. For image only. Use this texture for comparison, frame layout and pixel scale. With grid=true, show only the input. Defaults to the key in a Resource Pack source path.",
+            "Optional. For image only. Use this texture for comparison, frame layout and pixel scale. Takes priority over key. If neither key is supplied, use the Resource Pack source path. With grid=true, show only the input.",
         }),
       ),
       key: Type.Optional(
         Type.String({
           description:
-            "Optional. Vanilla resource key for the original texture and frame layout. For image, use key for the frame layout and compareKey for comparison. Defaults to the key in the Resource Pack source path. For furniture, the tool can also use itemId to find the key.",
+            "Optional. Vanilla resource key for the original texture and layout. Defaults to the key in the Resource Pack source path. For image, supply key alone to use the layout without comparison. Scene previews need a key. Furniture can also use itemId.",
         }),
       ),
       frames: Type.Optional(
         Type.Integer({
           minimum: 1,
           description:
-            "Optional. Frame count for a vertical sprite sheet. Use with frame for image when the layout is unknown. Required for animation and animated_item when the original layout is unavailable.",
+            "Optional. Frame count for a vertical sprite sheet. The original layout takes priority. For image, use with frame. For on_ground, defaults to 1. Required for animation and animated_item without a known layout.",
         }),
       ),
       frame: Type.Optional(
@@ -76,7 +76,7 @@ export default function register(pi: ExtensionAPI) {
         Type.Number({
           exclusiveMinimum: 0,
           description:
-            "Optional. Seconds per preview loop. Use the original timing when available.",
+            "Optional. For animation and animated_item only. Seconds per preview loop. Original timing takes priority when available. Otherwise, defaults to 10 FPS.",
         }),
       ),
       actions: Type.Optional(
@@ -87,7 +87,7 @@ export default function register(pi: ExtensionAPI) {
               minItems: 1,
             }),
             description:
-              "Optional. For animation and animated_item. Named animation sequences in display order. Use zero-based frame numbers.",
+              "Optional. For animation and animated_item only. Replace the original action sequences and timing. Use zero-based frame numbers in playback order.",
           },
         ),
       ),

@@ -23,10 +23,23 @@ export default function register(pi: ExtensionAPI) {
           Type.Literal("logs"),
         ]),
         source: Type.Optional(
-          Type.Union([Type.Literal("validated"), Type.Literal("installed")]),
+          Type.Union([Type.Literal("validated"), Type.Literal("installed")], {
+            description:
+              "Optional. Required for start. Use validated for workspace builds or installed for installed copies.",
+          }),
         ),
-        modDirs: Type.Optional(Type.Array(Type.String())),
-        runId: Type.Optional(Type.String()),
+        modDirs: Type.Optional(
+          Type.Array(Type.String(), {
+            description:
+              "Optional. Required for start. Project directories under your_mods/ for either source. Use an empty array for Core alone.",
+          }),
+        ),
+        runId: Type.Optional(
+          Type.String({
+            description:
+              "Optional. Required for status and logs. Test run ID returned by start.",
+          }),
+        ),
         reuseRunId: Type.Optional(
           Type.String({
             description:

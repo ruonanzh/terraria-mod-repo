@@ -70,7 +70,7 @@ export default function register(pi: ExtensionAPI) {
             minimum: 0,
             maximum: maxOffset,
             description:
-              "Optional. Defaults to 0. Continue with the returned next_offset.",
+              "Optional. For search, type and body only. Defaults to 0. Continue with the returned next_offset.",
           }),
         ),
         force: Type.Optional(

@@ -19,11 +19,17 @@ export default function register(pi: ExtensionAPI) {
         }),
       ),
       target: Type.Optional(
-        Type.Union([
-          Type.Literal("pack"),
-          Type.Literal("modder"),
-          Type.Literal("code"),
-        ]),
+        Type.Union(
+          [
+            Type.Literal("pack"),
+            Type.Literal("modder"),
+            Type.Literal("code"),
+          ],
+          {
+            description:
+              "Optional. Defaults to pack. Use modder to install or repair TerrariaModder on macOS. Pack and code only check prerequisites.",
+          },
+        ),
       ),
     }),
     async execute(_id, p, signal, _update, ctx) {

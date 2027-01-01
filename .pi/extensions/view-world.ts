@@ -38,7 +38,8 @@ export default function register(pi: ExtensionAPI) {
       ),
       fullBright: Type.Optional(
         Type.Boolean({
-          description: "Optional. Show textures at full brightness without simulated lighting. Defaults to false.",
+          description:
+            "Optional. For mode=texture only. Show textures at full brightness without simulated lighting. Defaults to false.",
         }),
       ),
       out: Type.Optional(
@@ -48,21 +49,23 @@ export default function register(pi: ExtensionAPI) {
         }),
       ),
       x: Type.Optional(
-        Type.Integer({ minimum: 0, description: "Optional. Center tile X coordinate." }),
+        Type.Integer({ minimum: 0, description: "Optional. Center tile X coordinate. Supply x and y together." }),
       ),
       y: Type.Optional(
-        Type.Integer({ minimum: 0, description: "Optional. Center tile Y coordinate." }),
+        Type.Integer({ minimum: 0, description: "Optional. Center tile Y coordinate. Supply x and y together." }),
       ),
       width: Type.Optional(
         Type.Integer({
           minimum: 1,
-          description: "Optional. View width in tiles. Defaults to 600 in map mode and 100 in texture mode.",
+          description:
+            "Optional. View width in tiles. Requires x and y in map mode. Defaults to 600 in map mode and 100 in texture mode for a centered view.",
         }),
       ),
       height: Type.Optional(
         Type.Integer({
           minimum: 1,
-          description: "Optional. View height in tiles. Defaults to 360 in map mode and 60 in texture mode.",
+          description:
+            "Optional. View height in tiles. Requires x and y in map mode. Defaults to 360 in map mode and 60 in texture mode for a centered view.",
         }),
       ),
     }),

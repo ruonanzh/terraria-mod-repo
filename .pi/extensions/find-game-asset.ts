@@ -26,7 +26,8 @@ export default function register(pi: ExtensionAPI) {
       ]),
       query: Type.Optional(
         Type.String({
-          description: "Optional. Search by name, game ID or resource key.",
+          description:
+            "Optional. For search only. Search by name, game ID or resource key.",
         }),
       ),
       source: Type.Optional(
@@ -46,7 +47,7 @@ export default function register(pi: ExtensionAPI) {
           minItems: 1,
           maxItems: 200,
           description:
-            "Optional. For preview or batch, supply up to 200 resource keys or use type. Preview preserves the supplied order.",
+            "Optional. For preview and batch only. Supply up to 200 resource keys. Takes priority over type. Preview preserves the supplied order.",
         }),
       ),
       singleFrame: Type.Optional(
@@ -65,7 +66,7 @@ export default function register(pi: ExtensionAPI) {
       type: Type.Optional(
         Type.String({
           description:
-            "Optional. Texture name prefix, such as Item, NPC, Player_Hair or Armor_Head. Use for search, preview or batch.",
+            "Optional. For search, preview and batch. Texture category such as Item, NPC, Player_Hair or Armor_Head. Required for preview and batch without keys.",
         }),
       ),
     }),

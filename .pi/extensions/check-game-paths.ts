@@ -14,9 +14,17 @@ export default function register(pi: ExtensionAPI) {
     ],
     parameters: Type.Object({
       target: Type.Optional(
-        Type.Union([Type.Literal("pack"), Type.Literal("modder")]),
+        Type.Union([Type.Literal("pack"), Type.Literal("modder")], {
+          description:
+            "Optional. Defaults to pack. Use modder to also check the isolated TerrariaModder directories.",
+        }),
       ),
-      gameDir: Type.Optional(Type.String()),
+      gameDir: Type.Optional(
+        Type.String({
+          description:
+            "Optional. Terraria installation directory. Defaults to the recorded directory.",
+        }),
+      ),
     }),
     async execute(_id, p, signal, _update, ctx) {
       const result = paths(ctx.cwd, "check", p);

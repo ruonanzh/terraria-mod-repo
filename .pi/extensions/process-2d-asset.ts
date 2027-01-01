@@ -26,13 +26,13 @@ export default function register(pi: ExtensionAPI) {
       key: Type.Optional(
         Type.String({
           description:
-            "Optional. Vanilla resource key without the file extension. Defaults to the key in a Resource Pack output path. Use the original frame layout when available.",
+            "Optional. For pixelate, outline and animate only. Vanilla resource key without the file extension. Defaults to the key in the Resource Pack output path. Use the original frame layout when available.",
         }),
       ),
       outline: Type.Optional(
         Type.Union([Type.Literal("adaptive"), Type.Literal("uniform")], {
           description:
-            "Optional. Defaults to adaptive. Adaptive darkens thick edges more than thin details. Uniform applies the same shading to all edges.",
+            "Optional. For outline only. Defaults to adaptive. Adaptive darkens thick edges more than thin details. Uniform applies the same shading to all edges.",
         }),
       ),
       source: Type.String({
@@ -48,13 +48,13 @@ export default function register(pi: ExtensionAPI) {
           minItems: 4,
           maxItems: 4,
           description:
-            "Optional. Source rectangle [x,y,width,height] in PNG pixels. The output contains only this rectangle.",
+            "Optional. Rectangle [x, y, width, height] in PNG pixels. For animate, crop the source before animation. For other actions, return only the selected region.",
         }),
       ),
       mask: Type.Optional(
         Type.String({
           description:
-            "Same-size PNG. Nonzero alpha selects pixels for recoloring.",
+            "Optional. For recolor only. PNG with the same dimensions as the source. Nonzero alpha selects pixels.",
         }),
       ),
       mode: Type.Optional(
@@ -62,7 +62,7 @@ export default function register(pi: ExtensionAPI) {
           [Type.Literal("map"), Type.Literal("hue"), Type.Literal("gradient")],
           {
             description:
-              "Use map for exact replacements, hue for a hue shift or gradient for shading.",
+              "Optional. Required for recolor. Use map for exact replacements, hue to change existing hues or gradient to map brightness to colors.",
           },
         ),
       ),
@@ -72,29 +72,37 @@ export default function register(pi: ExtensionAPI) {
           {
             additionalProperties: color,
             description:
-              "Exact #RRGGBB replacements. Other colors stay unchanged.",
+              "Optional. Required for recolor with mode=map. Exact #RRGGBB replacements. Other colors stay unchanged.",
           },
         ),
       ),
       targetColor: Type.Optional(
         Type.String({
           pattern: colorPattern,
-          description: "Non-gray #RRGGBB hue target.",
+          description:
+            "Optional. Required for recolor with mode=hue. Non-gray #RRGGBB target color.",
         }),
       ),
       gradient: Type.Optional(
         Type.Array(color, {
           minItems: 2,
-          description: "Two or more #RRGGBB colors from dark to light.",
+          description:
+            "Optional. Required for recolor with mode=gradient. Two or more #RRGGBB colors from dark to light.",
         }),
       ),
       animation: Type.Optional(
-        Type.Union([
-          Type.Literal("glow"),
-          Type.Literal("twinkle"),
-          Type.Literal("pulse"),
-          Type.Literal("shine"),
-        ]),
+        Type.Union(
+          [
+            Type.Literal("glow"),
+            Type.Literal("twinkle"),
+            Type.Literal("pulse"),
+            Type.Literal("shine"),
+          ],
+          {
+            description:
+              "Optional. Required for animate. Choose glow, twinkle, pulse or shine.",
+          },
+        ),
       ),
       frames: Type.Optional(
         Type.Integer({
@@ -115,7 +123,8 @@ export default function register(pi: ExtensionAPI) {
         Type.Number({
           exclusiveMinimum: 0,
           maximum: 1,
-          description: "Effect strength above zero and up to one.",
+          description:
+            "Optional. For animate only. Item animation strength (pulse, glow, shine or twinkle). Range: (0, 1]. Defaults to 0.65.",
         }),
       ),
     }),

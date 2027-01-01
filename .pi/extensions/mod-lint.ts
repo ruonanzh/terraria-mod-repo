@@ -17,7 +17,7 @@ export default function register(pi: ExtensionAPI) {
       world: Type.Optional(
         Type.String({
           description:
-            "Optional. Path to the selected project.world.json. Relative paths start at the workspace root.",
+            "Optional. Required for world projects. Path to project.world.json under modDir. Relative paths start at the workspace root. When supplied, process only the selected world.",
         }),
       ),
       modDir: Type.String({

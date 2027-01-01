@@ -13,11 +13,17 @@ export default function register(pi: ExtensionAPI) {
     ],
     parameters: Type.Object({
       target: Type.Optional(
-        Type.Union([
-          Type.Literal("pack"),
-          Type.Literal("modder"),
-          Type.Literal("code"),
-        ]),
+        Type.Union(
+          [
+            Type.Literal("pack"),
+            Type.Literal("modder"),
+            Type.Literal("code"),
+          ],
+          {
+            description:
+              "Optional. Defaults to pack. Use pack for Resource Pack tools, code for C# inspection or modder for TerrariaModder.",
+          },
+        ),
       ),
     }),
     async execute(_id, p, signal, _update, ctx) {

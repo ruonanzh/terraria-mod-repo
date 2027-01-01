@@ -13,7 +13,12 @@ export default function register(pi: ExtensionAPI) {
       "If set_game_dir reports a fallback, tell the player which directory the tool selected. Use check_game_paths to check that directory before installation.",
     ],
     parameters: Type.Object({
-      gameDir: Type.Optional(Type.String()),
+      gameDir: Type.Optional(
+        Type.String({
+          description:
+            "Optional. Terraria installation directory to record. If missing or invalid, check the recorded directory and then Steam libraries.",
+        }),
+      ),
     }),
     async execute(_id, p, signal, _update, ctx) {
       const result = paths(ctx.cwd, "set", p);
