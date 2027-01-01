@@ -241,9 +241,10 @@ wireRow(2012, 2018, 249);
 
 ### Statues and chests
 
-Use the [furniture layout](#place-furniture) to place the device.
+Find the statue and its effect in [statues.tsv](../../../docs/game-data/statues.tsv).
+Follow [Place furniture](#place-furniture) to place the statue or chest.
 
-Example: connect a timer to an existing Heart Statue.
+Example: connect a timer to the Heart Statue from the placement example.
 
 ```js
 tiles.setTile(2022, 249, {
@@ -333,9 +334,46 @@ Use `createTile` and `placeStyle` in [items.tsv](../../../docs/game-data/items.t
 to find the tile and style.
 
 For tiles with TileObjectData, use [tile-objects.json](../../../docs/game-data/tile-objects.json).
-Check direction, supports and `frames[row][column]`.
+Check the direction and supports.
+Use the frame coordinates in `frames[row][column]` directly.
+They already include the style and direction offsets.
 
 For traps and tracks, see [mechanisms and wiring](#mechanisms-and-wiring).
+
+Example: place a Heart Statue facing left.
+Use the same method for other furniture with TileObjectData.
+The floor is at Y = `250`.
+
+```js
+import { readFileSync } from "node:fs";
+
+const objects = JSON.parse(
+  readFileSync("docs/game-data/tile-objects.json", "utf8")
+);
+
+const object = objects["Terraria/Statues"];
+const layout = object.styles.find(
+  s => s.style === 37 && s.direction === "PlaceLeft"
+);
+
+const left = 2026;
+const top = 250 - layout.height;
+
+layout.frames.forEach((row, dy) => {
+  row.forEach(([frameX, frameY], dx) => {
+    const x = left + dx;
+    const y = top + dy;
+    const tile = tiles.getTile(x, y);
+
+    tiles.setTile(x, y, {
+      ...tile,
+      blockId: object.id,
+      frameX,
+      frameY
+    });
+  });
+});
+```
 
 Example: place a table between two chairs that face each other.
 Here `2000` is the leftmost tile's X coordinate. The floor is at Y = `250`.
