@@ -6,6 +6,18 @@ type TileObject = {
   styles: { style: number; frames: [number, number][][] }[];
 };
 
+// A world preview can contain many types. Parse the layout table once.
+let objectsById: Map<number, TileObject> | undefined;
+function tileObject(id: number) {
+  if (!objectsById) {
+    const objects: Record<string, TileObject> = JSON.parse(
+      readFileSync(new URL("../../docs/game-data/tile-objects.json", import.meta.url), "utf8"),
+    );
+    objectsById = new Map(Object.values(objects).map(o => [o.id, o]));
+  }
+  return objectsById.get(id);
+}
+
 // World frames can wrap into a different row or column in the PNG.
 // Both tables use the same placement and cell order.
 export function placements(
@@ -14,10 +26,7 @@ export function placements(
   furniture: Record<number, OffsetMap>,
 ) {
   if (!furniture[id]) return [];
-  const objects: Record<string, TileObject> = JSON.parse(
-    readFileSync(new URL("../../docs/game-data/tile-objects.json", import.meta.url), "utf8"),
-  );
-  const object = Object.values(objects).find((o) => o.id === id);
+  const object = tileObject(id);
   if (!object) return [];
   const { offsets, index } = furniture[id];
   const choices = Buffer.from(index, "base64");

@@ -179,10 +179,10 @@ publishTable(
 );
 publishTable(
   "terrain-frames",
-  JSON.stringify(data.terrainFrames) + "\n",
+  JSON.stringify({ ...data.terrainFrames, tracks: data.trackRects }) + "\n",
   ["tiles", "walls", "furniture"].reduce(
     (sum, key) => sum + Object.keys(data.terrainFrames[key]).length,
-    0,
+    data.trackRects.length,
   ),
   ".json",
 );

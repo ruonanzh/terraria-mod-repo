@@ -346,6 +346,7 @@ function drawSprites(ctx, view, screen, grid, source) {
       const flags = flagsOf(chunk, i);
       let fx = chunk.data.getInt16(i * chunk.stride + 2, true);
       let fy = chunk.data.getInt16(i * chunk.stride + 4, true);
+      if (types.frameImportant[type] && source.drawFramed?.(type, sheet, fx, fy, x, y)) continue;
       if (fx < 0 || fy < 0 && type !== PALM) {
         if (types.frameImportant[type]) continue;
         const [col, row] = blockFrame(same(x, y - 1, type), same(x, y + 1, type), same(x - 1, y, type), same(x + 1, y, type), variantAt(x, y));

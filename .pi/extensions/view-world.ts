@@ -89,8 +89,8 @@ export default function register(pi: ExtensionAPI) {
       lines.push(`Chat preview: ${chat.width} x ${chat.height} pixels.`);
       if (texture) {
         lines.push(args.fullBright
-          ? "NOTE: Offline preview at full brightness."
-          : "NOTE: Offline preview with approximate lighting and static sprites.");
+          ? "NOTE: Static preview at full brightness. Some overlays and particle effects may be missing."
+          : "NOTE: Static preview with approximate lighting. Some overlays and particle effects may be missing.");
         if (bounds.missing?.length)
           lines.push("NOTE: Some textures are unavailable.\n" + bounds.missing.join("\n"));
       }

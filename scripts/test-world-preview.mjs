@@ -31,12 +31,74 @@ function textureXnb(width, height, color) {
   const body = Buffer.concat([Buffer.from([1, name.length]), name, Buffer.alloc(5), Buffer.from([1]), Buffer.alloc(20)]);
   const px = Buffer.alloc(width * height * 4);
   for (let y = 0; y < height; y++)
-    for (let x = 0; x < width; x++) px.set([...color(x, y), 255], (y * width + x) * 4);
+    for (let x = 0; x < width; x++) {
+      const [r, g, b, a = 255] = color(x, y);
+      px.set([r, g, b, a], (y * width + x) * 4);
+    }
   for (const [i, value] of [0, width, height, 1, px.length].entries()) body.writeInt32LE(value, body.length - 20 + i * 4);
   const file = Buffer.concat([Buffer.from("XNBw\x05\x00"), Buffer.alloc(4), body, px]);
   file.writeUInt32LE(file.length, 6);
   return file;
 }
+
+function drawFixture(t, id, texture, cells) {
+  const root = mkdtempSync(join(tmpdir(), "world-sprite-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, "Content", "Images");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(root, "Terraria.exe"), "");
+  writeFileSync(join(root, ".gamer-agent.local.json"), JSON.stringify({ gameDir: root, gameAssembly: join(root, "Terraria.exe") }));
+  writeFileSync(join(dir, "Tiles_" + id + ".xnb"), texture);
+  const tiles = { width: 12, height: 5, getTile: (x, y) => cells[y]?.[x] ?? {} };
+  const world = { header: { worldSurface: -1 }, worldTiles: { tiles }, tileEntities: { entities: [] } };
+  const { image } = renderTexture(root, world, { x: 0, y: 1, width: 10, height: 3 }, 1600, true);
+  return (x, y) => [...image.rgba.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 3)];
+}
+
+test("tracks draw the back route first, then the front, including decorations across crop edges", t => {
+  const texture = textureXnb(144, 144, (x, y) =>
+    [Math.floor(x / 18), Math.floor(y / 18), 123, x === 19 && y === 1 ? 0 : 255]);
+  const track = (frameX, frameY = -1) => ({ blockId: 314, frameX, frameY });
+  const pixel = drawFixture(t, 314, texture, {
+    0: [track(4), track(5)],
+    2: [track(1), track(1, 6), track(21), track(30), track(35), track(999),
+      { ...track(1), invisibleBlock: true }, { ...track(1), actuated: true }],
+    4: [track(2), track(24)],
+  });
+  assert.deepEqual(pixel(8, 24), [1, 0, 123]);
+  assert.deepEqual(pixel(16 + 1, 17), [0, 1, 123]);
+  assert.deepEqual(pixel(16 + 8, 24), [1, 0, 123]);
+  assert.deepEqual(pixel(40, 24), [1, 4, 123]);
+  assert.deepEqual(pixel(56, 24), [2, 3, 123]);
+  assert.deepEqual(pixel(72, 24), [7, 3, 123]);
+  for (const x of [88, 104, 120]) assert.deepEqual(pixel(x, 24), pixel(152, 24));
+  assert.deepEqual(pixel(8, 8), [0, 6, 123]);
+  assert.deepEqual(pixel(24, 8), [1, 6, 123]);
+  assert.deepEqual(pixel(8, 40), [0, 7, 123]);
+  assert.deepEqual(pixel(24, 40), [1, 7, 123]);
+});
+
+test("painted tracks retain different colors on the two branches of a junction", t => {
+  const atlas = textureXnb(144, 144, (x, y) => [190, 60, 20, x === 19 && y === 1 ? 0 : 255]);
+  const track = (frameX, blockColor, frameY = -1) => ({ blockId: 314, frameX, frameY, blockColor });
+  const pixel = drawFixture(t, 314, atlas, {
+    1: { 3: track(4, 9) },
+    2: [track(1, 5), track(1, 5), track(1, 0, 6), track(1, 1)],
+  });
+  assert.deepEqual(pixel(40, 24), [190, 20, 20]);
+  assert.deepEqual(pixel(33, 17), [20, 20, 190]);
+});
+
+test("furniture uses the wrapped sheet rectangle and preserves ordinary or unknown frames", t => {
+  const texture = textureXnb(2048, 40, (x, y) => [x % 256, y, 14]);
+  const pixel = drawFixture(t, 18, texture, {
+    2: [0, 2016, 2034, 92].map(frameX => ({ blockId: 18, frameX })),
+  });
+  assert.deepEqual(pixel(8, 24), [8, 8, 14]);
+  assert.deepEqual(pixel(24, 24), [8, 28, 14]);
+  assert.deepEqual(pixel(40, 24), [26, 28, 14]);
+  assert.deepEqual(pixel(56, 24), [100, 8, 14]);
+});
 
 test("local Terraria XNBs render frames, displayed items and daylight from both installation layouts", t => {
   const root = mkdtempSync(join(tmpdir(), "world-texture-"));

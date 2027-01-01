@@ -20,12 +20,15 @@ test("exported framing data covers every furniture cell and matches the game man
     /terrain-frames\.json/,
   );
   const text = read("terrain-frames");
-  const { tiles, walls, furniture } = JSON.parse(text);
+  const { tiles, walls, furniture, tracks } = JSON.parse(text);
+  assert.equal(tracks.length, 40);
+  assert.deepEqual(tracks[1], [18, 0, 16, 16]);
+  assert.deepEqual(tracks[39], [0, 126, 16, 16]);
   const meta = JSON.parse(read("manifest")).tables["terrain-frames"];
   assert.equal(meta.sha256, createHash("sha256").update(text).digest("hex"));
   assert.equal(
     meta.rows,
-    Object.keys(tiles).length + Object.keys(walls).length + Object.keys(furniture).length,
+    Object.keys(tiles).length + Object.keys(walls).length + Object.keys(furniture).length + tracks.length,
   );
   for (const { id, styles, frameImportant } of Object.values(JSON.parse(read("tile-objects")))) {
     if (!frameImportant) continue;

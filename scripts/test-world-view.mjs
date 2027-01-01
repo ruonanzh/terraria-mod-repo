@@ -155,11 +155,13 @@ test("texture defaults to spawn, returns its PNG and reports fallback textures",
   const first = await execute({ out });
   assert.deepEqual(bounds(first.details), { x: 73, y: 291, width: 100, height: 60 });
   assert.match(first.content[0].text, /approximate lighting/);
+  assert.match(first.content[0].text, /overlays and particle effects/i);
   assert.ok(first.content[0].text.includes(`[Open in World Editor](${world})`));
   const png = decodePng(readFileSync(join(root, out)));
   assert.deepEqual([png.width, png.height], [1600, 960]);
   const second = await execute({ x: 0, y: 0, width: 2, height: 3, fullBright: true, out });
   assert.match(second.content[0].text, /full brightness/);
+  assert.match(second.content[0].text, /overlays and particle effects/i);
   assert.match(second.content[0].text, /textures are unavailable/);
   assert.match(second.content[0].text, /OUTPUT_CONFLICT/);
   assert.deepEqual(readFileSync(join(root, second.details.output)), Buffer.from(second.content[1].data, "base64"));

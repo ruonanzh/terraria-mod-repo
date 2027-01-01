@@ -193,8 +193,15 @@ var tracks = trackTypes.Select((kind, frame) => new {
     boost = kind == 2 ? (boostLeft[frame] ? "Left" : "Right") : ""
 });
 
+// DrawTile_MinecartTrack also uses four decorations after the route IDs.
+var sourceRect = T("Minecart").GetMethod("GetSourceRect");
+var trackRects = Enumerable.Range(0, ((Array)TrackField("_texturePosition")).Length).Select(frame => {
+    dynamic rect = sourceRect.Invoke(null, [frame, 0]);
+    return new int[] { rect.X, rect.Y, rect.Width, rect.Height };
+});
+
 var data = new {
-    backgrounds, tracks,
+    backgrounds, tracks, trackRects,
     game = Get("Main", "versionNumber"), items, npcs, projectiles, tiles, walls, buffs, music, tileObjects,
     soundTypes, soundStyles, mounts = Mounts.Export(T), terrainFrames = TerrainFrames.Export(T, tileObjects),
     en = Names("en-US"), zh = Names("zh-Hans")

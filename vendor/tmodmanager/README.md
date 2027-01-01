@@ -15,3 +15,6 @@ export { readXnbTexture } from "./xnb";
 Run esbuild 0.27.7 with `entry.ts --bundle --platform=node --target=node22 --format=esm --outfile=sprites.mjs`.
 Unused browser loaders are excluded. The Node pixel surface, save adapter, displays
 and lighting live in tools/world/texture. No game textures are distributed here.
+
+After a rebuild, keep the local `source.drawFramed` hook in the tile pass
+before the negative frame check. A track can have a valid second ID of -1.

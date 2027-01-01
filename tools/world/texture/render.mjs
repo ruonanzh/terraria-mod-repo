@@ -4,6 +4,7 @@ import { MAX_IMAGE_PIXELS } from "../../../.pi/lib/art-png.ts";
 import { loadSheets } from "./sheets.mjs";
 import { shade } from "./light.mjs";
 import { frameChoices, variantAt } from "./frames.mjs";
+import { framedPainter } from "./framed.mjs";
 
 // tModManager uses Canvas drawImage. These crops use nearest-neighbor sampling
 // on an opaque RGBA surface. No browser or native canvas is needed.
@@ -151,7 +152,10 @@ export function renderTexture(workspace, wld, rect, maxEdge, fullBright = false)
       surface: header.worldSurface,
       rock: header.rockLayer,
     },
-    { types, vanilla: true, chunk: chunks(tiles, cellAt, types), sheet },
+    {
+      types, vanilla: true, chunk: chunks(tiles, cellAt, types), sheet,
+      drawFramed: framedPainter(ctx, rect, zoom, tiles, sheet),
+    },
   );
   drawDisplays(ctx, rect, zoom, wld, sheet);
   if (!fullBright) shade(ctx, rect, zoom, tiles, cellAt, types, header.worldSurface);
