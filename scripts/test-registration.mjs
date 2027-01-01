@@ -225,6 +225,12 @@ test("world guidance connects the editor and validation to independent saves", (
   for(const doc of [generation, edit]){
     for(const block of doc.matchAll(/\x60(\w+)\x60\s*\x60{3}json\n([\s\S]*?)\x60{3}/g)){
       const params=JSON.parse(block[2]);
+      if (block[1] === "inspect_game_code") {
+        assert.equal(params.source, "vanilla");
+        assert.equal(params.action, "search");
+        assert.ok(params.target);
+        continue;
+      }
       assert.ok(["install_mod","validate_mod","view_world"].includes(block[1]));
       assert.match(params.world,/\/worlds\/.+\/project\.world\.json$/);
     }

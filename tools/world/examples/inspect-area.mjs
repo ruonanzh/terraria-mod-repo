@@ -1,4 +1,11 @@
 // Count blocks, walls and liquids in a rectangle. The coordinates mark its top left.
+import { readFileSync } from "node:fs";
+
+const wallTable = readFileSync(new URL("../../../docs/game-data/walls.tsv", import.meta.url), "utf8");
+const wallById = new Map(wallTable.trimEnd().split(/\r?\n/).slice(1).map(row => {
+  const [id, name, , , housing] = row.split("\t");
+  return [Number(id), { name, housing: housing === "true" }];
+}));
 const liquidNames = [null, "Water", "Lava", "Honey", "Shimmer"];
 
 export function inspectArea(world, {
@@ -39,7 +46,12 @@ export function inspectArea(world, {
     distinctBlockIds: blocks.size,
     blocks: mostCommon(blocks, limit).map(([id, count]) => ({ id, name: nameById.get(id) ?? null, count })),
     distinctWallIds: walls.size,
-    walls: mostCommon(walls, limit).map(([id, count]) => ({ id, count })),
+    walls: mostCommon(walls, limit).map(([id, count]) => ({
+      id,
+      name: wallById.get(id)?.name ?? null,
+      housing: wallById.get(id)?.housing ?? null,
+      count,
+    })),
     liquids: Array.from(liquids.values()).sort((a, b) => a.type - b.type),
   };
 }

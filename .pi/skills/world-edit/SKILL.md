@@ -70,11 +70,51 @@ const tile = tiles.getTile(x, y);
 tiles.setTile(x, y, { ...tile, blockId: 213 });
 ```
 
-Example: add a wooden background wall.
+## Background walls
+
+Choose a background wall for the intended gameplay.
+Check `housing` in [walls.tsv](../../../docs/game-data/walls.tsv).
+Housing walls normally prevent enemy spawning.
+
+Example: add a wooden wall inside an NPC house.
 
 ```js
 const tile = tiles.getTile(x, y);
 tiles.setTile(x, y, { ...tile, wallId: 4 });
+```
+
+Example: add a natural stone wall in an underground enemy spawn area.
+
+```js
+const tile = tiles.getTile(x, y);
+tiles.setTile(x, y, { ...tile, wallId: 215 });
+```
+
+Example: remove the background wall and keep the other layers.
+
+```js
+const tile = tiles.getTile(x, y);
+
+tiles.setTile(x, y, {
+  ...tile,
+  wallId: 0,
+  wallColor: 0,
+  invisibleWall: false,
+  fullBrightWall: false
+});
+```
+
+For other enemy spawn conditions, check `NPC.Spawner.FindSpawnTile`.
+
+`inspect_game_code`
+
+```json
+{
+  "source": "vanilla",
+  "action": "search",
+  "target": "bool FindSpawnTile(",
+  "context": 30
+}
 ```
 
 ## Liquids
@@ -194,6 +234,15 @@ entities.push({
 Check the saved world against the request.
 Use [area inspection](../../../tools/world/README.md#read-a-world)
 for block, wall and liquid counts.
+
+Example: check the background walls in an enemy spawn area.
+
+```sh
+node tools/world/examples/inspect-area.mjs \
+  "<world.wld>" 2011 714 22 6
+```
+
+Check the returned wall names and housing flags.
 
 Liquids can flow and unsupported sand can fall when Terraria loads the world.
 Explain these effects when relevant.

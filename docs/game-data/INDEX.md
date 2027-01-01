@@ -16,7 +16,7 @@ Use the tables to find names and related textures. Use `find_game_asset` to chec
 | [tiles.tsv](tiles.tsv) | Tile IDs, names, solid flags and frame importance |
 | [tile-objects.json](tile-objects.json) | Placement data for tiles with TileObjectData, including styles, directions, frames, anchors and extra world records |
 | [terrain-frames.json](terrain-frames.json) | Texture variants for connected blocks, grass and walls, plus furniture drawing offsets |
-| [walls.tsv](walls.tsv) | Wall IDs, names and housing flags |
+| [walls.tsv](walls.tsv) | Background wall IDs, names and housing flags that affect NPC housing and enemy spawning |
 | [ui.tsv](ui.tsv) | Interface controls, display states and texture keys |
 | [environment.tsv](environment.tsv) | Background layers, sky, weather, liquids and effect textures |
 | [asset-groups.tsv](asset-groups.tsv) | Texture prefixes and search terms |
@@ -46,6 +46,13 @@ or the drawing rules are unclear.
 Use `tiles.tsv` for block IDs and `walls.tsv` for background wall IDs.
 `solid` describes collision.
 `frameImportant` tells you whether the world stores frame coordinates.
+
+The `housing` field comes from `Main.wallHouse`.
+Walls with `housing=true` can support NPC housing
+and normally prevent enemy spawning.
+
+For enemy spawn areas, use a suitable wall with
+`housing=false` or leave the background open.
 
 Example: Rope (213) has `frameImportant=false`.
 Chest (21) has `frameImportant=true`.
