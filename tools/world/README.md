@@ -75,6 +75,23 @@ The version 1 manifest points to `working/world.wld` through `working.wld`.
 Only the working file changes. Each save rereads the encoded file before replacing the working copy.
 The same world can be edited and saved again. Saving does not start Terraria.
 
+Example: open a project world, change a tile and save the result.
+
+```js
+import { open, save } from "../../../tools/world/edit.mjs";
+
+const world = await open(process.argv[2]);
+const tiles = world.wld.worldTiles.tiles;
+
+const tile = tiles.getTile(2100, 300);
+tiles.setTile(2100, 300, { ...tile, wallId: 4 });
+
+await save(world);
+```
+
+Use `save(world)` in project scripts.
+The second argument is reserved for the World Editor.
+
 Adapt [the furniture example](examples/place-furniture.mjs) in the project's `.preview/` directory.
 The example places two chairs facing a table. It needs five solid floor tiles with two clear rows above them.
 The last arguments are the left tile X and floor Y.
@@ -91,6 +108,64 @@ Use the [placement data](../../docs/game-data/INDEX.md) for styles, frames and r
 The world stores the records in `world.wld.chests.chests`, `world.wld.signs.signs` and `world.wld.tileEntities.entities`.
 Use the top-left tile of the object for its record position.
 For a standard chest, use 40 slots and fill empty slots with `null`.
+
+## Tile fields
+
+Use these fields with `getTile` and `setTile`.
+A cell can contain a block, a background wall, liquid and wires.
+
+| Field | Meaning |
+|---|---|
+| `blockId` | Block ID from `tiles.tsv`. An absent value means air. `0` means Dirt. |
+| `wallId` | Background wall ID from `walls.tsv`. `0` means no wall. |
+| `frameX`, `frameY` | Frame coordinates in PNG pixels for tiles with `frameImportant=true`. |
+| `blockColor` | Block paint ID. |
+| `wallColor` | Wall paint ID. |
+| `liquidType` | Liquid ID from the world file table below. |
+| `liquidAmount` | Liquid amount from `0` to `255`. |
+| `slope` | Block shape from the table below. |
+| `wireRed`, `wireBlue`, `wireGreen`, `wireYellow` | Set to `true` to add a wire of that color. |
+| `actuator` | Set to `true` to attach an actuator to a block. |
+| `actuated` | Set to `true` when the block is inactive. |
+
+`getTile` can leave out fields with default values.
+Use `setTile` with the complete cell data you want to keep.
+
+### Liquids
+
+Use the world file ID when writing `liquidType` in JavaScript.
+Terraria's C# runtime uses a different numbering system.
+
+| Liquid | World file ID | Terraria runtime ID |
+|---|---:|---:|
+| None | 0 | Check the liquid amount |
+| Water | 1 | 0 |
+| Lava | 2 | 1 |
+| Honey | 3 | 2 |
+| Shimmer | 4 | 3 |
+
+A full cell has `liquidAmount: 255`.
+To remove liquid, set both fields to zero.
+
+### Block shapes
+
+Use these world file values for `slope`.
+
+| `slope` | Shape |
+|---:|---|
+| 0 | Full block |
+| 1 | Half block |
+| 2 | Slope down right |
+| 3 | Slope down left |
+| 4 | Slope up right |
+| 5 | Slope up left |
+
+Example: change an existing stone block to a half block.
+
+```js
+const tile = tiles.getTile(x, y);
+tiles.setTile(x, y, { ...tile, slope: 1 });
+```
 
 ## Check and install a world
 

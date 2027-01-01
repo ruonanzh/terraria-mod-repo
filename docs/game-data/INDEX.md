@@ -43,6 +43,16 @@ or the drawing rules are unclear.
 
 ## Tile textures and placement
 
+Use `tiles.tsv` for block IDs and `walls.tsv` for background wall IDs.
+`solid` describes collision.
+`frameImportant` tells you whether the world stores frame coordinates.
+
+Example: Rope (213) has `frameImportant=false`.
+Chest (21) has `frameImportant=true`.
+
+For liquids, slopes and wires, see
+[world file fields](../../tools/world/README.md#tile-fields).
+
 `createTile` identifies the tile that an item places.
 `placeStyle` identifies its placement style.
 

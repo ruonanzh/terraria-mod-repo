@@ -39,6 +39,9 @@ Example: inspect a building with game textures.
 
 Keep scripts in the project's `.preview/`. Run them from the workspace root.
 Use [open and save](../../../tools/world/README.md#edit-a-project-copy).
+Check the [world file fields](../../../tools/world/README.md#tile-fields)
+when editing tiles, walls, liquids or wiring.
+
 Adapt the examples to the request.
 
 Example: replace a plain block with Silver Ore and keep its other layers.
@@ -55,8 +58,89 @@ await save(world);
 ```
 
 `getTile` returns a copy. `setTile` replaces the whole cell.
-Clear old frame coordinates when replacing a framed tile with a plain block.
-An absent `blockId` means air. ID zero means Dirt.
+Keep the layers you need.
+
+Check `frameImportant` in [tiles.tsv](../../../docs/game-data/tiles.tsv).
+For tiles with `frameImportant=false`, leave `frameX` and `frameY` at zero.
+
+Example: add a rope to an empty cell.
+
+```js
+const tile = tiles.getTile(x, y);
+tiles.setTile(x, y, { ...tile, blockId: 213 });
+```
+
+Example: add a wooden background wall.
+
+```js
+const tile = tiles.getTile(x, y);
+tiles.setTile(x, y, { ...tile, wallId: 4 });
+```
+
+## Liquids
+
+World file liquid IDs differ from Terraria's runtime liquid IDs.
+Use the [world file values](../../../tools/world/README.md#liquids).
+
+Example: fill an empty cell with lava.
+
+```js
+const tile = tiles.getTile(x, y);
+
+tiles.setTile(x, y, {
+  ...tile,
+  liquidType: 2,
+  liquidAmount: 255
+});
+```
+
+Example: drain a cell and keep its other layers.
+
+```js
+const tile = tiles.getTile(x, y);
+
+tiles.setTile(x, y, {
+  ...tile,
+  liquidType: 0,
+  liquidAmount: 0
+});
+```
+
+Example: check the saved liquid in a two-tile-wide pit.
+
+```sh
+node tools/world/examples/inspect-area.mjs \
+  "<world.wld>" 2096 783 2 2
+```
+
+Check the liquid name and cell count in the result.
+
+## Wiring
+
+Wire colors are independent layers.
+An actuator can change a block between its active and inactive states.
+
+Example: connect two points with red wire on the same row.
+
+```js
+for (let x = left; x <= right; x++) {
+  const tile = tiles.getTile(x, y);
+  tiles.setTile(x, y, { ...tile, wireRed: true });
+}
+```
+
+Example: add an actuator to an existing stone block.
+
+```js
+const tile = tiles.getTile(x, y);
+
+tiles.setTile(x, y, {
+  ...tile,
+  actuator: true,
+  actuated: false,
+  wireRed: true
+});
+```
 
 ## Place furniture
 
@@ -107,7 +191,11 @@ entities.push({
 
 ## Check and deliver
 
-Check the saved world against the request. Liquids can flow and unsupported sand can fall when Terraria loads the world.
+Check the saved world against the request.
+Use [area inspection](../../../tools/world/README.md#read-a-world)
+for block, wall and liquid counts.
+
+Liquids can flow and unsupported sand can fall when Terraria loads the world.
 Explain these effects when relevant.
 
 Example: check one finished world.
